@@ -1,309 +1,435 @@
 document.addEventListener('DOMContentLoaded', () => {
 
-    // --- 1. Переключение темы ---
+// =========================================
+// 1. ПЕРЕКЛЮЧЕНИЕ ТЕМЫ
+// =========================================
 
-    const themeToggle = document.getElementById('theme-toggle');
-    const body = document.body;
+const themeToggle = document.getElementById('theme-toggle');
+const body = document.body;
 
-    if (themeToggle) {
-        const savedTheme = localStorage.getItem('theme');
+if (themeToggle) {
 
-        if (savedTheme === 'dark') {
-            body.classList.add('dark-theme');
+    const savedTheme = localStorage.getItem('theme');
+
+    if (savedTheme === 'dark') {
+        body.classList.add('dark-theme');
+        themeToggle.textContent = '☀️';
+    } else {
+        body.classList.remove('dark-theme');
+        themeToggle.textContent = '🌙';
+    }
+
+    themeToggle.addEventListener('click', () => {
+
+        body.classList.toggle('dark-theme');
+
+        if (body.classList.contains('dark-theme')) {
+
+            localStorage.setItem('theme', 'dark');
             themeToggle.textContent = '☀️';
+
         } else {
+
+            localStorage.setItem('theme', 'light');
             themeToggle.textContent = '🌙';
+
         }
 
-        themeToggle.addEventListener('click', () => {
-            body.classList.toggle('dark-theme');
+    });
 
-            if (body.classList.contains('dark-theme')) {
-                localStorage.setItem('theme', 'dark');
-                themeToggle.textContent = '☀️';
-            } else {
-                localStorage.setItem('theme', 'light');
-                themeToggle.textContent = '🌙';
-            }
-        });
-    }
+}
 
 
-    // --- 2. Живой поиск (только на главной) ---
+// =========================================
+// 2. ЖИВОЙ ПОИСК НА ГЛАВНОЙ СТРАНИЦЕ
+// =========================================
 
-    const searchInput = document.getElementById('search-input');
-    const menuButtons = document.querySelectorAll('.menu-btn');
+const searchInput = document.getElementById('search-input');
 
-    if (searchInput) {
-        searchInput.addEventListener('input', (e) => {
-            const query = e.target.value.toLowerCase().trim();
+const menuButtons = document.querySelectorAll('.menu-btn');
 
-            menuButtons.forEach(btn => {
-                const title = btn.getAttribute('data-title') || btn.textContent;
+if (searchInput) {
 
-                if (title.toLowerCase().includes(query)) {
-                    btn.classList.remove('hidden');
-                } else {
-                    btn.classList.add('hidden');
-                }
-            });
-        });
-    }
+    searchInput.addEventListener('input', (e) => {
 
+        const query = e.target.value.toLowerCase().trim();
 
-    // --- 3. Поиск по шаблонам карт вызовов ---
+        menuButtons.forEach(btn => {
 
-    const templateSearch = document.getElementById('template-search-input');
+            const title = btn.getAttribute('data-title') || btn.textContent;
 
-    function filterTemplates() {
+            const matches = title.toLowerCase().includes(query);
 
-        if (!templateSearch) return;
-
-        const query = templateSearch.value.toLowerCase().trim();
-
-        const accordionItems = document.querySelectorAll(
-            '#page-templates .accordion-item'
-        );
-
-        accordionItems.forEach(item => {
-
-            const content = item.querySelector('.accordion-content');
-
-            // Получаем только кнопки с названиями шаблонов.
-            // Содержимое модальных окон не проверяется.
-            const templateButtons = item.querySelectorAll('.template-btn');
-
-            let hasMatches = false;
-
-            templateButtons.forEach(btn => {
-
-                const title = btn.textContent.toLowerCase().trim();
-
-                const matches = title.includes(query);
-
-                btn.classList.toggle('search-hidden', !matches);
-
-                if (matches) {
-                    hasMatches = true;
-                }
-
-            });
-
-            // Показываем или скрываем категорию
-            const categoryVisible = query === '' || hasMatches;
-
-            item.classList.toggle('search-hidden', !categoryVisible);
-
-            if (query !== '' && hasMatches) {
-
-                // Автоматически раскрываем категорию с результатами
-                item.classList.add('active');
-
-                // Пересчитываем высоту после изменения видимости кнопок
-                requestAnimationFrame(() => {
-
-                    content.style.maxHeight =
-                        (content.scrollHeight + 40) + 'px';
-
-                });
-
-            } else if (query === '') {
-
-                // При очистке поиска возвращаем исходный вид
-                item.classList.remove('active');
-
-                content.style.maxHeight = null;
-
-            } else {
-
-                // Закрываем категории без совпадений
-                item.classList.remove('active');
-
-                content.style.maxHeight = null;
-
-            }
-
-        });
-
-    }
-
-    if (templateSearch) {
-        templateSearch.addEventListener('input', filterTemplates);
-    }
-
-
-    // --- 4. Навигация между страницами ---
-
-    const pageMain = document.getElementById('page-main');
-    const pageTemplates = document.getElementById('page-templates');
-    const backBtn = document.getElementById('back-btn');
-    const headerLogo = document.getElementById('header-logo');
-    const themeBtn = document.getElementById('theme-toggle');
-    const headerTitle = document.getElementById('header-title');
-    const headerSubtitle = document.getElementById('header-subtitle');
-
-
-    // Переход на страницу шаблонов
-
-    window.goToTemplates = function() {
-
-        pageMain.style.display = 'none';
-        pageTemplates.style.display = 'block';
-
-        // Скрываем логотип
-        headerLogo.classList.add('hidden-logo');
-
-        // Показываем кнопку Назад
-        backBtn.style.display = 'block';
-
-        // Скрываем кнопку переключения темы
-        themeBtn.classList.add('hidden-btn');
-
-        // Скрываем дополнительный заголовок
-        headerSubtitle.style.display = 'none';
-
-        // Меняем название страницы
-        headerTitle.textContent = 'Шаблоны';
-
-        window.scrollTo(0, 0);
-
-    };
-
-
-    // Возврат на главную страницу
-
-    window.goBack = function() {
-
-        pageTemplates.style.display = 'none';
-        pageMain.style.display = 'block';
-
-        // Показываем логотип
-        headerLogo.classList.remove('hidden-logo');
-
-        // Скрываем кнопку Назад
-        backBtn.style.display = 'none';
-
-        // Возвращаем кнопку переключения темы
-        themeBtn.classList.remove('hidden-btn');
-
-        // Скрываем дополнительный заголовок
-        headerSubtitle.style.display = 'none';
-
-        // Возвращаем название главной страницы
-        headerTitle.textContent = 'СМП Шпаргалки';
-
-        // Очищаем поиск шаблонов
-        if (templateSearch) {
-            templateSearch.value = '';
-            filterTemplates();
-        }
-
-        window.scrollTo(0, 0);
-
-    };
-
-
-    // Обработка кликов по кнопкам главного меню
-
-    menuButtons.forEach(btn => {
-
-        btn.addEventListener('click', () => {
-
-            const title = btn.getAttribute('data-title');
-
-            if (title === 'Шаблоны карт вызовов') {
-
-                window.goToTemplates();
-
-            } else {
-
-                console.log(`Нажата кнопка: ${title}. Тут будет твой скрипт.`);
-
-            }
+            btn.classList.toggle('hidden', !matches);
 
         });
 
     });
 
+}
 
-    // --- 5. Аккордеон ---
 
-    const accordionHeaders = document.querySelectorAll(
-        '#page-templates .accordion-header'
+// =========================================
+// 3. ПОИСК ПО ШАБЛОНАМ КАРТ ВЫЗОВОВ
+// =========================================
+
+const templateSearch = document.getElementById('template-search-input');
+
+function filterTemplates() {
+
+    if (!templateSearch) return;
+
+    const query = templateSearch.value.toLowerCase().trim();
+
+    const accordionItems = document.querySelectorAll(
+        '#page-templates .accordion-item'
     );
 
-    if (accordionHeaders.length > 0) {
+    accordionItems.forEach(item => {
 
-        accordionHeaders.forEach(header => {
+        const content = item.querySelector('.accordion-content');
 
-            header.addEventListener('click', () => {
+        // Ищем исключительно по названиям кнопок шаблонов
+        const templateButtons = item.querySelectorAll('.template-btn');
 
-                const parent = header.parentElement;
-                const content = parent.querySelector('.accordion-content');
+        let hasMatches = false;
 
-                // Не открываем скрытые поиском категории
-                if (parent.classList.contains('search-hidden')) {
-                    return;
-                }
+        templateButtons.forEach(btn => {
 
-                // Закрываем остальные открытые разделы
-                document.querySelectorAll(
-                    '#page-templates .accordion-item.active'
-                ).forEach(item => {
+            const title = btn.textContent.toLowerCase().trim();
 
-                    if (item !== parent) {
+            const matches = title.includes(query);
 
-                        item.classList.remove('active');
+            btn.classList.toggle('search-hidden', !matches);
 
-                        item.querySelector(
-                            '.accordion-content'
-                        ).style.maxHeight = null;
+            if (matches) {
+                hasMatches = true;
+            }
 
-                    }
+        });
 
-                });
 
-                // Переключаем текущий раздел
-                parent.classList.toggle('active');
+        // Определяем, нужно ли показывать категорию
+        const categoryVisible = query === '' || hasMatches;
 
-                if (parent.classList.contains('active')) {
+        item.classList.toggle('search-hidden', !categoryVisible);
 
-                    setTimeout(() => {
 
-                        content.style.maxHeight =
-                            (content.scrollHeight + 40) + 'px';
+        if (query !== '' && hasMatches) {
 
-                    }, 10);
+            // Автоматически раскрываем категорию с результатами
+            item.classList.add('active');
 
-                } else {
+            requestAnimationFrame(() => {
 
-                    content.style.maxHeight = null;
-
-                }
+                content.style.maxHeight =
+                    (content.scrollHeight + 40) + 'px';
 
             });
 
-        });
+        } else {
+
+            // Закрываем категории без результатов
+            // При очистке поиска возвращаем обычный режим
+            item.classList.remove('active');
+
+            content.style.maxHeight = null;
+
+        }
+
+    });
+
+}
+
+
+if (templateSearch) {
+
+    templateSearch.addEventListener('input', filterTemplates);
+
+}
+
+
+// =========================================
+// 4. НАВИГАЦИЯ МЕЖДУ СТРАНИЦАМИ
+// =========================================
+
+const pageMain = document.getElementById('page-main');
+
+const pageTemplates = document.getElementById('page-templates');
+
+const backBtn = document.getElementById('back-btn');
+
+const headerLogo = document.getElementById('header-logo');
+
+const themeBtn = document.getElementById('theme-toggle');
+
+const headerTitle = document.getElementById('header-title');
+
+const headerSubtitle = document.getElementById('header-subtitle');
+
+
+// -----------------------------------------
+// Переход на страницу шаблонов
+// -----------------------------------------
+
+window.goToTemplates = function() {
+
+    if (!pageMain || !pageTemplates) return;
+
+    pageMain.style.display = 'none';
+
+    pageTemplates.style.display = 'block';
+
+
+    // Скрываем логотип
+    if (headerLogo) {
+        headerLogo.classList.add('hidden-logo');
+    }
+
+
+    // Показываем кнопку Назад
+    if (backBtn) {
+        backBtn.style.display = 'block';
+    }
+
+
+    // Скрываем переключатель темы
+    if (themeBtn) {
+        themeBtn.classList.add('hidden-btn');
+    }
+
+
+    // Скрываем дополнительный заголовок
+    if (headerSubtitle) {
+        headerSubtitle.style.display = 'none';
+    }
+
+
+    // Меняем название страницы
+    if (headerTitle) {
+        headerTitle.textContent = 'Шаблоны';
+    }
+
+
+    window.scrollTo(0, 0);
+
+};
+
+
+// -----------------------------------------
+// Возврат на главную страницу
+// -----------------------------------------
+
+window.goBack = function() {
+
+    if (!pageMain || !pageTemplates) return;
+
+    pageTemplates.style.display = 'none';
+
+    pageMain.style.display = 'block';
+
+
+    // Показываем логотип
+    if (headerLogo) {
+        headerLogo.classList.remove('hidden-logo');
+    }
+
+
+    // Скрываем кнопку Назад
+    if (backBtn) {
+        backBtn.style.display = 'none';
+    }
+
+
+    // Возвращаем переключатель темы
+    if (themeBtn) {
+        themeBtn.classList.remove('hidden-btn');
+    }
+
+
+    // Скрываем дополнительный заголовок
+    if (headerSubtitle) {
+        headerSubtitle.style.display = 'none';
+    }
+
+
+    // Возвращаем название главной страницы
+    if (headerTitle) {
+        headerTitle.textContent = 'СМП Шпаргалки';
+    }
+
+
+    // Очищаем поиск шаблонов
+    if (templateSearch) {
+
+        templateSearch.value = '';
+
+        filterTemplates();
 
     }
 
 
-    // --- 6. Модальное окно ---
+    window.scrollTo(0, 0);
 
-    const modal = document.getElementById('template-modal');
+};
 
-    if (modal) {
 
-        window.addEventListener('click', (event) => {
+// -----------------------------------------
+// Обработка кнопок главного меню
+// -----------------------------------------
 
-            if (event.target === modal) {
+menuButtons.forEach(btn => {
 
-                window.closeModal();
+    btn.addEventListener('click', () => {
+
+        const title = btn.getAttribute('data-title');
+
+        if (title === 'Шаблоны карт вызовов') {
+
+            window.goToTemplates();
+
+        } else {
+
+            console.log(
+                `Нажата кнопка: ${title}. Тут будет твой скрипт.`
+            );
+
+        }
+
+    });
+
+});
+
+
+// =========================================
+// 5. АККОРДЕОН КАТЕГОРИЙ
+// =========================================
+
+const accordionHeaders = document.querySelectorAll(
+    '#page-templates .accordion-header'
+);
+
+
+accordionHeaders.forEach(header => {
+
+    header.addEventListener('click', () => {
+
+        const parent = header.parentElement;
+
+        const content = parent.querySelector('.accordion-content');
+
+
+        if (!content) return;
+
+
+        // Не открываем категории, скрытые поиском
+        if (parent.classList.contains('search-hidden')) {
+            return;
+        }
+
+
+        // Проверяем, активен ли поиск
+        const searchActive = templateSearch &&
+            templateSearch.value.trim() !== '';
+
+
+        // Во время поиска категории с результатами
+        // всегда остаются раскрытыми
+        if (searchActive) {
+
+            if (parent.classList.contains('active')) {
+
+                content.style.maxHeight =
+                    (content.scrollHeight + 40) + 'px';
+
+            }
+
+            return;
+
+        }
+
+
+        // Закрываем остальные открытые категории
+        document.querySelectorAll(
+            '#page-templates .accordion-item.active'
+        ).forEach(item => {
+
+            if (item !== parent) {
+
+                item.classList.remove('active');
+
+                const otherContent = item.querySelector(
+                    '.accordion-content'
+                );
+
+                if (otherContent) {
+                    otherContent.style.maxHeight = null;
+                }
 
             }
 
         });
 
-    }
+
+        // Переключаем текущую категорию
+        parent.classList.toggle('active');
+
+
+        if (parent.classList.contains('active')) {
+
+            requestAnimationFrame(() => {
+
+                content.style.maxHeight =
+                    (content.scrollHeight + 40) + 'px';
+
+            });
+
+        } else {
+
+            content.style.maxHeight = null;
+
+        }
+
+    });
+
+});
+
+
+// =========================================
+// 6. МОДАЛЬНОЕ ОКНО
+// =========================================
+
+const modal = document.getElementById('template-modal');
+
+if (modal) {
+
+    window.addEventListener('click', (event) => {
+
+        // Закрытие при нажатии за пределами окна
+        if (event.target === modal) {
+
+            window.closeModal();
+
+        }
+
+    });
+
+}
+
+
+// =========================================
+// 7. НАЧАЛЬНАЯ НАСТРОЙКА ПОИСКА
+// =========================================
+
+// При загрузке все категории находятся
+// в обычном закрытом состоянии
+
+if (templateSearch) {
+
+    templateSearch.value = '';
+
+    filterTemplates();
+
+}
 
 });
