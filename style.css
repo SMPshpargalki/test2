@@ -24,6 +24,7 @@
     --btn-text: #ffffff;
 
     --header-height: 70px;
+    --template-search-height: 78px;
 }
 
 body.dark-theme {
@@ -40,10 +41,15 @@ body.dark-theme {
     --btn-text: #ffffff;
 }
 
+html {
+    scroll-padding-top: calc(var(--header-height) + var(--template-search-height));
+}
+
 body {
     background-color: var(--bg-color);
     color: var(--text-color);
     transition: background-color 0.3s, color 0.3s;
+    padding-top: var(--header-height);
     padding-bottom: 40px;
     min-height: 100vh;
 }
@@ -58,13 +64,15 @@ body {
     justify-content: space-between;
     align-items: center;
     padding: 15px 20px;
-    min-height: var(--header-height);
+    height: var(--header-height);
 
     background-color: var(--panel-bg);
 
-    position: sticky;
+    position: fixed;
     top: 0;
-    z-index: 110;
+    left: 0;
+    right: 0;
+    z-index: 120;
 
     box-shadow: 0 1px 5px rgba(0,0,0,0.05);
 }
@@ -239,6 +247,12 @@ body.dark-theme .cross {
     gap: 10px;
 }
 
+/* Оставляем место под закреплённым поиском */
+
+#page-templates .accordion-container {
+    padding-top: calc(var(--template-search-height) + 15px);
+}
+
 .accordion-item {
     border-radius: 12px;
     overflow: hidden;
@@ -280,7 +294,7 @@ body.dark-theme .cross {
 
 
 /* =========================================
-   ЗЕЛЕНЫЕ КНОПКИ ШАБЛОНОВ
+   ЗЕЛЁНЫЕ КНОПКИ ШАБЛОНОВ
    ========================================= */
 
 .template-btn {
@@ -318,39 +332,23 @@ body.dark-theme .cross {
    ========================================= */
 
 .template-search-container {
-    position: sticky;
+    position: fixed;
 
-    /* Располагаем поиск непосредственно под шапкой */
     top: var(--header-height);
-
-    /* Поиск располагается выше прокручиваемых категорий */
-    z-index: 105;
+    left: 0;
+    right: 0;
 
     width: 100%;
+    height: var(--template-search-height);
+
     margin: 0;
     padding: 12px 20px 10px;
 
-    /* Непрозрачный фон */
+    z-index: 115;
+
     background-color: var(--bg-color);
 
-    /* Создаём отдельный слой */
-    isolation: isolate;
-
-    /* Убираем просвечивание содержимого */
     box-shadow: 0 3px 8px rgba(0,0,0,0.08);
-}
-
-/* Дополнительный фон для верхней границы панели */
-
-.template-search-container::before {
-    content: "";
-    position: absolute;
-    top: -2px;
-    left: 0;
-    right: 0;
-    height: 5px;
-    background-color: var(--bg-color);
-    z-index: -1;
 }
 
 /* Поле поиска */
