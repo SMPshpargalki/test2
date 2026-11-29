@@ -17,14 +17,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
     updateVisualViewport();
 
+    // Обновляем положение только при изменении размера экрана
     if (window.visualViewport) {
         window.visualViewport.addEventListener(
             'resize',
-            updateVisualViewport
-        );
-
-        window.visualViewport.addEventListener(
-            'scroll',
             updateVisualViewport
         );
     }
