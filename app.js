@@ -12,6 +12,8 @@ document.addEventListener('DOMContentLoaded', () => {
     const pageMain = document.getElementById('page-main');
     const pageTemplates = document.getElementById('page-templates');
 
+    const templatesMenuBtn = document.getElementById('templates-menu-btn');
+
     const backBtn = document.getElementById('back-btn');
 
     const headerLogo = document.getElementById('header-logo');
@@ -24,153 +26,48 @@ document.addEventListener('DOMContentLoaded', () => {
 
 
     // =========================================
-    // 2. ПЕРЕКЛЮЧЕНИЕ ТЕМЫ
+    // 2. БЕЗОПАСНАЯ РАБОТА С LOCALSTORAGE
     // =========================================
 
-    if (themeToggle) {
+    function getSavedTheme() {
 
-        const savedTheme = localStorage.getItem('theme');
-
-        if (savedTheme === 'dark') {
-            document.body.classList.add('dark-theme');
-            themeToggle.textContent = '☀️';
-        } else {
-            document.body.classList.remove('dark-theme');
-            themeToggle.textContent = '🌙';
+        try {
+            return localStorage.getItem('theme');
+        } catch (error) {
+            console.warn('Не удалось прочитать тему:', error);
+            return null;
         }
 
-        themeToggle.addEventListener('click', () => {
+    }
 
-            document.body.classList.toggle('dark-theme');
 
-            const isDark = document.body.classList.contains('dark-theme');
+    function saveTheme(theme) {
 
-            localStorage.setItem('theme', isDark ? 'dark' : 'light');
-
-            themeToggle.textContent = isDark ? '☀️' : '🌙';
-
-        });
+        try {
+            localStorage.setItem('theme', theme);
+        } catch (error) {
+            console.warn('Не удалось сохранить тему:', error);
+        }
 
     }
 
 
     // =========================================
-    // 3. ПОИСК ПО ГЛАВНОМУ МЕНЮ
-    // =========================================
-
-    if (searchInput) {
-
-        searchInput.addEventListener('input', () => {
-
-            const searchValue = searchInput.value
-                .trim()
-                .toLowerCase();
-
-            const menuButtons = document.querySelectorAll('.menu-btn');
-
-            menuButtons.forEach(button => {
-
-                const title = (
-                    button.dataset.title ||
-                    button.textContent
-                ).toLowerCase();
-
-                button.style.display = title.includes(searchValue)
-                    ? ''
-                    : 'none';
-
-            });
-
-        });
-
-    }
-
-
-    // =========================================
-    // 4. ПОИСК ПО ШАБЛОНАМ
-    // =========================================
-
-    function filterTemplates() {
-
-        if (!templateSearchInput) return;
-
-        const searchValue = templateSearchInput.value
-            .trim()
-            .toLowerCase();
-
-        const accordionItems = document.querySelectorAll(
-            '#page-templates .accordion-item'
-        );
-
-        accordionItems.forEach(item => {
-
-            const templateButtons = item.querySelectorAll('.template-btn');
-
-            let hasMatches = false;
-
-            templateButtons.forEach(button => {
-
-                const text = button.textContent.toLowerCase();
-
-                const isMatch = text.includes(searchValue);
-
-                button.style.display = isMatch ? '' : 'none';
-
-                if (isMatch) {
-                    hasMatches = true;
-                }
-
-            });
-
-            if (searchValue === '') {
-
-                item.classList.remove('search-hidden');
-
-                const content = item.querySelector('.accordion-content');
-
-                if (content) {
-                    content.style.display = '';
-                }
-
-                item.classList.remove('active');
-
-            } else {
-
-                if (hasMatches) {
-
-                    item.classList.remove('search-hidden');
-                    item.classList.add('active');
-
-                    const content = item.querySelector('.accordion-content');
-
-                    if (content) {
-                        content.style.display = 'block';
-                    }
-
-                } else {
-
-                    item.classList.add('search-hidden');
-
-                }
-
-            }
-
-        });
-
-    }
-
-    if (templateSearchInput) {
-        templateSearchInput.addEventListener('input', filterTemplates);
-    }
-
-
-    // =========================================
-    // 5. ПЕРЕХОД К ШАБЛОНАМ
+    // 3. ПЕРЕХОД К ШАБЛОНАМ
     // =========================================
 
     window.goToTemplates = function () {
 
-        if (!pageMain || !pageTemplates) return;
+        if (!pageMain || !pageTemplates) {
+            console.error('Страницы главного меню или шаблонов не найдены.');
+            return;
+        }
+
+        // Если раздел уже открыт, повторно ничего не делаем
+
+        if (pageTemplates.style.display !== 'none') {
+            return;
+        }
 
         pageMain.style.display = 'none';
         pageTemplates.style.display = 'block';
@@ -191,14 +88,21 @@ document.addEventListener('DOMContentLoaded', () => {
             headerLogo.style.display = 'none';
         }
 
+        // Очищаем поиск главного меню
+
         if (searchInput) {
             searchInput.value = '';
             searchInput.dispatchEvent(new Event('input'));
         }
 
+        // Очищаем поиск шаблонов
+
         if (templateSearchInput) {
             templateSearchInput.value = '';
-            filterTemplates();
+
+            if (typeof filterTemplates === 'function') {
+                filterTemplates();
+            }
         }
 
         window.scrollTo(0, 0);
@@ -207,12 +111,14 @@ document.addEventListener('DOMContentLoaded', () => {
 
 
     // =========================================
-    // 6. ВОЗВРАТ В ГЛАВНОЕ МЕНЮ
+    // 4. ВОЗВРАТ В ГЛАВНОЕ МЕНЮ
     // =========================================
 
     window.goBack = function () {
 
-        if (!pageMain || !pageTemplates) return;
+        if (!pageMain || !pageTemplates) {
+            return;
+        }
 
         pageTemplates.style.display = 'none';
         pageMain.style.display = 'block';
@@ -222,7 +128,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         if (headerSubtitle) {
-            headerSubtitle.style.display = '';
+            headerSubtitle.style.display = 'none';
         }
 
         if (backBtn) {
@@ -233,10 +139,17 @@ document.addEventListener('DOMContentLoaded', () => {
             headerLogo.style.display = '';
         }
 
+        // Очищаем поиск шаблонов
+
         if (templateSearchInput) {
             templateSearchInput.value = '';
-            filterTemplates();
+
+            if (typeof filterTemplates === 'function') {
+                filterTemplates();
+            }
         }
+
+        // Очищаем поиск главного меню
 
         if (searchInput) {
             searchInput.value = '';
@@ -249,46 +162,193 @@ document.addEventListener('DOMContentLoaded', () => {
 
 
     // =========================================
-    // 7. ОБРАБОТЧИКИ КНОПОК ГЛАВНОГО МЕНЮ
+    // 5. ОБРАБОТЧИКИ ПЕРЕХОДОВ
     // =========================================
 
-    document.querySelectorAll('.menu-btn').forEach(button => {
+    if (templatesMenuBtn) {
 
-        button.addEventListener('click', () => {
+        templatesMenuBtn.addEventListener('click', () => {
+            window.goToTemplates();
+        });
 
-            const title = button.dataset.title || button.textContent.trim();
+    } else {
 
-            if (title === 'Шаблоны карт вызовов') {
-                window.goToTemplates();
+        console.error('Кнопка «Шаблоны карт вызовов» не найдена.');
+
+    }
+
+
+    if (backBtn) {
+
+        backBtn.addEventListener('click', () => {
+            window.goBack();
+        });
+
+    }
+
+
+    if (headerLogo) {
+
+        headerLogo.addEventListener('click', () => {
+            window.goBack();
+        });
+
+    }
+
+
+    // =========================================
+    // 6. ПЕРЕКЛЮЧЕНИЕ ТЕМЫ
+    // =========================================
+
+    if (themeToggle) {
+
+        const savedTheme = getSavedTheme();
+
+        if (savedTheme === 'dark') {
+
+            document.body.classList.add('dark-theme');
+            themeToggle.textContent = '☀️';
+
+        } else {
+
+            document.body.classList.remove('dark-theme');
+            themeToggle.textContent = '🌙';
+
+        }
+
+
+        themeToggle.addEventListener('click', () => {
+
+            document.body.classList.toggle('dark-theme');
+
+            const isDark = document.body.classList.contains('dark-theme');
+
+            saveTheme(isDark ? 'dark' : 'light');
+
+            themeToggle.textContent = isDark ? '☀️' : '🌙';
+
+        });
+
+    }
+
+
+    // =========================================
+    // 7. ПОИСК ПО ГЛАВНОМУ МЕНЮ
+    // =========================================
+
+    if (searchInput) {
+
+        searchInput.addEventListener('input', () => {
+
+            const searchValue = searchInput.value
+                .trim()
+                .toLowerCase();
+
+            const menuButtons = document.querySelectorAll('.menu-btn');
+
+            menuButtons.forEach(button => {
+
+                const title = (
+                    button.dataset.title ||
+                    button.textContent
+                ).trim().toLowerCase();
+
+                button.style.display = title.includes(searchValue)
+                    ? ''
+                    : 'none';
+
+            });
+
+        });
+
+    }
+
+
+    // =========================================
+    // 8. ПОИСК ПО ШАБЛОНАМ
+    // =========================================
+
+    function filterTemplates() {
+
+        if (!templateSearchInput) return;
+
+        const searchValue = templateSearchInput.value
+            .trim()
+            .toLowerCase();
+
+        const accordionItems = document.querySelectorAll(
+            '#page-templates .accordion-item'
+        );
+
+        accordionItems.forEach(item => {
+
+            const templateButtons = item.querySelectorAll('.template-btn');
+
+            const content = item.querySelector('.accordion-content');
+
+            let hasMatches = false;
+
+
+            templateButtons.forEach(button => {
+
+                const text = button.textContent.toLowerCase();
+
+                const isMatch = text.includes(searchValue);
+
+                button.style.display = isMatch ? '' : 'none';
+
+                if (isMatch) {
+                    hasMatches = true;
+                }
+
+            });
+
+
+            if (searchValue === '') {
+
+                item.classList.remove('search-hidden');
+                item.classList.remove('active');
+
+                if (content) {
+                    content.style.display = '';
+                }
+
+            } else {
+
+                if (hasMatches) {
+
+                    item.classList.remove('search-hidden');
+                    item.classList.add('active');
+
+                    if (content) {
+                        content.style.display = 'block';
+                    }
+
+                } else {
+
+                    item.classList.add('search-hidden');
+
+                }
+
             }
 
         });
 
-    });
+    }
 
 
-    // =========================================
-    // 8. КНОПКА НАЗАД
-    // =========================================
+    window.filterTemplates = filterTemplates;
 
-    if (backBtn) {
-        backBtn.addEventListener('click', window.goBack);
+
+    if (templateSearchInput) {
+
+        templateSearchInput.addEventListener('input', filterTemplates);
+
     }
 
 
     // =========================================
-    // 9. КЛИК ПО ЛОГОТИПУ
-    // =========================================
-
-    if (headerLogo) {
-        headerLogo.addEventListener('click', () => {
-            window.goBack();
-        });
-    }
-
-
-    // =========================================
-    // 10. АККОРДЕОН КАТЕГОРИЙ
+    // 9. АККОРДЕОН КАТЕГОРИЙ
     // =========================================
 
     document.querySelectorAll('.accordion-header').forEach(header => {
@@ -303,6 +363,15 @@ document.addEventListener('DOMContentLoaded', () => {
 
             if (!content) return;
 
+            // Во время поиска категории управляются поиском
+
+            if (
+                templateSearchInput &&
+                templateSearchInput.value.trim() !== ''
+            ) {
+                return;
+            }
+
             const isActive = accordionItem.classList.contains('active');
 
             accordionItem.classList.toggle('active', !isActive);
@@ -315,17 +384,21 @@ document.addEventListener('DOMContentLoaded', () => {
 
 
     // =========================================
-    // 11. ОТКРЫТИЕ МОДАЛЬНОГО ОКНА
+    // 10. ОТКРЫТИЕ МОДАЛЬНОГО ОКНА
     // =========================================
 
     window.openModal = function (title, content) {
 
         if (!templateModal || !modalTitle || !modalBody) {
+
             console.error('Элементы модального окна не найдены.');
+
             return;
+
         }
 
         modalTitle.textContent = title;
+
         modalBody.innerHTML = content;
 
         templateModal.style.display = 'flex';
@@ -336,7 +409,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
 
     // =========================================
-    // 12. ЗАКРЫТИЕ МОДАЛЬНОГО ОКНА
+    // 11. ЗАКРЫТИЕ МОДАЛЬНОГО ОКНА
     // =========================================
 
     window.closeModal = function () {
@@ -350,7 +423,7 @@ document.addEventListener('DOMContentLoaded', () => {
     };
 
 
-    // Закрытие при нажатии на фон модального окна
+    // Закрытие при нажатии на фон
 
     if (templateModal) {
 
@@ -369,22 +442,26 @@ document.addEventListener('DOMContentLoaded', () => {
 
     document.querySelectorAll('.modal-close-btn').forEach(button => {
 
-        button.addEventListener('click', window.closeModal);
+        button.addEventListener('click', () => {
+            window.closeModal();
+        });
 
     });
 
 
     // =========================================
-    // 13. ЗАКРЫТИЕ МОДАЛЬНОГО ОКНА ПО ESC
+    // 12. ЗАКРЫТИЕ МОДАЛЬНОГО ОКНА ПО ESC
     // =========================================
 
     document.addEventListener('keydown', event => {
 
-        if (event.key === 'Escape' && templateModal) {
+        if (
+            event.key === 'Escape' &&
+            templateModal &&
+            templateModal.style.display === 'flex'
+        ) {
 
-            if (templateModal.style.display === 'flex') {
-                window.closeModal();
-            }
+            window.closeModal();
 
         }
 
@@ -392,7 +469,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
 
     // =========================================
-    // 14. НАЧАЛЬНОЕ СОСТОЯНИЕ
+    // 13. НАЧАЛЬНОЕ СОСТОЯНИЕ
     // =========================================
 
     if (pageMain) {
@@ -412,11 +489,14 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     if (headerSubtitle) {
-        headerSubtitle.style.display = '';
+        headerSubtitle.style.display = 'none';
     }
 
     if (headerLogo) {
         headerLogo.style.display = '';
     }
+
+
+    console.log('СМП Шпаргалки: JavaScript успешно загружен.');
 
 });
