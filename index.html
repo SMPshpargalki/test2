@@ -1,18 +1,35 @@
-<!DOCTYPE html><html lang="ru"><head>
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"><title>СМП Шпаргалки 2</title>
 
-<link rel="stylesheet" href="style.css">
-<link rel="manifest" href="manifest.json">
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, interactive-widget=resizes-content">
 
-<meta name="theme-color" content="#dc3545">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="СМП Шпаргалки 2">
+    <title>СМП Шпаргалки 2</title>
 
-<link rel="apple-touch-icon" href="media/icon-192.png">
+    <link rel="stylesheet" href="style.css">
 
-</head><body><!-- ========================================== -->
+    <link rel="manifest" href="manifest.json">
+
+    <meta name="theme-color" content="#dc3545">
+
+    <meta name="apple-mobile-web-app-capable" content="yes">
+
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+
+    <meta name="apple-mobile-web-app-title" content="СМП Шпаргалки 2">
+
+    <link rel="apple-touch-icon" href="media/icon-192.png">
+
+</head>
+
+<body>
+
+
+<!-- ========================================== -->
 <!-- ШАПКА -->
 <!-- ========================================== -->
 
@@ -35,9 +52,11 @@
 
     </div>
 
+
     <h1 id="header-title" class="header-title-main">
         СМП Шпаргалки
     </h1>
+
 
     <div class="header-right">
 
@@ -68,6 +87,9 @@
 
 <div id="page-main">
 
+
+    <!-- ЗАКРЕПЛЁННЫЙ ПОИСК ГЛАВНОГО МЕНЮ -->
+
     <div class="search-container">
 
         <input
@@ -75,33 +97,60 @@
             id="search-input"
             placeholder="Поиск"
             autocomplete="off"
+            aria-label="Поиск по главному меню"
         >
 
     </div>
 
+
+    <!-- КНОПКИ ГЛАВНОГО МЕНЮ -->
+
     <main class="menu" id="menu">
 
-        <button class="menu-btn" data-title="Шаблоны карт вызовов">
+        <button
+            class="menu-btn"
+            data-title="Шаблоны карт вызовов"
+        >
             Шаблоны карт вызовов
         </button>
 
-        <button class="menu-btn" data-title="Шпаргалки">
+
+        <button
+            class="menu-btn"
+            data-title="Шпаргалки"
+        >
             Шпаргалки
         </button>
 
-        <button class="menu-btn" data-title="Калькуляторы">
+
+        <button
+            class="menu-btn"
+            data-title="Калькуляторы"
+        >
             Калькуляторы
         </button>
 
-        <button class="menu-btn" data-title="МКБ-10">
+
+        <button
+            class="menu-btn"
+            data-title="МКБ-10"
+        >
             МКБ-10
         </button>
 
-        <button class="menu-btn" data-title="Алгоритмы">
+
+        <button
+            class="menu-btn"
+            data-title="Алгоритмы"
+        >
             Алгоритмы
         </button>
 
-        <button class="menu-btn" data-title="Установка приложения на телефон">
+
+        <button
+            class="menu-btn"
+            data-title="Установка приложения на телефон"
+        >
             Установка приложения на телефон
         </button>
 
@@ -116,7 +165,8 @@
 
 <div id="page-templates" style="display: none;">
 
-    <!-- ПОИСК ПО ШАБЛОНАМ -->
+
+    <!-- ЗАКРЕПЛЁННЫЙ ПОИСК ПО ШАБЛОНАМ -->
 
     <div class="search-container template-search-container">
 
@@ -421,6 +471,7 @@
 
         </div>
 
+
         <button
             class="modal-close-btn"
             onclick="closeModal()"
@@ -490,6 +541,7 @@
 <!-- ========================================== -->
 
 <script src="app.js"></script>
+
 
 </body>
 </html>
