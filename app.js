@@ -1,6 +1,7 @@
 document.addEventListener('DOMContentLoaded', () => {
 
     // --- 1. Переключение темы ---
+
     const themeToggle = document.getElementById('theme-toggle');
     const body = document.body;
 
@@ -27,7 +28,9 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
+
     // --- 2. Живой поиск (только на главной) ---
+
     const searchInput = document.getElementById('search-input');
     const menuButtons = document.querySelectorAll('.menu-btn');
 
@@ -47,7 +50,89 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // --- 3. Навигация между страницами ---
+
+    // --- 3. Поиск по шаблонам карт вызовов ---
+
+    const templateSearch = document.getElementById('template-search-input');
+
+    function filterTemplates() {
+
+        if (!templateSearch) return;
+
+        const query = templateSearch.value.toLowerCase().trim();
+
+        const accordionItems = document.querySelectorAll(
+            '#page-templates .accordion-item'
+        );
+
+        accordionItems.forEach(item => {
+
+            const content = item.querySelector('.accordion-content');
+
+            // Получаем только кнопки с названиями шаблонов.
+            // Содержимое модальных окон не проверяется.
+            const templateButtons = item.querySelectorAll('.template-btn');
+
+            let hasMatches = false;
+
+            templateButtons.forEach(btn => {
+
+                const title = btn.textContent.toLowerCase().trim();
+
+                const matches = title.includes(query);
+
+                btn.classList.toggle('search-hidden', !matches);
+
+                if (matches) {
+                    hasMatches = true;
+                }
+
+            });
+
+            // Показываем или скрываем категорию
+            const categoryVisible = query === '' || hasMatches;
+
+            item.classList.toggle('search-hidden', !categoryVisible);
+
+            if (query !== '' && hasMatches) {
+
+                // Автоматически раскрываем категорию с результатами
+                item.classList.add('active');
+
+                // Пересчитываем высоту после изменения видимости кнопок
+                requestAnimationFrame(() => {
+
+                    content.style.maxHeight =
+                        (content.scrollHeight + 40) + 'px';
+
+                });
+
+            } else if (query === '') {
+
+                // При очистке поиска возвращаем исходный вид
+                item.classList.remove('active');
+
+                content.style.maxHeight = null;
+
+            } else {
+
+                // Закрываем категории без совпадений
+                item.classList.remove('active');
+
+                content.style.maxHeight = null;
+
+            }
+
+        });
+
+    }
+
+    if (templateSearch) {
+        templateSearch.addEventListener('input', filterTemplates);
+    }
+
+
+    // --- 4. Навигация между страницами ---
 
     const pageMain = document.getElementById('page-main');
     const pageTemplates = document.getElementById('page-templates');
@@ -57,7 +142,9 @@ document.addEventListener('DOMContentLoaded', () => {
     const headerTitle = document.getElementById('header-title');
     const headerSubtitle = document.getElementById('header-subtitle');
 
+
     // Переход на страницу шаблонов
+
     window.goToTemplates = function() {
 
         pageMain.style.display = 'none';
@@ -66,7 +153,7 @@ document.addEventListener('DOMContentLoaded', () => {
         // Скрываем логотип
         headerLogo.classList.add('hidden-logo');
 
-        // Показываем кнопку "Назад"
+        // Показываем кнопку Назад
         backBtn.style.display = 'block';
 
         // Скрываем кнопку переключения темы
@@ -79,10 +166,12 @@ document.addEventListener('DOMContentLoaded', () => {
         headerTitle.textContent = 'Шаблоны';
 
         window.scrollTo(0, 0);
+
     };
 
 
     // Возврат на главную страницу
+
     window.goBack = function() {
 
         pageTemplates.style.display = 'none';
@@ -91,7 +180,7 @@ document.addEventListener('DOMContentLoaded', () => {
         // Показываем логотип
         headerLogo.classList.remove('hidden-logo');
 
-        // Скрываем кнопку "Назад"
+        // Скрываем кнопку Назад
         backBtn.style.display = 'none';
 
         // Возвращаем кнопку переключения темы
@@ -103,11 +192,19 @@ document.addEventListener('DOMContentLoaded', () => {
         // Возвращаем название главной страницы
         headerTitle.textContent = 'СМП Шпаргалки';
 
+        // Очищаем поиск шаблонов
+        if (templateSearch) {
+            templateSearch.value = '';
+            filterTemplates();
+        }
+
         window.scrollTo(0, 0);
+
     };
 
 
     // Обработка кликов по кнопкам главного меню
+
     menuButtons.forEach(btn => {
 
         btn.addEventListener('click', () => {
@@ -129,9 +226,11 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
 
-    // --- 4. Аккордеон ---
+    // --- 5. Аккордеон ---
 
-    const accordionHeaders = document.querySelectorAll('.accordion-header');
+    const accordionHeaders = document.querySelectorAll(
+        '#page-templates .accordion-header'
+    );
 
     if (accordionHeaders.length > 0) {
 
@@ -142,14 +241,23 @@ document.addEventListener('DOMContentLoaded', () => {
                 const parent = header.parentElement;
                 const content = parent.querySelector('.accordion-content');
 
+                // Не открываем скрытые поиском категории
+                if (parent.classList.contains('search-hidden')) {
+                    return;
+                }
+
                 // Закрываем остальные открытые разделы
-                document.querySelectorAll('.accordion-item.active').forEach(item => {
+                document.querySelectorAll(
+                    '#page-templates .accordion-item.active'
+                ).forEach(item => {
 
                     if (item !== parent) {
 
                         item.classList.remove('active');
 
-                        item.querySelector('.accordion-content').style.maxHeight = null;
+                        item.querySelector(
+                            '.accordion-content'
+                        ).style.maxHeight = null;
 
                     }
 
@@ -180,7 +288,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
 
-    // --- 5. Модальное окно ---
+    // --- 6. Модальное окно ---
 
     const modal = document.getElementById('template-modal');
 
