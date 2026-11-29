@@ -156,9 +156,16 @@ document.addEventListener("DOMContentLoaded", () => {
 
     ОфтальмологияTemplates.forEach(item => {
         const btn = document.createElement("button");
-        btn.className = "child-btn";
+
+        // Класс для поиска шаблонов
+        btn.className = "template-btn";
+
+        // Название кнопки
         btn.textContent = item.text;
-        btn.onclick = () => openModal(item.modal);
+
+        // Открытие модального окна
+        btn.onclick = () => openModal(item.text, item.modal);
+
         container.appendChild(btn);
     });
 });
