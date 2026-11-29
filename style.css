@@ -15,9 +15,9 @@
     --panel-border: #ccc;
     --shadow: 0 2px 8px rgba(0,0,0,0.15);
 
-    --btn-main: #e63946;   
-    --btn-sub: #4682B4;    
-    --btn-child: #4CAF50;  
+    --btn-main: #e63946;
+    --btn-sub: #4682B4;
+    --btn-child: #4CAF50;
     --btn-text: #ffffff;
 }
 
@@ -43,7 +43,10 @@ body {
     min-height: 100vh;
 }
 
-/* Шапка */
+/* =========================================
+   ШАПКА
+   ========================================= */
+
 .header {
     display: flex;
     justify-content: space-between;
@@ -56,14 +59,15 @@ body {
     box-shadow: 0 1px 5px rgba(0,0,0,0.05);
 }
 
-.header-left, .header-right {
+.header-left,
+.header-right {
     display: flex;
     align-items: center;
-    flex: 1; /* Занимают равное пространство по краям */
+    flex: 1;
 }
 
 .header-right {
-    justify-content: flex-end; /* Кнопка темы прижата вправо */
+    justify-content: flex-end;
     gap: 10px;
 }
 
@@ -94,17 +98,17 @@ body.dark-theme .cross {
     background-color: #fff;
 }
 
-/* Заголовок по центру, крупный и жирный */
+/* Заголовок */
 .header-title-main {
-    font-size: 24px; /* Крупнее */
-    font-weight: 800; /* Жирный */
+    font-size: 24px;
+    font-weight: 800;
     color: var(--text-color);
     text-align: center;
-    flex: 2; /* Центр занимает больше места, чтобы текст был ровно по центру */
+    flex: 2;
     white-space: nowrap;
 }
 
-/* Подзаголовок "Шаблоны" */
+/* Подзаголовок */
 .header-subtitle {
     font-size: 20px;
     font-weight: 800;
@@ -148,7 +152,10 @@ body.dark-theme .cross {
     display: none;
 }
 
-/* Поиск */
+/* =========================================
+   ПОИСК НА ГЛАВНОЙ СТРАНИЦЕ
+   ========================================= */
+
 .search-container {
     padding: 10px 20px 20px;
 }
@@ -168,7 +175,10 @@ body.dark-theme .cross {
     border-color: var(--btn-main);
 }
 
-/* Меню кнопок */
+/* =========================================
+   МЕНЮ КНОПОК
+   ========================================= */
+
 .menu {
     display: flex;
     flex-direction: column;
@@ -214,7 +224,7 @@ body.dark-theme .cross {
     border-radius: 12px;
     overflow: hidden;
     box-shadow: var(--shadow);
-    background-color: var(--panel-bg); 
+    background-color: var(--panel-bg);
 }
 
 .accordion-header {
@@ -238,7 +248,7 @@ body.dark-theme .cross {
 }
 
 .accordion-header::after {
-    display: none; 
+    display: none;
 }
 
 .accordion-content {
@@ -249,11 +259,11 @@ body.dark-theme .cross {
     padding: 0;
 }
 
-/* --- Стили для зеленых кнопок --- */
+/* Зеленые кнопки шаблонов */
 .template-btn {
     display: block;
     width: calc(100% - 24px);
-    margin: 10px auto; 
+    margin: 10px auto;
     padding: 15px 12px;
     background-color: var(--btn-child);
     color: var(--btn-text);
@@ -274,13 +284,56 @@ body.dark-theme .cross {
 .template-btn:first-child {
     margin-top: 5px;
 }
+
 .template-btn:last-child {
     margin-bottom: 5px;
 }
 
 /* =========================================
-   МОДАЛЬНОЕ ОКНО (КАРТОЧКА ПО ЦЕНТРУ)
+   НОВЫЙ ПОИСК ПО ШАБЛОНАМ
    ========================================= */
+
+.template-search-container {
+    padding: 15px 20px 5px;
+}
+
+#template-search-input {
+    display: block;
+    width: 100%;
+    padding: 14px 16px;
+    font-size: 16px;
+    border: 1px solid var(--panel-border);
+    border-radius: 12px;
+    background-color: var(--panel-bg);
+    color: var(--text-color);
+    outline: none;
+    box-shadow: var(--shadow);
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+#template-search-input::placeholder {
+    color: #888;
+}
+
+#template-search-input:focus {
+    border-color: var(--btn-main);
+    box-shadow: 0 0 0 2px rgba(230, 57, 70, 0.12);
+}
+
+/* Скрытие категорий без результатов */
+#page-templates .accordion-item.search-hidden {
+    display: none !important;
+}
+
+/* Скрытие неподходящих шаблонов */
+#page-templates .template-btn.search-hidden {
+    display: none !important;
+}
+
+/* =========================================
+   МОДАЛЬНОЕ ОКНО
+   ========================================= */
+
 .modal {
     display: none;
     position: fixed;
@@ -299,7 +352,7 @@ body.dark-theme .cross {
     background-color: var(--panel-bg);
     width: 90%;
     max-width: 500px;
-    height: 80vh; 
+    height: 80vh;
     border-radius: 15px;
     display: flex;
     flex-direction: column;
@@ -308,12 +361,12 @@ body.dark-theme .cross {
     position: relative;
 }
 
-/* Зона прокрутки (заголовок + текст) */
+/* Зона прокрутки */
 .modal-scroll-area {
     flex: 1;
     overflow-y: auto;
     padding: 20px;
-    padding-bottom: 10px; 
+    padding-bottom: 10px;
 }
 
 .modal-header {
@@ -330,21 +383,21 @@ body.dark-theme .cross {
     color: var(--text-color);
 }
 
-/* Кнопка "Закрыть" внизу справа */
+/* Кнопка закрытия */
 .modal-close-btn {
     background-color: var(--btn-main);
     color: white;
     border: none;
-    border-radius: 10px; 
-    padding: 12px 24px; 
+    border-radius: 10px;
+    padding: 12px 24px;
     font-size: 16px;
     font-weight: 500;
     cursor: pointer;
-    box-shadow: 0 2px 5px rgba(0,0,0,0.2); 
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
     transition: transform 0.1s, background-color 0.2s;
 
-    align-self: flex-end; /* Прижимаем к правому краю контейнера */
-    margin: 15px 20px; /* Отступы от текста сверху и от краев */
+    align-self: flex-end;
+    margin: 15px 20px;
 }
 
 .modal-close-btn:active {
