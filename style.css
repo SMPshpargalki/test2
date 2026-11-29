@@ -19,6 +19,8 @@
     --btn-sub: #4682B4;
     --btn-child: #4CAF50;
     --btn-text: #ffffff;
+
+    --header-height: 70px;
 }
 
 body.dark-theme {
@@ -55,7 +57,7 @@ body {
     background-color: var(--panel-bg);
     position: sticky;
     top: 0;
-    z-index: 10;
+    z-index: 110;
     box-shadow: 0 1px 5px rgba(0,0,0,0.05);
 }
 
@@ -290,13 +292,22 @@ body.dark-theme .cross {
 }
 
 /* =========================================
-   НОВЫЙ ПОИСК ПО ШАБЛОНАМ
+   ФИКСИРОВАННЫЙ ПОИСК ПО ШАБЛОНАМ
    ========================================= */
 
 .template-search-container {
-    padding: 15px 20px 5px;
+    position: sticky;
+    top: var(--header-height);
+    z-index: 100;
+
+    padding: 12px 20px 10px;
+    margin: 0;
+
+    width: 100%;
+    background-color: var(--bg-color);
 }
 
+/* Поле поиска */
 #template-search-input {
     display: block;
     width: 100%;
@@ -337,7 +348,7 @@ body.dark-theme .cross {
 .modal {
     display: none;
     position: fixed;
-    z-index: 100;
+    z-index: 200;
     left: 0;
     top: 0;
     width: 100%;
