@@ -63,8 +63,6 @@ document.addEventListener('DOMContentLoaded', () => {
             return;
         }
 
-        // Если раздел уже открыт, повторно ничего не делаем
-
         if (pageTemplates.style.display !== 'none') {
             return;
         }
@@ -88,6 +86,12 @@ document.addEventListener('DOMContentLoaded', () => {
             headerLogo.style.display = 'none';
         }
 
+        // Скрываем переключатель темы
+
+        if (themeToggle) {
+            themeToggle.style.display = 'none';
+        }
+
         // Очищаем поиск главного меню
 
         if (searchInput) {
@@ -99,10 +103,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         if (templateSearchInput) {
             templateSearchInput.value = '';
-
-            if (typeof filterTemplates === 'function') {
-                filterTemplates();
-            }
+            filterTemplates();
         }
 
         window.scrollTo(0, 0);
@@ -139,14 +140,17 @@ document.addEventListener('DOMContentLoaded', () => {
             headerLogo.style.display = '';
         }
 
+        // Возвращаем переключатель темы
+
+        if (themeToggle) {
+            themeToggle.style.display = '';
+        }
+
         // Очищаем поиск шаблонов
 
         if (templateSearchInput) {
             templateSearchInput.value = '';
-
-            if (typeof filterTemplates === 'function') {
-                filterTemplates();
-            }
+            filterTemplates();
         }
 
         // Очищаем поиск главного меню
@@ -374,9 +378,34 @@ document.addEventListener('DOMContentLoaded', () => {
 
             const isActive = accordionItem.classList.contains('active');
 
-            accordionItem.classList.toggle('active', !isActive);
 
-            content.style.display = isActive ? 'none' : 'block';
+            // Сначала закрываем ВСЕ категории
+
+            document.querySelectorAll(
+                '#page-templates .accordion-item'
+            ).forEach(item => {
+
+                item.classList.remove('active');
+
+                const itemContent = item.querySelector('.accordion-content');
+
+                if (itemContent) {
+                    itemContent.style.display = 'none';
+                }
+
+            });
+
+
+            // Если нажатая категория была закрыта,
+            // открываем только её
+
+            if (!isActive) {
+
+                accordionItem.classList.add('active');
+
+                content.style.display = 'block';
+
+            }
 
         });
 
@@ -494,6 +523,12 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (headerLogo) {
         headerLogo.style.display = '';
+    }
+
+    // Переключатель темы виден только в главном меню
+
+    if (themeToggle) {
+        themeToggle.style.display = '';
     }
 
 
