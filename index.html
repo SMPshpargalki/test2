@@ -44,7 +44,7 @@
         <button
             class="back-btn"
             id="back-btn"
-            onclick="goBack()"
+            type="button"
             style="display: none;"
         >
             Назад
@@ -63,6 +63,7 @@
         <button
             id="theme-toggle"
             class="theme-btn"
+            type="button"
             aria-label="Сменить тему"
         >
             🌙
@@ -88,15 +89,17 @@
 <div id="page-main">
 
 
-    <!-- ЗАКРЕПЛЁННЫЙ ПОИСК ГЛАВНОГО МЕНЮ -->
+    <!-- ПОИСК ПО ГЛАВНОМУ МЕНЮ -->
 
     <div class="search-container">
 
         <input
-            type="text"
+            type="search"
             id="search-input"
             placeholder="Поиск"
             autocomplete="off"
+            autocorrect="off"
+            spellcheck="false"
             aria-label="Поиск по главному меню"
         >
 
@@ -109,6 +112,7 @@
 
         <button
             class="menu-btn"
+            type="button"
             data-title="Шаблоны карт вызовов"
         >
             Шаблоны карт вызовов
@@ -117,6 +121,7 @@
 
         <button
             class="menu-btn"
+            type="button"
             data-title="Шпаргалки"
         >
             Шпаргалки
@@ -125,6 +130,7 @@
 
         <button
             class="menu-btn"
+            type="button"
             data-title="Калькуляторы"
         >
             Калькуляторы
@@ -133,6 +139,7 @@
 
         <button
             class="menu-btn"
+            type="button"
             data-title="МКБ-10"
         >
             МКБ-10
@@ -141,6 +148,7 @@
 
         <button
             class="menu-btn"
+            type="button"
             data-title="Алгоритмы"
         >
             Алгоритмы
@@ -149,6 +157,7 @@
 
         <button
             class="menu-btn"
+            type="button"
             data-title="Установка приложения на телефон"
         >
             Установка приложения на телефон
@@ -166,15 +175,17 @@
 <div id="page-templates" style="display: none;">
 
 
-    <!-- ЗАКРЕПЛЁННЫЙ ПОИСК ПО ШАБЛОНАМ -->
+    <!-- ПОИСК ПО ШАБЛОНАМ -->
 
     <div class="search-container template-search-container">
 
         <input
-            type="text"
+            type="search"
             id="template-search-input"
             placeholder="Поиск шаблона"
             autocomplete="off"
+            autocorrect="off"
+            spellcheck="false"
             aria-label="Поиск шаблона по названию"
         >
 
@@ -190,7 +201,7 @@
 
         <div class="accordion-item">
 
-            <button class="accordion-header">
+            <button class="accordion-header" type="button">
                 Акушерство и гинекология
             </button>
 
@@ -206,7 +217,7 @@
 
         <div class="accordion-item">
 
-            <button class="accordion-header">
+            <button class="accordion-header" type="button">
                 Анестезиология и реанимация
             </button>
 
@@ -222,7 +233,7 @@
 
         <div class="accordion-item">
 
-            <button class="accordion-header">
+            <button class="accordion-header" type="button">
                 Инфекционные заболевания
             </button>
 
@@ -238,7 +249,7 @@
 
         <div class="accordion-item">
 
-            <button class="accordion-header">
+            <button class="accordion-header" type="button">
                 Кардиология
             </button>
 
@@ -254,7 +265,7 @@
 
         <div class="accordion-item">
 
-            <button class="accordion-header">
+            <button class="accordion-header" type="button">
                 Констатация
             </button>
 
@@ -270,7 +281,7 @@
 
         <div class="accordion-item">
 
-            <button class="accordion-header">
+            <button class="accordion-header" type="button">
                 Неврология
             </button>
 
@@ -286,7 +297,7 @@
 
         <div class="accordion-item">
 
-            <button class="accordion-header">
+            <button class="accordion-header" type="button">
                 Оториноларингология
             </button>
 
@@ -302,7 +313,7 @@
 
         <div class="accordion-item">
 
-            <button class="accordion-header">
+            <button class="accordion-header" type="button">
                 Офтальмология
             </button>
 
@@ -318,7 +329,7 @@
 
         <div class="accordion-item">
 
-            <button class="accordion-header">
+            <button class="accordion-header" type="button">
                 Педиатрия
             </button>
 
@@ -334,7 +345,7 @@
 
         <div class="accordion-item">
 
-            <button class="accordion-header">
+            <button class="accordion-header" type="button">
                 Стоматология
             </button>
 
@@ -350,7 +361,7 @@
 
         <div class="accordion-item">
 
-            <button class="accordion-header">
+            <button class="accordion-header" type="button">
                 Терапия
             </button>
 
@@ -366,7 +377,7 @@
 
         <div class="accordion-item">
 
-            <button class="accordion-header">
+            <button class="accordion-header" type="button">
                 Токсикология
             </button>
 
@@ -382,7 +393,7 @@
 
         <div class="accordion-item">
 
-            <button class="accordion-header">
+            <button class="accordion-header" type="button">
                 Травматология
             </button>
 
@@ -398,7 +409,7 @@
 
         <div class="accordion-item">
 
-            <button class="accordion-header">
+            <button class="accordion-header" type="button">
                 Урология
             </button>
 
@@ -414,7 +425,7 @@
 
         <div class="accordion-item">
 
-            <button class="accordion-header">
+            <button class="accordion-header" type="button">
                 Хирургия
             </button>
 
@@ -430,7 +441,7 @@
 
         <div class="accordion-item">
 
-            <button class="accordion-header">
+            <button class="accordion-header" type="button">
                 Прочее
             </button>
 
@@ -451,7 +462,13 @@
 <!-- МОДАЛЬНОЕ ОКНО -->
 <!-- ========================================== -->
 
-<div id="template-modal" class="modal">
+<div
+    id="template-modal"
+    class="modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modal-title"
+>
 
     <div class="modal-content">
 
@@ -474,7 +491,7 @@
 
         <button
             class="modal-close-btn"
-            onclick="closeModal()"
+            type="button"
         >
             Закрыть
         </button>
@@ -485,63 +502,13 @@
 
 
 <!-- ========================================== -->
-<!-- ГЛОБАЛЬНЫЕ ФУНКЦИИ МОДАЛЬНОГО ОКНА -->
-<!-- ========================================== -->
-
-<script>
-
-    window.openModal = function(title, content) {
-
-        document.getElementById('modal-title').textContent = title;
-
-        document.getElementById('modal-body').innerHTML = content;
-
-        document.getElementById('template-modal').style.display = "flex";
-
-        document.body.style.overflow = "hidden";
-
-    };
-
-
-    window.closeModal = function() {
-
-        document.getElementById('template-modal').style.display = "none";
-
-        document.body.style.overflow = "auto";
-
-    };
-
-</script>
-
-
-<!-- ========================================== -->
-<!-- ПОДКЛЮЧЕНИЕ ВСЕХ 16 КАТЕГОРИЙ -->
+<!-- ПОДКЛЮЧЕНИЕ 16 КАТЕГОРИЙ -->
 <!-- ========================================== -->
 
 <script src="Шаблоны/Акушерство.js"></script>
+
 <script src="Шаблоны/Анестезиология.js"></script>
+
 <script src="Шаблоны/Инфекция.js"></script>
-<script src="Шаблоны/Кардиология.js"></script>
-<script src="Шаблоны/Констатация.js"></script>
-<script src="Шаблоны/Неврология.js"></script>
-<script src="Шаблоны/Оториноларингология.js"></script>
-<script src="Шаблоны/Офтальмология.js"></script>
-<script src="Шаблоны/Педиатрия.js"></script>
-<script src="Шаблоны/Стоматология.js"></script>
-<script src="Шаблоны/Терапия.js"></script>
-<script src="Шаблоны/Токсикология.js"></script>
-<script src="Шаблоны/Травматология.js"></script>
-<script src="Шаблоны/Урология.js"></script>
-<script src="Шаблоны/Хирургия.js"></script>
-<script src="Шаблоны/Прочее.js"></script>
 
-
-<!-- ========================================== -->
-<!-- ОСНОВНОЙ JAVASCRIPT -->
-<!-- ========================================== -->
-
-<script src="app.js"></script>
-
-
-</body>
-</html>
+<script src="Ш
