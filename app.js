@@ -6,6 +6,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (themeToggle) {
         const savedTheme = localStorage.getItem('theme');
+
         if (savedTheme === 'dark') {
             body.classList.add('dark-theme');
             themeToggle.textContent = '☀️';
@@ -15,6 +16,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         themeToggle.addEventListener('click', () => {
             body.classList.toggle('dark-theme');
+
             if (body.classList.contains('dark-theme')) {
                 localStorage.setItem('theme', 'dark');
                 themeToggle.textContent = '☀️';
@@ -32,8 +34,10 @@ document.addEventListener('DOMContentLoaded', () => {
     if (searchInput) {
         searchInput.addEventListener('input', (e) => {
             const query = e.target.value.toLowerCase().trim();
+
             menuButtons.forEach(btn => {
                 const title = btn.getAttribute('data-title') || btn.textContent;
+
                 if (title.toLowerCase().includes(query)) {
                     btn.classList.remove('hidden');
                 } else {
@@ -43,98 +47,155 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // --- 3. Навигация между "страницами" ---
+    // --- 3. Навигация между страницами ---
+
     const pageMain = document.getElementById('page-main');
     const pageTemplates = document.getElementById('page-templates');
     const backBtn = document.getElementById('back-btn');
     const headerLogo = document.getElementById('header-logo');
     const themeBtn = document.getElementById('theme-toggle');
     const headerTitle = document.getElementById('header-title');
-    const headerSubtitle = document.getElementById('header-subtitle'); // Новый элемент
+    const headerSubtitle = document.getElementById('header-subtitle');
 
-    // Функция перехода на страницу шаблонов
+    // Переход на страницу шаблонов
     window.goToTemplates = function() {
+
         pageMain.style.display = 'none';
         pageTemplates.style.display = 'block';
 
-        // Скрываем логотип, показываем кнопку "Назад"
+        // Скрываем логотип
         headerLogo.classList.add('hidden-logo');
-        backBtn.style.display = 'block'; 
 
-        // Скрываем кнопку темы и показываем "Шаблоны"
+        // Показываем кнопку "Назад"
+        backBtn.style.display = 'block';
+
+        // Скрываем кнопку переключения темы
         themeBtn.classList.add('hidden-btn');
-        headerSubtitle.style.display = 'block';
 
-        // Меняем главный заголовок
-        headerTitle.textContent = 'СМП Шпаргалки'; // Или можно оставить пустым, если "Шаблоны" достаточно
+        // Скрываем дополнительный заголовок
+        headerSubtitle.style.display = 'none';
+
+        // Меняем название страницы
+        headerTitle.textContent = 'Шаблоны';
 
         window.scrollTo(0, 0);
     };
 
-    // Функция возврата на главную
+
+    // Возврат на главную страницу
     window.goBack = function() {
+
         pageTemplates.style.display = 'none';
         pageMain.style.display = 'block';
 
-        // Показываем логотип, скрываем кнопку "Назад"
+        // Показываем логотип
         headerLogo.classList.remove('hidden-logo');
-        backBtn.style.display = 'none'; 
 
-        // Возвращаем кнопку темы и скрываем "Шаблоны"
+        // Скрываем кнопку "Назад"
+        backBtn.style.display = 'none';
+
+        // Возвращаем кнопку переключения темы
         themeBtn.classList.remove('hidden-btn');
+
+        // Скрываем дополнительный заголовок
         headerSubtitle.style.display = 'none';
+
+        // Возвращаем название главной страницы
+        headerTitle.textContent = 'СМП Шпаргалки';
 
         window.scrollTo(0, 0);
     };
 
+
     // Обработка кликов по кнопкам главного меню
     menuButtons.forEach(btn => {
+
         btn.addEventListener('click', () => {
+
             const title = btn.getAttribute('data-title');
-            if (title === "Шаблоны карт вызовов") {
+
+            if (title === 'Шаблоны карт вызовов') {
+
                 window.goToTemplates();
+
             } else {
+
                 console.log(`Нажата кнопка: ${title}. Тут будет твой скрипт.`);
+
             }
+
         });
+
     });
 
+
     // --- 4. Аккордеон ---
+
     const accordionHeaders = document.querySelectorAll('.accordion-header');
+
     if (accordionHeaders.length > 0) {
+
         accordionHeaders.forEach(header => {
+
             header.addEventListener('click', () => {
+
                 const parent = header.parentElement;
                 const content = parent.querySelector('.accordion-content');
 
+                // Закрываем остальные открытые разделы
                 document.querySelectorAll('.accordion-item.active').forEach(item => {
+
                     if (item !== parent) {
+
                         item.classList.remove('active');
+
                         item.querySelector('.accordion-content').style.maxHeight = null;
+
                     }
+
                 });
 
+                // Переключаем текущий раздел
                 parent.classList.toggle('active');
 
                 if (parent.classList.contains('active')) {
+
                     setTimeout(() => {
-                        content.style.maxHeight = (content.scrollHeight + 40) + "px";
+
+                        content.style.maxHeight =
+                            (content.scrollHeight + 40) + 'px';
+
                     }, 10);
+
                 } else {
+
                     content.style.maxHeight = null;
+
                 }
+
             });
+
         });
+
     }
 
+
     // --- 5. Модальное окно ---
+
     const modal = document.getElementById('template-modal');
+
     if (modal) {
+
         window.addEventListener('click', (event) => {
+
             if (event.target === modal) {
+
                 window.closeModal();
+
             }
+
         });
+
     }
 
 });
