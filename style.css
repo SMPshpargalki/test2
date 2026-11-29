@@ -1,4 +1,7 @@
-/* Базовые настройки и сброс */
+/* =========================================
+   БАЗОВЫЕ НАСТРОЙКИ И СБРОС
+   ========================================= */
+
 * {
     box-sizing: border-box;
     margin: 0;
@@ -45,6 +48,7 @@ body {
     min-height: 100vh;
 }
 
+
 /* =========================================
    ШАПКА
    ========================================= */
@@ -54,10 +58,14 @@ body {
     justify-content: space-between;
     align-items: center;
     padding: 15px 20px;
+    min-height: var(--header-height);
+
     background-color: var(--panel-bg);
+
     position: sticky;
     top: 0;
     z-index: 110;
+
     box-shadow: 0 1px 5px rgba(0,0,0,0.05);
 }
 
@@ -101,6 +109,7 @@ body.dark-theme .cross {
 }
 
 /* Заголовок */
+
 .header-title-main {
     font-size: 24px;
     font-weight: 800;
@@ -111,12 +120,15 @@ body.dark-theme .cross {
 }
 
 /* Подзаголовок */
+
 .header-subtitle {
     font-size: 20px;
     font-weight: 800;
     color: var(--text-color);
     white-space: nowrap;
 }
+
+/* Кнопка Назад */
 
 .back-btn {
     background-color: var(--btn-main);
@@ -136,6 +148,8 @@ body.dark-theme .cross {
     opacity: 0.8;
 }
 
+/* Кнопка переключения темы */
+
 .theme-btn {
     background: var(--panel-sub-bg);
     border: none;
@@ -153,6 +167,7 @@ body.dark-theme .cross {
 .theme-btn.hidden-btn {
     display: none;
 }
+
 
 /* =========================================
    ПОИСК НА ГЛАВНОЙ СТРАНИЦЕ
@@ -176,6 +191,7 @@ body.dark-theme .cross {
 #search-input:focus {
     border-color: var(--btn-main);
 }
+
 
 /* =========================================
    МЕНЮ КНОПОК
@@ -210,6 +226,7 @@ body.dark-theme .cross {
 .menu-btn.hidden {
     display: none;
 }
+
 
 /* =========================================
    СТРАНИЦА ШАБЛОНОВ
@@ -261,7 +278,11 @@ body.dark-theme .cross {
     padding: 0;
 }
 
-/* Зеленые кнопки шаблонов */
+
+/* =========================================
+   ЗЕЛЕНЫЕ КНОПКИ ШАБЛОНОВ
+   ========================================= */
+
 .template-btn {
     display: block;
     width: calc(100% - 24px);
@@ -291,23 +312,49 @@ body.dark-theme .cross {
     margin-bottom: 5px;
 }
 
+
 /* =========================================
    ФИКСИРОВАННЫЙ ПОИСК ПО ШАБЛОНАМ
    ========================================= */
 
 .template-search-container {
     position: sticky;
-    top: var(--header-height);
-    z-index: 100;
 
-    padding: 12px 20px 10px;
-    margin: 0;
+    /* Располагаем поиск непосредственно под шапкой */
+    top: var(--header-height);
+
+    /* Поиск располагается выше прокручиваемых категорий */
+    z-index: 105;
 
     width: 100%;
+    margin: 0;
+    padding: 12px 20px 10px;
+
+    /* Непрозрачный фон */
     background-color: var(--bg-color);
+
+    /* Создаём отдельный слой */
+    isolation: isolate;
+
+    /* Убираем просвечивание содержимого */
+    box-shadow: 0 3px 8px rgba(0,0,0,0.08);
+}
+
+/* Дополнительный фон для верхней границы панели */
+
+.template-search-container::before {
+    content: "";
+    position: absolute;
+    top: -2px;
+    left: 0;
+    right: 0;
+    height: 5px;
+    background-color: var(--bg-color);
+    z-index: -1;
 }
 
 /* Поле поиска */
+
 #template-search-input {
     display: block;
     width: 100%;
@@ -331,15 +378,19 @@ body.dark-theme .cross {
     box-shadow: 0 0 0 2px rgba(230, 57, 70, 0.12);
 }
 
-/* Скрытие категорий без результатов */
+
+/* =========================================
+   СКРЫТИЕ РЕЗУЛЬТАТОВ ПОИСКА
+   ========================================= */
+
 #page-templates .accordion-item.search-hidden {
     display: none !important;
 }
 
-/* Скрытие неподходящих шаблонов */
 #page-templates .template-btn.search-hidden {
     display: none !important;
 }
+
 
 /* =========================================
    МОДАЛЬНОЕ ОКНО
@@ -373,6 +424,7 @@ body.dark-theme .cross {
 }
 
 /* Зона прокрутки */
+
 .modal-scroll-area {
     flex: 1;
     overflow-y: auto;
@@ -395,6 +447,7 @@ body.dark-theme .cross {
 }
 
 /* Кнопка закрытия */
+
 .modal-close-btn {
     background-color: var(--btn-main);
     color: white;
