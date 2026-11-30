@@ -362,3 +362,50 @@ body.dark-theme .cross { background-color: #ffffff; }
 .clear-search-btn:active {
     opacity: 1;
 }
+
+/* =========================================
+   12. СТРАНИЦА КАЛЬКУЛЯТОРОВ (СЕТКА 2 В РЯД)
+   ========================================= */
+#page-calculators {
+    padding-top: var(--search-height); /* Оставляем отступ для единообразия */
+    min-height: 100%;
+}
+
+.calculators-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* Две колонки одинаковой ширины */
+    gap: 12px;
+    padding: 20px;
+}
+
+.calculator-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 20px 10px;
+    background-color: var(--btn-sub); /* Синий цвет */
+    color: var(--btn-text);
+    border: none;
+    border-radius: 12px;
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 1.3;
+    cursor: pointer;
+    box-shadow: var(--shadow);
+    transition: transform 0.1s, opacity 0.2s;
+    min-height: 80px; /* Одинаковая высота кнопок */
+}
+
+.calculator-btn:active {
+    transform: scale(0.96);
+    opacity: 0.9;
+}
+
+/* Адаптация для очень узких экранов */
+@media (max-width: 360px) {
+    .calculator-btn {
+        font-size: 13px;
+        padding: 15px 5px;
+    }
+}
