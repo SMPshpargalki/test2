@@ -23,7 +23,8 @@
     --btn-text: #ffffff;
 
     --header-height: 70px;
-    --search-height: 76px;
+    --search-height: 76px; /* Высота блока поиска */
+    --total-fixed-height: 146px; /* header + search (70 + 76) */
 }
 
 body.dark-theme {
@@ -42,20 +43,16 @@ body.dark-theme {
 
 html, body {
     width: 100%;
-    min-height: 100%;
-    overflow-x: hidden;
-}
-
-body {
+    height: 100%;
+    overflow: hidden; /* Полностью блокируем скролл body */
     background-color: var(--bg-color);
     color: var(--text-color);
     transition: background-color 0.3s, color 0.3s;
-    display: flex;
-    flex-direction: column;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
 }
 
 /* =========================================
-   3. ШАПКА (Sticky)
+   2. ШАПКА (FIXED)
    ========================================= */
 .header {
     display: flex;
@@ -65,118 +62,52 @@ body {
     width: 100%;
     height: var(--header-height);
     background-color: var(--panel-bg);
-    position: sticky;
+    position: fixed;
     top: 0;
+    left: 0;
     z-index: 120;
     box-shadow: 0 1px 5px rgba(0, 0, 0, 0.05);
-    flex-shrink: 0;
 }
 
-.header-left, .header-right {
-    display: flex;
-    align-items: center;
-    flex: 1;
-    min-width: 0;
-}
+/* ... (Все стили для header-left, header-right, logo, cross, title, back-btn, theme-btn остаются без изменений, они у вас правильные) ... */
+.header-left, .header-right { display: flex; align-items: center; flex: 1; min-width: 0; }
+.header-right { justify-content: flex-end; gap: 10px; }
+.logo { display: flex; align-items: center; justify-content: center; cursor: pointer; }
+.logo.hidden-logo { display: none; }
+.cross { background-color: #000000; color: red; font-size: 28px; font-weight: bold; border-radius: 50%; width: 40px; height: 40px; display: flex; justify-content: center; align-items: center; line-height: 1; }
+body.dark-theme .cross { background-color: #ffffff; }
+.header-title-main { font-size: 24px; font-weight: 800; color: var(--text-color); text-align: center; flex: 2; min-width: 0; white-space: nowrap; }
+.header-subtitle { font-size: 20px; font-weight: 800; color: var(--text-color); white-space: nowrap; }
+.back-btn { background-color: var(--btn-main); color: #ffffff; border: none; border-radius: 8px; padding: 10px 18px; font-size: 16px; font-weight: 500; cursor: pointer; box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2); transition: transform 0.1s, opacity 0.2s; }
+.back-btn:active { transform: scale(0.95); opacity: 0.8; }
+.theme-btn { background: var(--panel-sub-bg); border: none; border-radius: 50%; width: 40px; height: 40px; min-width: 40px; font-size: 20px; cursor: pointer; display: flex; justify-content: center; align-items: center; transition: background 0.2s; }
+.theme-btn.hidden-btn { display: none; }
 
-.header-right {
-    justify-content: flex-end;
-    gap: 10px;
-}
-
-.logo {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-}
-
-.logo.hidden-logo {
-    display: none;
-}
-
-.cross {
-    background-color: #000000;
-    color: red;
-    font-size: 28px;
-    font-weight: bold;
-    border-radius: 50%;
-    width: 40px;
-    height: 40px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    line-height: 1;
-}
-
-body.dark-theme .cross {
-    background-color: #ffffff;
-}
-
-.header-title-main {
-    font-size: 24px;
-    font-weight: 800;
-    color: var(--text-color);
-    text-align: center;
-    flex: 2;
-    min-width: 0;
-    white-space: nowrap;
-}
-
-.header-subtitle {
-    font-size: 20px;
-    font-weight: 800;
-    color: var(--text-color);
-    white-space: nowrap;
-}
-
-.back-btn {
-    background-color: var(--btn-main);
-    color: #ffffff;
-    border: none;
-    border-radius: 8px;
-    padding: 10px 18px;
-    font-size: 16px;
-    font-weight: 500;
-    cursor: pointer;
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
-    transition: transform 0.1s, opacity 0.2s;
-}
-
-.back-btn:active {
-    transform: scale(0.95);
-    opacity: 0.8;
-}
-
-.theme-btn {
-    background: var(--panel-sub-bg);
-    border: none;
-    border-radius: 50%;
-    width: 40px;
-    height: 40px;
-    min-width: 40px;
-    font-size: 20px;
-    cursor: pointer;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    transition: background 0.2s;
-}
-
-.theme-btn.hidden-btn {
-    display: none;
+/* =========================================
+   3. КОНТЕЙНЕР КОНТЕНТА (СКРОЛЛ)
+   ========================================= */
+.app-content {
+    position: absolute;
+    top: var(--header-height); /* Начинается под шапкой */
+    left: 0;
+    width: 100%;
+    height: calc(100% - var(--header-height)); /* Занимает всё оставшееся место */
+    overflow-y: auto;
+    overflow-x: hidden;
 }
 
 /* =========================================
-   4. ПОИСК (Sticky)
+   4. БЛОК ПОИСКА (FIXED)
    ========================================= */
 .search-container {
-    position: sticky;
-    top: var(--header-height);
-    z-index: 115;
+    position: fixed;
+    top: var(--header-height); /* Прибит под шапкой */
+    left: 0;
+    width: 100%;
+    height: var(--search-height);
     padding: 12px 20px 10px;
-    background-color: var(--bg-color);
-    flex-shrink: 0;
+    background-color: var(--bg-color); /* ОБЯЗАТЕЛЬНО, чтобы контент под ним не просвечивал */
+    z-index: 115;
     box-shadow: 0 2px 5px rgba(0,0,0,0.05);
 }
 
@@ -199,18 +130,12 @@ body.dark-theme .cross {
     border-color: var(--btn-main);
 }
 
-#search-input::placeholder, #template-search-input::placeholder {
-    color: #888888;
-}
-
 /* =========================================
-   5. ГЛАВНАЯ СТРАНИЦА
+   5. ГЛАВНАЯ СТРАНИЦА (ОТСТУПЫ)
    ========================================= */
 #page-main {
-    width: 100%;
-    flex: 1;
-    display: flex;
-    flex-direction: column;
+    padding-top: var(--search-height); /* Отступ, чтобы кнопки не заезжали под поиск */
+    min-height: 100%;
 }
 
 #page-main .menu {
@@ -218,42 +143,19 @@ body.dark-theme .cross {
     flex-direction: column;
     gap: 12px;
     padding: 10px 20px 20px;
-    flex: 1;
 }
 
-.menu-btn {
-    display: block;
-    width: 100%;
-    padding: 18px 15px;
-    background-color: var(--btn-main);
-    color: var(--btn-text);
-    border: none;
-    border-radius: 14px;
-    font-size: 16px;
-    font-weight: 500;
-    cursor: pointer;
-    box-shadow: var(--shadow);
-    transition: transform 0.1s, opacity 0.2s;
-    flex-shrink: 0;
-}
-
-.menu-btn:active {
-    transform: scale(0.98);
-    opacity: 0.9;
-}
-
-.menu-btn.hidden {
-    display: none;
-}
+/* ... (Стили .menu-btn остаются без изменений) ... */
+.menu-btn { display: block; width: 100%; padding: 18px 15px; background-color: var(--btn-main); color: var(--btn-text); border: none; border-radius: 14px; font-size: 16px; font-weight: 500; cursor: pointer; box-shadow: var(--shadow); transition: transform 0.1s, opacity 0.2s; flex-shrink: 0; }
+.menu-btn:active { transform: scale(0.98); opacity: 0.9; }
+.menu-btn.hidden { display: none; }
 
 /* =========================================
-   6. СТРАНИЦА ШАБЛОНОВ
+   6. СТРАНИЦА ШАБЛОНОВ (ОТСТУПЫ)
    ========================================= */
 #page-templates {
-    width: 100%;
-    flex: 1;
-    display: flex;
-    flex-direction: column;
+    padding-top: var(--search-height); /* Отступ под поиск */
+    min-height: 100%;
 }
 
 .accordion-container {
@@ -263,94 +165,20 @@ body.dark-theme .cross {
     padding: 10px 20px 40px;
 }
 
-.accordion-item {
-    width: 100%;
-    border-radius: 12px;
-    overflow: hidden;
-    box-shadow: var(--shadow);
-    background-color: var(--panel-bg);
-}
+/* ... (Стили аккордеона остаются без изменений) ... */
+.accordion-item { width: 100%; border-radius: 12px; overflow: hidden; box-shadow: var(--shadow); background-color: var(--panel-bg); }
+.accordion-header { display: flex; justify-content: space-between; align-items: center; width: 100%; padding: 18px 20px; background-color: var(--btn-sub); color: var(--btn-text); border: none; font-size: 17px; font-weight: 500; text-align: left; cursor: pointer; transition: background-color 0.2s; }
+.accordion-header:active { opacity: 0.9; }
+.accordion-header::after { display: none; }
+.accordion-content { display: none; width: 100%; background-color: var(--bg-color); padding: 0; }
+.accordion-item.active .accordion-content { display: block; }
 
-.accordion-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    width: 100%;
-    padding: 18px 20px;
-    background-color: var(--btn-sub);
-    color: var(--btn-text);
-    border: none;
-    font-size: 17px;
-    font-weight: 500;
-    text-align: left;
-    cursor: pointer;
-    transition: background-color 0.2s;
-}
-
-.accordion-header:active {
-    opacity: 0.9;
-}
-
-.accordion-header::after {
-    display: none;
-}
-
-.accordion-content {
-    display: none;
-    width: 100%;
-    background-color: var(--bg-color);
-    padding: 0;
-}
-
-.accordion-item.active .accordion-content {
-    display: block;
-}
+/* ... (Зеленые кнопки остаются без изменений) ... */
+.template-btn { display: block; width: calc(100% - 24px); margin: 10px auto; padding: 15px 12px; background-color: var(--btn-child); color: var(--btn-text); border: none; border-radius: 12px; font-size: 16px; text-align: center; cursor: pointer; box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1); transition: background-color 0.2s, transform 0.1s; }
+.template-btn:active { opacity: 0.9; transform: scale(0.98); }
 
 /* =========================================
-   7. ПОИСК ПО ШАБЛОНАМ (УПРАВЛЕНИЕ)
-   ========================================= */
-#page-templates .accordion-item.search-hidden {
-    display: none !important;
-}
-
-#page-templates .template-btn.search-hidden {
-    display: none !important;
-}
-
-/* =========================================
-   8. ЗЕЛЁНЫЕ КНОПКИ ШАБЛОНОВ
-   ========================================= */
-.template-btn {
-    display: block;
-    width: calc(100% - 24px);
-    margin: 10px auto;
-    padding: 15px 12px;
-    background-color: var(--btn-child);
-    color: var(--btn-text);
-    border: none;
-    border-radius: 12px;
-    font-size: 16px;
-    text-align: center;
-    cursor: pointer;
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-    transition: background-color 0.2s, transform 0.1s;
-}
-
-.template-btn:active {
-    opacity: 0.9;
-    transform: scale(0.98);
-}
-
-.template-btn:first-child {
-    margin-top: 10px;
-}
-
-.template-btn:last-child {
-    margin-bottom: 10px;
-}
-
-/* =========================================
-   9. МОДАЛЬНОЕ ОКНО
+   7. МОДАЛЬНОЕ ОКНО
    ========================================= */
 .modal {
     display: none;
@@ -430,55 +258,14 @@ body.dark-theme .cross {
 }
 
 /* =========================================
-   10. УПРАВЛЕНИЕ ПРОКРУТКОЙ
-   ========================================= */
-html.main-menu-no-scroll,
-html.main-menu-no-scroll body {
-    overflow-y: hidden !important;
-    height: 100vh;
-}
-
-/* =========================================
-   11. АДАПТАЦИЯ
+   8. АДАПТАЦИЯ
    ========================================= */
 @media (max-width: 480px) {
-    .header {
-        padding-left: 12px;
-        padding-right: 12px;
-    }
-    .header-title-main {
-        font-size: 20px;
-    }
-    .header-subtitle {
-        font-size: 17px;
-    }
-    .back-btn {
-        padding: 9px 12px;
-        font-size: 14px;
-    }
-    .search-container {
-        padding-left: 15px;
-        padding-right: 15px;
-    }
-    #page-main .menu {
-        padding-left: 15px;
-        padding-right: 15px;
-    }
-    .accordion-container {
-        padding-left: 15px;
-        padding-right: 15px;
-    }
-}
-
-@media (max-height: 500px) {
-    .modal-content {
-        height: 90vh;
-        height: 90dvh;
-    }
-    .modal-scroll-area {
-        padding: 12px;
-    }
-    .modal-close-btn {
-        margin: 8px 12px;
-    }
+    .header { padding-left: 12px; padding-right: 12px; }
+    .header-title-main { font-size: 20px; }
+    .header-subtitle { font-size: 17px; }
+    .back-btn { padding: 9px 12px; font-size: 14px; }
+    .search-container { padding-left: 15px; padding-right: 15px; }
+    #page-main .menu { padding-left: 15px; padding-right: 15px; }
+    .accordion-container { padding-left: 15px; padding-right: 15px; }
 }
