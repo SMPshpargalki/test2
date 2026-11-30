@@ -100,7 +100,6 @@ document.addEventListener('DOMContentLoaded', () => {
         }
         resetPageScroll();
 
-        // Добавляем запись для страницы шаблонов
         history.pushState({ page: 'templates' }, '', '#templates');
     };
 
@@ -189,33 +188,46 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // =========================================
-    // 9. ПОИСК ПО ШАБЛОНАМ
+    // 9. ПОИСК ПО ШАБЛОНАМ (ИСПРАВЛЕНО)
     // =========================================
     function filterTemplates() {
         if (!templateSearchInput) return;
+        
         const searchValue = templateSearchInput.value.trim().toLowerCase();
         const accordionItems = document.querySelectorAll('#page-templates .accordion-item');
+
         accordionItems.forEach(item => {
             const templateButtons = item.querySelectorAll('.template-btn');
             const content = item.querySelector('.accordion-content');
             let hasMatches = false;
+
+            // Проверяем каждую зеленую кнопку внутри категории
             templateButtons.forEach(button => {
                 const text = button.textContent.toLowerCase();
                 const isMatch = text.includes(searchValue);
+                
+                // Скрываем/показываем саму кнопку
                 button.style.display = isMatch ? '' : 'none';
+                
                 if (isMatch) hasMatches = true;
             });
+
+            // ЛОГИКА ДЛЯ СКРЫТИЯ ВСЕЙ КАТЕГОРИИ
             if (searchValue === '') {
+                // Если поиск пустой — показываем все категории и сбрасываем их состояние
                 item.classList.remove('search-hidden');
                 item.classList.remove('active');
-                if (content) content.style.display = '';
+                if (content) content.style.display = 'none'; // Закрываем аккордеон
             } else {
                 if (hasMatches) {
+                    // Если есть совпадения — показываем категорию и раскрываем её
                     item.classList.remove('search-hidden');
-                    item.classList.add('active');
+                    item.classList.add('active'); // Раскрываем, чтобы было видно найденное
                     if (content) content.style.display = 'block';
                 } else {
+                    // Если совпадений нет — ПОЛНОСТЬЮ СКРЫВАЕМ категорию
                     item.classList.add('search-hidden');
+                    item.classList.remove('active');
                 }
             }
         });
@@ -236,15 +248,22 @@ document.addEventListener('DOMContentLoaded', () => {
             if (!accordionItem) return;
             const content = accordionItem.querySelector('.accordion-content');
             if (!content) return;
+            
+            // Если мы в режиме поиска, клик по заголовку ничего не делает
             if (templateSearchInput && templateSearchInput.value.trim() !== '') {
                 return;
             }
+            
             const isActive = accordionItem.classList.contains('active');
+            
+            // Закрываем все остальные
             document.querySelectorAll('#page-templates .accordion-item').forEach(item => {
                 item.classList.remove('active');
                 const itemContent = item.querySelector('.accordion-content');
                 if (itemContent) itemContent.style.display = 'none';
             });
+            
+            // Открываем текущий, если он был закрыт
             if (!isActive) {
                 accordionItem.classList.add('active');
                 content.style.display = 'block';
@@ -263,12 +282,11 @@ document.addEventListener('DOMContentLoaded', () => {
         templateModal.style.display = 'flex';
         document.body.style.overflow = 'hidden';
 
-        // Добавляем запись в историю для модального окна
         history.pushState({ modal: true }, '', '#modal');
     };
 
     // =========================================
-    // 12. ЗАКРЫТИЕ МОДАЛЬНОГО ОКНА (БЕЗ ИСТОРИИ)
+    // 12. ЗАКРЫТИЕ МОДАЛЬНОГО ОКНА
     // =========================================
     function closeModalUI() {
         if (!templateModal) return;
@@ -276,18 +294,13 @@ document.addEventListener('DOMContentLoaded', () => {
         document.body.style.overflow = '';
     }
 
-    // Публичная функция закрытия (для кнопки)
     window.closeModal = function () {
-        // Если мы открыли модалку и нажали "Закрыть", 
-        // вызываем history.back(), чтобы убрать запись из истории
         if (history.state && history.state.modal) {
             history.back(); 
         } else {
             closeModalUI();
         }
     };
-
-    // УБРАН ОБРАБОТЧИК КЛИКА ПО ФОНУ (теперь модалка не закрывается кликом вне её)
 
     document.querySelectorAll('.modal-close-btn').forEach(button => {
         button.addEventListener('click', () => {
@@ -322,13 +335,11 @@ document.addEventListener('DOMContentLoaded', () => {
     // 15. СИСТЕМНАЯ КНОПКА НАЗАД (ANDROID)
     // =========================================
     window.addEventListener('popstate', (event) => {
-        // 1. Если открыто модальное окно — закрываем его
         if (templateModal && templateModal.style.display === 'flex') {
             closeModalUI();
             return;
         }
 
-        // 2. Если мы на странице шаблонов — возвращаемся в главное меню
         if (pageTemplates && pageTemplates.style.display === 'block') {
             window.goBack();
         }
