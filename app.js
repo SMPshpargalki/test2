@@ -6,15 +6,16 @@ document.addEventListener('DOMContentLoaded', () => {
     const themeToggle = document.getElementById('theme-toggle');
     const searchInput = document.getElementById('search-input');
     const templateSearchInput = document.getElementById('template-search-input');
+    const clearTemplateSearchBtn = document.getElementById('clear-template-search');
     const shpargalkiSearchInput = document.getElementById('shpargalki-search-input');
-    
+
     const pageMain = document.getElementById('page-main');
     const pageTemplates = document.getElementById('page-templates');
     const pageShpargalki = document.getElementById('page-shpargalki');
-    
+
     const templatesMenuBtn = document.getElementById('templates-menu-btn');
     const shpargalkiMenuBtn = document.getElementById('shpargalki-menu-btn');
-    
+
     const backBtn = document.getElementById('back-btn');
     const headerLogo = document.getElementById('header-logo');
     const headerTitle = document.getElementById('header-title');
@@ -57,14 +58,16 @@ document.addEventListener('DOMContentLoaded', () => {
     window.goToTemplates = function () {
         hideAllPages();
         pageTemplates.style.display = 'block';
-        
+
         if (headerTitle) headerTitle.textContent = 'Шаблоны';
         if (headerSubtitle) headerSubtitle.style.display = 'none';
         if (backBtn) backBtn.style.display = 'block';
         if (headerLogo) headerLogo.style.display = 'none';
         if (themeToggle) themeToggle.style.display = 'none';
-        
+
         if (templateSearchInput) { templateSearchInput.value = ''; filterTemplates(); }
+        if (clearTemplateSearchBtn) clearTemplateSearchBtn.style.display = 'none';
+        
         resetPageScroll();
         history.pushState({ page: 'templates' }, '', '#templates');
     };
@@ -72,13 +75,13 @@ document.addEventListener('DOMContentLoaded', () => {
     window.goToShpargalki = function () {
         hideAllPages();
         pageShpargalki.style.display = 'block';
-        
+
         if (headerTitle) headerTitle.textContent = 'Шпаргалки';
         if (headerSubtitle) headerSubtitle.style.display = 'none';
         if (backBtn) backBtn.style.display = 'block';
         if (headerLogo) headerLogo.style.display = 'none';
         if (themeToggle) themeToggle.style.display = 'none';
-        
+
         if (shpargalkiSearchInput) { shpargalkiSearchInput.value = ''; filterShpargalki(); }
         resetPageScroll();
         history.pushState({ page: 'shpargalki' }, '', '#shpargalki');
@@ -90,17 +93,19 @@ document.addEventListener('DOMContentLoaded', () => {
     window.goBack = function () {
         hideAllPages();
         pageMain.style.display = 'block';
-        
+
         if (headerTitle) headerTitle.textContent = 'СМП Шпаргалки';
         if (headerSubtitle) headerSubtitle.style.display = 'none';
         if (backBtn) backBtn.style.display = 'none';
         if (headerLogo) headerLogo.style.display = '';
         if (themeToggle) themeToggle.style.display = '';
-        
+
         if (templateSearchInput) { templateSearchInput.value = ''; filterTemplates(); }
+        if (clearTemplateSearchBtn) clearTemplateSearchBtn.style.display = 'none';
+        
         if (shpargalkiSearchInput) { shpargalkiSearchInput.value = ''; filterShpargalki(); }
         if (searchInput) { searchInput.value = ''; searchInput.dispatchEvent(new Event('input')); }
-        
+
         resetPageScroll();
     };
 
@@ -146,25 +151,43 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // =========================================
-    // 9. ПОИСК ПО ШАБЛОНАМ
+    // 9. ПОИСК ПО ШАБЛОНАМ (Исправленный)
     // =========================================
     function filterTemplates() {
         if (!templateSearchInput) return;
         const searchValue = templateSearchInput.value.trim().toLowerCase();
+        
+        // Показываем/скрываем кнопку очистки (крестик)
+        if (clearTemplateSearchBtn) {
+            clearTemplateSearchBtn.style.display = searchValue.length > 0 ? 'flex' : 'none';
+        }
+
+        // Проходим по всем синим кнопкам (нозологиям)
         document.querySelectorAll('#page-templates .accordion-item').forEach(item => {
+            const headerBtn = item.querySelector('.accordion-header');
+            const headerText = headerBtn ? headerBtn.textContent.trim().toLowerCase() : '';
+            
             const buttons = item.querySelectorAll('.template-btn');
             const content = item.querySelector('.accordion-content');
+            
             let hasMatches = false;
+            // Совпадает ли поиск с названием НОЗОЛОГИИ
+            const headerMatches = headerText.includes(searchValue);
+
+            // Проверяем зеленые кнопки внутри
             buttons.forEach(button => {
-                const isMatch = button.textContent.toLowerCase().includes(searchValue);
+                // Если совпадает нозология, показываем ВСЕ её кнопки. Иначе ищем по тексту.
+                const isMatch = headerMatches || button.textContent.toLowerCase().includes(searchValue);
                 button.style.display = isMatch ? '' : 'none';
                 if (isMatch) hasMatches = true;
             });
+
+            // Логика отображения самой нозологии
             if (searchValue === '') {
                 item.classList.remove('search-hidden', 'active');
                 if (content) content.style.display = 'none';
             } else {
-                if (hasMatches) {
+                if (hasMatches || headerMatches) {
                     item.classList.remove('search-hidden');
                     item.classList.add('active');
                     if (content) content.style.display = 'block';
@@ -175,7 +198,20 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
     window.filterTemplates = filterTemplates;
-    if (templateSearchInput) templateSearchInput.addEventListener('input', filterTemplates);
+    
+    if (templateSearchInput) {
+        templateSearchInput.addEventListener('input', filterTemplates);
+        templateSearchInput.addEventListener('search', filterTemplates); // для крестика в самом input[type=search]
+    }
+
+    // Обработка клика по нашей кнопке очистки
+    if (clearTemplateSearchBtn) {
+        clearTemplateSearchBtn.addEventListener('click', () => {
+            templateSearchInput.value = '';
+            filterTemplates();
+            templateSearchInput.focus(); // Возвращаем фокус в поле
+        });
+    }
 
     // =========================================
     // 10. ПОИСК ПО ШПАРГАЛКАМ
@@ -201,7 +237,7 @@ document.addEventListener('DOMContentLoaded', () => {
             const content = accordionItem.querySelector('.accordion-content');
             if (!content) return;
             if (templateSearchInput && templateSearchInput.value.trim() !== '') return;
-            
+
             const isActive = accordionItem.classList.contains('active');
             document.querySelectorAll('#page-templates .accordion-item').forEach(item => {
                 item.classList.remove('active');
