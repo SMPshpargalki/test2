@@ -31,17 +31,15 @@
 
     <!-- ОБЕРТКА КОНТЕНТА (Скроллится) -->
     <div class="app-content">
-        
+
         <!-- СТРАНИЦА 1: ГЛАВНОЕ МЕНЮ -->
         <div id="page-main">
-            <!-- ПОИСК (Fixed) -->
             <div class="search-container">
-                <input type="search" id="search-input" placeholder="Поиск" autocomplete="off" autocorrect="off" spellcheck="false" aria-label="Поиск по главному меню">
+                <input type="search" id="search-input" placeholder="Поиск" autocomplete="off">
             </div>
-            <!-- КНОПКИ (С отступом сверху) -->
             <main class="menu" id="menu">
                 <button class="menu-btn" id="templates-menu-btn" type="button" data-title="Шаблоны карт вызовов">Шаблоны карт вызовов</button>
-                <button class="menu-btn" type="button" data-title="Шпаргалки">Шпаргалки</button>
+                <button class="menu-btn" id="shpargalki-menu-btn" type="button" data-title="Шпаргалки">Шпаргалки</button>
                 <button class="menu-btn" type="button" data-title="Калькуляторы">Калькуляторы</button>
                 <button class="menu-btn" type="button" data-title="МКБ-10">МКБ-10</button>
                 <button class="menu-btn" type="button" data-title="Алгоритмы">Алгоритмы</button>
@@ -51,11 +49,9 @@
 
         <!-- СТРАНИЦА 2: ШАБЛОНЫ -->
         <div id="page-templates" style="display: none;">
-            <!-- ПОИСК (Fixed) -->
             <div class="search-container template-search-container">
-                <input type="search" id="template-search-input" placeholder="Поиск шаблона" autocomplete="off" autocorrect="off" spellcheck="false" aria-label="Поиск шаблона по названию">
+                <input type="search" id="template-search-input" placeholder="Поиск шаблона" autocomplete="off">
             </div>
-            <!-- СПИСОК КАТЕГОРИЙ (С отступом сверху) -->
             <main class="accordion-container">
                 <div class="accordion-item">
                     <button class="accordion-header" type="button">Акушерство и гинекология</button>
@@ -124,13 +120,23 @@
             </main>
         </div>
 
+        <!-- СТРАНИЦА 3: ШПАРГАЛКИ -->
+        <div id="page-shpargalki" style="display: none;">
+            <div class="search-container shpargalki-search-container">
+                <input type="search" id="shpargalki-search-input" placeholder="Поиск шпаргалки" autocomplete="off">
+            </div>
+            <main class="list-container" id="shpargalki-list">
+                <!-- Кнопки создаются в Скрипты/Шпаргалки.js -->
+            </main>
+        </div>
+
     </div>
 
     <!-- МОДАЛЬНОЕ ОКНО -->
     <div id="template-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
         <div class="modal-content">
             <div class="modal-scroll-area">
-                <h2 id="modal-title" class="modal-header">Название шаблона</h2>
+                <h2 id="modal-title" class="modal-header">Название</h2>
                 <div id="modal-body" class="modal-body-text"></div>
             </div>
             <button class="modal-close-btn" type="button">Закрыть</button>
@@ -154,6 +160,10 @@
     <script src="Шаблоны/Урология.js"></script>
     <script src="Шаблоны/Хирургия.js"></script>
     <script src="Шаблоны/Прочее.js"></script>
+    
+    <!-- Скрипт шпаргалок -->
+    <script src="Скрипты/Шпаргалки.js"></script>
+    
     <script src="app.js"></script>
 </body>
 </html>
