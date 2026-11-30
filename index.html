@@ -35,7 +35,7 @@
         <!-- СТРАНИЦА 1: ГЛАВНОЕ МЕНЮ -->
         <div id="page-main">
             <div class="search-container">
-                <input type="search" id="search-input" placeholder="Поиск" autocomplete="off">
+                <input type="text" id="search-input" placeholder="Поиск" autocomplete="off">
             </div>
             <main class="menu" id="menu">
                 <button class="menu-btn" id="templates-menu-btn" type="button" data-title="Шаблоны карт вызовов">Шаблоны карт вызовов</button>
@@ -51,7 +51,8 @@
         <div id="page-templates" style="display: none;">
             <div class="search-container template-search-container">
                 <div class="search-wrapper">
-                    <input type="search" id="template-search-input" placeholder="Поиск шаблона" autocomplete="off">
+                    <!-- type="text" убирает системный крестик -->
+                    <input type="text" id="template-search-input" placeholder="Поиск шаблона" autocomplete="off">
                     <button type="button" id="clear-template-search" class="clear-search-btn" style="display: none;">✕</button>
                 </div>
             </div>
@@ -126,7 +127,7 @@
         <!-- СТРАНИЦА 3: ШПАРГАЛКИ -->
         <div id="page-shpargalki" style="display: none;">
             <div class="search-container shpargalki-search-container">
-                <input type="search" id="shpargalki-search-input" placeholder="Поиск шпаргалки" autocomplete="off">
+                <input type="text" id="shpargalki-search-input" placeholder="Поиск шпаргалки" autocomplete="off">
             </div>
             <main class="list-container" id="shpargalki-list">
                 <!-- Кнопки создаются в Скрипты/Шпаргалки.js -->
