@@ -194,7 +194,6 @@ body.dark-theme .cross { background-color: #ffffff; }
     top: 0;
     width: 100%;
     height: 100%;
-    height: 100dvh;
     background-color: rgba(0, 0, 0, 0.6);
     backdrop-filter: blur(3px);
     -webkit-backdrop-filter: blur(3px);
@@ -209,7 +208,6 @@ body.dark-theme .cross { background-color: #ffffff; }
     max-width: 500px;
     height: 80vh;
     max-height: 800px;
-    height: 80dvh;
     border-radius: 15px;
     display: flex;
     flex-direction: column;
@@ -237,9 +235,19 @@ body.dark-theme .cross { background-color: #ffffff; }
 .modal-body-text {
     line-height: 1.5;
     font-size: 15px;
-    white-space: pre-wrap;
+    white-space: pre-wrap; /* Сохраняет отступы и переносы строк как в шаблонах */
     overflow-wrap: anywhere;
     color: var(--text-color);
+}
+
+/* Ограничиваем картинки и видео в модалке, чтобы не ломали верстку */
+.modal-body-text img,
+.modal-body-text video {
+    max-width: 100%;
+    height: auto;
+    border-radius: 8px;
+    margin: 10px 0;
+    display: block;
 }
 
 .modal-close-btn {
@@ -264,7 +272,7 @@ body.dark-theme .cross { background-color: #ffffff; }
 }
 
 /* =========================================
-   9. АДАПТАЦИЯ
+   9. АДАПТАЦИЯ (Мобильные устройства)
    ========================================= */
 @media (max-width: 480px) {
     .header { padding-left: 12px; padding-right: 12px; }
@@ -274,6 +282,7 @@ body.dark-theme .cross { background-color: #ffffff; }
     .search-container { padding-left: 15px; padding-right: 15px; }
     #page-main .menu { padding-left: 15px; padding-right: 15px; }
     .accordion-container { padding-left: 15px; padding-right: 15px; }
+    .list-container { padding-left: 15px; padding-right: 15px; }
 }
 
 /* =========================================
@@ -295,7 +304,7 @@ body.dark-theme .cross { background-color: #ffffff; }
     display: block;
     width: 100%;
     padding: 18px 15px;
-    background-color: var(--btn-sub); /* Синий цвет */
+    background-color: var(--btn-sub);
     color: var(--btn-text);
     border: none;
     border-radius: 12px;
@@ -318,35 +327,7 @@ body.dark-theme .cross { background-color: #ffffff; }
 }
 
 /* =========================================
-   11. СТИЛИ ДЛЯ МЕДИА В МОДАЛЬНОМ ОКНЕ
-   ========================================= */
-.modal-body-text img {
-    max-width: 100%;
-    height: auto;
-    border-radius: 8px;
-    margin: 10px 0;
-    display: block;
-}
-
-.modal-body-text video {
-    width: 100%;
-    border-radius: 8px;
-    margin: 10px 0;
-    display: block;
-    background: #000;
-}
-
-.modal-body-text ul, .modal-body-text ol {
-    padding-left: 20px;
-    margin-bottom: 10px;
-}
-
-@media (max-width: 480px) {
-    .list-container { padding-left: 15px; padding-right: 15px; }
-}
-
-/* =========================================
-   12. КНОПКА ОЧИСТКИ ПОИСКА (КРЕСТИК)
+   11. КНОПКА ОЧИСТКИ ПОИСКА (КРЕСТИК)
    ========================================= */
 .search-wrapper {
     position: relative;
