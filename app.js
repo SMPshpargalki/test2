@@ -141,8 +141,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (backBtn) {
         backBtn.addEventListener('click', () => {
-            // Используем history.back() вместо прямого вызова goBack,
-            // чтобы сработала логика системной кнопки
             history.back();
         });
     }
@@ -289,13 +287,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     };
 
-    if (templateModal) {
-        templateModal.addEventListener('click', event => {
-            if (event.target === templateModal) {
-                window.closeModal();
-            }
-        });
-    }
+    // УБРАН ОБРАБОТЧИК КЛИКА ПО ФОНУ (теперь модалка не закрывается кликом вне её)
 
     document.querySelectorAll('.modal-close-btn').forEach(button => {
         button.addEventListener('click', () => {
