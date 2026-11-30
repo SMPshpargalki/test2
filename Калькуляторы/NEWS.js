@@ -15,10 +15,11 @@ const newsData = [
 // HTML-ШАБЛОН КАЛЬКУЛЯТОРА
 // ==========================================
 const newsHtml = `
-    <div class="calc-container" id="newsCalcContainer">
-        <div id="newsRows"></div>
+    <div class="calc-container">
+        <h2 class="calc-title">Протокол оценки тяжести состояния</h2>
+        <div id="newsRows" class="calc-rows-wrapper"></div>
         <div class="calc-total-box">
-            <span>Итого баллов:</span>
+            <span>Общий балл:</span>
             <span id="newsTotal" class="calc-total-value">0</span>
         </div>
     </div>
@@ -35,19 +36,28 @@ function initNewsCalc() {
     
     newsData.forEach(item => {
         const row = document.createElement("div");
-        row.className = "calc-row";
+        row.className = "calc-row-item";
 
-        const label = document.createElement("label");
+        // Блок с текстом
+        const label = document.createElement("div");
+        label.className = "calc-label";
         label.textContent = item.label;
 
+        // Блок с селектом
+        const selectWrapper = document.createElement("div");
+        selectWrapper.className = "calc-select-wrapper";
         const select = document.createElement("select");
+        select.className = "calc-select";
         select.innerHTML = `<option value="">Выберите</option>` +
             item.options.map(o => `<option value="${o.value}">${o.text}</option>`).join("");
+        selectWrapper.appendChild(select);
 
+        // Блок с баллами
         const score = document.createElement("div");
         score.className = "calc-score";
         score.textContent = "0";
 
+        // Логика подсчета
         select.addEventListener("change", () => {
             score.textContent = select.value || 0;
             const total = Array.from(container.querySelectorAll(".calc-score"))
@@ -55,8 +65,9 @@ function initNewsCalc() {
             document.getElementById("newsTotal").textContent = total;
         });
 
+        // Собираем строку
         row.appendChild(label);
-        row.appendChild(select);
+        row.appendChild(selectWrapper);
         row.appendChild(score);
         container.appendChild(row);
     });
@@ -74,11 +85,7 @@ document.addEventListener("DOMContentLoaded", () => {
     btn.textContent = "Шкала NEWS";
     
     btn.onclick = () => {
-        // Открываем модалку, передавая HTML-шаблон
-        window.openModal("Шкала NEWS", newsHtml);
-        
-        // Инициализируем калькулятор уже внутри модалки
-        // Небольшая задержка, чтобы DOM успел обновиться
+        window.openModal("", newsHtml); // Заголовок модалки оставляем пустым, так как он есть внутри HTML
         setTimeout(initNewsCalc, 50);
     };
 
