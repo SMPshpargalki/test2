@@ -50,7 +50,10 @@
         <!-- СТРАНИЦА 2: ШАБЛОНЫ -->
         <div id="page-templates" style="display: none;">
             <div class="search-container template-search-container">
-                <input type="search" id="template-search-input" placeholder="Поиск шаблона" autocomplete="off">
+                <div class="search-wrapper">
+                    <input type="search" id="template-search-input" placeholder="Поиск шаблона" autocomplete="off">
+                    <button type="button" id="clear-template-search" class="clear-search-btn" style="display: none;">✕</button>
+                </div>
             </div>
             <main class="accordion-container">
                 <div class="accordion-item">
@@ -160,10 +163,10 @@
     <script src="Шаблоны/Урология.js"></script>
     <script src="Шаблоны/Хирургия.js"></script>
     <script src="Шаблоны/Прочее.js"></script>
-    
+
     <!-- Скрипт шпаргалок -->
     <script src="Скрипты/Шпаргалки.js"></script>
-    
+
     <script src="app.js"></script>
 </body>
 </html>
