@@ -367,7 +367,7 @@ body.dark-theme .cross { background-color: #ffffff; }
    12. СТРАНИЦА КАЛЬКУЛЯТОРОВ (СЕТКА 2 В РЯД)
    ========================================= */
 #page-calculators {
-    padding-top: var(--search-height); /* Оставляем отступ для единообразия */
+    padding-top: var(--search-height);
     min-height: 100%;
 }
 
@@ -394,7 +394,7 @@ body.dark-theme .cross { background-color: #ffffff; }
     cursor: pointer;
     box-shadow: var(--shadow);
     transition: transform 0.1s, opacity 0.2s;
-    min-height: 80px; /* Одинаковая высота кнопок */
+    min-height: 80px;
 }
 
 .calculator-btn:active {
@@ -408,4 +408,66 @@ body.dark-theme .cross { background-color: #ffffff; }
         font-size: 13px;
         padding: 15px 5px;
     }
+}
+
+/* =========================================
+   13. СТИЛИ ДЛЯ КАЛЬКУЛЯТОРОВ В МОДАЛКЕ
+   ========================================= */
+.calc-container {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.calc-row {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    background: var(--panel-sub-bg);
+    padding: 12px;
+    border-radius: 10px;
+}
+
+.calc-row label {
+    font-weight: 600;
+    font-size: 14px;
+    color: var(--text-color);
+}
+
+.calc-row select {
+    width: 100%;
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px solid var(--panel-border);
+    background-color: var(--panel-bg);
+    color: var(--text-color);
+    font-size: 15px;
+    outline: none;
+}
+
+.calc-score {
+    text-align: right;
+    font-weight: bold;
+    color: var(--btn-main);
+    font-size: 16px;
+}
+
+.calc-total-box {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--btn-sub);
+    color: white;
+    padding: 15px;
+    border-radius: 10px;
+    font-size: 18px;
+    font-weight: bold;
+    margin-top: 10px;
+}
+
+.calc-total-value {
+    font-size: 24px;
+    background: rgba(255,255,255,0.2);
+    padding: 5px 15px;
+    border-radius: 8px;
 }
