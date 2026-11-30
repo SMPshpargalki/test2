@@ -171,12 +171,10 @@ document.addEventListener('DOMContentLoaded', () => {
             const content = item.querySelector('.accordion-content');
             
             let hasMatches = false;
-            // Совпадает ли поиск с названием НОЗОЛОГИИ
             const headerMatches = headerText.includes(searchValue);
 
             // Проверяем зеленые кнопки внутри
             buttons.forEach(button => {
-                // Если совпадает нозология, показываем ВСЕ её кнопки. Иначе ищем по тексту.
                 const isMatch = headerMatches || button.textContent.toLowerCase().includes(searchValue);
                 button.style.display = isMatch ? '' : 'none';
                 if (isMatch) hasMatches = true;
@@ -184,15 +182,24 @@ document.addEventListener('DOMContentLoaded', () => {
 
             // Логика отображения самой нозологии
             if (searchValue === '') {
-                item.classList.remove('search-hidden', 'active');
+                item.classList.remove('search-hidden');
+                // При пустом поиске закрываем все, кроме тех, что были открыты вручную
+                // (для простоты закрываем все)
+                item.classList.remove('active'); 
                 if (content) content.style.display = 'none';
             } else {
                 if (hasMatches || headerMatches) {
                     item.classList.remove('search-hidden');
-                    item.classList.add('active');
-                    if (content) content.style.display = 'block';
+                    
+                    // ВАЖНО: Мы НЕ добавляем класс 'active', чтобы она не раскрывалась сама
+                    // При этом, если она была открыта до поиска, закрываем её, 
+                    // чтобы пользователь сам её открыл
+                    item.classList.remove('active');
+                    if (content) content.style.display = 'none';
                 } else {
                     item.classList.add('search-hidden');
+                    item.classList.remove('active');
+                    if (content) content.style.display = 'none';
                 }
             }
         });
@@ -201,7 +208,6 @@ document.addEventListener('DOMContentLoaded', () => {
     
     if (templateSearchInput) {
         templateSearchInput.addEventListener('input', filterTemplates);
-        templateSearchInput.addEventListener('search', filterTemplates); // для крестика в самом input[type=search]
     }
 
     // Обработка клика по нашей кнопке очистки
@@ -239,11 +245,15 @@ document.addEventListener('DOMContentLoaded', () => {
             if (templateSearchInput && templateSearchInput.value.trim() !== '') return;
 
             const isActive = accordionItem.classList.contains('active');
+            
+            // Закрываем все остальные
             document.querySelectorAll('#page-templates .accordion-item').forEach(item => {
                 item.classList.remove('active');
                 const itemContent = item.querySelector('.accordion-content');
                 if (itemContent) itemContent.style.display = 'none';
             });
+            
+            // Если текущая была закрыта - открываем
             if (!isActive) {
                 accordionItem.classList.add('active');
                 content.style.display = 'block';
