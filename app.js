@@ -41,9 +41,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const screenHeight = window.innerHeight;
         const contentFits = pageHeight <= screenHeight + 3;
         document.documentElement.classList.toggle('main-menu-no-scroll', contentFits);
-        if (contentFits) {
-            resetPageScroll();
-        }
+        if (contentFits) resetPageScroll();
     }
 
     function checkMainMenuScroll() {
@@ -68,33 +66,20 @@ document.addEventListener('DOMContentLoaded', () => {
     // 3. БЕЗОПАСНАЯ РАБОТА С LOCALSTORAGE
     // =========================================
     function getSavedTheme() {
-        try {
-            return localStorage.getItem('theme');
-        } catch (error) {
-            console.warn('Не удалось прочитать тему:', error);
-            return null;
-        }
+        try { return localStorage.getItem('theme'); } catch (e) { return null; }
     }
 
     function saveTheme(theme) {
-        try {
-            localStorage.setItem('theme', theme);
-        } catch (error) {
-            console.warn('Не удалось сохранить тему:', error);
-        }
+        try { localStorage.setItem('theme', theme); } catch (e) {}
     }
 
     // =========================================
     // 4. ПЕРЕХОД К ШАБЛОНАМ
     // =========================================
     window.goToTemplates = function () {
-        if (!pageMain || !pageTemplates) {
-            console.error('Страницы главного меню или шаблонов не найдены.');
-            return;
-        }
-        if (pageTemplates.style.display !== 'none') {
-            return;
-        }
+        if (!pageMain || !pageTemplates) return;
+        if (pageTemplates.style.display !== 'none') return;
+
         document.documentElement.classList.remove('main-menu-no-scroll');
         pageMain.style.display = 'none';
         pageTemplates.style.display = 'block';
@@ -115,7 +100,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
         resetPageScroll();
 
-        // Добавляем запись в историю, чтобы перехватить кнопку "Назад"
+        // Добавляем запись для страницы шаблонов
         history.pushState({ page: 'templates' }, '', '#templates');
     };
 
@@ -156,8 +141,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (backBtn) {
         backBtn.addEventListener('click', () => {
-            // При нажатии на красную кнопку "Назад" используем history.back()
-            // чтобы отработал системный переход
+            // Используем history.back() вместо прямого вызова goBack,
+            // чтобы сработала логика системной кнопки
             history.back();
         });
     }
@@ -273,23 +258,35 @@ document.addEventListener('DOMContentLoaded', () => {
     // 11. ОТКРЫТИЕ МОДАЛЬНОГО ОКНА
     // =========================================
     window.openModal = function (title, content) {
-        if (!templateModal || !modalTitle || !modalBody) {
-            console.error('Элементы модального окна не найдены.');
-            return;
-        }
+        if (!templateModal || !modalTitle || !modalBody) return;
+        
         modalTitle.textContent = title;
         modalBody.innerHTML = content;
         templateModal.style.display = 'flex';
         document.body.style.overflow = 'hidden';
+
+        // Добавляем запись в историю для модального окна
+        history.pushState({ modal: true }, '', '#modal');
     };
 
     // =========================================
-    // 12. ЗАКРЫТИЕ МОДАЛЬНОГО ОКНА
+    // 12. ЗАКРЫТИЕ МОДАЛЬНОГО ОКНА (БЕЗ ИСТОРИИ)
     // =========================================
-    window.closeModal = function () {
+    function closeModalUI() {
         if (!templateModal) return;
         templateModal.style.display = 'none';
         document.body.style.overflow = '';
+    }
+
+    // Публичная функция закрытия (для кнопки)
+    window.closeModal = function () {
+        // Если мы открыли модалку и нажали "Закрыть", 
+        // вызываем history.back(), чтобы убрать запись из истории
+        if (history.state && history.state.modal) {
+            history.back(); 
+        } else {
+            closeModalUI();
+        }
     };
 
     if (templateModal) {
@@ -333,14 +330,13 @@ document.addEventListener('DOMContentLoaded', () => {
     // 15. СИСТЕМНАЯ КНОПКА НАЗАД (ANDROID)
     // =========================================
     window.addEventListener('popstate', (event) => {
-        // Если открыто модальное окно, закрываем его
+        // 1. Если открыто модальное окно — закрываем его
         if (templateModal && templateModal.style.display === 'flex') {
-            window.closeModal();
-            history.pushState({ page: 'templates' }, '', '#templates'); // Возвращаем запись
+            closeModalUI();
             return;
         }
 
-        // Если мы на странице шаблонов, возвращаемся в главное меню
+        // 2. Если мы на странице шаблонов — возвращаемся в главное меню
         if (pageTemplates && pageTemplates.style.display === 'block') {
             window.goBack();
         }
