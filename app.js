@@ -151,46 +151,43 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // =========================================
-    // 9. ПОИСК ПО ШАБЛОНАМ (С АВТОРАСКРЫТИЕМ)
+    // 9. ПОИСК ПО ШАБЛОНАМ (ТОЛЬКО ПО ЗЕЛЁНЫМ КНОПКАМ)
     // =========================================
     function filterTemplates() {
         if (!templateSearchInput) return;
         const searchValue = templateSearchInput.value.trim().toLowerCase();
         
+        // Управление крестиком очистки
         if (clearTemplateSearchBtn) {
             clearTemplateSearchBtn.style.display = searchValue.length > 0 ? 'flex' : 'none';
         }
 
+        // Проходим по всем нозологиям
         document.querySelectorAll('#page-templates .accordion-item').forEach(item => {
-            const headerBtn = item.querySelector('.accordion-header');
-            const headerText = headerBtn ? headerBtn.textContent.trim().toLowerCase() : '';
-            
             const buttons = item.querySelectorAll('.template-btn');
             const content = item.querySelector('.accordion-content');
-            
             let hasMatches = false;
-            // Проверяем, совпадает ли поиск с названием нозологии
-            const headerMatches = headerText.includes(searchValue);
 
+            // Ищем ТОЛЬКО среди зеленых кнопок
             buttons.forEach(button => {
-                // Если совпала нозология, показываем ВСЕ кнопки внутри. Иначе ищем по тексту.
-                const isMatch = headerMatches || button.textContent.toLowerCase().includes(searchValue);
+                const isMatch = button.textContent.toLowerCase().includes(searchValue);
                 button.style.display = isMatch ? '' : 'none';
                 if (isMatch) hasMatches = true;
             });
 
+            // Логика отображения блока нозологии
             if (searchValue === '') {
-                // Если поиск пуст — прячем всё
+                // Если поиск пуст — всё прячем и закрываем
                 item.classList.remove('search-hidden', 'active');
                 if (content) content.style.display = 'none';
             } else {
-                if (hasMatches || headerMatches) {
-                    // Если есть совпадения — показываем и ПРИНУДИТЕЛЬНО РАСКРЫВАЕМ
+                if (hasMatches) {
+                    // Если есть совпадения — показываем нозологию и принудительно раскрываем
                     item.classList.remove('search-hidden');
                     item.classList.add('active');
                     if (content) content.style.display = 'block';
                 } else {
-                    // Если ничего не нашли — скрываем
+                    // Если совпадений нет — скрываем нозологию
                     item.classList.add('search-hidden');
                     item.classList.remove('active');
                     if (content) content.style.display = 'none';
@@ -235,17 +232,14 @@ document.addEventListener('DOMContentLoaded', () => {
             if (!accordionItem) return;
             const content = accordionItem.querySelector('.accordion-content');
             if (!content) return;
-            // Если идет поиск, ручное открытие/закрытие блокируется (чтобы не ломать логику)
             if (templateSearchInput && templateSearchInput.value.trim() !== '') return;
 
             const isActive = accordionItem.classList.contains('active');
-            
             document.querySelectorAll('#page-templates .accordion-item').forEach(item => {
                 item.classList.remove('active');
                 const itemContent = item.querySelector('.accordion-content');
                 if (itemContent) itemContent.style.display = 'none';
             });
-            
             if (!isActive) {
                 accordionItem.classList.add('active');
                 content.style.display = 'block';
