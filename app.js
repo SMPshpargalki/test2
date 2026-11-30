@@ -26,6 +26,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
     function resetPageScroll() {
         window.scrollTo(0, 0);
+        const content = document.querySelector('.app-content');
+        if (content) content.scrollTop = 0;
         document.documentElement.scrollTop = 0;
         document.body.scrollTop = 0;
     }
@@ -96,11 +98,13 @@ document.addEventListener('DOMContentLoaded', () => {
         document.documentElement.classList.remove('main-menu-no-scroll');
         pageMain.style.display = 'none';
         pageTemplates.style.display = 'block';
+        
         if (headerTitle) headerTitle.textContent = 'Шаблоны';
         if (headerSubtitle) headerSubtitle.style.display = 'none';
         if (backBtn) backBtn.style.display = 'block';
         if (headerLogo) headerLogo.style.display = 'none';
         if (themeToggle) themeToggle.style.display = 'none';
+        
         if (searchInput) {
             searchInput.value = '';
             searchInput.dispatchEvent(new Event('input'));
@@ -110,6 +114,9 @@ document.addEventListener('DOMContentLoaded', () => {
             filterTemplates();
         }
         resetPageScroll();
+
+        // Добавляем запись в историю, чтобы перехватить кнопку "Назад"
+        history.pushState({ page: 'templates' }, '', '#templates');
     };
 
     // =========================================
@@ -119,11 +126,13 @@ document.addEventListener('DOMContentLoaded', () => {
         if (!pageMain || !pageTemplates) return;
         pageTemplates.style.display = 'none';
         pageMain.style.display = 'block';
+        
         if (headerTitle) headerTitle.textContent = 'СМП Шпаргалки';
         if (headerSubtitle) headerSubtitle.style.display = 'none';
         if (backBtn) backBtn.style.display = 'none';
         if (headerLogo) headerLogo.style.display = '';
         if (themeToggle) themeToggle.style.display = '';
+        
         if (templateSearchInput) {
             templateSearchInput.value = '';
             filterTemplates();
@@ -143,19 +152,21 @@ document.addEventListener('DOMContentLoaded', () => {
         templatesMenuBtn.addEventListener('click', () => {
             window.goToTemplates();
         });
-    } else {
-        console.error('Кнопка «Шаблоны карт вызовов» не найдена.');
     }
 
     if (backBtn) {
         backBtn.addEventListener('click', () => {
-            window.goBack();
+            // При нажатии на красную кнопку "Назад" используем history.back()
+            // чтобы отработал системный переход
+            history.back();
         });
     }
 
     if (headerLogo) {
         headerLogo.addEventListener('click', () => {
-            window.goBack();
+            if (pageTemplates.style.display !== 'none') {
+                history.back();
+            }
         });
     }
 
@@ -317,6 +328,23 @@ document.addEventListener('DOMContentLoaded', () => {
 
     resetPageScroll();
     checkMainMenuScroll();
+
+    // =========================================
+    // 15. СИСТЕМНАЯ КНОПКА НАЗАД (ANDROID)
+    // =========================================
+    window.addEventListener('popstate', (event) => {
+        // Если открыто модальное окно, закрываем его
+        if (templateModal && templateModal.style.display === 'flex') {
+            window.closeModal();
+            history.pushState({ page: 'templates' }, '', '#templates'); // Возвращаем запись
+            return;
+        }
+
+        // Если мы на странице шаблонов, возвращаемся в главное меню
+        if (pageTemplates && pageTemplates.style.display === 'block') {
+            window.goBack();
+        }
+    });
 
     console.log('СМП Шпаргалки: JavaScript успешно загружен.');
 });
