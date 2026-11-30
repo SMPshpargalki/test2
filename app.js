@@ -12,9 +12,11 @@ document.addEventListener('DOMContentLoaded', () => {
     const pageMain = document.getElementById('page-main');
     const pageTemplates = document.getElementById('page-templates');
     const pageShpargalki = document.getElementById('page-shpargalki');
+    const pageCalculators = document.getElementById('page-calculators'); // <-- НОВОЕ
 
     const templatesMenuBtn = document.getElementById('templates-menu-btn');
     const shpargalkiMenuBtn = document.getElementById('shpargalki-menu-btn');
+    const calculatorsMenuBtn = document.getElementById('calculators-menu-btn'); // <-- НОВОЕ
 
     const backBtn = document.getElementById('back-btn');
     const headerLogo = document.getElementById('header-logo');
@@ -52,6 +54,7 @@ document.addEventListener('DOMContentLoaded', () => {
         pageMain.style.display = 'none';
         pageTemplates.style.display = 'none';
         if (pageShpargalki) pageShpargalki.style.display = 'none';
+        if (pageCalculators) pageCalculators.style.display = 'none'; // <-- НОВОЕ
         document.documentElement.classList.remove('main-menu-no-scroll');
     }
 
@@ -67,7 +70,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         if (templateSearchInput) { templateSearchInput.value = ''; filterTemplates(); }
         if (clearTemplateSearchBtn) clearTemplateSearchBtn.style.display = 'none';
-        
+
         resetPageScroll();
         history.pushState({ page: 'templates' }, '', '#templates');
     };
@@ -87,6 +90,21 @@ document.addEventListener('DOMContentLoaded', () => {
         history.pushState({ page: 'shpargalki' }, '', '#shpargalki');
     };
 
+    // <-- НОВАЯ ФУНКЦИЯ ПЕРЕХОДА НА КАЛЬКУЛЯТОРЫ -->
+    window.goToCalculators = function () {
+        hideAllPages();
+        pageCalculators.style.display = 'block';
+
+        if (headerTitle) headerTitle.textContent = 'Калькуляторы';
+        if (headerSubtitle) headerSubtitle.style.display = 'none';
+        if (backBtn) backBtn.style.display = 'block';
+        if (headerLogo) headerLogo.style.display = 'none';
+        if (themeToggle) themeToggle.style.display = 'none';
+
+        resetPageScroll();
+        history.pushState({ page: 'calculators' }, '', '#calculators');
+    };
+
     // =========================================
     // 5. ВОЗВРАТ В ГЛАВНОЕ МЕНЮ
     // =========================================
@@ -102,7 +120,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         if (templateSearchInput) { templateSearchInput.value = ''; filterTemplates(); }
         if (clearTemplateSearchBtn) clearTemplateSearchBtn.style.display = 'none';
-        
+
         if (shpargalkiSearchInput) { shpargalkiSearchInput.value = ''; filterShpargalki(); }
         if (searchInput) { searchInput.value = ''; searchInput.dispatchEvent(new Event('input')); }
 
@@ -114,6 +132,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // =========================================
     if (templatesMenuBtn) templatesMenuBtn.addEventListener('click', () => window.goToTemplates());
     if (shpargalkiMenuBtn) shpargalkiMenuBtn.addEventListener('click', () => window.goToShpargalki());
+    if (calculatorsMenuBtn) calculatorsMenuBtn.addEventListener('click', () => window.goToCalculators()); // <-- НОВОЕ
 
     if (backBtn) backBtn.addEventListener('click', () => history.back());
 
@@ -156,38 +175,31 @@ document.addEventListener('DOMContentLoaded', () => {
     function filterTemplates() {
         if (!templateSearchInput) return;
         const searchValue = templateSearchInput.value.trim().toLowerCase();
-        
-        // Управление крестиком очистки
+
         if (clearTemplateSearchBtn) {
             clearTemplateSearchBtn.style.display = searchValue.length > 0 ? 'flex' : 'none';
         }
 
-        // Проходим по всем нозологиям
         document.querySelectorAll('#page-templates .accordion-item').forEach(item => {
             const buttons = item.querySelectorAll('.template-btn');
             const content = item.querySelector('.accordion-content');
             let hasMatches = false;
 
-            // Ищем ТОЛЬКО среди зеленых кнопок
             buttons.forEach(button => {
                 const isMatch = button.textContent.toLowerCase().includes(searchValue);
                 button.style.display = isMatch ? '' : 'none';
                 if (isMatch) hasMatches = true;
             });
 
-            // Логика отображения блока нозологии
             if (searchValue === '') {
-                // Если поиск пуст — всё прячем и закрываем
                 item.classList.remove('search-hidden', 'active');
                 if (content) content.style.display = 'none';
             } else {
                 if (hasMatches) {
-                    // Если есть совпадения — показываем нозологию и принудительно раскрываем
                     item.classList.remove('search-hidden');
                     item.classList.add('active');
                     if (content) content.style.display = 'block';
                 } else {
-                    // Если совпадений нет — скрываем нозологию
                     item.classList.add('search-hidden');
                     item.classList.remove('active');
                     if (content) content.style.display = 'none';
@@ -196,7 +208,7 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
     window.filterTemplates = filterTemplates;
-    
+
     if (templateSearchInput) {
         templateSearchInput.addEventListener('input', filterTemplates);
     }
@@ -304,7 +316,9 @@ document.addEventListener('DOMContentLoaded', () => {
             closeModalUI();
             return;
         }
-        if (pageTemplates.style.display === 'block' || (pageShpargalki && pageShpargalki.style.display === 'block')) {
+        if (pageTemplates.style.display === 'block' || 
+            (pageShpargalki && pageShpargalki.style.display === 'block') ||
+            (pageCalculators && pageCalculators.style.display === 'block')) { // <-- НОВОЕ
             window.goBack();
         }
     });
