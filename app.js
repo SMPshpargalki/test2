@@ -26,7 +26,7 @@ const modalBody = document.getElementById('modal-body');
 
 
 // =========================================
-// 2. СБРОС ВОССТАНОВЛЕНИЯ ПРОКРУТКИ
+// 2. УПРАВЛЕНИЕ ПРОКРУТКОЙ
 // =========================================
 
 if ('scrollRestoration' in history) {
@@ -39,11 +39,62 @@ function resetPageScroll() {
     document.body.scrollTop = 0;
 }
 
-// Сброс после восстановления страницы браузером
+function updateMainMenuScroll() {
+
+    if (!pageMain || pageMain.style.display === 'none') {
+
+        document.documentElement.classList.remove(
+            'main-menu-no-scroll'
+        );
+
+        return;
+    }
+
+    const pageHeight = document.documentElement.scrollHeight;
+    const screenHeight = window.innerHeight;
+
+    const contentFits = pageHeight <= screenHeight + 3;
+
+    document.documentElement.classList.toggle(
+        'main-menu-no-scroll',
+        contentFits
+    );
+
+    if (contentFits) {
+        resetPageScroll();
+    }
+
+}
+
+function checkMainMenuScroll() {
+
+    requestAnimationFrame(() => {
+
+        requestAnimationFrame(() => {
+            updateMainMenuScroll();
+        });
+
+    });
+
+}
+
+window.addEventListener('resize', checkMainMenuScroll);
 
 window.addEventListener('pageshow', () => {
+
     resetPageScroll();
+    checkMainMenuScroll();
+
 });
+
+if (window.visualViewport) {
+
+    window.visualViewport.addEventListener(
+        'resize',
+        checkMainMenuScroll
+    );
+
+}
 
 
 // =========================================
@@ -87,6 +138,10 @@ window.goToTemplates = function () {
     if (pageTemplates.style.display !== 'none') {
         return;
     }
+
+    document.documentElement.classList.remove(
+        'main-menu-no-scroll'
+    );
 
     pageMain.style.display = 'none';
     pageTemplates.style.display = 'block';
@@ -170,6 +225,7 @@ window.goBack = function () {
     }
 
     resetPageScroll();
+    checkMainMenuScroll();
 
 };
 
@@ -271,6 +327,8 @@ if (searchInput) {
                 : 'none';
 
         });
+
+        checkMainMenuScroll();
 
     });
 
@@ -527,9 +585,8 @@ if (themeToggle) {
     themeToggle.style.display = '';
 }
 
-// Устанавливаем начальную позицию страницы
-
 resetPageScroll();
+checkMainMenuScroll();
 
 
 console.log('СМП Шпаргалки: JavaScript успешно загружен.');
