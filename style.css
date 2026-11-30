@@ -23,7 +23,7 @@
     --btn-text: #ffffff;
 
     --header-height: 70px;
-    --search-height: 76px; /* Высота поиска с отступами */
+    --search-height: 76px;
 }
 
 body.dark-theme {
@@ -40,9 +40,6 @@ body.dark-theme {
     --btn-text: #ffffff;
 }
 
-/* =========================================
-   2. HTML И BODY
-   ========================================= */
 html, body {
     width: 100%;
     min-height: 100%;
@@ -68,7 +65,7 @@ body {
     width: 100%;
     height: var(--header-height);
     background-color: var(--panel-bg);
-    position: sticky; /* Прилипает к верху */
+    position: sticky;
     top: 0;
     z-index: 120;
     box-shadow: 0 1px 5px rgba(0, 0, 0, 0.05);
@@ -174,14 +171,13 @@ body.dark-theme .cross {
    4. ПОИСК (Sticky)
    ========================================= */
 .search-container {
-    position: sticky; /* Прилипает под шапкой */
-    top: var(--header-height); /* Отступ ровно на высоту шапки */
+    position: sticky;
+    top: var(--header-height);
     z-index: 115;
-    
     padding: 12px 20px 10px;
-    background-color: var(--bg-color); /* Обязательно, чтобы контент под ним не просвечивал */
+    background-color: var(--bg-color);
     flex-shrink: 0;
-    box-shadow: 0 2px 5px rgba(0,0,0,0.05); /* Легкая тень, чтобы отделить от списка */
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
 }
 
 #search-input, #template-search-input {
