@@ -14,162 +14,119 @@
 </head>
 <body>
 
-    <!-- ========================================== -->
-    <!-- ШАПКА -->
-    <!-- ========================================== -->
+    <!-- ШАПКА (Fixed) -->
     <header class="header">
         <div class="header-left">
             <div class="logo" id="header-logo">
                 <span class="cross">✚</span>
             </div>
-            <button class="back-btn" id="back-btn" type="button" style="display: none;">
-                Назад
-            </button>
+            <button class="back-btn" id="back-btn" type="button" style="display: none;">Назад</button>
         </div>
-
-        <h1 id="header-title" class="header-title-main">
-            СМП Шпаргалки
-        </h1>
-
+        <h1 id="header-title" class="header-title-main">СМП Шпаргалки</h1>
         <div class="header-right">
-            <button id="theme-toggle" class="theme-btn" type="button" aria-label="Сменить тему">
-                🌙
-            </button>
-            <span id="header-subtitle" class="header-subtitle" style="display: none;">
-                Шаблоны
-            </span>
+            <button id="theme-toggle" class="theme-btn" type="button" aria-label="Сменить тему">🌙</button>
+            <span id="header-subtitle" class="header-subtitle" style="display: none;">Шаблоны</span>
         </div>
     </header>
 
-    <!-- ========================================== -->
-    <!-- СТРАНИЦА 1: ГЛАВНОЕ МЕНЮ -->
-    <!-- ========================================== -->
-    <div id="page-main">
-        <!-- ПОИСК ПО ГЛАВНОМУ МЕНЮ -->
-        <div class="search-container">
-            <input type="search" id="search-input" placeholder="Поиск" autocomplete="off" autocorrect="off" spellcheck="false" aria-label="Поиск по главному меню">
+    <!-- ОБЕРТКА КОНТЕНТА (Скроллится) -->
+    <div class="app-content">
+        
+        <!-- СТРАНИЦА 1: ГЛАВНОЕ МЕНЮ -->
+        <div id="page-main">
+            <!-- ПОИСК (Fixed) -->
+            <div class="search-container">
+                <input type="search" id="search-input" placeholder="Поиск" autocomplete="off" autocorrect="off" spellcheck="false" aria-label="Поиск по главному меню">
+            </div>
+            <!-- КНОПКИ (С отступом сверху) -->
+            <main class="menu" id="menu">
+                <button class="menu-btn" id="templates-menu-btn" type="button" data-title="Шаблоны карт вызовов">Шаблоны карт вызовов</button>
+                <button class="menu-btn" type="button" data-title="Шпаргалки">Шпаргалки</button>
+                <button class="menu-btn" type="button" data-title="Калькуляторы">Калькуляторы</button>
+                <button class="menu-btn" type="button" data-title="МКБ-10">МКБ-10</button>
+                <button class="menu-btn" type="button" data-title="Алгоритмы">Алгоритмы</button>
+                <button class="menu-btn" type="button" data-title="Установка приложения на телефон">Установка приложения на телефон</button>
+            </main>
         </div>
 
-        <!-- КНОПКИ ГЛАВНОГО МЕНЮ -->
-        <main class="menu" id="menu">
-            <button class="menu-btn" id="templates-menu-btn" type="button" data-title="Шаблоны карт вызовов">
-                Шаблоны карт вызовов
-            </button>
-            <button class="menu-btn" type="button" data-title="Шпаргалки">
-                Шпаргалки
-            </button>
-            <button class="menu-btn" type="button" data-title="Калькуляторы">
-                Калькуляторы
-            </button>
-            <button class="menu-btn" type="button" data-title="МКБ-10">
-                МКБ-10
-            </button>
-            <button class="menu-btn" type="button" data-title="Алгоритмы">
-                Алгоритмы
-            </button>
-            <button class="menu-btn" type="button" data-title="Установка приложения на телефон">
-                Установка приложения на телефон
-            </button>
-        </main>
-    </div>
-
-    <!-- ========================================== -->
-    <!-- СТРАНИЦА 2: ШАБЛОНЫ КАРТ ВЫЗОВОВ -->
-    <!-- ========================================== -->
-    <div id="page-templates" style="display: none;">
-        <!-- ПОИСК ПО ШАБЛОНАМ -->
-        <div class="search-container template-search-container">
-            <input type="search" id="template-search-input" placeholder="Поиск шаблона" autocomplete="off" autocorrect="off" spellcheck="false" aria-label="Поиск шаблона по названию">
+        <!-- СТРАНИЦА 2: ШАБЛОНЫ -->
+        <div id="page-templates" style="display: none;">
+            <!-- ПОИСК (Fixed) -->
+            <div class="search-container template-search-container">
+                <input type="search" id="template-search-input" placeholder="Поиск шаблона" autocomplete="off" autocorrect="off" spellcheck="false" aria-label="Поиск шаблона по названию">
+            </div>
+            <!-- СПИСОК КАТЕГОРИЙ (С отступом сверху) -->
+            <main class="accordion-container">
+                <div class="accordion-item">
+                    <button class="accordion-header" type="button">Акушерство и гинекология</button>
+                    <div class="accordion-content" id="Акушерство"></div>
+                </div>
+                <div class="accordion-item">
+                    <button class="accordion-header" type="button">Анестезиология и реанимация</button>
+                    <div class="accordion-content" id="Анестезиология"></div>
+                </div>
+                <div class="accordion-item">
+                    <button class="accordion-header" type="button">Инфекционные заболевания</button>
+                    <div class="accordion-content" id="Инфекция"></div>
+                </div>
+                <div class="accordion-item">
+                    <button class="accordion-header" type="button">Кардиология</button>
+                    <div class="accordion-content" id="Кардиология"></div>
+                </div>
+                <div class="accordion-item">
+                    <button class="accordion-header" type="button">Констатация</button>
+                    <div class="accordion-content" id="Констатация"></div>
+                </div>
+                <div class="accordion-item">
+                    <button class="accordion-header" type="button">Неврология</button>
+                    <div class="accordion-content" id="Неврология"></div>
+                </div>
+                <div class="accordion-item">
+                    <button class="accordion-header" type="button">Оториноларингология</button>
+                    <div class="accordion-content" id="Оториноларингология"></div>
+                </div>
+                <div class="accordion-item">
+                    <button class="accordion-header" type="button">Офтальмология</button>
+                    <div class="accordion-content" id="Офтальмология"></div>
+                </div>
+                <div class="accordion-item">
+                    <button class="accordion-header" type="button">Педиатрия</button>
+                    <div class="accordion-content" id="Педиатрия"></div>
+                </div>
+                <div class="accordion-item">
+                    <button class="accordion-header" type="button">Стоматология</button>
+                    <div class="accordion-content" id="Стоматология"></div>
+                </div>
+                <div class="accordion-item">
+                    <button class="accordion-header" type="button">Терапия</button>
+                    <div class="accordion-content" id="Терапия"></div>
+                </div>
+                <div class="accordion-item">
+                    <button class="accordion-header" type="button">Токсикология</button>
+                    <div class="accordion-content" id="Токсикология"></div>
+                </div>
+                <div class="accordion-item">
+                    <button class="accordion-header" type="button">Травматология</button>
+                    <div class="accordion-content" id="Травматология"></div>
+                </div>
+                <div class="accordion-item">
+                    <button class="accordion-header" type="button">Урология</button>
+                    <div class="accordion-content" id="Урология"></div>
+                </div>
+                <div class="accordion-item">
+                    <button class="accordion-header" type="button">Хирургия</button>
+                    <div class="accordion-content" id="Хирургия"></div>
+                </div>
+                <div class="accordion-item">
+                    <button class="accordion-header" type="button">Прочее</button>
+                    <div class="accordion-content" id="Прочее"></div>
+                </div>
+            </main>
         </div>
 
-        <!-- КАТЕГОРИИ ШАБЛОНОВ -->
-        <main class="accordion-container">
-            <!-- 1. АКУШЕРСТВО И ГИНЕКОЛОГИЯ -->
-            <div class="accordion-item">
-                <button class="accordion-header" type="button">Акушерство и гинекология</button>
-                <div class="accordion-content" id="Акушерство"></div>
-            </div>
-            <!-- 2. АНЕСТЕЗИОЛОГИЯ И РЕАНИМАЦИЯ -->
-            <div class="accordion-item">
-                <button class="accordion-header" type="button">Анестезиология и реанимация</button>
-                <div class="accordion-content" id="Анестезиология"></div>
-            </div>
-            <!-- 3. ИНФЕКЦИОННЫЕ ЗАБОЛЕВАНИЯ -->
-            <div class="accordion-item">
-                <button class="accordion-header" type="button">Инфекционные заболевания</button>
-                <div class="accordion-content" id="Инфекция"></div>
-            </div>
-            <!-- 4. КАРДИОЛОГИЯ -->
-            <div class="accordion-item">
-                <button class="accordion-header" type="button">Кардиология</button>
-                <div class="accordion-content" id="Кардиология"></div>
-            </div>
-            <!-- 5. КОНСТАТАЦИЯ -->
-            <div class="accordion-item">
-                <button class="accordion-header" type="button">Констатация</button>
-                <div class="accordion-content" id="Констатация"></div>
-            </div>
-            <!-- 6. НЕВРОЛОГИЯ -->
-            <div class="accordion-item">
-                <button class="accordion-header" type="button">Неврология</button>
-                <div class="accordion-content" id="Неврология"></div>
-            </div>
-            <!-- 7. ОТОРИНОЛАРИНГОЛОГИЯ -->
-            <div class="accordion-item">
-                <button class="accordion-header" type="button">Оториноларингология</button>
-                <div class="accordion-content" id="Оториноларингология"></div>
-            </div>
-            <!-- 8. ОФТАЛЬМОЛОГИЯ -->
-            <div class="accordion-item">
-                <button class="accordion-header" type="button">Офтальмология</button>
-                <div class="accordion-content" id="Офтальмология"></div>
-            </div>
-            <!-- 9. ПЕДИАТРИЯ -->
-            <div class="accordion-item">
-                <button class="accordion-header" type="button">Педиатрия</button>
-                <div class="accordion-content" id="Педиатрия"></div>
-            </div>
-            <!-- 10. СТОМАТОЛОГИЯ -->
-            <div class="accordion-item">
-                <button class="accordion-header" type="button">Стоматология</button>
-                <div class="accordion-content" id="Стоматология"></div>
-            </div>
-            <!-- 11. ТЕРАПИЯ -->
-            <div class="accordion-item">
-                <button class="accordion-header" type="button">Терапия</button>
-                <div class="accordion-content" id="Терапия"></div>
-            </div>
-            <!-- 12. ТОКСИКОЛОГИЯ -->
-            <div class="accordion-item">
-                <button class="accordion-header" type="button">Токсикология</button>
-                <div class="accordion-content" id="Токсикология"></div>
-            </div>
-            <!-- 13. ТРАВМАТОЛОГИЯ -->
-            <div class="accordion-item">
-                <button class="accordion-header" type="button">Травматология</button>
-                <div class="accordion-content" id="Травматология"></div>
-            </div>
-            <!-- 14. УРОЛОГИЯ -->
-            <div class="accordion-item">
-                <button class="accordion-header" type="button">Урология</button>
-                <div class="accordion-content" id="Урология"></div>
-            </div>
-            <!-- 15. ХИРУРГИЯ -->
-            <div class="accordion-item">
-                <button class="accordion-header" type="button">Хирургия</button>
-                <div class="accordion-content" id="Хирургия"></div>
-            </div>
-            <!-- 16. ПРОЧЕЕ -->
-            <div class="accordion-item">
-                <button class="accordion-header" type="button">Прочее</button>
-                <div class="accordion-content" id="Прочее"></div>
-            </div>
-        </main>
     </div>
 
-    <!-- ========================================== -->
     <!-- МОДАЛЬНОЕ ОКНО -->
-    <!-- ========================================== -->
     <div id="template-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
         <div class="modal-content">
             <div class="modal-scroll-area">
@@ -180,9 +137,7 @@
         </div>
     </div>
 
-    <!-- ========================================== -->
-    <!-- ПОДКЛЮЧЕНИЕ 16 КАТЕГОРИЙ -->
-    <!-- ========================================== -->
+    <!-- СКРИПТЫ -->
     <script src="Шаблоны/Акушерство.js"></script>
     <script src="Шаблоны/Анестезиология.js"></script>
     <script src="Шаблоны/Инфекция.js"></script>
@@ -199,10 +154,6 @@
     <script src="Шаблоны/Урология.js"></script>
     <script src="Шаблоны/Хирургия.js"></script>
     <script src="Шаблоны/Прочее.js"></script>
-
-    <!-- ========================================== -->
-    <!-- ОСНОВНОЙ JAVASCRIPT -->
-    <!-- ========================================== -->
     <script src="app.js"></script>
 </body>
 </html>
