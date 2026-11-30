@@ -23,8 +23,7 @@
     --btn-text: #ffffff;
 
     --header-height: 70px;
-    --search-height: 76px; /* Высота блока поиска */
-    --total-fixed-height: 146px; /* header + search (70 + 76) */
+    --search-height: 76px;
 }
 
 body.dark-theme {
@@ -44,7 +43,7 @@ body.dark-theme {
 html, body {
     width: 100%;
     height: 100%;
-    overflow: hidden; /* Полностью блокируем скролл body */
+    overflow: hidden;
     background-color: var(--bg-color);
     color: var(--text-color);
     transition: background-color 0.3s, color 0.3s;
@@ -69,7 +68,6 @@ html, body {
     box-shadow: 0 1px 5px rgba(0, 0, 0, 0.05);
 }
 
-/* ... (Все стили для header-left, header-right, logo, cross, title, back-btn, theme-btn остаются без изменений, они у вас правильные) ... */
 .header-left, .header-right { display: flex; align-items: center; flex: 1; min-width: 0; }
 .header-right { justify-content: flex-end; gap: 10px; }
 .logo { display: flex; align-items: center; justify-content: center; cursor: pointer; }
@@ -88,10 +86,10 @@ body.dark-theme .cross { background-color: #ffffff; }
    ========================================= */
 .app-content {
     position: absolute;
-    top: var(--header-height); /* Начинается под шапкой */
+    top: var(--header-height);
     left: 0;
     width: 100%;
-    height: calc(100% - var(--header-height)); /* Занимает всё оставшееся место */
+    height: calc(100% - var(--header-height));
     overflow-y: auto;
     overflow-x: hidden;
 }
@@ -101,12 +99,12 @@ body.dark-theme .cross { background-color: #ffffff; }
    ========================================= */
 .search-container {
     position: fixed;
-    top: var(--header-height); /* Прибит под шапкой */
+    top: var(--header-height);
     left: 0;
     width: 100%;
     height: var(--search-height);
     padding: 12px 20px 10px;
-    background-color: var(--bg-color); /* ОБЯЗАТЕЛЬНО, чтобы контент под ним не просвечивал */
+    background-color: var(--bg-color);
     z-index: 115;
     box-shadow: 0 2px 5px rgba(0,0,0,0.05);
 }
@@ -131,10 +129,10 @@ body.dark-theme .cross { background-color: #ffffff; }
 }
 
 /* =========================================
-   5. ГЛАВНАЯ СТРАНИЦА (ОТСТУПЫ)
+   5. ГЛАВНАЯ СТРАНИЦА
    ========================================= */
 #page-main {
-    padding-top: var(--search-height); /* Отступ, чтобы кнопки не заезжали под поиск */
+    padding-top: var(--search-height);
     min-height: 100%;
 }
 
@@ -145,16 +143,15 @@ body.dark-theme .cross { background-color: #ffffff; }
     padding: 10px 20px 20px;
 }
 
-/* ... (Стили .menu-btn остаются без изменений) ... */
 .menu-btn { display: block; width: 100%; padding: 18px 15px; background-color: var(--btn-main); color: var(--btn-text); border: none; border-radius: 14px; font-size: 16px; font-weight: 500; cursor: pointer; box-shadow: var(--shadow); transition: transform 0.1s, opacity 0.2s; flex-shrink: 0; }
 .menu-btn:active { transform: scale(0.98); opacity: 0.9; }
 .menu-btn.hidden { display: none; }
 
 /* =========================================
-   6. СТРАНИЦА ШАБЛОНОВ (ОТСТУПЫ)
+   6. СТРАНИЦА ШАБЛОНОВ
    ========================================= */
 #page-templates {
-    padding-top: var(--search-height); /* Отступ под поиск */
+    padding-top: var(--search-height);
     min-height: 100%;
 }
 
@@ -165,7 +162,6 @@ body.dark-theme .cross { background-color: #ffffff; }
     padding: 10px 20px 40px;
 }
 
-/* ... (Стили аккордеона остаются без изменений) ... */
 .accordion-item { width: 100%; border-radius: 12px; overflow: hidden; box-shadow: var(--shadow); background-color: var(--panel-bg); }
 .accordion-header { display: flex; justify-content: space-between; align-items: center; width: 100%; padding: 18px 20px; background-color: var(--btn-sub); color: var(--btn-text); border: none; font-size: 17px; font-weight: 500; text-align: left; cursor: pointer; transition: background-color 0.2s; }
 .accordion-header:active { opacity: 0.9; }
@@ -173,12 +169,24 @@ body.dark-theme .cross { background-color: #ffffff; }
 .accordion-content { display: none; width: 100%; background-color: var(--bg-color); padding: 0; }
 .accordion-item.active .accordion-content { display: block; }
 
-/* ... (Зеленые кнопки остаются без изменений) ... */
 .template-btn { display: block; width: calc(100% - 24px); margin: 10px auto; padding: 15px 12px; background-color: var(--btn-child); color: var(--btn-text); border: none; border-radius: 12px; font-size: 16px; text-align: center; cursor: pointer; box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1); transition: background-color 0.2s, transform 0.1s; }
 .template-btn:active { opacity: 0.9; transform: scale(0.98); }
 
 /* =========================================
-   7. МОДАЛЬНОЕ ОКНО
+   7. ПОИСК ПО ШАБЛОНАМ (ИСПРАВЛЕНО)
+   ========================================= */
+/* Скрываем категорию, если в ней нет совпадений */
+#page-templates .accordion-item.search-hidden {
+    display: none !important;
+}
+
+/* Скрываем отдельные шаблоны (зеленые кнопки) */
+#page-templates .template-btn.search-hidden {
+    display: none !important;
+}
+
+/* =========================================
+   8. МОДАЛЬНОЕ ОКНО
    ========================================= */
 .modal {
     display: none;
@@ -258,7 +266,7 @@ body.dark-theme .cross { background-color: #ffffff; }
 }
 
 /* =========================================
-   8. АДАПТАЦИЯ
+   9. АДАПТАЦИЯ
    ========================================= */
 @media (max-width: 480px) {
     .header { padding-left: 12px; padding-right: 12px; }
