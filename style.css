@@ -277,7 +277,7 @@ body.dark-theme .cross { background-color: #ffffff; }
 }
 
 /* =========================================
-   10. СТРАНИЦА ШПАРГАЛКИ (НОВОЕ)
+   10. СТРАНИЦА ШПАРГАЛКИ
    ========================================= */
 #page-shpargalki {
     padding-top: var(--search-height);
@@ -318,7 +318,7 @@ body.dark-theme .cross { background-color: #ffffff; }
 }
 
 /* =========================================
-   11. СТИЛИ ДЛЯ МЕДИА В МОДАЛЬНОМ ОКНЕ (НОВОЕ)
+   11. СТИЛИ ДЛЯ МЕДИА В МОДАЛЬНОМ ОКНЕ
    ========================================= */
 .modal-body-text img {
     max-width: 100%;
@@ -343,4 +343,41 @@ body.dark-theme .cross { background-color: #ffffff; }
 
 @media (max-width: 480px) {
     .list-container { padding-left: 15px; padding-right: 15px; }
+}
+
+/* =========================================
+   12. КНОПКА ОЧИСТКИ ПОИСКА (КРЕСТИК)
+   ========================================= */
+.search-wrapper {
+    position: relative;
+    width: 100%;
+}
+
+/* Делаем отступ справа для текста, чтобы он не залезал под крестик */
+#template-search-input {
+    padding-right: 40px; 
+}
+
+.clear-search-btn {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: transparent;
+    border: none;
+    font-size: 20px;
+    color: var(--text-color);
+    opacity: 0.5;
+    cursor: pointer;
+    display: none; /* Скрыт по умолчанию, JS включает */
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    padding: 0;
+    transition: opacity 0.2s;
+}
+
+.clear-search-btn:active {
+    opacity: 1;
 }
