@@ -109,7 +109,7 @@ body.dark-theme .cross { background-color: #ffffff; }
     box-shadow: 0 2px 5px rgba(0,0,0,0.05);
 }
 
-#search-input, #template-search-input {
+#search-input, #template-search-input, #shpargalki-search-input {
     display: block;
     width: 100%;
     padding: 14px 16px;
@@ -124,7 +124,7 @@ body.dark-theme .cross { background-color: #ffffff; }
     -webkit-appearance: none;
 }
 
-#search-input:focus, #template-search-input:focus {
+#search-input:focus, #template-search-input:focus, #shpargalki-search-input:focus {
     border-color: var(--btn-main);
 }
 
@@ -173,14 +173,12 @@ body.dark-theme .cross { background-color: #ffffff; }
 .template-btn:active { opacity: 0.9; transform: scale(0.98); }
 
 /* =========================================
-   7. ПОИСК ПО ШАБЛОНАМ (ИСПРАВЛЕНО)
+   7. ПОИСК ПО ШАБЛОНАМ
    ========================================= */
-/* Скрываем категорию, если в ней нет совпадений */
 #page-templates .accordion-item.search-hidden {
     display: none !important;
 }
 
-/* Скрываем отдельные шаблоны (зеленые кнопки) */
 #page-templates .template-btn.search-hidden {
     display: none !important;
 }
@@ -276,4 +274,73 @@ body.dark-theme .cross { background-color: #ffffff; }
     .search-container { padding-left: 15px; padding-right: 15px; }
     #page-main .menu { padding-left: 15px; padding-right: 15px; }
     .accordion-container { padding-left: 15px; padding-right: 15px; }
+}
+
+/* =========================================
+   10. СТРАНИЦА ШПАРГАЛКИ (НОВОЕ)
+   ========================================= */
+#page-shpargalki {
+    padding-top: var(--search-height);
+    min-height: 100%;
+}
+
+.list-container {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 10px 20px 40px;
+}
+
+.list-item-btn {
+    display: block;
+    width: 100%;
+    padding: 18px 15px;
+    background-color: var(--btn-sub); /* Синий цвет */
+    color: var(--btn-text);
+    border: none;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 500;
+    cursor: pointer;
+    box-shadow: var(--shadow);
+    transition: transform 0.1s, opacity 0.2s;
+    text-align: center;
+}
+
+.list-item-btn:active {
+    transform: scale(0.98);
+    opacity: 0.9;
+}
+
+/* Скрытие шпаргалок при поиске */
+#page-shpargalki .list-item-btn.search-hidden {
+    display: none !important;
+}
+
+/* =========================================
+   11. СТИЛИ ДЛЯ МЕДИА В МОДАЛЬНОМ ОКНЕ (НОВОЕ)
+   ========================================= */
+.modal-body-text img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 8px;
+    margin: 10px 0;
+    display: block;
+}
+
+.modal-body-text video {
+    width: 100%;
+    border-radius: 8px;
+    margin: 10px 0;
+    display: block;
+    background: #000;
+}
+
+.modal-body-text ul, .modal-body-text ol {
+    padding-left: 20px;
+    margin-bottom: 10px;
+}
+
+@media (max-width: 480px) {
+    .list-container { padding-left: 15px; padding-right: 15px; }
 }
