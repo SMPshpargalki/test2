@@ -40,7 +40,7 @@
             <main class="menu" id="menu">
                 <button class="menu-btn" id="templates-menu-btn" type="button" data-title="Шаблоны карт вызовов">Шаблоны карт вызовов</button>
                 <button class="menu-btn" id="shpargalki-menu-btn" type="button" data-title="Шпаргалки">Шпаргалки</button>
-                <button class="menu-btn" type="button" data-title="Калькуляторы">Калькуляторы</button>
+                <button class="menu-btn" id="calculators-menu-btn" type="button" data-title="Калькуляторы">Калькуляторы</button>
                 <button class="menu-btn" type="button" data-title="МКБ-10">МКБ-10</button>
                 <button class="menu-btn" type="button" data-title="Алгоритмы">Алгоритмы</button>
                 <button class="menu-btn" type="button" data-title="Установка приложения на телефон">Установка приложения на телефон</button>
@@ -134,6 +134,13 @@
             </main>
         </div>
 
+        <!-- СТРАНИЦА 4: КАЛЬКУЛЯТОРЫ -->
+        <div id="page-calculators" style="display: none;">
+            <main class="calculators-grid" id="calculators-list">
+                <!-- Кнопки генерируются в скриптах калькуляторов -->
+            </main>
+        </div>
+
     </div>
 
     <!-- МОДАЛЬНОЕ ОКНО -->
@@ -167,6 +174,13 @@
 
     <!-- Скрипт шпаргалок -->
     <script src="Скрипты/Шпаргалки.js"></script>
+
+    <!-- СКРИПТЫ КАЛЬКУЛЯТОРОВ -->
+    <script src="Калькуляторы/NEWS.js"></script>
+    <!-- Позже добавляй остальные, например:
+    <script src="Калькуляторы/ШкалаГлазго.js"></script>
+    <script src="Калькуляторы/ШОКС.js"></script>
+    -->
 
     <script src="app.js"></script>
 </body>
