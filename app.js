@@ -151,18 +151,16 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // =========================================
-    // 9. ПОИСК ПО ШАБЛОНАМ (Исправленный)
+    // 9. ПОИСК ПО ШАБЛОНАМ (С АВТОРАСКРЫТИЕМ)
     // =========================================
     function filterTemplates() {
         if (!templateSearchInput) return;
         const searchValue = templateSearchInput.value.trim().toLowerCase();
         
-        // Показываем/скрываем кнопку очистки (крестик)
         if (clearTemplateSearchBtn) {
             clearTemplateSearchBtn.style.display = searchValue.length > 0 ? 'flex' : 'none';
         }
 
-        // Проходим по всем синим кнопкам (нозологиям)
         document.querySelectorAll('#page-templates .accordion-item').forEach(item => {
             const headerBtn = item.querySelector('.accordion-header');
             const headerText = headerBtn ? headerBtn.textContent.trim().toLowerCase() : '';
@@ -171,32 +169,28 @@ document.addEventListener('DOMContentLoaded', () => {
             const content = item.querySelector('.accordion-content');
             
             let hasMatches = false;
+            // Проверяем, совпадает ли поиск с названием нозологии
             const headerMatches = headerText.includes(searchValue);
 
-            // Проверяем зеленые кнопки внутри
             buttons.forEach(button => {
+                // Если совпала нозология, показываем ВСЕ кнопки внутри. Иначе ищем по тексту.
                 const isMatch = headerMatches || button.textContent.toLowerCase().includes(searchValue);
                 button.style.display = isMatch ? '' : 'none';
                 if (isMatch) hasMatches = true;
             });
 
-            // Логика отображения самой нозологии
             if (searchValue === '') {
-                item.classList.remove('search-hidden');
-                // При пустом поиске закрываем все, кроме тех, что были открыты вручную
-                // (для простоты закрываем все)
-                item.classList.remove('active'); 
+                // Если поиск пуст — прячем всё
+                item.classList.remove('search-hidden', 'active');
                 if (content) content.style.display = 'none';
             } else {
                 if (hasMatches || headerMatches) {
+                    // Если есть совпадения — показываем и ПРИНУДИТЕЛЬНО РАСКРЫВАЕМ
                     item.classList.remove('search-hidden');
-                    
-                    // ВАЖНО: Мы НЕ добавляем класс 'active', чтобы она не раскрывалась сама
-                    // При этом, если она была открыта до поиска, закрываем её, 
-                    // чтобы пользователь сам её открыл
-                    item.classList.remove('active');
-                    if (content) content.style.display = 'none';
+                    item.classList.add('active');
+                    if (content) content.style.display = 'block';
                 } else {
+                    // Если ничего не нашли — скрываем
                     item.classList.add('search-hidden');
                     item.classList.remove('active');
                     if (content) content.style.display = 'none';
@@ -210,12 +204,11 @@ document.addEventListener('DOMContentLoaded', () => {
         templateSearchInput.addEventListener('input', filterTemplates);
     }
 
-    // Обработка клика по нашей кнопке очистки
     if (clearTemplateSearchBtn) {
         clearTemplateSearchBtn.addEventListener('click', () => {
             templateSearchInput.value = '';
             filterTemplates();
-            templateSearchInput.focus(); // Возвращаем фокус в поле
+            templateSearchInput.focus();
         });
     }
 
@@ -242,18 +235,17 @@ document.addEventListener('DOMContentLoaded', () => {
             if (!accordionItem) return;
             const content = accordionItem.querySelector('.accordion-content');
             if (!content) return;
+            // Если идет поиск, ручное открытие/закрытие блокируется (чтобы не ломать логику)
             if (templateSearchInput && templateSearchInput.value.trim() !== '') return;
 
             const isActive = accordionItem.classList.contains('active');
             
-            // Закрываем все остальные
             document.querySelectorAll('#page-templates .accordion-item').forEach(item => {
                 item.classList.remove('active');
                 const itemContent = item.querySelector('.accordion-content');
                 if (itemContent) itemContent.style.display = 'none';
             });
             
-            // Если текущая была закрыта - открываем
             if (!isActive) {
                 accordionItem.classList.add('active');
                 content.style.display = 'block';
