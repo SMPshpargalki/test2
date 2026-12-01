@@ -2,8 +2,8 @@
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
-    <!-- Убрали maximum-scale=1.0 и user-scalable=no, чтобы работал зум картинок двумя пальцами -->
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, interactive-widget=resizes-content">
+    <!-- Запрещаем системный зум страницы -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, interactive-widget=resizes-content">
     <title>СМП Шпаргалки 2</title>
     <link rel="stylesheet" href="style.css">
     <link rel="manifest" href="manifest.json">
@@ -52,7 +52,6 @@
         <div id="page-templates" style="display: none;">
             <div class="search-container template-search-container">
                 <div class="search-wrapper">
-                    <!-- type="text" убирает системный крестик -->
                     <input type="text" id="template-search-input" placeholder="Поиск шаблона" autocomplete="off">
                     <button type="button" id="clear-template-search" class="clear-search-btn" style="display: none;">✕</button>
                 </div>
@@ -196,15 +195,9 @@
     <script src="Скрипты/Шпаргалки.js"></script>
 
     <!-- СКРИПТЫ КАЛЬКУЛЯТОРОВ -->
-    <!-- Детские нормы подключены первыми, чтобы их кнопка была первой в сетке -->
     <script src="Калькуляторы/Детские нормы.js"></script>
-    <!-- Детские дозы подключены вторыми -->
     <script src="Калькуляторы/Детские дозы.js"></script>
     <script src="Калькуляторы/NEWS.js"></script>
-    <!-- Позже добавляй остальные, например:
-    <script src="Калькуляторы/ШкалаГлазго.js"></script>
-    <script src="Калькуляторы/ШОКС.js"></script>
-    -->
 
     <script src="app.js"></script>
 </body>
