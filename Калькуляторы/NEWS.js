@@ -26,14 +26,14 @@ const newsHtml = `
 `;
 
 // ==========================================
-// ФУНКЦИЯ ИНИЦИАЛИЗАЦИИ (вызывается при открытии модалки)
+// ФУНКЦИЯ ИНИЦИАЛИЗАЦИИ
 // ==========================================
 function initNewsCalc() {
     const container = document.getElementById("newsRows");
-    if (!container) return; // Если окно закрыто или не найдено
-    
+    if (!container) return; 
+
     container.innerHTML = "";
-    
+
     newsData.forEach(item => {
         const row = document.createElement("div");
         row.className = "calc-row-item";
@@ -83,10 +83,10 @@ document.addEventListener("DOMContentLoaded", () => {
     const btn = document.createElement("button");
     btn.className = "calculator-btn";
     btn.textContent = "Шкала NEWS";
-    
+
     btn.onclick = () => {
-        window.openModal("", newsHtml); // Заголовок модалки оставляем пустым, так как он есть внутри HTML
-        setTimeout(initNewsCalc, 50);
+        // Открываем новую страницу вместо модального окна
+        window.openCalculatorPage("Шкала NEWS", newsHtml, initNewsCalc);
     };
 
     btnContainer.appendChild(btn);
