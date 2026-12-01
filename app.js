@@ -407,7 +407,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     // =========================================
-    // 17. ЛАЙТБОКС С УМНЫМ ЗУМОМ (В ТОЧКУ ПАЛЬЦЕВ)
+    // 17. ЛАЙТБОКС С ЖЕСТАМИ (ФИНАЛЬНАЯ ВЕРСИЯ)
     // =========================================
     let scale = 1;
     let translateX = 0;
@@ -415,8 +415,8 @@ document.addEventListener('DOMContentLoaded', () => {
     let startScale = 1;
     let startDist = 0;
     let startX = 0, startY = 0;
-    let initialX = 0, initialY = 0;
     let isDragging = false;
+    let lastTap = 0;
 
     // Открытие картинки
     if (modalBody) {
@@ -425,35 +425,39 @@ document.addEventListener('DOMContentLoaded', () => {
                 imageLightbox.style.display = 'flex';
                 lightboxImg.src = e.target.src;
                 
-                // Сброс
+                // Сброс при открытии
                 scale = 1;
                 translateX = 0;
                 translateY = 0;
-                updateLightboxTransform();
+                updateTransform();
 
                 history.pushState({ lightbox: true }, '', '#lightbox');
             }
         });
     }
 
-    function updateLightboxTransform() {
+    function updateTransform() {
         lightboxImg.style.transform = `translate(${translateX}px, ${translateY}px) scale(${scale})`;
     }
 
-    // Жесты
+    function getDistance(t1, t2) {
+        const dx = t1.clientX - t2.clientX;
+        const dy = t1.clientY - t2.clientY;
+        return Math.sqrt(dx * dx + dy * dy);
+    }
+
+    // Обработчики жестов
     if (lightboxImg) {
+        // Начало касания
         lightboxImg.addEventListener('touchstart', (e) => {
             if (e.touches.length === 2) {
-                // Зум
-                startDist = getDist(e.touches[0], e.touches[1]);
+                // Запоминаем стартовое расстояние и масштаб
+                startDist = getDistance(e.touches[0], e.touches[1]);
                 startScale = scale;
-                // Запоминаем центр между пальцами для смещения
-                const midX = (e.touches[0].clientX + e.touches[1].clientX) / 2;
-                const midY = (e.touches[0].clientY + e.touches[1].clientY) / 2;
-                startX = midX - translateX;
-                startY = midY - translateY;
-                initialX = translateX;
-                initialY = translateY;
+                
+                // Запоминаем позицию пальцев
+                startX = e.touches[0].clientX;
+                startY = e.touches[0].clientY;
             } else if (e.touches.length === 1 && scale > 1) {
                 // Перетаскивание
                 isDragging = true;
@@ -462,61 +466,72 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         }, { passive: false });
 
+        // Движение
         lightboxImg.addEventListener('touchmove', (e) => {
             if (e.touches.length === 2) {
                 e.preventDefault();
-                const dist = getDist(e.touches[0], e.touches[1]);
+                
+                // Текущее расстояние
+                const dist = getDistance(e.touches[0], e.touches[1]);
+                
+                // Новый масштаб
                 let newScale = startScale * (dist / startDist);
+                newScale = Math.min(Math.max(newScale, 1), 5); // Ограничение 1..5
                 
-                // Ограничиваем
-                newScale = Math.min(Math.max(newScale, 1), 5);
-                
-                // Корректируем смещение, чтобы точка между пальцами оставалась на месте
+                // Точка между пальцами (для фокуса)
                 const midX = (e.touches[0].clientX + e.touches[1].clientX) / 2;
                 const midY = (e.touches[0].clientY + e.touches[1].clientY) / 2;
                 
-                // Вычисляем, насколько сдвинулась точка
-                const dx = (midX - startX) * (newScale - 1);
-                const dy = (midY - startY) * (newScale - 1);
+                // Корректировка смещения
+                if (newScale > 1) {
+                    // Вычисляем сдвиг относительно стартовой точки
+                    const dx = (midX - startX) * (newScale - 1) / newScale;
+                    const dy = (midY - startY) * (newScale - 1) / newScale;
+                    
+                    translateX += dx;
+                    translateY += dy;
+                }
                 
-                translateX = initialX + dx;
-                translateY = initialY + dy;
                 scale = newScale;
-
+                
                 // Если вернулись к 1, сбрасываем
                 if (scale === 1) {
                     translateX = 0;
                     translateY = 0;
                 }
                 
-                updateLightboxTransform();
+                updateTransform();
             } else if (e.touches.length === 1 && isDragging) {
                 e.preventDefault();
                 translateX = e.touches[0].clientX - startX;
                 translateY = e.touches[0].clientY - startY;
-                updateLightboxTransform();
+                updateTransform();
             }
         }, { passive: false });
 
+        // Конец касания
         lightboxImg.addEventListener('touchend', (e) => {
             if (e.touches.length === 0) {
                 isDragging = false;
+                
+                // Если масштаб меньше 1, возвращаем к 1
                 if (scale < 1) {
                     scale = 1;
                     translateX = 0;
                     translateY = 0;
-                    updateLightboxTransform();
+                    updateTransform();
                 }
             }
         });
 
         // Двойной тап
-        let lastTap = 0;
         lightboxImg.addEventListener('touchend', (e) => {
             const now = new Date().getTime();
             const tapLen = now - lastTap;
+            
             if (tapLen < 300 && tapLen > 0) {
                 e.preventDefault();
+                
                 if (scale > 1) {
                     scale = 1;
                     translateX = 0;
@@ -524,27 +539,22 @@ document.addEventListener('DOMContentLoaded', () => {
                 } else {
                     scale = 2.5;
                 }
-                updateLightboxTransform();
+                updateTransform();
             }
             lastTap = now;
         });
     }
 
-    function getDist(t1, t2) {
-        const dx = t1.clientX - t2.clientX;
-        const dy = t1.clientY - t2.clientY;
-        return Math.sqrt(dx * dx + dy * dy);
-    }
-
-    // Закрытие
+    // Закрытие лайтбокса
     function closeLightboxUI() {
         if (!imageLightbox) return;
         imageLightbox.style.display = 'none';
         lightboxImg.src = '';
+        
         scale = 1;
         translateX = 0;
         translateY = 0;
-        updateLightboxTransform();
+        updateTransform();
     }
 
     if (closeLightboxBtn) {
