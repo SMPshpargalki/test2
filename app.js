@@ -8,12 +8,13 @@ document.addEventListener('DOMContentLoaded', () => {
     const templateSearchInput = document.getElementById('template-search-input');
     const clearTemplateSearchBtn = document.getElementById('clear-template-search');
     const shpargalkiSearchInput = document.getElementById('shpargalki-search-input');
+    const calculatorsSearchInput = document.getElementById('calculators-search-input'); // <-- НОВОЕ
 
     const pageMain = document.getElementById('page-main');
     const pageTemplates = document.getElementById('page-templates');
     const pageShpargalki = document.getElementById('page-shpargalki');
     const pageCalculators = document.getElementById('page-calculators');
-    
+
     const pageSingleCalculator = document.getElementById('page-single-calculator');
     const calcRenderContainer = document.getElementById('calc-render-container');
 
@@ -54,7 +55,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // 4. ПЕРЕХОД НА СТРАНИЦЫ (ВНУТРЕННЯЯ ОТРИСОВКА)
     // =========================================
     // Эти функции только показывают страницу, они НЕ трогают историю браузера
-    
+
     function showMainPage() {
         hideAllPages();
         if (pageMain) pageMain.style.display = 'block';
@@ -96,6 +97,13 @@ document.addEventListener('DOMContentLoaded', () => {
         if (backBtn) backBtn.style.display = 'block';
         if (headerLogo) headerLogo.style.display = 'none';
         if (themeToggle) themeToggle.style.display = 'none';
+        
+        // Сброс поиска при входе на страницу
+        if (calculatorsSearchInput) { 
+            calculatorsSearchInput.value = ''; 
+            filterCalculators(); 
+        }
+        
         resetPageScroll();
     }
 
@@ -154,7 +162,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (themeToggle) themeToggle.style.display = 'none';
 
         if (calcRenderContainer) calcRenderContainer.innerHTML = contentHtml;
-        
+
         if (typeof initFunc === 'function') {
             setTimeout(initFunc, 50);
         }
@@ -169,7 +177,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (templatesMenuBtn) templatesMenuBtn.addEventListener('click', () => window.goToTemplates());
     if (shpargalkiMenuBtn) shpargalkiMenuBtn.addEventListener('click', () => window.goToShpargalki());
     if (calculatorsMenuBtn) calculatorsMenuBtn.addEventListener('click', () => window.goToCalculators());
-    
+
     // Кнопка "Назад" в шапке приложения
     if (backBtn) backBtn.addEventListener('click', () => history.back());
 
@@ -273,6 +281,27 @@ document.addEventListener('DOMContentLoaded', () => {
     if (shpargalkiSearchInput) shpargalkiSearchInput.addEventListener('input', filterShpargalki);
 
     // =========================================
+    // 11.1. ПОИСК ПО КАЛЬКУЛЯТОРАМ (НОВОЕ)
+    // =========================================
+    function filterCalculators() {
+        if (!calculatorsSearchInput) return;
+        const searchValue = calculatorsSearchInput.value.trim().toLowerCase();
+        
+        document.querySelectorAll('#calculators-list .calculator-btn').forEach(button => {
+            const isMatch = button.textContent.toLowerCase().includes(searchValue);
+            if (isMatch) {
+                button.classList.remove('search-hidden');
+            } else {
+                button.classList.add('search-hidden');
+            }
+        });
+    }
+    
+    if (calculatorsSearchInput) {
+        calculatorsSearchInput.addEventListener('input', filterCalculators);
+    }
+
+    // =========================================
     // 12. АККОРДЕОН КАТЕГОРИЙ
     // =========================================
     document.querySelectorAll('.accordion-header').forEach(header => {
@@ -351,7 +380,7 @@ document.addEventListener('DOMContentLoaded', () => {
             closeModalUI();
             return;
         }
-        
+
         // 2. Если мы на отдельном калькуляторе — переходим к списку калькуляторов (БЕЗ pushState)
         if (pageSingleCalculator && pageSingleCalculator.style.display === 'block') {
             showCalculatorsPage(); 
@@ -365,7 +394,7 @@ document.addEventListener('DOMContentLoaded', () => {
             showMainPage();
             return;
         }
-        
+
         // Если мы уже на главной странице, то ничего не делаем 
         // (браузер сам закроет приложение, если история пуста)
     });
