@@ -611,3 +611,40 @@ body.dark-theme .cross { background-color: #ffffff; }
         width: 100%;
     }
 }
+
+/* =========================================
+   15. СТИЛИ ДЛЯ РЕЗУЛЬТАТОВ (ДЕТСКИЕ НОРМЫ)
+   ========================================= */
+#page-single-calculator .calc-result-box {
+    background: var(--panel-bg);
+    border: 1px solid var(--panel-border);
+    border-radius: 10px;
+    padding: 15px;
+    margin-top: 10px;
+    font-size: 15px;
+    color: var(--text-color);
+    box-shadow: var(--shadow);
+}
+
+#page-single-calculator .result-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--panel-border);
+}
+
+#page-single-calculator .result-row:last-child {
+    border-bottom: none;
+}
+
+#page-single-calculator .result-row span {
+    color: #666; 
+}
+
+body.dark-theme #page-single-calculator .result-row span {
+    color: #aaa;
+}
+
+#page-single-calculator .result-row b {
+    font-weight: 700;
+}
