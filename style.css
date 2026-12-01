@@ -901,3 +901,14 @@ body.dark-theme .calc-search-btn {
 #calculators-list .calculator-btn.search-hidden {
     display: none !important;
 }
+
+/* Настройка крестика для калькуляторов */
+#page-calculators .search-wrapper {
+    position: relative;
+    width: 100%;
+}
+
+/* Отступ для текста, чтобы не залезал под крестик */
+#calculators-search-input {
+    padding-right: 40px; 
+}
