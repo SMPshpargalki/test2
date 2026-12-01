@@ -658,6 +658,12 @@ body.dark-theme #page-single-calculator .result-row span {
     margin-bottom: 10px;
 }
 
+/* Обновляем стиль для search-wrapper внутри этого калькулятора */
+#page-single-calculator .pediatric-search-wrapper .search-wrapper {
+    flex: 1;
+    position: relative;
+}
+
 .calc-search-input {
     flex: 1;
     padding: 12px 15px;
@@ -667,6 +673,12 @@ body.dark-theme #page-single-calculator .result-row span {
     background-color: var(--panel-bg);
     color: var(--text-color);
     outline: none;
+    width: 100%; /* Убедимся, что занимает всю ширину */
+}
+
+/* Отступ справа для текста, чтобы не залезал под крестик */
+#page-single-calculator #drug-search-input {
+    padding-right: 40px; 
 }
 
 .calc-search-btn {
@@ -680,10 +692,36 @@ body.dark-theme #page-single-calculator .result-row span {
     justify-content: center;
     font-size: 18px;
     color: #f39c12;
+    flex-shrink: 0; /* Чтобы кнопка не сжималась */
 }
 
 body.dark-theme .calc-search-btn {
     background-color: #333;
+}
+
+/* Позиционируем крестик внутри инпута поиска препаратов */
+#page-single-calculator #drug-clear-btn {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: transparent;
+    border: none;
+    font-size: 18px;
+    color: var(--text-color);
+    opacity: 0.5;
+    cursor: pointer;
+    display: none; /* JS включает */
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    padding: 0;
+    z-index: 10;
+}
+
+#page-single-calculator #drug-clear-btn:active {
+    opacity: 1;
 }
 
 /* Выпадающий список поиска */
@@ -691,10 +729,10 @@ body.dark-theme .calc-search-btn {
     background: var(--panel-bg);
     border: 1px solid var(--panel-border);
     border-radius: 10px;
-    max-height: 200px;
+    max-height: 60vh; /* Увеличили высоту */
     overflow-y: auto;
     margin-bottom: 10px;
-    box-shadow: var(--shadow);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
 }
 
 .drug-list-item {
