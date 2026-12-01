@@ -153,7 +153,15 @@ modal: `<b>Мед эвакуации если диагноза нет в алг�
 Зонд извлечен (или фиксирован).
 Следов крови на зонде нет.
 При сравнительной аускультации легких дыхание равномерно проводится, хрипов нет.
-АД, ЧСС, уровень сознания  },   {   text: "Профилактика ВИЧ",   modal:<img src="media/ВИЧ1.jpg" style="width:100%; border-radius:10px; margin-bottom:5px;">
+АД, ЧСС, уровень сознания  },   
+{   text: "Падение на гололеде",   modal:<b>Информация, которую следует вносить в примечание, при падении на гололеде
+</b>
+
+1. Дата и время падения
+2. Точное место падения
+3. Полностью развернутый диагноз
+4. Согласие или не согласие пациента на передачу данных в мерию  },  
+{   text: "Профилактика ВИЧ",   modal:<img src="media/ВИЧ1.jpg" style="width:100%; border-radius:10px; margin-bottom:5px;">
 <img src="media/ВИЧ2.jpg" style="width:100%; border-radius:10px; margin-bottom:5px;">
 <img src="media/ВИЧ3.jpg" style="width:100%; border-radius:10px; margin-bottom:5px;">
 <img src="media/ВИЧ4.jpg" style="width:100%; border-radius:10px; margin-bottom:5px;">
