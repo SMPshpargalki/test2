@@ -38,7 +38,7 @@ const norms = {
 // ==========================================
 const childNormsHtml = `
     <div class="calc-container">
-        <h2 class="calc-title">Детские нормы</h2>
+        <h2 class="calc-title">Расчёт примерных возрастных норм</h2>
         
         <div class="calc-rows-wrapper">
             <!-- Карточка выбора возраста -->
@@ -128,9 +128,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const btn = document.createElement("button");
     btn.className = "calculator-btn";
-    btn.textContent = "Детские нормы";
+    btn.textContent = "Детские нормы"; // Оставили оригинальный текст кнопки
 
     btn.onclick = () => {
+        // В шапке оставляем "Детские нормы", а внутренний заголовок будет "Расчёт примерных..."
         window.openCalculatorPage("Детские нормы", childNormsHtml, initChildNormsCalc);
     };
 
