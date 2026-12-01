@@ -38,7 +38,7 @@ const norms = {
 // ==========================================
 const childNormsHtml = `
     <div class="calc-container">
-        <h2 class="calc-title">Нормы роста, веса и показателей</h2>
+        <h2 class="calc-title">Детские нормы</h2>
         
         <div class="calc-rows-wrapper">
             <!-- Карточка выбора возраста -->
@@ -49,7 +49,7 @@ const childNormsHtml = `
                         <option value="">Выберите</option>
                     </select>
                 </div>
-                <div class="calc-score"></div> <!-- Пустой блок для сохранения сетки -->
+                <div class="calc-score"></div>
             </div>
 
             <!-- Карточка выбора пола -->
@@ -62,7 +62,7 @@ const childNormsHtml = `
                         <option value="girl">Девочка</option>
                     </select>
                 </div>
-                <div class="calc-score"></div> <!-- Пустой блок для сохранения сетки -->
+                <div class="calc-score"></div>
             </div>
         </div>
 
@@ -128,11 +128,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const btn = document.createElement("button");
     btn.className = "calculator-btn";
-    btn.textContent = "Нормы детей (рост, вес, АД)";
+    btn.textContent = "Детские нормы";
 
     btn.onclick = () => {
-        // Открываем новую страницу вместо модального окна
-        window.openCalculatorPage("Нормы детей", childNormsHtml, initChildNormsCalc);
+        window.openCalculatorPage("Детские нормы", childNormsHtml, initChildNormsCalc);
     };
 
     btnContainer.appendChild(btn);
