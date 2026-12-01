@@ -825,3 +825,62 @@ body.dark-theme .calc-search-btn {
 #page-single-calculator .result-row {
     padding: 10px 0; /* Чуть увеличили отступы в строках */
 }
+
+/* =========================================
+   18. ТОЧЕЧНЫЕ НАСТРОЙКИ ДЛЯ "ДЕТСКИХ НОРМ"
+   ========================================= */
+
+/* Делаем текст в карточках еще крупнее */
+#page-single-calculator .norm-label {
+    font-size: 16px !important; /* Увеличили шрифт */
+    font-weight: 600 !important; /* Сделали чуть жирнее */
+    color: var(--text-color);
+}
+
+/* Настраиваем выпадающий список возраста */
+#page-single-calculator .norm-select {
+    font-size: 16px !important;
+    padding: 8px 10px !important;
+}
+
+/* Карточки делаем чуть повыше, чтобы крупный текст дышал */
+#page-single-calculator .custom-norm-row {
+    padding: 12px 15px !important;
+    gap: 12px;
+}
+
+/* Кнопки пола: растягиваем на всю ширину и ставим по центру */
+#page-single-calculator .gender-buttons {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    width: 100%; /* Растягиваем контейнер */
+}
+
+#page-single-calculator .gender-btn {
+    flex: 1; /* Кнопки делят пространство поровну */
+    padding: 12px;
+    font-size: 15px;
+    border-radius: 8px;
+    border: 2px solid transparent;
+    color: #fff;
+    cursor: pointer;
+    opacity: 0.5; 
+    transition: all 0.2s;
+    text-align: center;
+}
+
+#page-single-calculator .gender-btn.active {
+    opacity: 1;
+    border-color: var(--text-color);
+    transform: scale(1.02);
+}
+
+/* Цвета кнопок */
+#page-single-calculator .btn-boy {
+    background-color: #4A90E2;
+}
+
+#page-single-calculator .btn-girl {
+    background-color: #E24A90;
+}
