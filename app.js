@@ -12,11 +12,15 @@ document.addEventListener('DOMContentLoaded', () => {
     const pageMain = document.getElementById('page-main');
     const pageTemplates = document.getElementById('page-templates');
     const pageShpargalki = document.getElementById('page-shpargalki');
-    const pageCalculators = document.getElementById('page-calculators'); // <-- НОВОЕ
+    const pageCalculators = document.getElementById('page-calculators');
+    
+    // <-- НОВЫЕ ЭЛЕМЕНТЫ ДЛЯ КАЛЬКУЛЯТОРОВ -->
+    const pageSingleCalculator = document.getElementById('page-single-calculator');
+    const calcRenderContainer = document.getElementById('calc-render-container');
 
     const templatesMenuBtn = document.getElementById('templates-menu-btn');
     const shpargalkiMenuBtn = document.getElementById('shpargalki-menu-btn');
-    const calculatorsMenuBtn = document.getElementById('calculators-menu-btn'); // <-- НОВОЕ
+    const calculatorsMenuBtn = document.getElementById('calculators-menu-btn');
 
     const backBtn = document.getElementById('back-btn');
     const headerLogo = document.getElementById('header-logo');
@@ -51,16 +55,17 @@ document.addEventListener('DOMContentLoaded', () => {
     // 4. ПЕРЕХОД НА СТРАНИЦЫ
     // =========================================
     function hideAllPages() {
-        pageMain.style.display = 'none';
-        pageTemplates.style.display = 'none';
+        if (pageMain) pageMain.style.display = 'none';
+        if (pageTemplates) pageTemplates.style.display = 'none';
         if (pageShpargalki) pageShpargalki.style.display = 'none';
-        if (pageCalculators) pageCalculators.style.display = 'none'; // <-- НОВОЕ
+        if (pageCalculators) pageCalculators.style.display = 'none';
+        if (pageSingleCalculator) pageSingleCalculator.style.display = 'none'; // <-- НОВОЕ
         document.documentElement.classList.remove('main-menu-no-scroll');
     }
 
     window.goToTemplates = function () {
         hideAllPages();
-        pageTemplates.style.display = 'block';
+        if (pageTemplates) pageTemplates.style.display = 'block';
 
         if (headerTitle) headerTitle.textContent = 'Шаблоны';
         if (headerSubtitle) headerSubtitle.style.display = 'none';
@@ -77,7 +82,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     window.goToShpargalki = function () {
         hideAllPages();
-        pageShpargalki.style.display = 'block';
+        if (pageShpargalki) pageShpargalki.style.display = 'block';
 
         if (headerTitle) headerTitle.textContent = 'Шпаргалки';
         if (headerSubtitle) headerSubtitle.style.display = 'none';
@@ -90,10 +95,9 @@ document.addEventListener('DOMContentLoaded', () => {
         history.pushState({ page: 'shpargalki' }, '', '#shpargalki');
     };
 
-    // <-- НОВАЯ ФУНКЦИЯ ПЕРЕХОДА НА КАЛЬКУЛЯТОРЫ -->
     window.goToCalculators = function () {
         hideAllPages();
-        pageCalculators.style.display = 'block';
+        if (pageCalculators) pageCalculators.style.display = 'block';
 
         if (headerTitle) headerTitle.textContent = 'Калькуляторы';
         if (headerSubtitle) headerSubtitle.style.display = 'none';
@@ -105,12 +109,34 @@ document.addEventListener('DOMContentLoaded', () => {
         history.pushState({ page: 'calculators' }, '', '#calculators');
     };
 
+    // <-- НОВАЯ ФУНКЦИЯ ДЛЯ ОТКРЫТИЯ КАЛЬКУЛЯТОРА НА ОТДЕЛЬНОЙ СТРАНИЦЕ -->
+    window.openCalculatorPage = function (title, contentHtml, initFunc) {
+        hideAllPages();
+        if (pageSingleCalculator) pageSingleCalculator.style.display = 'block';
+
+        if (headerTitle) headerTitle.textContent = title || 'Калькулятор';
+        if (headerSubtitle) headerSubtitle.style.display = 'none';
+        if (backBtn) backBtn.style.display = 'block';
+        if (headerLogo) headerLogo.style.display = 'none';
+        if (themeToggle) themeToggle.style.display = 'none';
+
+        if (calcRenderContainer) calcRenderContainer.innerHTML = contentHtml;
+        
+        // Запускаем инициализацию калькулятора, если передана функция
+        if (typeof initFunc === 'function') {
+            setTimeout(initFunc, 50);
+        }
+
+        resetPageScroll();
+        history.pushState({ page: 'single-calc' }, '', '#calculator');
+    };
+
     // =========================================
     // 5. ВОЗВРАТ В ГЛАВНОЕ МЕНЮ
     // =========================================
     window.goBack = function () {
         hideAllPages();
-        pageMain.style.display = 'block';
+        if (pageMain) pageMain.style.display = 'block';
 
         if (headerTitle) headerTitle.textContent = 'СМП Шпаргалки';
         if (headerSubtitle) headerSubtitle.style.display = 'none';
@@ -132,7 +158,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // =========================================
     if (templatesMenuBtn) templatesMenuBtn.addEventListener('click', () => window.goToTemplates());
     if (shpargalkiMenuBtn) shpargalkiMenuBtn.addEventListener('click', () => window.goToShpargalki());
-    if (calculatorsMenuBtn) calculatorsMenuBtn.addEventListener('click', () => window.goToCalculators()); // <-- НОВОЕ
+    if (calculatorsMenuBtn) calculatorsMenuBtn.addEventListener('click', () => window.goToCalculators());
 
     if (backBtn) backBtn.addEventListener('click', () => history.back());
 
@@ -170,7 +196,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // =========================================
-    // 9. ПОИСК ПО ШАБЛОНАМ (ТОЛЬКО ПО ЗЕЛЁНЫМ КНОПКАМ)
+    // 9. ПОИСК ПО ШАБЛОНАМ
     // =========================================
     function filterTemplates() {
         if (!templateSearchInput) return;
@@ -260,14 +286,14 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     // =========================================
-    // 12. ОТКРЫТИЕ МОДАЛЬНОГО ОКНА
+    // 12. ОТКРЫТИЕ МОДАЛЬНОГО ОКНА (ДЛЯ ШАБЛОНОВ И ШПАРГАЛОК)
     // =========================================
     window.openModal = function (title, content) {
         if (!templateModal || !modalTitle || !modalBody) return;
         modalTitle.textContent = title;
         modalBody.innerHTML = content;
         templateModal.style.display = 'flex';
-        document.body.style.overflow = 'hidden';
+        document.documentElement.style.overflow = 'hidden'; // Изменено для корректной работы на iOS
         history.pushState({ modal: true }, '', '#modal');
     };
 
@@ -277,7 +303,7 @@ document.addEventListener('DOMContentLoaded', () => {
     function closeModalUI() {
         if (!templateModal) return;
         templateModal.style.display = 'none';
-        document.body.style.overflow = '';
+        document.documentElement.style.overflow = ''; // Возвращаем скролл
         const video = modalBody.querySelector('video');
         if (video) video.pause();
     }
@@ -302,7 +328,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // 14. НАЧАЛЬНОЕ СОСТОЯНИЕ
     // =========================================
     hideAllPages();
-    pageMain.style.display = 'block';
+    if (pageMain) pageMain.style.display = 'block';
     if (backBtn) backBtn.style.display = 'none';
     if (templateModal) templateModal.style.display = 'none';
     if (headerLogo) headerLogo.style.display = '';
@@ -316,9 +342,16 @@ document.addEventListener('DOMContentLoaded', () => {
             closeModalUI();
             return;
         }
-        if (pageTemplates.style.display === 'block' || 
+        
+        // Если мы на странице отдельного калькулятора, возвращаемся к списку калькуляторов
+        if (pageSingleCalculator && pageSingleCalculator.style.display === 'block') {
+            window.goToCalculators(); 
+            return;
+        }
+
+        if ((pageTemplates && pageTemplates.style.display === 'block') || 
             (pageShpargalki && pageShpargalki.style.display === 'block') ||
-            (pageCalculators && pageCalculators.style.display === 'block')) { // <-- НОВОЕ
+            (pageCalculators && pageCalculators.style.display === 'block')) {
             window.goBack();
         }
     });
