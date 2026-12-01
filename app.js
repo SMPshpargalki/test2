@@ -31,6 +31,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const modalTitle = document.getElementById('modal-title');
     const modalBody = document.getElementById('modal-body');
 
+    // Элементы лайтбокса
     const imageLightbox = document.getElementById('image-lightbox');
     const lightboxImg = document.getElementById('lightbox-img');
     const closeLightboxBtn = document.getElementById('close-lightbox-btn');
@@ -185,7 +186,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // =========================================
-    // 9-12. ПОИСКИ И АККОРДЕОН (без изменений)
+    // 9-12. ПОИСКИ И АККОРДЕОН
     // =========================================
     if (searchInput) {
         searchInput.addEventListener('input', () => {
@@ -343,140 +344,17 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     // =========================================
-    // 17. ЛАЙТБОКС: КОРРЕКТНЫЙ PINCH-TO-ZOOM
+    // 17. ПРОСТОЙ ЛАЙТБОКС (БЕЗ ЗУМА)
     // =========================================
-    let currentScale = 1;
-    let currentX = 0, currentY = 0;
-    let startScale = 1;
-    let startDistance = 0;
-    let startMidX = 0, startMidY = 0;
-    let startTranslateX = 0, startTranslateY = 0;
-    let isDragging = false;
-    let lastTap = 0;
-
-    // Открытие
+    
+    // Открытие картинки при клике в модалке
     if (modalBody) {
         modalBody.addEventListener('click', (e) => {
             if (e.target.tagName === 'IMG') {
                 imageLightbox.style.display = 'flex';
                 lightboxImg.src = e.target.src;
-                currentScale = 1;
-                currentX = 0; currentY = 0;
-                applyTransform();
                 history.pushState({ lightbox: true }, '', '#lightbox');
             }
-        });
-    }
-
-    function applyTransform() {
-        lightboxImg.style.transform = `translate(${currentX}px, ${currentY}px) scale(${currentScale})`;
-    }
-
-    function getDist(t1, t2) {
-        const dx = t1.clientX - t2.clientX;
-        const dy = t1.clientY - t2.clientY;
-        return Math.sqrt(dx * dx + dy * dy);
-    }
-
-    function getMid(t1, t2) {
-        return {
-            x: (t1.clientX + t2.clientX) / 2,
-            y: (t1.clientY + t2.clientY) / 2
-        };
-    }
-
-    if (lightboxImg) {
-        lightboxImg.addEventListener('touchstart', (e) => {
-            if (e.touches.length === 2) {
-                // Начало зума
-                startDistance = getDist(e.touches[0], e.touches[1]);
-                startScale = currentScale;
-                const mid = getMid(e.touches[0], e.touches[1]);
-                startMidX = mid.x;
-                startMidY = mid.y;
-                startTranslateX = currentX;
-                startTranslateY = currentY;
-            } else if (e.touches.length === 1 && currentScale > 1) {
-                // Начало перетаскивания
-                isDragging = true;
-                startMidX = e.touches[0].clientX;
-                startMidY = e.touches[0].clientY;
-                startTranslateX = currentX;
-                startTranslateY = currentY;
-            }
-        }, { passive: false });
-
-        lightboxImg.addEventListener('touchmove', (e) => {
-            if (e.touches.length === 2) {
-                e.preventDefault();
-                const dist = getDist(e.touches[0], e.touches[1]);
-                const mid = getMid(e.touches[0], e.touches[1]);
-
-                // Новый масштаб
-                let newScale = startScale * (dist / startDistance);
-                newScale = Math.min(Math.max(newScale, 1), 5);
-
-                // Корректировка смещения: точка между пальцами должна оставаться на месте
-                // Формула: новый_сдвиг = стартовый_сдвиг + (mid - стартовый_mid) - (mid - стартовый_mid) * (newScale / startScale)
-                // Упрощенно:
-                const scaleFactor = newScale / startScale;
-                const dx = startMidX - mid.x;
-                const dy = startMidY - mid.y;
-                
-                currentX = startTranslateX + dx * scaleFactor - (startMidX * (scaleFactor - 1));
-                currentY = startTranslateY + dy * scaleFactor - (startMidY * (scaleFactor - 1));
-                
-                // Упрощенная и более надежная формула:
-                // смещение = старт_смещение + (старт_центр - текущий_центр) * (newScale / startScale)
-                // Но точка фокуса — это центр экрана (в CSS transform-origin: center center).
-                // Поэтому нужно корректировать относительно центра экрана.
-                
-                currentScale = newScale;
-
-                if (currentScale === 1) {
-                    currentX = 0;
-                    currentY = 0;
-                }
-
-                applyTransform();
-            } else if (e.touches.length === 1 && isDragging) {
-                e.preventDefault();
-                currentX = startTranslateX + (e.touches[0].clientX - startMidX);
-                currentY = startTranslateY + (e.touches[0].clientY - startMidY);
-                applyTransform();
-            }
-        }, { passive: false });
-
-        lightboxImg.addEventListener('touchend', (e) => {
-            if (e.touches.length === 0) {
-                isDragging = false;
-                if (currentScale < 1) {
-                    currentScale = 1;
-                    currentX = 0;
-                    currentY = 0;
-                    applyTransform();
-                }
-            }
-        });
-
-        // Двойной тап
-        lightboxImg.addEventListener('touchend', (e) => {
-            const now = new Date().getTime();
-            const tapLen = now - lastTap;
-            if (tapLen < 300 && tapLen > 0) {
-                e.preventDefault();
-                if (currentScale > 1) {
-                    currentScale = 1;
-                    currentX = 0;
-                    currentY = 0;
-                } else {
-                    currentScale = 2.5;
-                    currentX = 0;
-                    currentY = 0;
-                }
-                applyTransform();
-            }
-            lastTap = now;
         });
     }
 
@@ -485,10 +363,6 @@ document.addEventListener('DOMContentLoaded', () => {
         if (!imageLightbox) return;
         imageLightbox.style.display = 'none';
         lightboxImg.src = '';
-        currentScale = 1;
-        currentX = 0;
-        currentY = 0;
-        applyTransform();
     }
 
     if (closeLightboxBtn) {
@@ -498,6 +372,7 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
+    // Закрытие по клику на фон (саму картинку не трогаем)
     if (imageLightbox) {
         imageLightbox.addEventListener('click', (e) => {
             if (e.target === imageLightbox) {
