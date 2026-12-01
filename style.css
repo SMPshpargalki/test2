@@ -74,11 +74,11 @@ html, body {
 .logo.hidden-logo { display: none; }
 .cross { background-color: #000000; color: red; font-size: 28px; font-weight: bold; border-radius: 50%; width: 40px; height: 40px; display: flex; justify-content: center; align-items: center; line-height: 1; }
 body.dark-theme .cross { background-color: #ffffff; }
-.header-title-main { font-size: 24px; font-weight: 800; color: var(--text-color); text-align: center; flex: 2; min-width: 0; white-space: nowrap; }
-.header-subtitle { font-size: 20px; font-weight: 800; color: var(--text-color); white-space: nowrap; }
+.header-title-main { font-size: 26px; font-weight: 800; color: var(--text-color); text-align: center; flex: 2; min-width: 0; white-space: nowrap; }
+.header-subtitle { font-size: 22px; font-weight: 800; color: var(--text-color); white-space: nowrap; }
 .back-btn { background-color: var(--btn-main); color: #ffffff; border: none; border-radius: 8px; padding: 10px 18px; font-size: 16px; font-weight: 500; cursor: pointer; box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2); transition: transform 0.1s, opacity 0.2s; }
 .back-btn:active { transform: scale(0.95); opacity: 0.8; }
-.theme-btn { background: var(--panel-sub-bg); border: none; border-radius: 50%; width: 40px; height: 40px; min-width: 40px; font-size: 20px; cursor: pointer; display: flex; justify-content: center; align-items: center; transition: background 0.2s; }
+.theme-btn { background: var(--panel-sub-bg); border: none; border-radius: 50%; width: 40px; height: 40px; min-width: 40px; font-size: 22px; cursor: pointer; display: flex; justify-content: center; align-items: center; transition: background 0.2s; }
 .theme-btn.hidden-btn { display: none; }
 
 /* =========================================
@@ -113,7 +113,7 @@ body.dark-theme .cross { background-color: #ffffff; }
     display: block;
     width: 100%;
     padding: 14px 16px;
-    font-size: 16px;
+    font-size: 18px;
     border: 1px solid var(--panel-border);
     border-radius: 12px;
     background-color: var(--panel-bg);
@@ -143,7 +143,7 @@ body.dark-theme .cross { background-color: #ffffff; }
     padding: 10px 20px 20px;
 }
 
-.menu-btn { display: block; width: 100%; padding: 18px 15px; background-color: var(--btn-main); color: var(--btn-text); border: none; border-radius: 14px; font-size: 16px; font-weight: 500; cursor: pointer; box-shadow: var(--shadow); transition: transform 0.1s, opacity 0.2s; flex-shrink: 0; }
+.menu-btn { display: block; width: 100%; padding: 20px 15px; background-color: var(--btn-main); color: var(--btn-text); border: none; border-radius: 14px; font-size: 18px; font-weight: 500; cursor: pointer; box-shadow: var(--shadow); transition: transform 0.1s, opacity 0.2s; flex-shrink: 0; }
 .menu-btn:active { transform: scale(0.98); opacity: 0.9; }
 .menu-btn.hidden { display: none; }
 
@@ -163,13 +163,13 @@ body.dark-theme .cross { background-color: #ffffff; }
 }
 
 .accordion-item { width: 100%; border-radius: 12px; overflow: hidden; box-shadow: var(--shadow); background-color: var(--panel-bg); }
-.accordion-header { display: flex; justify-content: space-between; align-items: center; width: 100%; padding: 18px 20px; background-color: var(--btn-sub); color: var(--btn-text); border: none; font-size: 17px; font-weight: 500; text-align: left; cursor: pointer; transition: background-color 0.2s; }
+.accordion-header { display: flex; justify-content: space-between; align-items: center; width: 100%; padding: 20px; background-color: var(--btn-sub); color: var(--btn-text); border: none; font-size: 19px; font-weight: 500; text-align: left; cursor: pointer; transition: background-color 0.2s; }
 .accordion-header:active { opacity: 0.9; }
 .accordion-header::after { display: none; }
 .accordion-content { display: none; width: 100%; background-color: var(--bg-color); padding: 0; }
 .accordion-item.active .accordion-content { display: block; }
 
-.template-btn { display: block; width: calc(100% - 24px); margin: 10px auto; padding: 15px 12px; background-color: var(--btn-child); color: var(--btn-text); border: none; border-radius: 12px; font-size: 16px; text-align: center; cursor: pointer; box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1); transition: background-color 0.2s, transform 0.1s; }
+.template-btn { display: block; width: calc(100% - 24px); margin: 10px auto; padding: 16px 12px; background-color: var(--btn-child); color: var(--btn-text); border: none; border-radius: 12px; font-size: 18px; text-align: center; cursor: pointer; box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1); transition: background-color 0.2s, transform 0.1s; }
 .template-btn:active { opacity: 0.9; transform: scale(0.98); }
 
 /* =========================================
@@ -226,7 +226,7 @@ body.dark-theme .cross { background-color: #ffffff; }
 }
 
 .modal-header {
-    font-size: 20px;
+    font-size: 22px;
     font-weight: 600;
     color: var(--text-color);
     margin-bottom: 15px;
@@ -234,7 +234,7 @@ body.dark-theme .cross { background-color: #ffffff; }
 
 .modal-body-text {
     line-height: 1.5;
-    font-size: 15px;
+    font-size: 17px;
     white-space: pre-wrap; 
     overflow-wrap: anywhere;
     color: var(--text-color);
@@ -254,8 +254,8 @@ body.dark-theme .cross { background-color: #ffffff; }
     color: #ffffff;
     border: none;
     border-radius: 10px;
-    padding: 12px 24px;
-    font-size: 16px;
+    padding: 14px 26px;
+    font-size: 18px;
     font-weight: 500;
     cursor: pointer;
     box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
@@ -275,9 +275,9 @@ body.dark-theme .cross { background-color: #ffffff; }
    ========================================= */
 @media (max-width: 480px) {
     .header { padding-left: 12px; padding-right: 12px; }
-    .header-title-main { font-size: 20px; }
-    .header-subtitle { font-size: 17px; }
-    .back-btn { padding: 9px 12px; font-size: 14px; }
+    .header-title-main { font-size: 22px; }
+    .header-subtitle { font-size: 19px; }
+    .back-btn { padding: 9px 12px; font-size: 16px; }
     .search-container { padding-left: 15px; padding-right: 15px; }
     #page-main .menu { padding-left: 15px; padding-right: 15px; }
     .accordion-container { padding-left: 15px; padding-right: 15px; }
@@ -307,7 +307,7 @@ body.dark-theme .cross { background-color: #ffffff; }
     color: var(--btn-text);
     border: none;
     border-radius: 12px;
-    font-size: 16px;
+    font-size: 18px;
     font-weight: 500;
     cursor: pointer;
     box-shadow: var(--shadow);
@@ -343,7 +343,7 @@ body.dark-theme .cross { background-color: #ffffff; }
     transform: translateY(-50%);
     background: transparent;
     border: none;
-    font-size: 20px;
+    font-size: 22px;
     color: var(--text-color);
     opacity: 0.5;
     cursor: pointer;
@@ -385,7 +385,7 @@ body.dark-theme .cross { background-color: #ffffff; }
     color: var(--btn-text);
     border: none;
     border-radius: 12px;
-    font-size: 15px;
+    font-size: 17px;
     font-weight: 500;
     line-height: 1.3;
     cursor: pointer;
@@ -401,7 +401,7 @@ body.dark-theme .cross { background-color: #ffffff; }
 
 @media (max-width: 360px) {
     .calculator-btn {
-        font-size: 13px;
+        font-size: 15px;
         padding: 15px 5px;
     }
 }
@@ -415,7 +415,7 @@ body.dark-theme .cross { background-color: #ffffff; }
     gap: 15px;
 }
 .calc-title {
-    font-size: 20px;
+    font-size: 22px;
     font-weight: 700;
     text-align: center;
     margin-bottom: 10px;
@@ -438,7 +438,7 @@ body.dark-theme .cross { background-color: #ffffff; }
 }
 .calc-label {
     flex: 1 1 100%; 
-    font-size: 14px;
+    font-size: 16px;
     font-weight: 500;
     color: var(--text-color);
     line-height: 1.3;
@@ -460,13 +460,13 @@ body.dark-theme .cross { background-color: #ffffff; }
     border: 1px solid var(--panel-border);
     background-color: var(--panel-bg);
     color: var(--text-color);
-    font-size: 14px;
+    font-size: 16px;
     outline: none;
 }
 .calc-score {
     flex-shrink: 0;
     font-weight: bold;
-    font-size: 18px;
+    font-size: 20px;
     color: var(--text-color);
     min-width: 25px;
     text-align: right;
@@ -480,12 +480,12 @@ body.dark-theme .cross { background-color: #ffffff; }
     color: var(--text-color);
     padding: 15px;
     border-radius: 10px;
-    font-size: 18px;
+    font-size: 20px;
     font-weight: 700;
     margin-top: 5px;
 }
 .calc-total-value {
-    font-size: 18px;
+    font-size: 20px;
     color: var(--text-color);
 }
 
@@ -493,23 +493,23 @@ body.dark-theme .cross { background-color: #ffffff; }
    14. СТРАНИЦА ОТДЕЛЬНОГО КАЛЬКУЛЯТОРА (ФИНАЛЬНАЯ ВЕРСИЯ)
    ========================================= */
 #page-single-calculator {
-    padding-top: 10px; /* Убрали большой отступ сверху (под поисковую строку) */
+    padding-top: 10px; 
 }
 
 .calc-page-container {
-    padding: 0px 15px 15px; /* Минимальные отступы */
+    padding: 0px 15px 15px; 
 }
 
 #page-single-calculator .calc-container {
     display: flex;
     flex-direction: column;
-    gap: 8px; /* Минимальное расстояние между блоками */
+    gap: 8px; 
     max-width: 600px;
     margin: 0 auto;
 }
 
 #page-single-calculator .calc-title {
-    font-size: 18px; 
+    font-size: 20px; 
     font-weight: 800;
     text-align: center;
     color: var(--text-color);
@@ -521,10 +521,9 @@ body.dark-theme .cross { background-color: #ffffff; }
 #page-single-calculator .calc-rows-wrapper {
     display: flex;
     flex-direction: column;
-    gap: 6px; /* Сжали расстояние между строками */
+    gap: 6px; 
 }
 
-/* Компактная строка калькулятора */
 #page-single-calculator .calc-row-item {
     display: grid;
     grid-template-columns: 1fr auto auto;
@@ -532,13 +531,13 @@ body.dark-theme .cross { background-color: #ffffff; }
     background: var(--panel-sub-bg);
     border: 1px solid var(--panel-border);
     border-radius: 8px;
-    padding: 5px 10px; /* Сделали строки тоньше */
+    padding: 8px 10px;
     gap: 8px;
     flex-wrap: nowrap;
 }
 
 #page-single-calculator .calc-label {
-    font-size: 13px; 
+    font-size: 15px; 
     font-weight: 400;
     color: var(--text-color);
     line-height: 1.15;
@@ -546,18 +545,18 @@ body.dark-theme .cross { background-color: #ffffff; }
 }
 
 #page-single-calculator .calc-select-wrapper {
-    width: 115px; /* Чуть сузили */
+    width: 130px; 
     flex-shrink: 0;
 }
 
 #page-single-calculator .calc-select {
     width: 100%;
-    padding: 5px 8px; /* Компактный селект */
+    padding: 8px; 
     border-radius: 6px;
     border: 1px solid var(--panel-border);
     background-color: var(--panel-bg);
     color: var(--text-color);
-    font-size: 13px;
+    font-size: 15px;
     outline: none;
     appearance: none;
     -webkit-appearance: none;
@@ -570,9 +569,9 @@ body.dark-theme .cross { background-color: #ffffff; }
 
 #page-single-calculator .calc-score {
     font-weight: 800;
-    font-size: 16px; 
+    font-size: 18px; 
     color: var(--text-color);
-    width: 20px;
+    width: 25px;
     text-align: right;
     flex-shrink: 0;
 }
@@ -584,15 +583,15 @@ body.dark-theme .cross { background-color: #ffffff; }
     background: var(--panel-sub-bg);
     border: 1px solid var(--panel-border);
     color: var(--text-color);
-    padding: 10px 15px; 
+    padding: 12px 15px; 
     border-radius: 8px;
-    font-size: 16px;
+    font-size: 18px;
     font-weight: 800;
     margin-top: 2px;
 }
 
 #page-single-calculator .calc-total-value {
-    font-size: 18px;
+    font-size: 20px;
     color: var(--text-color);
 }
 
@@ -601,11 +600,11 @@ body.dark-theme .cross { background-color: #ffffff; }
     #page-single-calculator .calc-row-item {
         grid-template-columns: 1fr auto;
         row-gap: 3px;
-        padding: 5px 8px;
+        padding: 6px 8px;
     }
     #page-single-calculator .calc-label {
         grid-column: 1 / -1;
-        font-size: 12px;
+        font-size: 14px;
     }
     #page-single-calculator .calc-select-wrapper {
         width: 100%;
@@ -621,7 +620,7 @@ body.dark-theme .cross { background-color: #ffffff; }
     border-radius: 10px;
     padding: 15px;
     margin-top: 10px;
-    font-size: 15px;
+    font-size: 17px;
     color: var(--text-color);
     box-shadow: var(--shadow);
 }
@@ -629,7 +628,7 @@ body.dark-theme .cross { background-color: #ffffff; }
 #page-single-calculator .result-row {
     display: flex;
     justify-content: space-between;
-    padding: 8px 0;
+    padding: 10px 0;
     border-bottom: 1px solid var(--panel-border);
 }
 
@@ -658,7 +657,6 @@ body.dark-theme #page-single-calculator .result-row span {
     margin-bottom: 10px;
 }
 
-/* Обновляем стиль для search-wrapper внутри этого калькулятора */
 #page-single-calculator .pediatric-search-wrapper .search-wrapper {
     flex: 1;
     position: relative;
@@ -669,14 +667,13 @@ body.dark-theme #page-single-calculator .result-row span {
     padding: 12px 15px;
     border: 1px solid var(--panel-border);
     border-radius: 10px;
-    font-size: 15px;
+    font-size: 17px;
     background-color: var(--panel-bg);
     color: var(--text-color);
     outline: none;
-    width: 100%; /* Убедимся, что занимает всю ширину */
+    width: 100%;
 }
 
-/* Отступ справа для текста, чтобы не залезал под крестик */
 #page-single-calculator #drug-search-input {
     padding-right: 40px; 
 }
@@ -690,16 +687,15 @@ body.dark-theme #page-single-calculator .result-row span {
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 18px;
+    font-size: 20px;
     color: #f39c12;
-    flex-shrink: 0; /* Чтобы кнопка не сжималась */
+    flex-shrink: 0;
 }
 
 body.dark-theme .calc-search-btn {
     background-color: #333;
 }
 
-/* Позиционируем крестик внутри инпута поиска препаратов */
 #page-single-calculator #drug-clear-btn {
     position: absolute;
     right: 10px;
@@ -707,11 +703,11 @@ body.dark-theme .calc-search-btn {
     transform: translateY(-50%);
     background: transparent;
     border: none;
-    font-size: 18px;
+    font-size: 20px;
     color: var(--text-color);
     opacity: 0.5;
     cursor: pointer;
-    display: none; /* JS включает */
+    display: none;
     align-items: center;
     justify-content: center;
     width: 30px;
@@ -724,22 +720,21 @@ body.dark-theme .calc-search-btn {
     opacity: 1;
 }
 
-/* Выпадающий список поиска */
 .drug-list-dropdown {
     background: var(--panel-bg);
     border: 1px solid var(--panel-border);
     border-radius: 10px;
-    max-height: 60vh; /* Увеличили высоту */
+    max-height: 60vh;
     overflow-y: auto;
     margin-bottom: 10px;
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
 }
 
 .drug-list-item {
-    padding: 12px 15px;
+    padding: 14px 15px;
     cursor: pointer;
     border-bottom: 1px solid var(--panel-border);
-    font-size: 15px;
+    font-size: 17px;
     color: var(--text-color);
 }
 
@@ -751,14 +746,13 @@ body.dark-theme .calc-search-btn {
     background-color: var(--panel-sub-bg);
 }
 
-/* Блок с информацией */
 .med-info-box {
     background: var(--panel-sub-bg);
     border-radius: 10px;
     padding: 15px;
     margin-bottom: 10px;
     text-align: center;
-    font-size: 14px;
+    font-size: 16px;
     line-height: 1.4;
     color: var(--text-color);
 }
@@ -773,7 +767,7 @@ body.dark-theme .calc-search-btn {
     border-radius: 10px;
     padding: 15px;
     text-align: center;
-    font-size: 16px;
+    font-size: 18px;
     font-weight: 600;
     color: var(--text-color);
     margin-top: 10px;
@@ -794,73 +788,67 @@ body.dark-theme .calc-search-btn {
     padding: 12px;
     border: 2px solid transparent;
     border-radius: 8px;
-    font-size: 16px;
+    font-size: 17px;
     font-weight: 500;
     cursor: pointer;
     transition: all 0.2s;
     color: #fff;
-    opacity: 0.6; /* По умолчанию кнопки полупрозрачные */
+    opacity: 0.6;
 }
 
 .gender-btn.active {
-    opacity: 1; /* Активная кнопка яркая */
+    opacity: 1;
     border-color: var(--text-color);
-    box-shadow: 0 0 0 2px var(--bg-color) inset; /* Внутренняя обводка для контраста */
+    box-shadow: 0 0 0 2px var(--bg-color) inset;
     transform: scale(1.02);
 }
 
 .btn-boy {
-    background-color: #4A90E2; /* Голубой */
+    background-color: #4A90E2;
 }
 
 .btn-girl {
-    background-color: #E24A90; /* Розовый */
+    background-color: #E24A90;
 }
 
-/* Поправки для страницы детских норм */
 #page-single-calculator .calc-result-box {
-    font-size: 16px; /* Увеличили шрифт результата */
+    font-size: 17px;
 }
 
 #page-single-calculator .result-row {
-    padding: 10px 0; /* Чуть увеличили отступы в строках */
+    padding: 10px 0;
 }
 
 /* =========================================
    18. ТОЧЕЧНЫЕ НАСТРОЙКИ ДЛЯ "ДЕТСКИХ НОРМ"
    ========================================= */
-
-/* Делаем текст в карточках еще крупнее */
 #page-single-calculator .norm-label {
-    font-size: 16px !important; /* Увеличили шрифт */
-    font-weight: 600 !important; /* Сделали чуть жирнее */
+    font-size: 18px !important;
+    font-weight: 600 !important;
     color: var(--text-color);
 }
 
-/* Настраиваем выпадающий список возраста */
 #page-single-calculator .norm-select {
-    font-size: 16px !important;
+    font-size: 18px !important;
     padding: 8px 10px !important;
 }
 
-/* Карточки делаем чуть повыше, чтобы крупный текст дышал */
 #page-single-calculator .custom-norm-row {
-    padding: 12px 15px !important;
+    padding: 15px !important;
     gap: 12px;
 }
 
-/* Кнопки пола: растягиваем на всю ширину и ставим по центру */
 #page-single-calculator .gender-buttons {
     display: flex;
     gap: 10px;
     justify-content: center;
-    width: 100%; /* Растягиваем контейнер */
+    width: 100%;
 }
 
 #page-single-calculator .gender-btn {
-    flex: 1; /* Кнопки делят пространство поровну */
-    padding: 12px;
-    font-size: 15px;
+    flex: 1;
+    padding: 14px;
+    font-size: 17px;
     border-radius: 8px;
     border: 2px solid transparent;
     color: #fff;
@@ -876,7 +864,6 @@ body.dark-theme .calc-search-btn {
     transform: scale(1.02);
 }
 
-/* Цвета кнопок */
 #page-single-calculator .btn-boy {
     background-color: #4A90E2;
 }
@@ -889,26 +876,23 @@ body.dark-theme .calc-search-btn {
    19. ПОИСК НА СТРАНИЦЕ КАЛЬКУЛЯТОРОВ
    ========================================= */
 #page-calculators {
-    padding-top: var(--search-height); /* Отступ под строку поиска */
+    padding-top: var(--search-height);
     min-height: 100%;
 }
 
 #page-calculators .calculators-grid {
-    padding: 10px 20px 20px; /* Верхний отступ уменьшили */
+    padding: 10px 20px 20px;
 }
 
-/* Класс для скрытия кнопок при поиске */
 #calculators-list .calculator-btn.search-hidden {
     display: none !important;
 }
 
-/* Настройка крестика для калькуляторов */
 #page-calculators .search-wrapper {
     position: relative;
     width: 100%;
 }
 
-/* Отступ для текста, чтобы не залезал под крестик */
 #calculators-search-input {
     padding-right: 40px; 
 }
