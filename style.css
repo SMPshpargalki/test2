@@ -247,7 +247,7 @@ body.dark-theme .cross { background-color: #ffffff; }
     border-radius: 8px;
     margin: 10px 0;
     display: block;
-    cursor: zoom-in; /* Добавили курсор для понимания, что можно нажать */
+    cursor: zoom-in;
 }
 
 .modal-close-btn {
@@ -909,22 +909,25 @@ body.dark-theme .calc-search-btn {
     top: 0;
     width: 100%;
     height: 100%;
-    background-color: rgba(0, 0, 0, 0.9); /* Темный фон */
+    background-color: rgba(0, 0, 0, 0.95);
     backdrop-filter: blur(5px);
     -webkit-backdrop-filter: blur(5px);
     justify-content: center;
     align-items: center;
-    overflow: auto; /* Позволяет скроллить, если картинка больше экрана */
-    -webkit-overflow-scrolling: touch; /* Плавный скролл на iOS */
+    /* touch-action: none; Запрещает стандартный скролл, чтобы работал зум. */
+    touch-action: none; 
 }
 
 .lightbox-content {
     max-width: 95%;
     max-height: 95%;
     object-fit: contain;
-    cursor: zoom-in;
-    transition: transform 0.2s ease-in-out;
-    /* Если картинка большая, она будет в оригинальном размере */
+    /* Позволяем масштабировать картинку */
+    touch-action: pinch-zoom; 
+    /* Убираем выделение и вызов контекстного меню при долгом нажатии */
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
 }
 
 .lightbox-close {
@@ -948,12 +951,4 @@ body.dark-theme .calc-search-btn {
 
 .lightbox-close:active {
     background: rgba(255, 255, 255, 0.5);
-}
-
-/* Класс для увеличенной картинки (при клике) */
-.lightbox-content.zoomed {
-    max-width: none;
-    max-height: none;
-    cursor: zoom-out;
-    /* Ширина/высота будут заданы через JS, чтобы сохранить пропорции */
 }
