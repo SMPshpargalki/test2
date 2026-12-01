@@ -31,6 +31,11 @@ document.addEventListener('DOMContentLoaded', () => {
     const modalTitle = document.getElementById('modal-title');
     const modalBody = document.getElementById('modal-body');
 
+    // Элементы лайтбокса
+    const imageLightbox = document.getElementById('image-lightbox');
+    const lightboxImg = document.getElementById('lightbox-img');
+    const closeLightboxBtn = document.getElementById('close-lightbox-btn');
+
     // =========================================
     // 2. УПРАВЛЕНИЕ ПРОКРУТКОЙ
     // =========================================
@@ -378,19 +383,28 @@ document.addEventListener('DOMContentLoaded', () => {
     if (templateModal) templateModal.style.display = 'none';
 
     // =========================================
-    // 16. СИСТЕМНАЯ КНОПКА НАЗАД
+    // 16. СИСТЕМНАЯ КНОПКА НАЗАД (С ПОДДЕРЖКОЙ ЛАЙТБОКСА)
     // =========================================
     window.addEventListener('popstate', () => {
+        // 1. Если открыт лайтбокс — закрываем его
+        if (imageLightbox && imageLightbox.style.display === 'flex') {
+            closeLightboxUI();
+            return;
+        }
+
+        // 2. Если открыто модальное окно — закрываем его
         if (templateModal && templateModal.style.display === 'flex') {
             closeModalUI();
             return;
         }
 
+        // 3. Если мы на отдельном калькуляторе — переходим к списку калькуляторов
         if (pageSingleCalculator && pageSingleCalculator.style.display === 'block') {
             showCalculatorsPage(); 
             return;
         }
 
+        // 4. Если мы на любой из внутренних страниц — переходим на главную
         if ((pageTemplates && pageTemplates.style.display === 'block') || 
             (pageShpargalki && pageShpargalki.style.display === 'block') ||
             (pageCalculators && pageCalculators.style.display === 'block')) {
@@ -402,35 +416,113 @@ document.addEventListener('DOMContentLoaded', () => {
     // =========================================
     // 17. ЛАЙТБОКС (ПРОСМОТР КАРТИНОК)
     // =========================================
-    const imageLightbox = document.getElementById('image-lightbox');
-    const lightboxImg = document.getElementById('lightbox-img');
-    const closeLightboxBtn = document.getElementById('close-lightbox-btn');
+    let isZoomed = false;
+    let startX, startY, initialX, initialY, currentX = 0, currentY = 0;
+    let isDragging = false;
 
-    // Отслеживаем клики по картинкам внутри модального окна
+    // Открытие картинки
     if (modalBody) {
         modalBody.addEventListener('click', (e) => {
-            // Если кликнули по картинке
             if (e.target.tagName === 'IMG') {
                 imageLightbox.style.display = 'flex';
                 lightboxImg.src = e.target.src;
+                lightboxImg.classList.remove('zoomed');
+                isZoomed = false;
+                currentX = 0; currentY = 0;
+                lightboxImg.style.transform = 'translate(0px, 0px) scale(1)';
+                
+                // Добавляем запись в историю, чтобы "Назад" закрывал картинку
+                history.pushState({ lightbox: true }, '', '#lightbox');
             }
         });
     }
 
-    // Закрытие лайтбокса по кнопке
-    if (closeLightboxBtn) {
-        closeLightboxBtn.addEventListener('click', () => {
-            imageLightbox.style.display = 'none';
-            lightboxImg.src = '';
+    // Зум по двойному клику/тапу
+    if (lightboxImg) {
+        lightboxImg.addEventListener('dblclick', () => {
+            toggleZoom();
+        });
+        
+        // Для мобильных (двойной тап)
+        let lastTap = 0;
+        lightboxImg.addEventListener('touchend', (e) => {
+            const currentTime = new Date().getTime();
+            const tapLength = currentTime - lastTap;
+            if (tapLength < 300 && tapLength > 0) {
+                e.preventDefault();
+                toggleZoom();
+            }
+            lastTap = currentTime;
+        });
+
+        // Перетаскивание (свайп), когда картинка увеличена
+        lightboxImg.addEventListener('touchstart', (e) => {
+            if (!isZoomed) return;
+            isDragging = true;
+            startX = e.touches[0].clientX;
+            startY = e.touches[0].clientY;
+            initialX = currentX;
+            initialY = currentY;
+        });
+
+        lightboxImg.addEventListener('touchmove', (e) => {
+            if (!isZoomed || !isDragging) return;
+            e.preventDefault(); // Останавливаем скролл страницы
+            const dx = e.touches[0].clientX - startX;
+            const dy = e.touches[0].clientY - startY;
+            currentX = initialX + dx;
+            currentY = initialY + dy;
+            lightboxImg.style.transform = `translate(${currentX}px, ${currentY}px) scale(1.5)`;
+        });
+
+        lightboxImg.addEventListener('touchend', () => {
+            isDragging = false;
         });
     }
 
-    // Закрытие лайтбокса по клику на фон (вне картинки)
+    function toggleZoom() {
+        isZoomed = !isZoomed;
+        if (isZoomed) {
+            lightboxImg.classList.add('zoomed');
+            currentX = 0; currentY = 0;
+            lightboxImg.style.transform = 'translate(0px, 0px) scale(1.5)';
+        } else {
+            lightboxImg.classList.remove('zoomed');
+            currentX = 0; currentY = 0;
+            lightboxImg.style.transform = 'translate(0px, 0px) scale(1)';
+        }
+    }
+
+    // Закрытие лайтбокса
+    function closeLightboxUI() {
+        if (!imageLightbox) return;
+        imageLightbox.style.display = 'none';
+        lightboxImg.src = '';
+        lightboxImg.classList.remove('zoomed');
+        isZoomed = false;
+        currentX = 0; currentY = 0;
+        lightboxImg.style.transform = 'translate(0px, 0px) scale(1)';
+    }
+
+    if (closeLightboxBtn) {
+        closeLightboxBtn.addEventListener('click', () => {
+            if (history.state && history.state.lightbox) {
+                history.back(); // Вызываем назад, чтобы сработал popstate
+            } else {
+                closeLightboxUI();
+            }
+        });
+    }
+
+    // Закрытие по клику на фон
     if (imageLightbox) {
         imageLightbox.addEventListener('click', (e) => {
             if (e.target === imageLightbox) {
-                imageLightbox.style.display = 'none';
-                lightboxImg.src = '';
+                if (history.state && history.state.lightbox) {
+                    history.back();
+                } else {
+                    closeLightboxUI();
+                }
             }
         });
     }
