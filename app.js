@@ -9,7 +9,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const clearTemplateSearchBtn = document.getElementById('clear-template-search');
     const shpargalkiSearchInput = document.getElementById('shpargalki-search-input');
     const calculatorsSearchInput = document.getElementById('calculators-search-input');
-    const clearCalculatorsSearchBtn = document.getElementById('clear-calculators-search'); // <-- НОВОЕ
+    const clearCalculatorsSearchBtn = document.getElementById('clear-calculators-search');
 
     const pageMain = document.getElementById('page-main');
     const pageTemplates = document.getElementById('page-templates');
@@ -97,7 +97,6 @@ document.addEventListener('DOMContentLoaded', () => {
         if (headerLogo) headerLogo.style.display = 'none';
         if (themeToggle) themeToggle.style.display = 'none';
         
-        // Сброс поиска при входе на страницу
         if (calculatorsSearchInput) { 
             calculatorsSearchInput.value = ''; 
             filterCalculators(); 
@@ -282,7 +281,6 @@ document.addEventListener('DOMContentLoaded', () => {
         if (!calculatorsSearchInput) return;
         const searchValue = calculatorsSearchInput.value.trim().toLowerCase();
         
-        // Показ/скрытие крестика
         if (clearCalculatorsSearchBtn) {
             clearCalculatorsSearchBtn.style.display = searchValue.length > 0 ? 'flex' : 'none';
         }
@@ -301,7 +299,6 @@ document.addEventListener('DOMContentLoaded', () => {
         calculatorsSearchInput.addEventListener('input', filterCalculators);
     }
 
-    // Обработчик клика по крестику
     if (clearCalculatorsSearchBtn) {
         clearCalculatorsSearchBtn.addEventListener('click', () => {
             calculatorsSearchInput.value = '';
@@ -401,6 +398,66 @@ document.addEventListener('DOMContentLoaded', () => {
             return;
         }
     });
+
+    // =========================================
+    // 17. ЛАЙТБОКС (ПРОСМОТР КАРТИНОК)
+    // =========================================
+    const imageLightbox = document.getElementById('image-lightbox');
+    const lightboxImg = document.getElementById('lightbox-img');
+    const closeLightboxBtn = document.getElementById('close-lightbox-btn');
+    
+    let isZoomed = false;
+
+    // Отслеживаем клики по картинкам внутри модального окна
+    if (modalBody) {
+        modalBody.addEventListener('click', (e) => {
+            // Если кликнули по картинке
+            if (e.target.tagName === 'IMG') {
+                imageLightbox.style.display = 'flex';
+                lightboxImg.src = e.target.src;
+                // Сбрасываем зум при открытии новой картинки
+                isZoomed = false;
+                lightboxImg.classList.remove('zoomed');
+                lightboxImg.style.width = '';
+                lightboxImg.style.height = '';
+            }
+        });
+    }
+
+    // Клик по картинке в лайтбоксе (зум)
+    if (lightboxImg) {
+        lightboxImg.addEventListener('click', () => {
+            isZoomed = !isZoomed;
+            if (isZoomed) {
+                lightboxImg.classList.add('zoomed');
+                // Устанавливаем реальный размер картинки для зума
+                lightboxImg.style.width = lightboxImg.naturalWidth + 'px';
+                lightboxImg.style.height = lightboxImg.naturalHeight + 'px';
+            } else {
+                lightboxImg.classList.remove('zoomed');
+                lightboxImg.style.width = '';
+                lightboxImg.style.height = '';
+            }
+        });
+    }
+
+    // Закрытие лайтбокса по кнопке
+    if (closeLightboxBtn) {
+        closeLightboxBtn.addEventListener('click', () => {
+            imageLightbox.style.display = 'none';
+            lightboxImg.src = '';
+        });
+    }
+
+    // Закрытие лайтбокса по клику на фон (вне картинки)
+    if (imageLightbox) {
+        imageLightbox.addEventListener('click', (e) => {
+            if (e.target === imageLightbox) {
+                imageLightbox.style.display = 'none';
+                lightboxImg.src = '';
+            }
+        });
+    }
 
     console.log('СМП Шпаргалки: JavaScript успешно загружен.');
 });
