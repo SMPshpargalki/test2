@@ -38,36 +38,32 @@ const norms = {
 // ==========================================
 const childNormsHtml = `
     <div class="calc-container">
-        <h2 class="calc-title">Расчёт примерных возрастных норм</h2>
+        <h2 class="calc-title" style="font-size: 22px; margin-bottom: 15px;">Расчёт примерных возрастных норм</h2>
         
         <div class="calc-rows-wrapper">
             <!-- Карточка выбора возраста -->
-            <div class="calc-row-item">
-                <div class="calc-label">Возраст ребёнка</div>
-                <div class="calc-select-wrapper" style="width: 160px;">
-                    <select id="child-age-select" class="calc-select">
+            <div class="calc-row-item" style="flex-wrap: nowrap; padding: 10px 15px;">
+                <div class="calc-label" style="font-size: 16px;">Возраст ребёнка</div>
+                <div class="calc-select-wrapper" style="width: 130px;">
+                    <select id="child-age-select" class="calc-select" style="font-size: 16px; padding: 8px 10px;">
                         <option value="">Выберите</option>
                     </select>
                 </div>
                 <div class="calc-score"></div>
             </div>
 
-            <!-- Карточка выбора пола -->
-            <div class="calc-row-item">
-                <div class="calc-label">Пол ребёнка</div>
-                <div class="calc-select-wrapper" style="width: 160px;">
-                    <select id="child-gender-select" class="calc-select">
-                        <option value="">Выберите</option>
-                        <option value="boy">Мальчик</option>
-                        <option value="girl">Девочка</option>
-                    </select>
+            <!-- Блок выбора пола -->
+            <div class="calc-row-item" style="flex-direction: column; align-items: flex-start; gap: 10px; padding: 10px 15px;">
+                <div class="calc-label" style="font-size: 16px; font-weight: 500;">Пол ребёнка</div>
+                <div class="gender-buttons">
+                    <button type="button" id="btn-boy" class="gender-btn btn-boy">Мальчик</button>
+                    <button type="button" id="btn-girl" class="gender-btn btn-girl">Девочка</button>
                 </div>
-                <div class="calc-score"></div>
             </div>
         </div>
 
         <!-- Блок с результатами -->
-        <div id="child-norm-result" class="calc-result-box" style="display: none;">
+        <div id="child-norm-result" class="calc-result-box" style="display: none; font-size: 16px;">
             <!-- Сюда JS будет вставлять результат -->
         </div>
     </div>
@@ -78,10 +74,13 @@ const childNormsHtml = `
 // ==========================================
 function initChildNormsCalc() {
     const ageSelect = document.getElementById("child-age-select");
-    const genderSelect = document.getElementById("child-gender-select");
+    const btnBoy = document.getElementById("btn-boy");
+    const btnGirl = document.getElementById("btn-girl");
     const resultBox = document.getElementById("child-norm-result");
 
-    if (!ageSelect || !genderSelect || !resultBox) return;
+    if (!ageSelect || !btnBoy || !btnGirl || !resultBox) return;
+
+    let currentGender = null;
 
     // Заполняем список возрастов
     ageSelect.innerHTML = '<option value="">Выберите</option>';
@@ -94,15 +93,14 @@ function initChildNormsCalc() {
 
     function calculate() {
         const age = ageSelect.value;
-        const gender = genderSelect.value;
-
-        if (!age || !gender) {
+        
+        if (!age || !currentGender) {
             resultBox.style.display = "none";
             return;
         }
 
         const d = norms[age];
-        const g = d[gender];
+        const g = d[currentGender];
         
         // Формируем красивый результат
         resultBox.innerHTML = `
@@ -115,8 +113,23 @@ function initChildNormsCalc() {
         resultBox.style.display = "block";
     }
 
+    // Обработчик кнопки "Мальчик"
+    btnBoy.addEventListener("click", () => {
+        currentGender = "boy";
+        btnBoy.classList.add("active");
+        btnGirl.classList.remove("active");
+        calculate();
+    });
+
+    // Обработчик кнопки "Девочка"
+    btnGirl.addEventListener("click", () => {
+        currentGender = "girl";
+        btnGirl.classList.add("active");
+        btnBoy.classList.remove("active");
+        calculate();
+    });
+
     ageSelect.addEventListener("change", calculate);
-    genderSelect.addEventListener("change", calculate);
 }
 
 // ==========================================
@@ -128,10 +141,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const btn = document.createElement("button");
     btn.className = "calculator-btn";
-    btn.textContent = "Детские нормы"; // Оставили оригинальный текст кнопки
+    btn.textContent = "Детские нормы";
 
     btn.onclick = () => {
-        // В шапке оставляем "Детские нормы", а внутренний заголовок будет "Расчёт примерных..."
         window.openCalculatorPage("Детские нормы", childNormsHtml, initChildNormsCalc);
     };
 
