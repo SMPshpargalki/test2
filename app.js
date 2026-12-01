@@ -386,25 +386,18 @@ document.addEventListener('DOMContentLoaded', () => {
     // 16. СИСТЕМНАЯ КНОПКА НАЗАД (С ПОДДЕРЖКОЙ ЛАЙТБОКСА)
     // =========================================
     window.addEventListener('popstate', () => {
-        // 1. Если открыт лайтбокс — закрываем его
         if (imageLightbox && imageLightbox.style.display === 'flex') {
             closeLightboxUI();
             return;
         }
-
-        // 2. Если открыто модальное окно — закрываем его
         if (templateModal && templateModal.style.display === 'flex') {
             closeModalUI();
             return;
         }
-
-        // 3. Если мы на отдельном калькуляторе — переходим к списку калькуляторов
         if (pageSingleCalculator && pageSingleCalculator.style.display === 'block') {
             showCalculatorsPage(); 
             return;
         }
-
-        // 4. Если мы на любой из внутренних страниц — переходим на главную
         if ((pageTemplates && pageTemplates.style.display === 'block') || 
             (pageShpargalki && pageShpargalki.style.display === 'block') ||
             (pageCalculators && pageCalculators.style.display === 'block')) {
@@ -414,17 +407,16 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     // =========================================
-    // 17. ЛАЙТБОКС (КАСТОМНЫЙ ЗУМ ДВУМЯ ПАЛЬЦАМИ)
+    // 17. ЛАЙТБОКС С ПРАВИЛЬНЫМ ЗУМОМ И ФИКСАЦИЕЙ
     // =========================================
-    let scale = 1;
-    let minScale = 1;
-    let maxScale = 5;
+    let currentScale = 1;
+    let initialScale = 1;
     let startDist = 0;
-    let startScale = 1;
-    let transX = 0;
-    let transY = 0;
     let startX = 0, startY = 0;
-    let isMoving = false;
+    let translateX = 0, translateY = 0;
+    let initialTranslateX = 0, initialTranslateY = 0;
+    let isDragging = false;
+    let lastTap = 0;
 
     // Открытие картинки
     if (modalBody) {
@@ -433,88 +425,97 @@ document.addEventListener('DOMContentLoaded', () => {
                 imageLightbox.style.display = 'flex';
                 lightboxImg.src = e.target.src;
                 
-                resetLightbox();
+                // Сброс при открытии
+                currentScale = 1;
+                translateX = 0;
+                translateY = 0;
+                updateTransform();
+
                 history.pushState({ lightbox: true }, '', '#lightbox');
             }
         });
     }
 
-    function resetLightbox() {
-        scale = 1;
-        transX = 0;
-        transY = 0;
-        applyTransform();
-    }
-
-    function applyTransform() {
-        lightboxImg.style.transform = `translate(${transX}px, ${transY}px) scale(${scale})`;
+    function updateTransform() {
+        lightboxImg.style.transform = `translate(${translateX}px, ${translateY}px) scale(${currentScale})`;
     }
 
     // Настройка жестов
-    function setupLightboxGestures() {
-        if (!lightboxImg) return;
-
-        // Начало касания (1 палец - drag, 2 пальца - zoom)
+    if (lightboxImg) {
+        // Начало касания
         lightboxImg.addEventListener('touchstart', (e) => {
             if (e.touches.length === 2) {
+                // Запоминаем расстояние между пальцами и текущее состояние
                 startDist = getDistance(e.touches[0], e.touches[1]);
-                startScale = scale;
-            } else if (e.touches.length === 1 && scale > 1) {
-                isMoving = true;
-                startX = e.touches[0].clientX - transX;
-                startY = e.touches[0].clientY - transY;
+                initialScale = currentScale;
+                initialTranslateX = translateX;
+                initialTranslateY = translateY;
+            } else if (e.touches.length === 1 && currentScale > 1) {
+                // Начинаем перетаскивание
+                isDragging = true;
+                startX = e.touches[0].clientX - translateX;
+                startY = e.touches[0].clientY - translateY;
             }
         }, { passive: false });
 
         // Движение пальцев
         lightboxImg.addEventListener('touchmove', (e) => {
-            // Если два пальца — масштабируем
             if (e.touches.length === 2) {
-                e.preventDefault(); // Блокируем скролл страницы
-                let dist = getDistance(e.touches[0], e.touches[1]);
-                let newScale = startScale * (dist / startDist);
-                // Ограничиваем масштаб
-                scale = Math.min(Math.max(minScale, newScale), maxScale);
-                applyTransform();
-            } 
-            // Если один палец и уже увеличено — перетаскиваем
-            else if (e.touches.length === 1 && isMoving) {
                 e.preventDefault();
-                transX = e.touches[0].clientX - startX;
-                transY = e.touches[0].clientY - startY;
-                applyTransform();
+                
+                // Вычисляем новое расстояние между пальцами
+                const dist = getDistance(e.touches[0], e.touches[1]);
+                
+                // Вычисляем новый масштаб
+                let newScale = initialScale * (dist / startDist);
+                
+                // Ограничиваем масштаб (от 1 до 5)
+                currentScale = Math.min(Math.max(newScale, 1), 5);
+                
+                // Если масштаб стал 1, сбрасываем смещение
+                if (currentScale === 1) {
+                    translateX = 0;
+                    translateY = 0;
+                }
+                
+                updateTransform();
+            } else if (e.touches.length === 1 && isDragging) {
+                e.preventDefault();
+                translateX = e.touches[0].clientX - startX;
+                translateY = e.touches[0].clientY - startY;
+                updateTransform();
             }
         }, { passive: false });
 
         // Конец касания
         lightboxImg.addEventListener('touchend', (e) => {
             if (e.touches.length === 0) {
-                isMoving = false;
-                // Если уменьшили меньше 1, возвращаем к 1
-                if (scale < 1) {
-                    scale = 1;
-                    transX = 0;
-                    transY = 0;
-                    applyTransform();
+                isDragging = false;
+                
+                // Если масштаб меньше 1, возвращаем к 1
+                if (currentScale < 1) {
+                    currentScale = 1;
+                    translateX = 0;
+                    translateY = 0;
+                    updateTransform();
                 }
             }
         });
 
         // Двойной тап для быстрого зума
-        let lastTap = 0;
         lightboxImg.addEventListener('touchend', (e) => {
             const currentTime = new Date().getTime();
             const tapLength = currentTime - lastTap;
             if (tapLength < 300 && tapLength > 0) {
                 e.preventDefault();
-                if (scale > 1) {
-                    scale = 1;
-                    transX = 0;
-                    transY = 0;
+                if (currentScale > 1) {
+                    currentScale = 1;
+                    translateX = 0;
+                    translateY = 0;
                 } else {
-                    scale = 2.5;
+                    currentScale = 2.5;
                 }
-                applyTransform();
+                updateTransform();
             }
             lastTap = currentTime;
         });
@@ -526,15 +527,16 @@ document.addEventListener('DOMContentLoaded', () => {
         return Math.sqrt(dx * dx + dy * dy);
     }
 
-    // Инициализируем жесты
-    setupLightboxGestures();
-
     // Закрытие лайтбокса
     function closeLightboxUI() {
         if (!imageLightbox) return;
         imageLightbox.style.display = 'none';
         lightboxImg.src = '';
-        resetLightbox();
+        
+        currentScale = 1;
+        translateX = 0;
+        translateY = 0;
+        updateTransform();
     }
 
     if (closeLightboxBtn) {
@@ -547,7 +549,6 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // Закрытие по клику на фон
     if (imageLightbox) {
         imageLightbox.addEventListener('click', (e) => {
             if (e.target === imageLightbox) {
