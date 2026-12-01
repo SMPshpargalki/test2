@@ -779,3 +779,49 @@ body.dark-theme .calc-search-btn {
     margin-top: 10px;
     line-height: 1.5;
 }
+
+/* =========================================
+   17. СТИЛИ ДЛЯ ВЫБОРА ПОЛА (ДЕТСКИЕ НОРМЫ)
+   ========================================= */
+.gender-buttons {
+    display: flex;
+    gap: 10px;
+    width: 100%;
+}
+
+.gender-btn {
+    flex: 1;
+    padding: 12px;
+    border: 2px solid transparent;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+    color: #fff;
+    opacity: 0.6; /* По умолчанию кнопки полупрозрачные */
+}
+
+.gender-btn.active {
+    opacity: 1; /* Активная кнопка яркая */
+    border-color: var(--text-color);
+    box-shadow: 0 0 0 2px var(--bg-color) inset; /* Внутренняя обводка для контраста */
+    transform: scale(1.02);
+}
+
+.btn-boy {
+    background-color: #4A90E2; /* Голубой */
+}
+
+.btn-girl {
+    background-color: #E24A90; /* Розовый */
+}
+
+/* Поправки для страницы детских норм */
+#page-single-calculator .calc-result-box {
+    font-size: 16px; /* Увеличили шрифт результата */
+}
+
+#page-single-calculator .result-row {
+    padding: 10px 0; /* Чуть увеличили отступы в строках */
+}
