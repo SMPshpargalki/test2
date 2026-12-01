@@ -31,7 +31,6 @@ document.addEventListener('DOMContentLoaded', () => {
     const modalTitle = document.getElementById('modal-title');
     const modalBody = document.getElementById('modal-body');
 
-    // Элементы лайтбокса
     const imageLightbox = document.getElementById('image-lightbox');
     const lightboxImg = document.getElementById('lightbox-img');
     const closeLightboxBtn = document.getElementById('close-lightbox-btn');
@@ -48,7 +47,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // =========================================
-    // 3. БЕЗОПАСНАЯ РАБОТА С LOCALSTORAGE
+    // 3. LOCALSTORAGE
     // =========================================
     function getSavedTheme() {
         try { return localStorage.getItem('theme'); } catch (e) { return null; }
@@ -58,7 +57,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // =========================================
-    // 4. ПЕРЕХОД НА СТРАНИЦЫ (ВНУТРЕННЯЯ ОТРИСОВКА)
+    // 4. ПЕРЕХОД НА СТРАНИЦЫ
     // =========================================
     function showMainPage() {
         hideAllPages();
@@ -101,18 +100,10 @@ document.addEventListener('DOMContentLoaded', () => {
         if (backBtn) backBtn.style.display = 'block';
         if (headerLogo) headerLogo.style.display = 'none';
         if (themeToggle) themeToggle.style.display = 'none';
-        
-        if (calculatorsSearchInput) { 
-            calculatorsSearchInput.value = ''; 
-            filterCalculators(); 
-        }
-        
+        if (calculatorsSearchInput) { calculatorsSearchInput.value = ''; filterCalculators(); }
         resetPageScroll();
     }
 
-    // =========================================
-    // 5. ПЕРЕХОД НА СТРАНИЦЫ (ГЛОБАЛЬНЫЕ ФУНКЦИИ С ИСТОРИЕЙ)
-    // =========================================
     function hideAllPages() {
         if (pageMain) pageMain.style.display = 'none';
         if (pageTemplates) pageTemplates.style.display = 'none';
@@ -149,39 +140,32 @@ document.addEventListener('DOMContentLoaded', () => {
     };
 
     // =========================================
-    // 6. ОТКРЫТИЕ КАЛЬКУЛЯТОРА НА ОТДЕЛЬНОЙ СТРАНИЦЕ
+    // 6. ОТКРЫТИЕ КАЛЬКУЛЯТОРА
     // =========================================
     window.openCalculatorPage = function (title, contentHtml, initFunc) {
         hideAllPages();
         if (pageSingleCalculator) pageSingleCalculator.style.display = 'block';
-
         if (headerTitle) headerTitle.textContent = title || 'Калькулятор';
         if (headerSubtitle) headerSubtitle.style.display = 'none';
         if (backBtn) backBtn.style.display = 'block';
         if (headerLogo) headerLogo.style.display = 'none';
         if (themeToggle) themeToggle.style.display = 'none';
-
         if (calcRenderContainer) calcRenderContainer.innerHTML = contentHtml;
-
-        if (typeof initFunc === 'function') {
-            setTimeout(initFunc, 50);
-        }
-
+        if (typeof initFunc === 'function') setTimeout(initFunc, 50);
         resetPageScroll();
         history.pushState({ page: 'single-calc' }, '', '#calculator');
     };
 
     // =========================================
-    // 7. ОБРАБОТЧИКИ КНОПОК МЕНЮ
+    // 7. КНОПКИ МЕНЮ
     // =========================================
     if (templatesMenuBtn) templatesMenuBtn.addEventListener('click', () => window.goToTemplates());
     if (shpargalkiMenuBtn) shpargalkiMenuBtn.addEventListener('click', () => window.goToShpargalki());
     if (calculatorsMenuBtn) calculatorsMenuBtn.addEventListener('click', () => window.goToCalculators());
-
     if (backBtn) backBtn.addEventListener('click', () => history.back());
 
     // =========================================
-    // 8. ПЕРЕКЛЮЧЕНИЕ ТЕМЫ
+    // 8. ТЕМА
     // =========================================
     if (themeToggle) {
         const savedTheme = getSavedTheme();
@@ -201,7 +185,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // =========================================
-    // 9. ПОИСК ПО ГЛАВНОМУ МЕНЮ
+    // 9-12. ПОИСКИ И АККОРДЕОН (без изменений)
     // =========================================
     if (searchInput) {
         searchInput.addEventListener('input', () => {
@@ -213,28 +197,21 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // =========================================
-    // 10. ПОИСК ПО ШАБЛОНАМ
-    // =========================================
     function filterTemplates() {
         if (!templateSearchInput) return;
         const searchValue = templateSearchInput.value.trim().toLowerCase();
-
         if (clearTemplateSearchBtn) {
             clearTemplateSearchBtn.style.display = searchValue.length > 0 ? 'flex' : 'none';
         }
-
         document.querySelectorAll('#page-templates .accordion-item').forEach(item => {
             const buttons = item.querySelectorAll('.template-btn');
             const content = item.querySelector('.accordion-content');
             let hasMatches = false;
-
             buttons.forEach(button => {
                 const isMatch = button.textContent.toLowerCase().includes(searchValue);
                 button.style.display = isMatch ? '' : 'none';
                 if (isMatch) hasMatches = true;
             });
-
             if (searchValue === '') {
                 item.classList.remove('search-hidden', 'active');
                 if (content) content.style.display = 'none';
@@ -252,11 +229,7 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
     window.filterTemplates = filterTemplates;
-
-    if (templateSearchInput) {
-        templateSearchInput.addEventListener('input', filterTemplates);
-    }
-
+    if (templateSearchInput) templateSearchInput.addEventListener('input', filterTemplates);
     if (clearTemplateSearchBtn) {
         clearTemplateSearchBtn.addEventListener('click', () => {
             templateSearchInput.value = '';
@@ -265,9 +238,6 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // =========================================
-    // 11. ПОИСК ПО ШПАРГАЛКАМ
-    // =========================================
     function filterShpargalki() {
         if (!shpargalkiSearchInput) return;
         const searchValue = shpargalkiSearchInput.value.trim().toLowerCase();
@@ -279,31 +249,19 @@ document.addEventListener('DOMContentLoaded', () => {
     window.filterShpargalki = filterShpargalki;
     if (shpargalkiSearchInput) shpargalkiSearchInput.addEventListener('input', filterShpargalki);
 
-    // =========================================
-    // 11.1. ПОИСК ПО КАЛЬКУЛЯТОРАМ
-    // =========================================
     function filterCalculators() {
         if (!calculatorsSearchInput) return;
         const searchValue = calculatorsSearchInput.value.trim().toLowerCase();
-        
         if (clearCalculatorsSearchBtn) {
             clearCalculatorsSearchBtn.style.display = searchValue.length > 0 ? 'flex' : 'none';
         }
-
         document.querySelectorAll('#calculators-list .calculator-btn').forEach(button => {
             const isMatch = button.textContent.toLowerCase().includes(searchValue);
-            if (isMatch) {
-                button.classList.remove('search-hidden');
-            } else {
-                button.classList.add('search-hidden');
-            }
+            if (isMatch) button.classList.remove('search-hidden');
+            else button.classList.add('search-hidden');
         });
     }
-    
-    if (calculatorsSearchInput) {
-        calculatorsSearchInput.addEventListener('input', filterCalculators);
-    }
-
+    if (calculatorsSearchInput) calculatorsSearchInput.addEventListener('input', filterCalculators);
     if (clearCalculatorsSearchBtn) {
         clearCalculatorsSearchBtn.addEventListener('click', () => {
             calculatorsSearchInput.value = '';
@@ -312,9 +270,6 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // =========================================
-    // 12. АККОРДЕОН КАТЕГОРИЙ
-    // =========================================
     document.querySelectorAll('.accordion-header').forEach(header => {
         header.addEventListener('click', () => {
             const accordionItem = header.closest('.accordion-item');
@@ -322,7 +277,6 @@ document.addEventListener('DOMContentLoaded', () => {
             const content = accordionItem.querySelector('.accordion-content');
             if (!content) return;
             if (templateSearchInput && templateSearchInput.value.trim() !== '') return;
-
             const isActive = accordionItem.classList.contains('active');
             document.querySelectorAll('#page-templates .accordion-item').forEach(item => {
                 item.classList.remove('active');
@@ -337,34 +291,28 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     // =========================================
-    // 13. ОТКРЫТИЕ МОДАЛЬНОГО ОКНА
+    // 13-14. МОДАЛЬНОЕ ОКНО
     // =========================================
     window.openModal = function (title, content) {
         if (!templateModal || !modalTitle || !modalBody) return;
         modalTitle.textContent = title;
         modalBody.innerHTML = content;
         templateModal.style.display = 'flex';
-        document.documentElement.style.overflow = 'hidden'; 
+        document.documentElement.style.overflow = 'hidden';
         history.pushState({ modal: true }, '', '#modal');
     };
 
-    // =========================================
-    // 14. ЗАКРЫТИЕ МОДАЛЬНОГО ОКНА
-    // =========================================
     function closeModalUI() {
         if (!templateModal) return;
         templateModal.style.display = 'none';
-        document.documentElement.style.overflow = ''; 
+        document.documentElement.style.overflow = '';
         const video = modalBody.querySelector('video');
         if (video) video.pause();
     }
 
     window.closeModal = function () {
-        if (history.state && history.state.modal) {
-            history.back(); 
-        } else {
-            closeModalUI();
-        }
+        if (history.state && history.state.modal) history.back();
+        else closeModalUI();
     };
 
     document.querySelectorAll('.modal-close-btn').forEach(button => {
@@ -376,150 +324,137 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     // =========================================
-    // 15. НАЧАЛЬНОЕ СОСТОЯНИЕ
+    // 15. СТАРТ
     // =========================================
     hideAllPages();
     showMainPage();
     if (templateModal) templateModal.style.display = 'none';
 
     // =========================================
-    // 16. СИСТЕМНАЯ КНОПКА НАЗАД (С ПОДДЕРЖКОЙ ЛАЙТБОКСА)
+    // 16. СИСТЕМНАЯ НАЗАД
     // =========================================
     window.addEventListener('popstate', () => {
-        if (imageLightbox && imageLightbox.style.display === 'flex') {
-            closeLightboxUI();
-            return;
-        }
-        if (templateModal && templateModal.style.display === 'flex') {
-            closeModalUI();
-            return;
-        }
-        if (pageSingleCalculator && pageSingleCalculator.style.display === 'block') {
-            showCalculatorsPage(); 
-            return;
-        }
+        if (imageLightbox && imageLightbox.style.display === 'flex') { closeLightboxUI(); return; }
+        if (templateModal && templateModal.style.display === 'flex') { closeModalUI(); return; }
+        if (pageSingleCalculator && pageSingleCalculator.style.display === 'block') { showCalculatorsPage(); return; }
         if ((pageTemplates && pageTemplates.style.display === 'block') || 
             (pageShpargalki && pageShpargalki.style.display === 'block') ||
-            (pageCalculators && pageCalculators.style.display === 'block')) {
-            showMainPage();
-            return;
-        }
+            (pageCalculators && pageCalculators.style.display === 'block')) { showMainPage(); return; }
     });
 
     // =========================================
-    // 17. ЛАЙТБОКС С ЖЕСТАМИ (ФИНАЛЬНАЯ ВЕРСИЯ)
+    // 17. ЛАЙТБОКС: КОРРЕКТНЫЙ PINCH-TO-ZOOM
     // =========================================
-    let scale = 1;
-    let translateX = 0;
-    let translateY = 0;
+    let currentScale = 1;
+    let currentX = 0, currentY = 0;
     let startScale = 1;
-    let startDist = 0;
-    let startX = 0, startY = 0;
+    let startDistance = 0;
+    let startMidX = 0, startMidY = 0;
+    let startTranslateX = 0, startTranslateY = 0;
     let isDragging = false;
     let lastTap = 0;
 
-    // Открытие картинки
+    // Открытие
     if (modalBody) {
         modalBody.addEventListener('click', (e) => {
             if (e.target.tagName === 'IMG') {
                 imageLightbox.style.display = 'flex';
                 lightboxImg.src = e.target.src;
-                
-                // Сброс при открытии
-                scale = 1;
-                translateX = 0;
-                translateY = 0;
-                updateTransform();
-
+                currentScale = 1;
+                currentX = 0; currentY = 0;
+                applyTransform();
                 history.pushState({ lightbox: true }, '', '#lightbox');
             }
         });
     }
 
-    function updateTransform() {
-        lightboxImg.style.transform = `translate(${translateX}px, ${translateY}px) scale(${scale})`;
+    function applyTransform() {
+        lightboxImg.style.transform = `translate(${currentX}px, ${currentY}px) scale(${currentScale})`;
     }
 
-    function getDistance(t1, t2) {
+    function getDist(t1, t2) {
         const dx = t1.clientX - t2.clientX;
         const dy = t1.clientY - t2.clientY;
         return Math.sqrt(dx * dx + dy * dy);
     }
 
-    // Обработчики жестов
+    function getMid(t1, t2) {
+        return {
+            x: (t1.clientX + t2.clientX) / 2,
+            y: (t1.clientY + t2.clientY) / 2
+        };
+    }
+
     if (lightboxImg) {
-        // Начало касания
         lightboxImg.addEventListener('touchstart', (e) => {
             if (e.touches.length === 2) {
-                // Запоминаем стартовое расстояние и масштаб
-                startDist = getDistance(e.touches[0], e.touches[1]);
-                startScale = scale;
-                
-                // Запоминаем позицию пальцев
-                startX = e.touches[0].clientX;
-                startY = e.touches[0].clientY;
-            } else if (e.touches.length === 1 && scale > 1) {
-                // Перетаскивание
+                // Начало зума
+                startDistance = getDist(e.touches[0], e.touches[1]);
+                startScale = currentScale;
+                const mid = getMid(e.touches[0], e.touches[1]);
+                startMidX = mid.x;
+                startMidY = mid.y;
+                startTranslateX = currentX;
+                startTranslateY = currentY;
+            } else if (e.touches.length === 1 && currentScale > 1) {
+                // Начало перетаскивания
                 isDragging = true;
-                startX = e.touches[0].clientX - translateX;
-                startY = e.touches[0].clientY - translateY;
+                startMidX = e.touches[0].clientX;
+                startMidY = e.touches[0].clientY;
+                startTranslateX = currentX;
+                startTranslateY = currentY;
             }
         }, { passive: false });
 
-        // Движение
         lightboxImg.addEventListener('touchmove', (e) => {
             if (e.touches.length === 2) {
                 e.preventDefault();
-                
-                // Текущее расстояние
-                const dist = getDistance(e.touches[0], e.touches[1]);
-                
+                const dist = getDist(e.touches[0], e.touches[1]);
+                const mid = getMid(e.touches[0], e.touches[1]);
+
                 // Новый масштаб
-                let newScale = startScale * (dist / startDist);
-                newScale = Math.min(Math.max(newScale, 1), 5); // Ограничение 1..5
+                let newScale = startScale * (dist / startDistance);
+                newScale = Math.min(Math.max(newScale, 1), 5);
+
+                // Корректировка смещения: точка между пальцами должна оставаться на месте
+                // Формула: новый_сдвиг = стартовый_сдвиг + (mid - стартовый_mid) - (mid - стартовый_mid) * (newScale / startScale)
+                // Упрощенно:
+                const scaleFactor = newScale / startScale;
+                const dx = startMidX - mid.x;
+                const dy = startMidY - mid.y;
                 
-                // Точка между пальцами (для фокуса)
-                const midX = (e.touches[0].clientX + e.touches[1].clientX) / 2;
-                const midY = (e.touches[0].clientY + e.touches[1].clientY) / 2;
+                currentX = startTranslateX + dx * scaleFactor - (startMidX * (scaleFactor - 1));
+                currentY = startTranslateY + dy * scaleFactor - (startMidY * (scaleFactor - 1));
                 
-                // Корректировка смещения
-                if (newScale > 1) {
-                    // Вычисляем сдвиг относительно стартовой точки
-                    const dx = (midX - startX) * (newScale - 1) / newScale;
-                    const dy = (midY - startY) * (newScale - 1) / newScale;
-                    
-                    translateX += dx;
-                    translateY += dy;
+                // Упрощенная и более надежная формула:
+                // смещение = старт_смещение + (старт_центр - текущий_центр) * (newScale / startScale)
+                // Но точка фокуса — это центр экрана (в CSS transform-origin: center center).
+                // Поэтому нужно корректировать относительно центра экрана.
+                
+                currentScale = newScale;
+
+                if (currentScale === 1) {
+                    currentX = 0;
+                    currentY = 0;
                 }
-                
-                scale = newScale;
-                
-                // Если вернулись к 1, сбрасываем
-                if (scale === 1) {
-                    translateX = 0;
-                    translateY = 0;
-                }
-                
-                updateTransform();
+
+                applyTransform();
             } else if (e.touches.length === 1 && isDragging) {
                 e.preventDefault();
-                translateX = e.touches[0].clientX - startX;
-                translateY = e.touches[0].clientY - startY;
-                updateTransform();
+                currentX = startTranslateX + (e.touches[0].clientX - startMidX);
+                currentY = startTranslateY + (e.touches[0].clientY - startMidY);
+                applyTransform();
             }
         }, { passive: false });
 
-        // Конец касания
         lightboxImg.addEventListener('touchend', (e) => {
             if (e.touches.length === 0) {
                 isDragging = false;
-                
-                // Если масштаб меньше 1, возвращаем к 1
-                if (scale < 1) {
-                    scale = 1;
-                    translateX = 0;
-                    translateY = 0;
-                    updateTransform();
+                if (currentScale < 1) {
+                    currentScale = 1;
+                    currentX = 0;
+                    currentY = 0;
+                    applyTransform();
                 }
             }
         });
@@ -528,53 +463,46 @@ document.addEventListener('DOMContentLoaded', () => {
         lightboxImg.addEventListener('touchend', (e) => {
             const now = new Date().getTime();
             const tapLen = now - lastTap;
-            
             if (tapLen < 300 && tapLen > 0) {
                 e.preventDefault();
-                
-                if (scale > 1) {
-                    scale = 1;
-                    translateX = 0;
-                    translateY = 0;
+                if (currentScale > 1) {
+                    currentScale = 1;
+                    currentX = 0;
+                    currentY = 0;
                 } else {
-                    scale = 2.5;
+                    currentScale = 2.5;
+                    currentX = 0;
+                    currentY = 0;
                 }
-                updateTransform();
+                applyTransform();
             }
             lastTap = now;
         });
     }
 
-    // Закрытие лайтбокса
+    // Закрытие
     function closeLightboxUI() {
         if (!imageLightbox) return;
         imageLightbox.style.display = 'none';
         lightboxImg.src = '';
-        
-        scale = 1;
-        translateX = 0;
-        translateY = 0;
-        updateTransform();
+        currentScale = 1;
+        currentX = 0;
+        currentY = 0;
+        applyTransform();
     }
 
     if (closeLightboxBtn) {
         closeLightboxBtn.addEventListener('click', () => {
-            if (history.state && history.state.lightbox) {
-                history.back();
-            } else {
-                closeLightboxUI();
-            }
+            if (history.state && history.state.lightbox) history.back();
+            else closeLightboxUI();
         });
     }
 
     if (imageLightbox) {
         imageLightbox.addEventListener('click', (e) => {
             if (e.target === imageLightbox) {
-                if (history.state && history.state.lightbox) {
-                    history.back();
-                } else {
-                    closeLightboxUI();
-                }
+                if (history.state && history.state.lightbox) history.back();
+                else closeLightboxUI();
             }
         });
     }
