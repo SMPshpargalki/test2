@@ -136,9 +136,11 @@
 
         <!-- СТРАНИЦА 4: КАЛЬКУЛЯТОРЫ -->
         <div id="page-calculators" style="display: none;">
-            <!-- НОВАЯ СТРОКА ПОИСКА -->
             <div class="search-container calculators-search-container">
-                <input type="text" id="calculators-search-input" placeholder="Поиск калькулятора" autocomplete="off">
+                <div class="search-wrapper">
+                    <input type="text" id="calculators-search-input" placeholder="Поиск калькулятора" autocomplete="off">
+                    <button type="button" id="clear-calculators-search" class="clear-search-btn" style="display: none;">✕</button>
+                </div>
             </div>
             <main class="calculators-grid" id="calculators-list">
                 <!-- Кнопки генерируются в скриптах калькуляторов -->
