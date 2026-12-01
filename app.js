@@ -405,8 +405,6 @@ document.addEventListener('DOMContentLoaded', () => {
     const imageLightbox = document.getElementById('image-lightbox');
     const lightboxImg = document.getElementById('lightbox-img');
     const closeLightboxBtn = document.getElementById('close-lightbox-btn');
-    
-    let isZoomed = false;
 
     // Отслеживаем клики по картинкам внутри модального окна
     if (modalBody) {
@@ -415,28 +413,6 @@ document.addEventListener('DOMContentLoaded', () => {
             if (e.target.tagName === 'IMG') {
                 imageLightbox.style.display = 'flex';
                 lightboxImg.src = e.target.src;
-                // Сбрасываем зум при открытии новой картинки
-                isZoomed = false;
-                lightboxImg.classList.remove('zoomed');
-                lightboxImg.style.width = '';
-                lightboxImg.style.height = '';
-            }
-        });
-    }
-
-    // Клик по картинке в лайтбоксе (зум)
-    if (lightboxImg) {
-        lightboxImg.addEventListener('click', () => {
-            isZoomed = !isZoomed;
-            if (isZoomed) {
-                lightboxImg.classList.add('zoomed');
-                // Устанавливаем реальный размер картинки для зума
-                lightboxImg.style.width = lightboxImg.naturalWidth + 'px';
-                lightboxImg.style.height = lightboxImg.naturalHeight + 'px';
-            } else {
-                lightboxImg.classList.remove('zoomed');
-                lightboxImg.style.width = '';
-                lightboxImg.style.height = '';
             }
         });
     }
