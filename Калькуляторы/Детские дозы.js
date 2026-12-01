@@ -296,7 +296,10 @@ const pediatricDosesHtml = `
         <h2 class="calc-title">Расчет дозировки препаратов в педиатрии</h2>
         
         <div class="pediatric-search-wrapper">
-            <input type="text" id="drug-search-input" placeholder="Поиск препарата..." class="calc-search-input" autocomplete="off">
+            <div class="search-wrapper">
+                <input type="text" id="drug-search-input" placeholder="Поиск препарата..." class="calc-search-input" autocomplete="off">
+                <button type="button" id="drug-clear-btn" class="clear-search-btn" style="display: none;">✕</button>
+            </div>
             <button type="button" id="drug-search-btn" class="calc-search-btn">▼</button>
         </div>
 
@@ -326,6 +329,7 @@ const pediatricDosesHtml = `
 function initPediatricDosesCalc() {
     const searchInput = document.getElementById("drug-search-input");
     const searchBtn = document.getElementById("drug-search-btn");
+    const clearBtn = document.getElementById("drug-clear-btn");
     const listDropdown = document.getElementById("drug-list-dropdown");
     const infoBox = document.getElementById("drug-info-box");
     const weightBlock = document.getElementById("drug-weight-block");
@@ -354,6 +358,12 @@ function initPediatricDosesCalc() {
     searchInput.addEventListener("input", () => {
         const q = searchInput.value.trim().toLowerCase();
         resetCalc();
+        
+        // Показываем/скрываем крестик
+        if (clearBtn) {
+            clearBtn.style.display = q.length > 0 ? "flex" : "none";
+        }
+
         if(!q){
             listDropdown.style.display = "none";
             return;
@@ -379,6 +389,15 @@ function initPediatricDosesCalc() {
         }
     });
 
+    // Очистка поля поиска
+    if (clearBtn) {
+        clearBtn.addEventListener("click", () => {
+            searchInput.value = "";
+            searchInput.dispatchEvent(new Event("input")); // Триггерим событие, чтобы скрыть крестик и список
+            searchInput.focus();
+        });
+    }
+
     // Закрытие списка при клике вне его
     document.addEventListener("click", (e) => {
         if (!searchInput.contains(e.target) && !searchBtn.contains(e.target) && !listDropdown.contains(e.target)) {
@@ -389,6 +408,7 @@ function initPediatricDosesCalc() {
     function selectDrug(drug) {
         currentDrug = drug;
         searchInput.value = drug.name;
+        if (clearBtn) clearBtn.style.display = "flex"; // Показываем крестик при выборе
         listDropdown.style.display = "none";
         
         // Показ информации
