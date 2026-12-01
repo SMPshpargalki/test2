@@ -8,7 +8,8 @@ document.addEventListener('DOMContentLoaded', () => {
     const templateSearchInput = document.getElementById('template-search-input');
     const clearTemplateSearchBtn = document.getElementById('clear-template-search');
     const shpargalkiSearchInput = document.getElementById('shpargalki-search-input');
-    const calculatorsSearchInput = document.getElementById('calculators-search-input'); // <-- НОВОЕ
+    const calculatorsSearchInput = document.getElementById('calculators-search-input');
+    const clearCalculatorsSearchBtn = document.getElementById('clear-calculators-search'); // <-- НОВОЕ
 
     const pageMain = document.getElementById('page-main');
     const pageTemplates = document.getElementById('page-templates');
@@ -54,8 +55,6 @@ document.addEventListener('DOMContentLoaded', () => {
     // =========================================
     // 4. ПЕРЕХОД НА СТРАНИЦЫ (ВНУТРЕННЯЯ ОТРИСОВКА)
     // =========================================
-    // Эти функции только показывают страницу, они НЕ трогают историю браузера
-
     function showMainPage() {
         hideAllPages();
         if (pageMain) pageMain.style.display = 'block';
@@ -110,8 +109,6 @@ document.addEventListener('DOMContentLoaded', () => {
     // =========================================
     // 5. ПЕРЕХОД НА СТРАНИЦЫ (ГЛОБАЛЬНЫЕ ФУНКЦИИ С ИСТОРИЕЙ)
     // =========================================
-    // Эти функции вызываются при клике на кнопки. Они добавляют запись в историю.
-
     function hideAllPages() {
         if (pageMain) pageMain.style.display = 'none';
         if (pageTemplates) pageTemplates.style.display = 'none';
@@ -145,7 +142,6 @@ document.addEventListener('DOMContentLoaded', () => {
         if (clearTemplateSearchBtn) clearTemplateSearchBtn.style.display = 'none';
         if (shpargalkiSearchInput) { shpargalkiSearchInput.value = ''; filterShpargalki(); }
         if (searchInput) { searchInput.value = ''; searchInput.dispatchEvent(new Event('input')); }
-        // Мы не делаем pushState здесь, так как goBack обычно вызывается через history.back()
     };
 
     // =========================================
@@ -178,7 +174,6 @@ document.addEventListener('DOMContentLoaded', () => {
     if (shpargalkiMenuBtn) shpargalkiMenuBtn.addEventListener('click', () => window.goToShpargalki());
     if (calculatorsMenuBtn) calculatorsMenuBtn.addEventListener('click', () => window.goToCalculators());
 
-    // Кнопка "Назад" в шапке приложения
     if (backBtn) backBtn.addEventListener('click', () => history.back());
 
     // =========================================
@@ -281,12 +276,17 @@ document.addEventListener('DOMContentLoaded', () => {
     if (shpargalkiSearchInput) shpargalkiSearchInput.addEventListener('input', filterShpargalki);
 
     // =========================================
-    // 11.1. ПОИСК ПО КАЛЬКУЛЯТОРАМ (НОВОЕ)
+    // 11.1. ПОИСК ПО КАЛЬКУЛЯТОРАМ
     // =========================================
     function filterCalculators() {
         if (!calculatorsSearchInput) return;
         const searchValue = calculatorsSearchInput.value.trim().toLowerCase();
         
+        // Показ/скрытие крестика
+        if (clearCalculatorsSearchBtn) {
+            clearCalculatorsSearchBtn.style.display = searchValue.length > 0 ? 'flex' : 'none';
+        }
+
         document.querySelectorAll('#calculators-list .calculator-btn').forEach(button => {
             const isMatch = button.textContent.toLowerCase().includes(searchValue);
             if (isMatch) {
@@ -299,6 +299,15 @@ document.addEventListener('DOMContentLoaded', () => {
     
     if (calculatorsSearchInput) {
         calculatorsSearchInput.addEventListener('input', filterCalculators);
+    }
+
+    // Обработчик клика по крестику
+    if (clearCalculatorsSearchBtn) {
+        clearCalculatorsSearchBtn.addEventListener('click', () => {
+            calculatorsSearchInput.value = '';
+            filterCalculators();
+            calculatorsSearchInput.focus();
+        });
     }
 
     // =========================================
@@ -326,7 +335,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     // =========================================
-    // 13. ОТКРЫТИЕ МОДАЛЬНОГО ОКНА (ДЛЯ ШАБЛОНОВ И ШПАРГАЛОК)
+    // 13. ОТКРЫТИЕ МОДАЛЬНОГО ОКНА
     // =========================================
     window.openModal = function (title, content) {
         if (!templateModal || !modalTitle || !modalBody) return;
@@ -372,31 +381,25 @@ document.addEventListener('DOMContentLoaded', () => {
     if (templateModal) templateModal.style.display = 'none';
 
     // =========================================
-    // 16. СИСТЕМНАЯ КНОПКА НАЗАД (ИСПРАВЛЕНО)
+    // 16. СИСТЕМНАЯ КНОПКА НАЗАД
     // =========================================
     window.addEventListener('popstate', () => {
-        // 1. Если открыто модальное окно — закрываем его
         if (templateModal && templateModal.style.display === 'flex') {
             closeModalUI();
             return;
         }
 
-        // 2. Если мы на отдельном калькуляторе — переходим к списку калькуляторов (БЕЗ pushState)
         if (pageSingleCalculator && pageSingleCalculator.style.display === 'block') {
             showCalculatorsPage(); 
             return;
         }
 
-        // 3. Если мы на любой из внутренних страниц — переходим на главную (БЕЗ pushState)
         if ((pageTemplates && pageTemplates.style.display === 'block') || 
             (pageShpargalki && pageShpargalki.style.display === 'block') ||
             (pageCalculators && pageCalculators.style.display === 'block')) {
             showMainPage();
             return;
         }
-
-        // Если мы уже на главной странице, то ничего не делаем 
-        // (браузер сам закроет приложение, если история пуста)
     });
 
     console.log('СМП Шпаргалки: JavaScript успешно загружен.');
