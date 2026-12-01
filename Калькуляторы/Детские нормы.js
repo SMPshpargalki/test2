@@ -42,10 +42,10 @@ const childNormsHtml = `
         
         <div class="calc-rows-wrapper">
             <!-- Карточка выбора возраста -->
-            <div class="calc-row-item" style="flex-wrap: nowrap; padding: 10px 15px;">
-                <div class="calc-label" style="font-size: 16px;">Возраст ребёнка</div>
+            <div class="calc-row-item custom-norm-row" style="flex-wrap: nowrap;">
+                <div class="calc-label norm-label">Возраст ребёнка</div>
                 <div class="calc-select-wrapper" style="width: 130px;">
-                    <select id="child-age-select" class="calc-select" style="font-size: 16px; padding: 8px 10px;">
+                    <select id="child-age-select" class="calc-select norm-select">
                         <option value="">Выберите</option>
                     </select>
                 </div>
@@ -53,8 +53,8 @@ const childNormsHtml = `
             </div>
 
             <!-- Блок выбора пола -->
-            <div class="calc-row-item" style="flex-direction: column; align-items: flex-start; gap: 10px; padding: 10px 15px;">
-                <div class="calc-label" style="font-size: 16px; font-weight: 500;">Пол ребёнка</div>
+            <div class="calc-row-item custom-norm-row" style="flex-direction: column; align-items: center;">
+                <div class="calc-label norm-label" style="margin-bottom: 10px; text-align: center; width: 100%;">Пол ребёнка</div>
                 <div class="gender-buttons">
                     <button type="button" id="btn-boy" class="gender-btn btn-boy">Мальчик</button>
                     <button type="button" id="btn-girl" class="gender-btn btn-girl">Девочка</button>
@@ -93,7 +93,7 @@ function initChildNormsCalc() {
 
     function calculate() {
         const age = ageSelect.value;
-        
+
         if (!age || !currentGender) {
             resultBox.style.display = "none";
             return;
@@ -101,7 +101,7 @@ function initChildNormsCalc() {
 
         const d = norms[age];
         const g = d[currentGender];
-        
+
         // Формируем красивый результат
         resultBox.innerHTML = `
             <div class="result-row"><span>Рост:</span> <b>${g.h} см</b></div>
