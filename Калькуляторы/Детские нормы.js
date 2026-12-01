@@ -82,6 +82,7 @@ function initChildNormsCalc() {
 
     let currentGender = null;
 
+    // Заполняем список возрастов
     ageSelect.innerHTML = '<option value="">Выберите</option>';
     Object.keys(norms).forEach(age => {
         const opt = document.createElement("option");
@@ -92,6 +93,7 @@ function initChildNormsCalc() {
 
     function calculate() {
         const age = ageSelect.value;
+
         if (!age || !currentGender) {
             resultBox.style.display = "none";
             return;
@@ -99,7 +101,8 @@ function initChildNormsCalc() {
 
         const d = norms[age];
         const g = d[currentGender];
-        
+
+        // Формируем красивый результат
         resultBox.innerHTML = `
             <div class="result-row"><span>Рост:</span> <b>${g.h} см</b></div>
             <div class="result-row"><span>Вес:</span> <b>${g.w} кг</b></div>
@@ -110,6 +113,7 @@ function initChildNormsCalc() {
         resultBox.style.display = "block";
     }
 
+    // Обработчик кнопки "Мальчик"
     btnBoy.addEventListener("click", () => {
         currentGender = "boy";
         btnBoy.classList.add("active");
@@ -117,6 +121,7 @@ function initChildNormsCalc() {
         calculate();
     });
 
+    // Обработчик кнопки "Девочка"
     btnGirl.addEventListener("click", () => {
         currentGender = "girl";
         btnGirl.classList.add("active");
