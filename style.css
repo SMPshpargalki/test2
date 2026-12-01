@@ -184,7 +184,7 @@ body.dark-theme .cross { background-color: #ffffff; }
 }
 
 /* =========================================
-   8. МОДАЛЬНОЕ ОКНО (ИСПРАВЛЕНО)
+   8. МОДАЛЬНОЕ ОКНО
    ========================================= */
 .modal {
     display: none;
@@ -206,8 +206,8 @@ body.dark-theme .cross { background-color: #ffffff; }
     background-color: var(--panel-bg);
     width: 100%;
     max-width: 500px;
-    height: auto; /* Изменено: теперь высота подстраивается под контент */
-    max-height: 85vh; /* Изменено: ограничение по высоте экрана */
+    height: auto;
+    max-height: 85vh;
     border-radius: 15px;
     display: flex;
     flex-direction: column;
@@ -407,14 +407,13 @@ body.dark-theme .cross { background-color: #ffffff; }
 }
 
 /* =========================================
-   13. СТИЛИ ДЛЯ КАЛЬКУЛЯТОРОВ В МОДАЛКЕ (ИСПРАВЛЕНО)
+   13. СТАРЫЕ СТИЛИ ДЛЯ КАЛЬКУЛЯТОРОВ (ОСТАВЛЕНЫ ДЛЯ СОВМЕСТИМОСТИ)
    ========================================= */
 .calc-container {
     display: flex;
     flex-direction: column;
     gap: 15px;
 }
-
 .calc-title {
     font-size: 20px;
     font-weight: 700;
@@ -422,14 +421,11 @@ body.dark-theme .cross { background-color: #ffffff; }
     margin-bottom: 10px;
     color: var(--text-color);
 }
-
 .calc-rows-wrapper {
     display: flex;
     flex-direction: column;
     gap: 10px;
 }
-
-/* Изменено: добавлено flex-wrap для мобильных экранов */
 .calc-row-item {
     display: flex;
     align-items: center;
@@ -438,31 +434,25 @@ body.dark-theme .cross { background-color: #ffffff; }
     padding: 10px 12px;
     border-radius: 10px;
     gap: 10px;
-    flex-wrap: wrap; /* Позволяет элементам переноситься на новую строку */
+    flex-wrap: wrap; 
 }
-
-/* Изменено: на мобильных занимает всю ширину, на ПК - остается слева */
 .calc-label {
-    flex: 1 1 100%; /* Занимает всю ширину на узких экранах */
+    flex: 1 1 100%; 
     font-size: 14px;
     font-weight: 500;
     color: var(--text-color);
     line-height: 1.3;
 }
-
 @media (min-width: 400px) {
     .calc-label {
-        flex: 1 1 50%; /* На экранах пошире текст занимает половину */
+        flex: 1 1 50%; 
         margin-bottom: 0;
     }
 }
-
-/* Обертка для селекта */
 .calc-select-wrapper {
     flex: 1 1 120px;
     min-width: 100px;
 }
-
 .calc-select {
     width: 100%;
     padding: 8px 10px;
@@ -473,8 +463,6 @@ body.dark-theme .cross { background-color: #ffffff; }
     font-size: 14px;
     outline: none;
 }
-
-/* Баллы (справа) */
 .calc-score {
     flex-shrink: 0;
     font-weight: bold;
@@ -483,7 +471,6 @@ body.dark-theme .cross { background-color: #ffffff; }
     min-width: 25px;
     text-align: right;
 }
-
 .calc-total-box {
     display: flex;
     justify-content: center;
@@ -497,8 +484,129 @@ body.dark-theme .cross { background-color: #ffffff; }
     font-weight: 700;
     margin-top: 5px;
 }
-
 .calc-total-value {
     font-size: 18px;
     color: var(--text-color);
+}
+
+/* =========================================
+   14. СТРАНИЦА ОТДЕЛЬНОГО КАЛЬКУЛЯТОРА (НОВЫЙ ДИЗАЙН)
+   ========================================= */
+#page-single-calculator {
+    padding-top: var(--search-height);
+    min-height: 100%;
+}
+
+.calc-page-container {
+    padding: 20px 15px 40px;
+}
+
+/* Переопределяем стили для контейнера на новой странице */
+#page-single-calculator .calc-container {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+#page-single-calculator .calc-title {
+    font-size: 22px;
+    font-weight: 800;
+    text-align: center;
+    color: var(--text-color);
+    line-height: 1.3;
+    margin-bottom: 10px;
+}
+
+#page-single-calculator .calc-rows-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+/* Внешний вид карточки как на скриншоте */
+#page-single-calculator .calc-row-item {
+    display: grid;
+    grid-template-columns: 1fr auto auto;
+    align-items: center;
+    background: var(--panel-sub-bg);
+    border: 1px solid var(--panel-border);
+    border-radius: 12px;
+    padding: 10px 15px;
+    gap: 15px;
+    flex-wrap: nowrap; /* Отключаем перенос, используем Grid */
+}
+
+#page-single-calculator .calc-label {
+    font-size: 15px;
+    font-weight: 400;
+    color: var(--text-color);
+    line-height: 1.3;
+    flex: none;
+}
+
+#page-single-calculator .calc-select-wrapper {
+    width: 130px;
+    flex-shrink: 0;
+}
+
+#page-single-calculator .calc-select {
+    width: 100%;
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px solid var(--panel-border);
+    background-color: var(--panel-bg);
+    color: var(--text-color);
+    font-size: 15px;
+    outline: none;
+    appearance: none;
+    -webkit-appearance: none;
+    cursor: pointer;
+    background-image: url("data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22292.4%22%20height%3D%22292.4%22%3E%3Cpath%20fill%3D%22%23222222%22%20d%3D%22M287%2069.4a17.6%2017.6%200%200%200-13-5.4H18.4c-5%200-9.3%201.8-12.9%205.4A17.6%2017.6%200%200%200%200%2082.2c0%205%201.8%209.3%205.4%2012.9l128%20127.9c3.6%203.6%207.8%205.4%2012.8%205.4s9.2-1.8%2012.8-5.4L287%2095c3.5-3.5%205.4-7.8%205.4-12.8%200-5-1.9-9.2-5.5-12.8z%22%2F%3E%3C%2Fsvg%3E");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+    background-size: 10px;
+}
+
+#page-single-calculator .calc-score {
+    font-weight: 800;
+    font-size: 20px;
+    color: var(--text-color);
+    width: 25px;
+    text-align: right;
+    flex-shrink: 0;
+}
+
+#page-single-calculator .calc-total-box {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--panel-sub-bg);
+    border: 1px solid var(--panel-border);
+    color: var(--text-color);
+    padding: 20px;
+    border-radius: 12px;
+    font-size: 20px;
+    font-weight: 800;
+    margin-top: 10px;
+}
+
+#page-single-calculator .calc-total-value {
+    font-size: 24px;
+    color: var(--text-color);
+}
+
+/* Адаптация калькулятора для очень узких экранов */
+@media (max-width: 380px) {
+    #page-single-calculator .calc-row-item {
+        grid-template-columns: 1fr auto;
+        row-gap: 10px;
+    }
+    #page-single-calculator .calc-label {
+        grid-column: 1 / -1;
+    }
+    #page-single-calculator .calc-select-wrapper {
+        width: 100%;
+    }
 }
