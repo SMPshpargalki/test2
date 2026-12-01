@@ -109,7 +109,7 @@ body.dark-theme .cross { background-color: #ffffff; }
     box-shadow: 0 2px 5px rgba(0,0,0,0.05);
 }
 
-#search-input, #template-search-input, #shpargalki-search-input {
+#search-input, #template-search-input, #shpargalki-search-input, #calculators-search-input {
     display: block;
     width: 100%;
     padding: 14px 16px;
@@ -124,7 +124,7 @@ body.dark-theme .cross { background-color: #ffffff; }
     -webkit-appearance: none;
 }
 
-#search-input:focus, #template-search-input:focus, #shpargalki-search-input:focus {
+#search-input:focus, #template-search-input:focus, #shpargalki-search-input:focus, #calculators-search-input:focus {
     border-color: var(--btn-main);
 }
 
@@ -883,4 +883,21 @@ body.dark-theme .calc-search-btn {
 
 #page-single-calculator .btn-girl {
     background-color: #E24A90;
+}
+
+/* =========================================
+   19. ПОИСК НА СТРАНИЦЕ КАЛЬКУЛЯТОРОВ
+   ========================================= */
+#page-calculators {
+    padding-top: var(--search-height); /* Отступ под строку поиска */
+    min-height: 100%;
+}
+
+#page-calculators .calculators-grid {
+    padding: 10px 20px 20px; /* Верхний отступ уменьшили */
+}
+
+/* Класс для скрытия кнопок при поиске */
+#calculators-list .calculator-btn.search-hidden {
+    display: none !important;
 }
