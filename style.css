@@ -247,6 +247,7 @@ body.dark-theme .cross { background-color: #ffffff; }
     border-radius: 8px;
     margin: 10px 0;
     display: block;
+    cursor: zoom-in; /* Добавили курсор для понимания, что можно нажать */
 }
 
 .modal-close-btn {
@@ -895,4 +896,64 @@ body.dark-theme .calc-search-btn {
 
 #calculators-search-input {
     padding-right: 40px; 
+}
+
+/* =========================================
+   20. ЛАЙТБОКС ДЛЯ ПРОСМОТРА КАРТИНОК
+   ========================================= */
+.image-lightbox {
+    display: none;
+    position: fixed;
+    z-index: 300;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.9); /* Темный фон */
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+    justify-content: center;
+    align-items: center;
+    overflow: auto; /* Позволяет скроллить, если картинка больше экрана */
+    -webkit-overflow-scrolling: touch; /* Плавный скролл на iOS */
+}
+
+.lightbox-content {
+    max-width: 95%;
+    max-height: 95%;
+    object-fit: contain;
+    cursor: zoom-in;
+    transition: transform 0.2s ease-in-out;
+    /* Если картинка большая, она будет в оригинальном размере */
+}
+
+.lightbox-close {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    background: rgba(255, 255, 255, 0.2);
+    color: #fff;
+    border: none;
+    border-radius: 50%;
+    width: 44px;
+    height: 44px;
+    font-size: 24px;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 310;
+    transition: background 0.2s;
+}
+
+.lightbox-close:active {
+    background: rgba(255, 255, 255, 0.5);
+}
+
+/* Класс для увеличенной картинки (при клике) */
+.lightbox-content.zoomed {
+    max-width: none;
+    max-height: none;
+    cursor: zoom-out;
+    /* Ширина/высота будут заданы через JS, чтобы сохранить пропорции */
 }
