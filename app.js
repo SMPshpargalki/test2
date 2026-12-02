@@ -185,6 +185,7 @@ document.addEventListener('DOMContentLoaded', () => {
         hideAllPages();
         if (pageSingleAlgorithm) pageSingleAlgorithm.style.display = 'block';
         
+        // Заголовок в самой верхней шапке (например, "Терапия")
         if (headerTitle) headerTitle.textContent = title || 'Алгоритм';
         if (headerSubtitle) headerSubtitle.style.display = 'none';
         if (backBtn) backBtn.style.display = 'block';
@@ -192,45 +193,37 @@ document.addEventListener('DOMContentLoaded', () => {
         if (themeToggle) themeToggle.style.display = 'none';
 
         if (algorithmRenderContainer) {
-            let html = `
-                <div class="algorithm-table-wrapper">
-                    <div class="algorithm-col-diag">
-                        <div class="algorithm-row-item algorithm-header-row">Диагнозы</div>
-            `;
+            // 1. Добавляем заголовок над таблицей
+            let html = `<h2 class="algorithm-page-title">${title}</h2>`;
             
-            // Левая колонка (Диагнозы)
-            rows.forEach(row => {
-                html += `<div class="algorithm-row-item">${row.diag.replace(/\n/g, '<br>')}</div>`;
-            });
-            
+            // 2. Начинаем таблицу
             html += `
-                    </div>
-                    <div class="algorithm-col-content">
-                        <!-- Слайд 1: Помощь -->
-                        <div class="algorithm-slide">
-                            <div class="algorithm-row-item algorithm-header-row">Объем медицинской помощи</div>
+                <div class="algorithm-scroll-wrapper">
+                    <table class="algorithm-table">
+                        <thead>
+                            <tr>
+                                <th class="sticky-col">Диагнозы</th>
+                                <th>Объем медицинской помощи</th>
+                                <th>Тактика</th>
+                            </tr>
+                        </thead>
+                        <tbody>
             `;
             
-            // Правая колонка Слайд 1 (Помощь)
-            rows.forEach(row => {
-                html += `<div class="algorithm-row-item">${row.help}</div>`;
-            });
-
-            html += `
-                        </div>
-                        <!-- Слайд 2: Тактика -->
-                        <div class="algorithm-slide">
-                            <div class="algorithm-row-item algorithm-header-row">Тактика</div>
-            `;
-            
-            // Правая колонка Слайд 2 (Тактика)
-            rows.forEach(row => {
-                html += `<div class="algorithm-row-item">${row.taktika || ''}</div>`;
+            // 3. Заполняем строки
+            rows.forEach((row) => {
+                html += `
+                    <tr>
+                        <td class="sticky-col">${row.diag.replace(/\n/g, '<br>')}</td>
+                        <td>${row.help}</td>
+                        <td>${row.taktika || ''}</td>
+                    </tr>
+                `;
             });
 
             html += `
-                        </div>
-                    </div>
+                        </tbody>
+                    </table>
                 </div>
             `;
             
@@ -444,7 +437,7 @@ document.addEventListener('DOMContentLoaded', () => {
     window.addEventListener('popstate', () => {
         if (templateModal && templateModal.style.display === 'flex') { closeModalUI(); return; }
         if (pageSingleCalculator && pageSingleCalculator.style.display === 'block') { showCalculatorsPage(); return; }
-        if (pageSingleAlgorithm && pageSingleAlgorithm.style.display === 'block') { showAlgorithmsPage(); return; } // <-- НОВОЕ
+        if (pageSingleAlgorithm && pageSingleAlgorithm.style.display === 'block') { showAlgorithmsPage(); return; }
         if ((pageTemplates && pageTemplates.style.display === 'block') || 
             (pageShpargalki && pageShpargalki.style.display === 'block') ||
             (pageCalculators && pageCalculators.style.display === 'block') ||
