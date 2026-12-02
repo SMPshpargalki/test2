@@ -338,19 +338,96 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     // =========================================
-    // 17. ПРОСМОТР КАРТИНОК (НАТИВНЫЙ ЗУМ)
+    // 17. ПОЛНОЭКРАННЫЙ ПРОСМОТР КАРТИНОК С КНОПКОЙ ЗАКРЫТЬ
     // =========================================
     
-    // Открытие картинки при клике в модалке
+    // Создаем контейнер для полноэкранного просмотра
+    const fullscreenViewer = document.createElement('div');
+    fullscreenViewer.id = 'fullscreen-viewer';
+    fullscreenViewer.style.display = 'none'; // Скрыт по умолчанию
+    fullscreenViewer.innerHTML = `
+        <button id="close-fullscreen-btn" style="
+            position: absolute; top: 20px; right: 20px; 
+            background: rgba(255,255,255,0.2); color: white; 
+            border: none; border-radius: 50%; width: 44px; height: 44px; 
+            font-size: 24px; cursor: pointer; z-index: 1000;
+            display: flex; justify-content: center; align-items: center;
+        ">✕</button>
+        <img id="fullscreen-img" style="
+            max-width: 100%; max-height: 100%; object-fit: contain;
+        ">
+    `;
+    document.body.appendChild(fullscreenViewer);
+
+    // Функция открытия полноэкранного просмотра
+    function openFullscreenImage(src) {
+        const img = document.getElementById('fullscreen-img');
+        img.src = src;
+        fullscreenViewer.style.display = 'flex';
+        fullscreenViewer.style.position = 'fixed';
+        fullscreenViewer.style.top = '0';
+        fullscreenViewer.style.left = '0';
+        fullscreenViewer.style.width = '100%';
+        fullscreenViewer.style.height = '100%';
+        fullscreenViewer.style.backgroundColor = 'rgba(0,0,0,0.95)';
+        fullscreenViewer.style.zIndex = '9999';
+        fullscreenViewer.style.justifyContent = 'center';
+        fullscreenViewer.style.alignItems = 'center';
+        
+        // Пытаемся включить полноэкранный режим браузера (чтобы скрыть шапку)
+        if (fullscreenViewer.requestFullscreen) {
+            fullscreenViewer.requestFullscreen();
+        } else if (fullscreenViewer.webkitRequestFullscreen) {
+            fullscreenViewer.webkitRequestFullscreen();
+        } else if (fullscreenViewer.msRequestFullscreen) {
+            fullscreenViewer.msRequestFullscreen();
+        }
+
+        history.pushState({ fullscreen: true }, '', '#fullscreen');
+    }
+
+    // Закрытие полноэкранного просмотра
+    function closeFullscreenImage() {
+        fullscreenViewer.style.display = 'none';
+        document.getElementById('fullscreen-img').src = '';
+        
+        if (document.fullscreenElement) {
+            document.exitFullscreen();
+        } else if (document.webkitFullscreenElement) {
+            document.webkitExitFullscreen();
+        } else if (document.msFullscreenElement) {
+            document.msExitFullscreen();
+        }
+    }
+
+    // Обработчик клика по картинке в модалке
     if (modalBody) {
         modalBody.addEventListener('click', (e) => {
             if (e.target.tagName === 'IMG') {
-                // Открываем картинку в новой вкладке/окне.
-                // Браузер сам предоставит интерфейс для зума двумя пальцами.
-                window.open(e.target.src, '_blank');
+                openFullscreenImage(e.target.src);
             }
         });
     }
+
+    // Кнопка закрыть
+    document.getElementById('close-fullscreen-btn').addEventListener('click', () => {
+        if (history.state && history.state.fullscreen) history.back();
+        else closeFullscreenImage();
+    });
+
+    // Закрытие по системной кнопке "Назад"
+    window.addEventListener('popstate', (e) => {
+        if (fullscreenViewer.style.display === 'flex') {
+            closeFullscreenImage();
+        }
+    });
+
+    // Обработка выхода из полноэкранного режима (например, свайпом)
+    document.addEventListener('fullscreenchange', () => {
+        if (!document.fullscreenElement && fullscreenViewer.style.display === 'flex') {
+            closeFullscreenImage();
+        }
+    });
 
     console.log('СМП Шпаргалки: JavaScript успешно загружен.');
 });
