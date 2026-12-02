@@ -898,28 +898,26 @@ body.dark-theme .calc-search-btn {
 }
 
 /* =========================================
-   20. СТИЛИ ДЛЯ СТРАНИЦЫ АЛГОРИТМОВ (НОВОЕ)
+   20. СТИЛИ ДЛЯ СТРАНИЦЫ АЛГОРИТМОВ
    ========================================= */
 #page-algorithms {
     padding-top: var(--search-height);
     min-height: 100%;
 }
 
-/* Делаем такой же отступ для контейнера, как в шаблонах */
 #page-algorithms .accordion-container {
     display: flex;
     flex-direction: column;
-    gap: 12px; /* Такой же gap, как у шаблонов (в разделе 6) */
+    gap: 12px;
     padding: 10px 20px 40px;
 }
 
-/* Настраиваем сами синие кнопки, чтобы они были ровными */
 #page-algorithms .accordion-header {
     width: 100%;
     border-radius: 12px;
     box-shadow: var(--shadow);
     border: none;
-    margin: 0; /* Убираем лишние отступы, так как работает gap */
+    margin: 0;
     padding: 20px;
     background-color: var(--btn-sub);
     color: var(--btn-text);
@@ -937,7 +935,108 @@ body.dark-theme .calc-search-btn {
     opacity: 0.9;
 }
 
-/* Скрытие при поиске */
 #page-algorithms .accordion-header.search-hidden {
     display: none !important;
+}
+
+/* =========================================
+   21. СТРАНИЦА ОТДЕЛЬНОГО АЛГОРИТМА (ТАБЛИЦА)
+   ========================================= */
+#page-single-algorithm {
+    padding-top: 10px; 
+    height: calc(100vh - var(--header-height)); /* Занимает всю высоту */
+    display: flex;
+    flex-direction: column;
+}
+
+.algorithm-page-container {
+    padding: 10px 15px;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Обертка для всей таблицы */
+.algorithm-table-wrapper {
+    display: flex;
+    flex: 1;
+    min-height: 0;
+    border: 1px solid var(--panel-border);
+    border-radius: 10px;
+    background-color: var(--panel-bg);
+    overflow: hidden;
+    box-shadow: var(--shadow);
+}
+
+/* Левая колонка с диагнозами (40%) */
+.algorithm-col-diag {
+    width: 40%;
+    min-width: 130px;
+    background-color: var(--panel-sub-bg);
+    border-right: 2px solid var(--btn-main);
+    overflow-y: auto;
+    flex-shrink: 0;
+}
+
+/* Правая часть с каруселью (60%) */
+.algorithm-col-content {
+    flex: 1;
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none; 
+}
+
+.algorithm-col-content::-webkit-scrollbar {
+    display: none; 
+}
+
+/* Слайды внутри правой части */
+.algorithm-slide {
+    min-width: 100%;
+    width: 100%;
+    scroll-snap-align: start;
+    padding: 0;
+    overflow-y: auto;
+    box-sizing: border-box;
+}
+
+/* Строки таблицы */
+.algorithm-row-item {
+    padding: 12px 10px;
+    border-bottom: 1px solid var(--panel-border);
+    font-size: 14px;
+    line-height: 1.4;
+    color: var(--text-color);
+    white-space: pre-wrap;
+}
+
+.algorithm-row-item:last-child {
+    border-bottom: none;
+}
+
+/* Заголовки колонок */
+.algorithm-header-row {
+    font-weight: 700;
+    background-color: #e2e8f0;
+    color: #1a202c;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    border-bottom: 2px solid var(--panel-border);
+}
+
+body.dark-theme .algorithm-header-row {
+    background-color: #2d3748;
+    color: #e2e8f0;
+}
+
+/* Внутренние списки */
+.algorithm-slide ul {
+    padding-left: 20px;
+    margin: 0;
+}
+.algorithm-slide li {
+    margin-bottom: 6px;
 }
