@@ -10,11 +10,14 @@ document.addEventListener('DOMContentLoaded', () => {
     const shpargalkiSearchInput = document.getElementById('shpargalki-search-input');
     const calculatorsSearchInput = document.getElementById('calculators-search-input');
     const clearCalculatorsSearchBtn = document.getElementById('clear-calculators-search');
+    const algorithmsSearchInput = document.getElementById('algorithms-search-input');
+    const clearAlgorithmsSearchBtn = document.getElementById('clear-algorithms-search');
 
     const pageMain = document.getElementById('page-main');
     const pageTemplates = document.getElementById('page-templates');
     const pageShpargalki = document.getElementById('page-shpargalki');
     const pageCalculators = document.getElementById('page-calculators');
+    const pageAlgorithms = document.getElementById('page-algorithms');
 
     const pageSingleCalculator = document.getElementById('page-single-calculator');
     const calcRenderContainer = document.getElementById('calc-render-container');
@@ -22,6 +25,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const templatesMenuBtn = document.getElementById('templates-menu-btn');
     const shpargalkiMenuBtn = document.getElementById('shpargalki-menu-btn');
     const calculatorsMenuBtn = document.getElementById('calculators-menu-btn');
+    const algorithmsMenuBtn = document.getElementById('algorithms-menu-btn');
 
     const backBtn = document.getElementById('back-btn');
     const headerLogo = document.getElementById('header-logo');
@@ -100,11 +104,24 @@ document.addEventListener('DOMContentLoaded', () => {
         resetPageScroll();
     }
 
+    function showAlgorithmsPage() {
+        hideAllPages();
+        if (pageAlgorithms) pageAlgorithms.style.display = 'block';
+        if (headerTitle) headerTitle.textContent = 'Алгоритмы';
+        if (headerSubtitle) headerSubtitle.style.display = 'none';
+        if (backBtn) backBtn.style.display = 'block';
+        if (headerLogo) headerLogo.style.display = 'none';
+        if (themeToggle) themeToggle.style.display = 'none';
+        if (algorithmsSearchInput) { algorithmsSearchInput.value = ''; filterAlgorithms(); }
+        resetPageScroll();
+    }
+
     function hideAllPages() {
         if (pageMain) pageMain.style.display = 'none';
         if (pageTemplates) pageTemplates.style.display = 'none';
         if (pageShpargalki) pageShpargalki.style.display = 'none';
         if (pageCalculators) pageCalculators.style.display = 'none';
+        if (pageAlgorithms) pageAlgorithms.style.display = 'none';
         if (pageSingleCalculator) pageSingleCalculator.style.display = 'none';
         document.documentElement.classList.remove('main-menu-no-scroll');
     }
@@ -125,6 +142,11 @@ document.addEventListener('DOMContentLoaded', () => {
     window.goToCalculators = function () {
         showCalculatorsPage();
         history.pushState({ page: 'calculators' }, '', '#calculators');
+    };
+
+    window.goToAlgorithms = function () {
+        showAlgorithmsPage();
+        history.pushState({ page: 'algorithms' }, '', '#algorithms');
     };
 
     window.goBack = function () {
@@ -158,6 +180,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (templatesMenuBtn) templatesMenuBtn.addEventListener('click', () => window.goToTemplates());
     if (shpargalkiMenuBtn) shpargalkiMenuBtn.addEventListener('click', () => window.goToShpargalki());
     if (calculatorsMenuBtn) calculatorsMenuBtn.addEventListener('click', () => window.goToCalculators());
+    if (algorithmsMenuBtn) algorithmsMenuBtn.addEventListener('click', () => window.goToAlgorithms());
     if (backBtn) backBtn.addEventListener('click', () => history.back());
 
     // =========================================
@@ -266,6 +289,29 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
+    function filterAlgorithms() {
+        if (!algorithmsSearchInput) return;
+        const searchValue = algorithmsSearchInput.value.trim().toLowerCase();
+        if (clearAlgorithmsSearchBtn) {
+            clearAlgorithmsSearchBtn.style.display = searchValue.length > 0 ? 'flex' : 'none';
+        }
+        // Пока ищем только по синим кнопкам (нозологиям)
+        document.querySelectorAll('#page-algorithms .accordion-header').forEach(button => {
+            const title = button.textContent.trim().toLowerCase();
+            const isMatch = title.includes(searchValue);
+            button.style.display = isMatch ? '' : 'none';
+        });
+    }
+    window.filterAlgorithms = filterAlgorithms;
+    if (algorithmsSearchInput) algorithmsSearchInput.addEventListener('input', filterAlgorithms);
+    if (clearAlgorithmsSearchBtn) {
+        clearAlgorithmsSearchBtn.addEventListener('click', () => {
+            algorithmsSearchInput.value = '';
+            filterAlgorithms();
+            algorithmsSearchInput.focus();
+        });
+    }
+
     document.querySelectorAll('.accordion-header').forEach(header => {
         header.addEventListener('click', () => {
             const accordionItem = header.closest('.accordion-item');
@@ -334,7 +380,8 @@ document.addEventListener('DOMContentLoaded', () => {
         if (pageSingleCalculator && pageSingleCalculator.style.display === 'block') { showCalculatorsPage(); return; }
         if ((pageTemplates && pageTemplates.style.display === 'block') || 
             (pageShpargalki && pageShpargalki.style.display === 'block') ||
-            (pageCalculators && pageCalculators.style.display === 'block')) { showMainPage(); return; }
+            (pageCalculators && pageCalculators.style.display === 'block') ||
+            (pageAlgorithms && pageAlgorithms.style.display === 'block')) { showMainPage(); return; }
     });
 
     // =========================================
@@ -343,8 +390,6 @@ document.addEventListener('DOMContentLoaded', () => {
     if (modalBody) {
         modalBody.addEventListener('click', (e) => {
             if (e.target.tagName === 'IMG') {
-                // Открываем картинку в новой вкладке/окне.
-                // Браузер сам предоставит интерфейс для зума двумя пальцами.
                 window.open(e.target.src, '_blank');
             }
         });
