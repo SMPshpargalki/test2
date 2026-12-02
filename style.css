@@ -940,111 +940,108 @@ body.dark-theme .calc-search-btn {
 }
 
 /* =========================================
-   21. СТРАНИЦА ОТДЕЛЬНОГО АЛГОРИТМА (ТАБЛИЦА) - ИСПРАВЛЕННАЯ
+   21. СТРАНИЦА ОТДЕЛЬНОГО АЛГОРИТМА (ТАБЛИЦА)
    ========================================= */
 #page-single-algorithm {
     padding-top: 10px; 
-    height: calc(100vh - var(--header-height)); 
+    min-height: calc(100vh - var(--header-height)); 
     display: flex;
     flex-direction: column;
 }
 
 .algorithm-page-container {
-    padding: 10px 15px;
-    height: 100%;
+    padding: 10px 15px 20px;
     display: flex;
     flex-direction: column;
-    overflow: hidden; /* Скрываем лишнее, если не влезло */
 }
 
-/* Обертка для всей таблицы (с горизонтальным скроллом) */
-.algorithm-table-wrapper {
-    display: flex;
-    flex: 1;
-    min-height: 0;
+/* Заголовок над таблицей */
+.algorithm-page-title {
+    font-size: 20px;
+    font-weight: 700;
+    text-align: center;
+    color: var(--text-color);
+    margin-bottom: 15px;
+}
+
+/* Контейнер для скролла (и вертикального, и горизонтального) */
+.algorithm-scroll-wrapper {
+    width: 100%;
+    overflow: auto; /* Скролл во все стороны */
     border: 1px solid var(--panel-border);
     border-radius: 10px;
     background-color: var(--panel-bg);
-    overflow: hidden;
     box-shadow: var(--shadow);
-    position: relative;
-}
-
-/* Левая колонка (Диагнозы). Она фиксирована по ширине и скроллится вертикально */
-.algorithm-col-diag {
-    width: 40%;
-    min-width: 130px;
-    background-color: var(--panel-sub-bg);
-    border-right: 2px solid var(--btn-main);
-    overflow-y: auto;
-    flex-shrink: 0;
-    scrollbar-width: none; /* Скрываем скроллбар, чтобы не портил вид */
-}
-.algorithm-col-diag::-webkit-scrollbar { display: none; }
-
-/* Правая колонка (Контент). Она скроллится горизонтально (свайп) */
-.algorithm-col-content {
-    flex: 1;
-    display: flex;
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
     -webkit-overflow-scrolling: touch;
-    scrollbar-width: none; 
-    position: relative;
 }
 
-/* Слайд внутри правой колонки (Помощь или Тактика) */
-.algorithm-slide {
-    min-width: 100%;
+/* Сама таблица */
+.algorithm-table {
     width: 100%;
-    scroll-snap-align: start;
-    display: flex;
-    flex-direction: column;
-    overflow-y: auto; /* Вертикальный скролл внутри слайда */
-    -webkit-overflow-scrolling: touch;
-    position: relative;
+    min-width: 800px; /* Заставляем таблицу быть широкой, чтобы появился горизонтальный скролл */
+    border-collapse: collapse;
 }
 
-/* Синхронизация скролла: скрываем скроллбар, но оставляем прокрутку */
-.algorithm-slide::-webkit-scrollbar { display: none; } /* Chrome/Safari */
-.algorithm-slide { scrollbar-width: none; } /* Firefox */
-
-/* Блоки текста внутри колонок */
-.algorithm-row-item {
-    padding: 12px 10px;
-    border-bottom: 1px solid var(--panel-border);
-    font-size: 14px;
-    line-height: 1.4;
-    color: var(--text-color);
-    white-space: pre-wrap;
-    flex-shrink: 0;
-}
-
-.algorithm-row-item:last-child {
-    border-bottom: none;
-}
-
-/* Заголовки колонок */
-.algorithm-header-row {
-    font-weight: 700;
+/* Заголовки таблицы */
+.algorithm-table th {
     background-color: #e2e8f0;
     color: #1a202c;
-    position: sticky;
-    top: 0;
-    z-index: 10;
+    font-weight: 700;
+    padding: 12px 10px;
+    text-align: left;
     border-bottom: 2px solid var(--panel-border);
+    border-right: 1px solid var(--panel-border);
+    position: sticky;
+    top: 0; /* Прилипает при вертикальном скролле */
+    z-index: 10;
 }
 
-body.dark-theme .algorithm-header-row {
+body.dark-theme .algorithm-table th {
     background-color: #2d3748;
     color: #e2e8f0;
 }
 
-/* Внутренние списки */
-.algorithm-slide ul {
-    padding-left: 20px;
+/* Ячейки таблицы */
+.algorithm-table td {
+    padding: 12px 10px;
+    border-bottom: 1px solid var(--panel-border);
+    border-right: 1px solid var(--panel-border);
+    font-size: 15px;
+    line-height: 1.4;
+    color: var(--text-color);
+    vertical-align: top;
+    white-space: pre-wrap;
+}
+
+/* Левая колонка (Диагнозы) */
+.algorithm-table .sticky-col {
+    width: 35%; /* Ширина колонки */
+    min-width: 140px;
+    background-color: var(--panel-sub-bg);
+    position: sticky;
+    left: 0; /* Прилипает при горизонтальном скролле */
+    z-index: 5;
+    border-right: 2px solid var(--btn-main);
+}
+
+/* Заголовок левой колонки должен быть выше всех */
+.algorithm-table th.sticky-col {
+    z-index: 15; 
+}
+
+/* Списки внутри таблицы */
+.algorithm-table ul {
+    padding-left: 18px;
     margin: 0;
 }
-.algorithm-slide li {
+.algorithm-table li {
     margin-bottom: 6px;
+}
+
+/* Ссылки на другие алгоритмы (красный текст со стрелочкой) */
+.algo-link {
+    color: var(--btn-main);
+    font-weight: 600;
+    text-decoration: underline;
+    cursor: pointer;
 }
