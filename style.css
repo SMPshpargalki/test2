@@ -905,17 +905,36 @@ body.dark-theme .calc-search-btn {
     min-height: 100%;
 }
 
+/* Делаем такой же отступ для контейнера, как в шаблонах */
 #page-algorithms .accordion-container {
+    display: flex;
+    flex-direction: column;
+    gap: 12px; /* Такой же gap, как у шаблонов (в разделе 6) */
     padding: 10px 20px 40px;
 }
 
-/* Стили для синих кнопок алгоритмов (пока без оберток, просто кнопки) */
+/* Настраиваем сами синие кнопки, чтобы они были ровными */
 #page-algorithms .accordion-header {
+    width: 100%;
     border-radius: 12px;
-    margin-bottom: 10px;
     box-shadow: var(--shadow);
     border: none;
-    width: 100%;
+    margin: 0; /* Убираем лишние отступы, так как работает gap */
+    padding: 20px;
+    background-color: var(--btn-sub);
+    color: var(--btn-text);
+    font-size: 19px;
+    font-weight: 500;
+    text-align: left;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+#page-algorithms .accordion-header:active {
+    opacity: 0.9;
 }
 
 /* Скрытие при поиске */
