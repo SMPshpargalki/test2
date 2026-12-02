@@ -42,7 +42,7 @@
                 <button class="menu-btn" id="templates-menu-btn" type="button" data-title="Шаблоны карт вызовов">Шаблоны карт вызовов</button>
                 <button class="menu-btn" id="shpargalki-menu-btn" type="button" data-title="Шпаргалки">Шпаргалки</button>
                 <button class="menu-btn" id="calculators-menu-btn" type="button" data-title="Калькуляторы">Калькуляторы</button>
-                <button class="menu-btn" type="button" data-title="МКБ-10">МКБ-10</button>
+                <button class="menu-btn" id="icd10-menu-btn" type="button" data-title="МКБ-10">МКБ-10</button>
                 <button class="menu-btn" id="algorithms-menu-btn" type="button" data-title="Алгоритмы">Алгоритмы</button>
                 <button class="menu-btn" type="button" data-title="Установка приложения на телефон">Установка приложения на телефон</button>
             </main>
@@ -193,6 +193,33 @@
             </div>
         </div>
 
+        <!-- СТРАНИЦА 8: РАЗДЕЛЫ МКБ-10 -->
+        <div id="page-icd10-sections" style="display: none;">
+            <main class="icd10-sections-grid" id="icd10-sections-list">
+                <button class="icd10-section-btn" type="button" data-id="1">I. Некоторые инфекционные и паразитарные болезни</button>
+                <button class="icd10-section-btn" type="button" data-id="2">II. Новообразования</button>
+                <button class="icd10-section-btn" type="button" data-id="3">III. Болезни крови, кроветворных органов и отдельные нарушения, вовлекающие иммунный механизм</button>
+                <button class="icd10-section-btn" type="button" data-id="4">IV. Болезни эндокринной системы, расстройства питания и нарушения обмена веществ</button>
+                <button class="icd10-section-btn" type="button" data-id="5">V. Психические расстройства и расстройства поведения</button>
+                <button class="icd10-section-btn" type="button" data-id="6">VI. Болезни нервной системы</button>
+                <button class="icd10-section-btn" type="button" data-id="7">VII. Болезни глаза и его придаточного аппарата</button>
+                <button class="icd10-section-btn" type="button" data-id="8">VIII. Болезни уха и сосцевидного отростка</button>
+                <button class="icd10-section-btn" type="button" data-id="9">IX. Болезни системы кровообращения</button>
+                <button class="icd10-section-btn" type="button" data-id="10">X. Болезни органов дыхания</button>
+                <button class="icd10-section-btn" type="button" data-id="11">XI. Болезни органов пищеварения</button>
+                <button class="icd10-section-btn" type="button" data-id="12">XII. Болезни кожи и подкожной клетчатки</button>
+                <button class="icd10-section-btn" type="button" data-id="13">XIII. Болезни костно-мышечной системы и соединительной ткани</button>
+                <button class="icd10-section-btn" type="button" data-id="14">XIV. Болезни мочеполовой системы</button>
+                <button class="icd10-section-btn" type="button" data-id="15">XV. Беременность, роды и послеродовой период</button>
+                <button class="icd10-section-btn" type="button" data-id="16">XVI. Отдельные состояния, возникающие в перинатальном периоде</button>
+                <button class="icd10-section-btn" type="button" data-id="17">XVII. Врожденные аномалии [пороки развития], деформации и хромосомные нарушения</button>
+                <button class="icd10-section-btn" type="button" data-id="18">XVIII. Симптомы, признаки и отклонения от нормы, выявленные при клинических и лабораторных исследованиях, не классифицированные в других рубриках</button>
+                <button class="icd10-section-btn" type="button" data-id="19">XIX. Травмы, отравления и некоторые другие последствия воздействия внешних причин</button>
+                <button class="icd10-section-btn" type="button" data-id="20">XX. Внешние причины заболеваемости и смертности</button>
+                <button class="icd10-section-btn" type="button" data-id="21">XXI. Факторы, влияющие на состояние здоровья и обращения в учреждения здравоохранения</button>
+            </main>
+        </div>
+
     </div>
 
     <!-- МОДАЛЬНОЕ ОКНО -->
@@ -234,22 +261,6 @@
 
     <!-- СКРИПТЫ АЛГОРИТМОВ -->
     <script src="Алгоритмы/АлгТерапия.js"></script>
-    <!-- Остальные пока закомментированы -->
-    <!-- 
-    <script src="Алгоритмы/Анестезиология.js"></script>
-    <script src="Алгоритмы/Кардиология.js"></script>
-    <script src="Алгоритмы/Неврология.js"></script>
-    <script src="Алгоритмы/Инфекция.js"></script>
-    <script src="Алгоритмы/Травматология.js"></script>
-    <script src="Алгоритмы/Хирургия.js"></script>
-    <script src="Алгоритмы/Урология.js"></script>
-    <script src="Алгоритмы/Акушерство.js"></script>
-    <script src="Алгоритмы/Офтальмология.js"></script>
-    <script src="Алгоритмы/Оториноларингология.js"></script>
-    <script src="Алгоритмы/Стоматология.js"></script>
-    <script src="Алгоритмы/Токсикология.js"></script>
-    <script src="Алгоритмы/Психиатрия.js"></script>
-    -->
 
     <script src="app.js"></script>
 </body>
