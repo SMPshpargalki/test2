@@ -74,9 +74,9 @@ html, body {
 .logo.hidden-logo { display: none; }
 .cross { background-color: #000000; color: red; font-size: 28px; font-weight: bold; border-radius: 50%; width: 40px; height: 40px; display: flex; justify-content: center; align-items: center; line-height: 1; }
 body.dark-theme .cross { background-color: #ffffff; }
-.header-title-main { font-size: 26px; font-weight: 800; color: var(--text-color); text-align: center; flex: 2; min-width: 0; white-space: nowrap; }
+.header-title-main { font-size: 26px; font-weight: 800; color: var(--text-color); text-align: center; flex: 2; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .header-subtitle { font-size: 22px; font-weight: 800; color: var(--text-color); white-space: nowrap; }
-.back-btn { background-color: var(--btn-main); color: #ffffff; border: none; border-radius: 8px; padding: 10px 18px; font-size: 16px; font-weight: 500; cursor: pointer; box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2); transition: transform 0.1s, opacity 0.2s; }
+.back-btn { background-color: var(--btn-main); color: #ffffff; border: none; border-radius: 8px; padding: 10px 18px; font-size: 16px; font-weight: 500; cursor: pointer; box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2); transition: transform 0.1s, opacity 0.2s; flex-shrink: 0; }
 .back-btn:active { transform: scale(0.95); opacity: 0.8; }
 .theme-btn { background: var(--panel-sub-bg); border: none; border-radius: 50%; width: 40px; height: 40px; min-width: 40px; font-size: 22px; cursor: pointer; display: flex; justify-content: center; align-items: center; transition: background 0.2s; }
 .theme-btn.hidden-btn { display: none; }
@@ -276,7 +276,7 @@ body.dark-theme .cross { background-color: #ffffff; }
    ========================================= */
 @media (max-width: 480px) {
     .header { padding-left: 12px; padding-right: 12px; }
-    .header-title-main { font-size: 22px; }
+    .header-title-main { font-size: 20px; }
     .header-subtitle { font-size: 19px; }
     .back-btn { padding: 9px 12px; font-size: 16px; }
     .search-container { padding-left: 15px; padding-right: 15px; }
@@ -940,11 +940,11 @@ body.dark-theme .calc-search-btn {
 }
 
 /* =========================================
-   21. СТРАНИЦА ОТДЕЛЬНОГО АЛГОРИТМА (ТАБЛИЦА)
+   21. СТРАНИЦА ОТДЕЛЬНОГО АЛГОРИТМА (ТАБЛИЦА) - ИСПРАВЛЕННАЯ
    ========================================= */
 #page-single-algorithm {
     padding-top: 10px; 
-    height: calc(100vh - var(--header-height)); /* Занимает всю высоту */
+    height: calc(100vh - var(--header-height)); 
     display: flex;
     flex-direction: column;
 }
@@ -954,9 +954,10 @@ body.dark-theme .calc-search-btn {
     height: 100%;
     display: flex;
     flex-direction: column;
+    overflow: hidden; /* Скрываем лишнее, если не влезло */
 }
 
-/* Обертка для всей таблицы */
+/* Обертка для всей таблицы (с горизонтальным скроллом) */
 .algorithm-table-wrapper {
     display: flex;
     flex: 1;
@@ -966,9 +967,10 @@ body.dark-theme .calc-search-btn {
     background-color: var(--panel-bg);
     overflow: hidden;
     box-shadow: var(--shadow);
+    position: relative;
 }
 
-/* Левая колонка с диагнозами (40%) */
+/* Левая колонка (Диагнозы). Она фиксирована по ширине и скроллится вертикально */
 .algorithm-col-diag {
     width: 40%;
     min-width: 130px;
@@ -976,9 +978,11 @@ body.dark-theme .calc-search-btn {
     border-right: 2px solid var(--btn-main);
     overflow-y: auto;
     flex-shrink: 0;
+    scrollbar-width: none; /* Скрываем скроллбар, чтобы не портил вид */
 }
+.algorithm-col-diag::-webkit-scrollbar { display: none; }
 
-/* Правая часть с каруселью (60%) */
+/* Правая колонка (Контент). Она скроллится горизонтально (свайп) */
 .algorithm-col-content {
     flex: 1;
     display: flex;
@@ -986,23 +990,26 @@ body.dark-theme .calc-search-btn {
     scroll-snap-type: x mandatory;
     -webkit-overflow-scrolling: touch;
     scrollbar-width: none; 
+    position: relative;
 }
 
-.algorithm-col-content::-webkit-scrollbar {
-    display: none; 
-}
-
-/* Слайды внутри правой части */
+/* Слайд внутри правой колонки (Помощь или Тактика) */
 .algorithm-slide {
     min-width: 100%;
     width: 100%;
     scroll-snap-align: start;
-    padding: 0;
-    overflow-y: auto;
-    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto; /* Вертикальный скролл внутри слайда */
+    -webkit-overflow-scrolling: touch;
+    position: relative;
 }
 
-/* Строки таблицы */
+/* Синхронизация скролла: скрываем скроллбар, но оставляем прокрутку */
+.algorithm-slide::-webkit-scrollbar { display: none; } /* Chrome/Safari */
+.algorithm-slide { scrollbar-width: none; } /* Firefox */
+
+/* Блоки текста внутри колонок */
 .algorithm-row-item {
     padding: 12px 10px;
     border-bottom: 1px solid var(--panel-border);
@@ -1010,6 +1017,7 @@ body.dark-theme .calc-search-btn {
     line-height: 1.4;
     color: var(--text-color);
     white-space: pre-wrap;
+    flex-shrink: 0;
 }
 
 .algorithm-row-item:last-child {
