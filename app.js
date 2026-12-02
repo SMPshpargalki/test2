@@ -21,6 +21,8 @@ document.addEventListener('DOMContentLoaded', () => {
     
     // МКБ-10
     const pageIcd10Sections = document.getElementById('page-icd10-sections');
+    const pageIcd10List = document.getElementById('page-icd10-list');
+    const icd10ListContent = document.getElementById('icd10-list-content');
     const icd10MenuBtn = document.getElementById('icd10-menu-btn');
 
     const pageSingleCalculator = document.getElementById('page-single-calculator');
@@ -141,6 +143,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (pageCalculators) pageCalculators.style.display = 'none';
         if (pageAlgorithms) pageAlgorithms.style.display = 'none';
         if (pageIcd10Sections) pageIcd10Sections.style.display = 'none';
+        if (pageIcd10List) pageIcd10List.style.display = 'none';
         if (pageSingleCalculator) pageSingleCalculator.style.display = 'none';
         if (pageSingleAlgorithm) pageSingleAlgorithm.style.display = 'none';
         document.documentElement.classList.remove('main-menu-no-scroll');
@@ -181,6 +184,82 @@ document.addEventListener('DOMContentLoaded', () => {
         if (shpargalkiSearchInput) { shpargalkiSearchInput.value = ''; filterShpargalki(); }
         if (searchInput) { searchInput.value = ''; searchInput.dispatchEvent(new Event('input')); }
     };
+
+    // =========================================
+    // 5. МКБ-10 (ОТКРЫТИЕ СПИСКА КОДОВ)
+    // =========================================
+    window.openIcd10Category = function (categoryTitle, scriptId) {
+        hideAllPages();
+        if (pageIcd10List) pageIcd10List.style.display = 'block';
+        
+        if (headerTitle) headerTitle.textContent = categoryTitle;
+        if (headerSubtitle) headerSubtitle.style.display = 'none';
+        if (backBtn) backBtn.style.display = 'block';
+        if (headerLogo) headerLogo.style.display = 'none';
+        if (themeToggle) themeToggle.style.display = 'none';
+
+        if (icd10ListContent) {
+            icd10ListContent.innerHTML = '<div style="text-align:center; padding:20px;">Загрузка...</div>';
+        }
+
+        const scriptSrc = `МКБ/КЛАСС ${scriptId}.js`;
+        
+        // Если скрипт еще не загружен, загружаем его динамически
+        if (!document.querySelector(`script[src="${scriptSrc}"]`)) {
+            const script = document.createElement('script');
+            script.src = scriptSrc;
+            script.onload = () => renderIcd10Codes(scriptId);
+            script.onerror = () => {
+                if (icd10ListContent) icd10ListContent.innerHTML = '<div style="text-align:center; padding:20px; color:red;">Ошибка загрузки раздела</div>';
+            };
+            document.body.appendChild(script);
+        } else {
+            renderIcd10Codes(scriptId);
+        }
+
+        resetPageScroll();
+        history.pushState({ page: 'icd10-list' }, '', '#icd10-section');
+    };
+
+    function renderIcd10Codes(scriptId) {
+        const data = window[`icd10Data_${scriptId}`];
+        if (!data || !icd10ListContent) return;
+
+        icd10ListContent.innerHTML = ''; // Очищаем "Загрузку..."
+
+        // Добавляем заголовок страницы
+        const titleEl = document.createElement('h2');
+        titleEl.className = 'icd10-page-title';
+        // Получаем заголовок из первой кнопки, если он там есть, иначе оставляем пустым
+        const categoryTitle = headerTitle ? headerTitle.textContent : '';
+        titleEl.textContent = categoryTitle;
+        icd10ListContent.appendChild(titleEl);
+
+        // Рисуем зеленые кнопки
+        data.forEach(item => {
+            const btn = document.createElement('button');
+            btn.className = 'icd10-code-btn';
+            
+            // Создаем левую часть (коды)
+            const leftDiv = document.createElement('div');
+            leftDiv.className = 'icd10-code-left';
+            leftDiv.innerHTML = `<span>${item.stationCode}</span><span>${item.icdCode}</span>`;
+            
+            // Создаем правую часть (название)
+            const rightDiv = document.createElement('div');
+            rightDiv.className = 'icd10-code-right';
+            rightDiv.textContent = item.name;
+            
+            btn.appendChild(leftDiv);
+            btn.appendChild(rightDiv);
+
+            btn.onclick = () => {
+                window.openModal(item.name, item.content);
+            };
+            
+            icd10ListContent.appendChild(btn);
+        });
+    }
 
     // =========================================
     // 6. ОТКРЫТИЕ КАЛЬКУЛЯТОРА
@@ -259,6 +338,16 @@ document.addEventListener('DOMContentLoaded', () => {
     if (calculatorsMenuBtn) calculatorsMenuBtn.addEventListener('click', () => window.goToCalculators());
     if (algorithmsMenuBtn) algorithmsMenuBtn.addEventListener('click', () => window.goToAlgorithms());
     if (icd10MenuBtn) icd10MenuBtn.addEventListener('click', () => window.goToIcd10Sections());
+    
+    // Обработчик для синих кнопок МКБ-10
+    document.querySelectorAll('.icd10-section-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+            const id = btn.getAttribute('data-id');
+            const title = btn.textContent.trim();
+            window.openIcd10Category(title, id);
+        });
+    });
+
     if (backBtn) backBtn.addEventListener('click', () => history.back());
 
     // =========================================
@@ -456,7 +545,13 @@ document.addEventListener('DOMContentLoaded', () => {
         if (templateModal && templateModal.style.display === 'flex') { closeModalUI(); return; }
         if (pageSingleCalculator && pageSingleCalculator.style.display === 'block') { showCalculatorsPage(); return; }
         if (pageSingleAlgorithm && pageSingleAlgorithm.style.display === 'block') { showAlgorithmsPage(); return; }
-        
+
+        // Если открыт список кодов МКБ-10 — возвращаемся к разделам
+        if (pageIcd10List && pageIcd10List.style.display === 'block') { 
+            showIcd10SectionsPage(); 
+            return; 
+        }
+
         // Если мы на странице разделов МКБ-10 — на главную
         if (pageIcd10Sections && pageIcd10Sections.style.display === 'block') { 
             showMainPage(); 
