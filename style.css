@@ -247,7 +247,7 @@ body.dark-theme .cross { background-color: #ffffff; }
     border-radius: 8px;
     margin: 10px 0;
     display: block;
-    cursor: zoom-in;
+    cursor: pointer; /* <-- Курсор-указатель для картинок */
 }
 
 .modal-close-btn {
@@ -899,53 +899,8 @@ body.dark-theme .calc-search-btn {
 }
 
 /* =========================================
-   20. ЛАЙТБОКС ДЛЯ ПРОСМОТРА КАРТИНОК
+   20. СТИЛИ ДЛЯ ЛАЙТБОКСА (БОЛЬШЕ НЕ ИСПОЛЬЗУЕТСЯ)
    ========================================= */
-.image-lightbox {
-    display: none;
-    position: fixed;
-    z-index: 300;
-    left: 0;
-    top: 0;
-    width: 100%;
-    height: 100%;
-    background-color: rgba(0, 0, 0, 0.95);
-    backdrop-filter: blur(5px);
-    -webkit-backdrop-filter: blur(5px);
-    justify-content: center;
-    align-items: center;
-    overflow: hidden;
-}
-
-.lightbox-content {
-    max-width: 95%;
-    max-height: 95%;
-    object-fit: contain;
-    -webkit-user-select: none;
-    user-select: none;
-    -webkit-touch-callout: none;
-    display: block;
-}
-
-.lightbox-close {
-    position: absolute;
-    top: 20px;
-    right: 20px;
-    background: rgba(255, 255, 255, 0.2);
-    color: #fff;
-    border: none;
-    border-radius: 50%;
-    width: 44px;
-    height: 44px;
-    font-size: 24px;
-    cursor: pointer;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    z-index: 310;
-    transition: background 0.2s;
-}
-
-.lightbox-close:active {
-    background: rgba(255, 255, 255, 0.5);
-}
+/* Старые стили лайтбокса можно оставить, они не будут влиять на работу,
+   так как мы больше не используем этот элемент. 
+   Но если хотите чистоты, можете удалить этот блок. */
