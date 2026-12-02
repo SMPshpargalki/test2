@@ -164,7 +164,13 @@
             </div>
             <main class="accordion-container" id="algorithms-list">
                 <button class="accordion-header" type="button">Анестезиология и реаниматология</button>
-                <button class="accordion-header" type="button">Терапия</button>
+                
+                <!-- Терапия обернута в аккордеон для зеленой кнопки -->
+                <div class="accordion-item">
+                    <button class="accordion-header" type="button">Терапия</button>
+                    <div class="accordion-content" id="Терапия_Алгоритмы"></div>
+                </div>
+
                 <button class="accordion-header" type="button">Кардиология</button>
                 <button class="accordion-header" type="button">Неврология</button>
                 <button class="accordion-header" type="button">Инфекционные заболевания</button>
@@ -178,6 +184,13 @@
                 <button class="accordion-header" type="button">Токсикология</button>
                 <button class="accordion-header" type="button">Психиатрия и наркология</button>
             </main>
+        </div>
+
+        <!-- СТРАНИЦА 7: ОТДЕЛЬНЫЙ АЛГОРИТМ (ТАБЛИЦА) -->
+        <div id="page-single-algorithm" style="display: none;">
+            <div id="algorithm-render-container" class="algorithm-page-container">
+                <!-- Сюда JS будет вставлять таблицу -->
+            </div>
         </div>
 
     </div>
@@ -219,10 +232,11 @@
     <script src="Калькуляторы/Детские дозы.js"></script>
     <script src="Калькуляторы/NEWS.js"></script>
 
-    <!-- СКРИПТЫ АЛГОРИТМОВ (пока закомментированы, раскомментируем по мере создания) -->
+    <!-- СКРИПТЫ АЛГОРИТМОВ -->
+    <script src="Алгоритмы/АлгТерапия.js"></script>
+    <!-- Остальные пока закомментированы -->
     <!-- 
     <script src="Алгоритмы/Анестезиология.js"></script>
-    <script src="Алгоритмы/Терапия.js"></script>
     <script src="Алгоритмы/Кардиология.js"></script>
     <script src="Алгоритмы/Неврология.js"></script>
     <script src="Алгоритмы/Инфекция.js"></script>
