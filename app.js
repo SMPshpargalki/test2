@@ -31,11 +31,6 @@ document.addEventListener('DOMContentLoaded', () => {
     const modalTitle = document.getElementById('modal-title');
     const modalBody = document.getElementById('modal-body');
 
-    // Элементы лайтбокса
-    const imageLightbox = document.getElementById('image-lightbox');
-    const lightboxImg = document.getElementById('lightbox-img');
-    const closeLightboxBtn = document.getElementById('close-lightbox-btn');
-
     // =========================================
     // 2. УПРАВЛЕНИЕ ПРОКРУТКОЙ
     // =========================================
@@ -335,7 +330,6 @@ document.addEventListener('DOMContentLoaded', () => {
     // 16. СИСТЕМНАЯ НАЗАД
     // =========================================
     window.addEventListener('popstate', () => {
-        if (imageLightbox && imageLightbox.style.display === 'flex') { closeLightboxUI(); return; }
         if (templateModal && templateModal.style.display === 'flex') { closeModalUI(); return; }
         if (pageSingleCalculator && pageSingleCalculator.style.display === 'block') { showCalculatorsPage(); return; }
         if ((pageTemplates && pageTemplates.style.display === 'block') || 
@@ -344,40 +338,16 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     // =========================================
-    // 17. ПРОСТОЙ ЛАЙТБОКС (БЕЗ ЗУМА)
+    // 17. ПРОСМОТР КАРТИНОК (НАТИВНЫЙ ЗУМ)
     // =========================================
     
     // Открытие картинки при клике в модалке
     if (modalBody) {
         modalBody.addEventListener('click', (e) => {
             if (e.target.tagName === 'IMG') {
-                imageLightbox.style.display = 'flex';
-                lightboxImg.src = e.target.src;
-                history.pushState({ lightbox: true }, '', '#lightbox');
-            }
-        });
-    }
-
-    // Закрытие
-    function closeLightboxUI() {
-        if (!imageLightbox) return;
-        imageLightbox.style.display = 'none';
-        lightboxImg.src = '';
-    }
-
-    if (closeLightboxBtn) {
-        closeLightboxBtn.addEventListener('click', () => {
-            if (history.state && history.state.lightbox) history.back();
-            else closeLightboxUI();
-        });
-    }
-
-    // Закрытие по клику на фон (саму картинку не трогаем)
-    if (imageLightbox) {
-        imageLightbox.addEventListener('click', (e) => {
-            if (e.target === imageLightbox) {
-                if (history.state && history.state.lightbox) history.back();
-                else closeLightboxUI();
+                // Открываем картинку в новой вкладке/окне.
+                // Браузер сам предоставит интерфейс для зума двумя пальцами.
+                window.open(e.target.src, '_blank');
             }
         });
     }
