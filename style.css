@@ -109,7 +109,7 @@ body.dark-theme .cross { background-color: #ffffff; }
     box-shadow: 0 2px 5px rgba(0,0,0,0.05);
 }
 
-#search-input, #template-search-input, #shpargalki-search-input, #calculators-search-input {
+#search-input, #template-search-input, #shpargalki-search-input, #calculators-search-input, #algorithms-search-input {
     display: block;
     width: 100%;
     padding: 14px 16px;
@@ -124,7 +124,7 @@ body.dark-theme .cross { background-color: #ffffff; }
     -webkit-appearance: none;
 }
 
-#search-input:focus, #template-search-input:focus, #shpargalki-search-input:focus, #calculators-search-input:focus {
+#search-input:focus, #template-search-input:focus, #shpargalki-search-input:focus, #calculators-search-input:focus, #algorithms-search-input:focus {
     border-color: var(--btn-main);
 }
 
@@ -247,7 +247,7 @@ body.dark-theme .cross { background-color: #ffffff; }
     border-radius: 8px;
     margin: 10px 0;
     display: block;
-    cursor: pointer; /* Курсор-указатель для картинок */
+    cursor: pointer; 
 }
 
 .modal-close-btn {
@@ -333,7 +333,7 @@ body.dark-theme .cross { background-color: #ffffff; }
     width: 100%;
 }
 
-#template-search-input {
+#template-search-input, #calculators-search-input, #algorithms-search-input {
     padding-right: 40px; 
 }
 
@@ -596,7 +596,6 @@ body.dark-theme .cross { background-color: #ffffff; }
     color: var(--text-color);
 }
 
-/* Адаптация для очень узких экранов */
 @media (max-width: 360px) {
     #page-single-calculator .calc-row-item {
         grid-template-columns: 1fr auto;
@@ -896,4 +895,30 @@ body.dark-theme .calc-search-btn {
 
 #calculators-search-input {
     padding-right: 40px; 
+}
+
+/* =========================================
+   20. СТИЛИ ДЛЯ СТРАНИЦЫ АЛГОРИТМОВ (НОВОЕ)
+   ========================================= */
+#page-algorithms {
+    padding-top: var(--search-height);
+    min-height: 100%;
+}
+
+#page-algorithms .accordion-container {
+    padding: 10px 20px 40px;
+}
+
+/* Стили для синих кнопок алгоритмов (пока без оберток, просто кнопки) */
+#page-algorithms .accordion-header {
+    border-radius: 12px;
+    margin-bottom: 10px;
+    box-shadow: var(--shadow);
+    border: none;
+    width: 100%;
+}
+
+/* Скрытие при поиске */
+#page-algorithms .accordion-header.search-hidden {
+    display: none !important;
 }
