@@ -18,6 +18,10 @@ document.addEventListener('DOMContentLoaded', () => {
     const pageShpargalki = document.getElementById('page-shpargalki');
     const pageCalculators = document.getElementById('page-calculators');
     const pageAlgorithms = document.getElementById('page-algorithms');
+    
+    // МКБ-10
+    const pageIcd10Sections = document.getElementById('page-icd10-sections');
+    const icd10MenuBtn = document.getElementById('icd10-menu-btn');
 
     const pageSingleCalculator = document.getElementById('page-single-calculator');
     const calcRenderContainer = document.getElementById('calc-render-container');
@@ -119,12 +123,24 @@ document.addEventListener('DOMContentLoaded', () => {
         resetPageScroll();
     }
 
+    function showIcd10SectionsPage() {
+        hideAllPages();
+        if (pageIcd10Sections) pageIcd10Sections.style.display = 'block';
+        if (headerTitle) headerTitle.textContent = 'МКБ-10';
+        if (headerSubtitle) headerSubtitle.style.display = 'none';
+        if (backBtn) backBtn.style.display = 'block';
+        if (headerLogo) headerLogo.style.display = 'none';
+        if (themeToggle) themeToggle.style.display = 'none';
+        resetPageScroll();
+    }
+
     function hideAllPages() {
         if (pageMain) pageMain.style.display = 'none';
         if (pageTemplates) pageTemplates.style.display = 'none';
         if (pageShpargalki) pageShpargalki.style.display = 'none';
         if (pageCalculators) pageCalculators.style.display = 'none';
         if (pageAlgorithms) pageAlgorithms.style.display = 'none';
+        if (pageIcd10Sections) pageIcd10Sections.style.display = 'none';
         if (pageSingleCalculator) pageSingleCalculator.style.display = 'none';
         if (pageSingleAlgorithm) pageSingleAlgorithm.style.display = 'none';
         document.documentElement.classList.remove('main-menu-no-scroll');
@@ -151,6 +167,11 @@ document.addEventListener('DOMContentLoaded', () => {
     window.goToAlgorithms = function () {
         showAlgorithmsPage();
         history.pushState({ page: 'algorithms' }, '', '#algorithms');
+    };
+
+    window.goToIcd10Sections = function () {
+        showIcd10SectionsPage();
+        history.pushState({ page: 'icd10-sections' }, '', '#icd10');
     };
 
     window.goBack = function () {
@@ -185,7 +206,6 @@ document.addEventListener('DOMContentLoaded', () => {
         hideAllPages();
         if (pageSingleAlgorithm) pageSingleAlgorithm.style.display = 'block';
         
-        // Заголовок в самой верхней шапке (например, "Терапия")
         if (headerTitle) headerTitle.textContent = title || 'Алгоритм';
         if (headerSubtitle) headerSubtitle.style.display = 'none';
         if (backBtn) backBtn.style.display = 'block';
@@ -193,10 +213,8 @@ document.addEventListener('DOMContentLoaded', () => {
         if (themeToggle) themeToggle.style.display = 'none';
 
         if (algorithmRenderContainer) {
-            // 1. Добавляем заголовок над таблицей
             let html = `<h2 class="algorithm-page-title">${title}</h2>`;
             
-            // 2. Начинаем таблицу
             html += `
                 <div class="algorithm-scroll-wrapper">
                     <table class="algorithm-table">
@@ -210,7 +228,6 @@ document.addEventListener('DOMContentLoaded', () => {
                         <tbody>
             `;
             
-            // 3. Заполняем строки
             rows.forEach((row) => {
                 html += `
                     <tr>
@@ -241,6 +258,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (shpargalkiMenuBtn) shpargalkiMenuBtn.addEventListener('click', () => window.goToShpargalki());
     if (calculatorsMenuBtn) calculatorsMenuBtn.addEventListener('click', () => window.goToCalculators());
     if (algorithmsMenuBtn) algorithmsMenuBtn.addEventListener('click', () => window.goToAlgorithms());
+    if (icd10MenuBtn) icd10MenuBtn.addEventListener('click', () => window.goToIcd10Sections());
     if (backBtn) backBtn.addEventListener('click', () => history.back());
 
     // =========================================
@@ -438,10 +456,20 @@ document.addEventListener('DOMContentLoaded', () => {
         if (templateModal && templateModal.style.display === 'flex') { closeModalUI(); return; }
         if (pageSingleCalculator && pageSingleCalculator.style.display === 'block') { showCalculatorsPage(); return; }
         if (pageSingleAlgorithm && pageSingleAlgorithm.style.display === 'block') { showAlgorithmsPage(); return; }
+        
+        // Если мы на странице разделов МКБ-10 — на главную
+        if (pageIcd10Sections && pageIcd10Sections.style.display === 'block') { 
+            showMainPage(); 
+            return; 
+        }
+
         if ((pageTemplates && pageTemplates.style.display === 'block') || 
             (pageShpargalki && pageShpargalki.style.display === 'block') ||
             (pageCalculators && pageCalculators.style.display === 'block') ||
-            (pageAlgorithms && pageAlgorithms.style.display === 'block')) { showMainPage(); return; }
+            (pageAlgorithms && pageAlgorithms.style.display === 'block')) { 
+            showMainPage(); 
+            return; 
+        }
     });
 
     // =========================================
