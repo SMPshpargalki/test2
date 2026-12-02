@@ -43,7 +43,7 @@
                 <button class="menu-btn" id="shpargalki-menu-btn" type="button" data-title="Шпаргалки">Шпаргалки</button>
                 <button class="menu-btn" id="calculators-menu-btn" type="button" data-title="Калькуляторы">Калькуляторы</button>
                 <button class="menu-btn" type="button" data-title="МКБ-10">МКБ-10</button>
-                <button class="menu-btn" type="button" data-title="Алгоритмы">Алгоритмы</button>
+                <button class="menu-btn" id="algorithms-menu-btn" type="button" data-title="Алгоритмы">Алгоритмы</button>
                 <button class="menu-btn" type="button" data-title="Установка приложения на телефон">Установка приложения на телефон</button>
             </main>
         </div>
@@ -154,6 +154,32 @@
             </div>
         </div>
 
+        <!-- СТРАНИЦА 6: АЛГОРИТМЫ -->
+        <div id="page-algorithms" style="display: none;">
+            <div class="search-container algorithms-search-container">
+                <div class="search-wrapper">
+                    <input type="text" id="algorithms-search-input" placeholder="Поиск алгоритма" autocomplete="off">
+                    <button type="button" id="clear-algorithms-search" class="clear-search-btn" style="display: none;">✕</button>
+                </div>
+            </div>
+            <main class="accordion-container" id="algorithms-list">
+                <button class="accordion-header" type="button">Анестезиология и реаниматология</button>
+                <button class="accordion-header" type="button">Терапия</button>
+                <button class="accordion-header" type="button">Кардиология</button>
+                <button class="accordion-header" type="button">Неврология</button>
+                <button class="accordion-header" type="button">Инфекционные заболевания</button>
+                <button class="accordion-header" type="button">Травматология</button>
+                <button class="accordion-header" type="button">Хирургия</button>
+                <button class="accordion-header" type="button">Урология</button>
+                <button class="accordion-header" type="button">Акушерство и гинекология</button>
+                <button class="accordion-header" type="button">Офтальмология</button>
+                <button class="accordion-header" type="button">Оториноларингология</button>
+                <button class="accordion-header" type="button">Стоматология</button>
+                <button class="accordion-header" type="button">Токсикология</button>
+                <button class="accordion-header" type="button">Психиатрия и наркология</button>
+            </main>
+        </div>
+
     </div>
 
     <!-- МОДАЛЬНОЕ ОКНО -->
@@ -192,6 +218,24 @@
     <script src="Калькуляторы/Детские нормы.js"></script>
     <script src="Калькуляторы/Детские дозы.js"></script>
     <script src="Калькуляторы/NEWS.js"></script>
+
+    <!-- СКРИПТЫ АЛГОРИТМОВ (пока закомментированы, раскомментируем по мере создания) -->
+    <!-- 
+    <script src="Алгоритмы/Анестезиология.js"></script>
+    <script src="Алгоритмы/Терапия.js"></script>
+    <script src="Алгоритмы/Кардиология.js"></script>
+    <script src="Алгоритмы/Неврология.js"></script>
+    <script src="Алгоритмы/Инфекция.js"></script>
+    <script src="Алгоритмы/Травматология.js"></script>
+    <script src="Алгоритмы/Хирургия.js"></script>
+    <script src="Алгоритмы/Урология.js"></script>
+    <script src="Алгоритмы/Акушерство.js"></script>
+    <script src="Алгоритмы/Офтальмология.js"></script>
+    <script src="Алгоритмы/Оториноларингология.js"></script>
+    <script src="Алгоритмы/Стоматология.js"></script>
+    <script src="Алгоритмы/Токсикология.js"></script>
+    <script src="Алгоритмы/Психиатрия.js"></script>
+    -->
 
     <script src="app.js"></script>
 </body>
