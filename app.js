@@ -21,6 +21,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const pageSingleCalculator = document.getElementById('page-single-calculator');
     const calcRenderContainer = document.getElementById('calc-render-container');
+    
+    const pageSingleAlgorithm = document.getElementById('page-single-algorithm');
+    const algorithmRenderContainer = document.getElementById('algorithm-render-container');
 
     const templatesMenuBtn = document.getElementById('templates-menu-btn');
     const shpargalkiMenuBtn = document.getElementById('shpargalki-menu-btn');
@@ -123,6 +126,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (pageCalculators) pageCalculators.style.display = 'none';
         if (pageAlgorithms) pageAlgorithms.style.display = 'none';
         if (pageSingleCalculator) pageSingleCalculator.style.display = 'none';
+        if (pageSingleAlgorithm) pageSingleAlgorithm.style.display = 'none';
         document.documentElement.classList.remove('main-menu-no-scroll');
     }
 
@@ -172,6 +176,69 @@ document.addEventListener('DOMContentLoaded', () => {
         if (typeof initFunc === 'function') setTimeout(initFunc, 50);
         resetPageScroll();
         history.pushState({ page: 'single-calc' }, '', '#calculator');
+    };
+
+    // =========================================
+    // 6.1. ОТКРЫТИЕ АЛГОРИТМА (ТАБЛИЦА)
+    // =========================================
+    window.openAlgorithmPage = function (title, rows) {
+        hideAllPages();
+        if (pageSingleAlgorithm) pageSingleAlgorithm.style.display = 'block';
+        
+        if (headerTitle) headerTitle.textContent = title || 'Алгоритм';
+        if (headerSubtitle) headerSubtitle.style.display = 'none';
+        if (backBtn) backBtn.style.display = 'block';
+        if (headerLogo) headerLogo.style.display = 'none';
+        if (themeToggle) themeToggle.style.display = 'none';
+
+        if (algorithmRenderContainer) {
+            let html = `
+                <div class="algorithm-table-wrapper">
+                    <div class="algorithm-col-diag">
+                        <div class="algorithm-row-item algorithm-header-row">Диагнозы</div>
+            `;
+            
+            // Левая колонка (Диагнозы)
+            rows.forEach(row => {
+                html += `<div class="algorithm-row-item">${row.diag.replace(/\n/g, '<br>')}</div>`;
+            });
+            
+            html += `
+                    </div>
+                    <div class="algorithm-col-content">
+                        <!-- Слайд 1: Помощь -->
+                        <div class="algorithm-slide">
+                            <div class="algorithm-row-item algorithm-header-row">Объем медицинской помощи</div>
+            `;
+            
+            // Правая колонка Слайд 1 (Помощь)
+            rows.forEach(row => {
+                html += `<div class="algorithm-row-item">${row.help}</div>`;
+            });
+
+            html += `
+                        </div>
+                        <!-- Слайд 2: Тактика -->
+                        <div class="algorithm-slide">
+                            <div class="algorithm-row-item algorithm-header-row">Тактика</div>
+            `;
+            
+            // Правая колонка Слайд 2 (Тактика)
+            rows.forEach(row => {
+                html += `<div class="algorithm-row-item">${row.taktika || ''}</div>`;
+            });
+
+            html += `
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            algorithmRenderContainer.innerHTML = html;
+        }
+
+        resetPageScroll();
+        history.pushState({ page: 'single-algorithm' }, '', '#algorithm');
     };
 
     // =========================================
@@ -295,7 +362,6 @@ document.addEventListener('DOMContentLoaded', () => {
         if (clearAlgorithmsSearchBtn) {
             clearAlgorithmsSearchBtn.style.display = searchValue.length > 0 ? 'flex' : 'none';
         }
-        // Пока ищем только по синим кнопкам (нозологиям)
         document.querySelectorAll('#page-algorithms .accordion-header').forEach(button => {
             const title = button.textContent.trim().toLowerCase();
             const isMatch = title.includes(searchValue);
@@ -378,6 +444,7 @@ document.addEventListener('DOMContentLoaded', () => {
     window.addEventListener('popstate', () => {
         if (templateModal && templateModal.style.display === 'flex') { closeModalUI(); return; }
         if (pageSingleCalculator && pageSingleCalculator.style.display === 'block') { showCalculatorsPage(); return; }
+        if (pageSingleAlgorithm && pageSingleAlgorithm.style.display === 'block') { showAlgorithmsPage(); return; } // <-- НОВОЕ
         if ((pageTemplates && pageTemplates.style.display === 'block') || 
             (pageShpargalki && pageShpargalki.style.display === 'block') ||
             (pageCalculators && pageCalculators.style.display === 'block') ||
