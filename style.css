@@ -1144,6 +1144,12 @@ body.dark-theme .algorithm-table th {
 /* =========================================
    24. КОМПАКТНЫЙ ТЕКСТ ДЛЯ МКБ-10 В МОДАЛКЕ
    ========================================= */
+#modal-body {
+    white-space: normal !important; /* Отменяем pre-wrap, чтобы убрать отступы */
+    line-height: 1.4;
+    text-align: left;
+}
+
 #modal-body p {
     margin-bottom: 5px;
 }
