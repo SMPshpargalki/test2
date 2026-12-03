@@ -940,151 +940,6 @@ body.dark-theme .calc-search-btn {
 }
 
 /* =========================================
-   21. СТРАНИЦА ОТДЕЛЬНОГО АЛГОРИТМА (ТАБЛИЦА)
-   ========================================= */
-#page-single-algorithm {
-    padding-top: 10px; 
-    height: calc(100vh - var(--header-height)); 
-    display: flex;
-    flex-direction: column;
-    overflow: hidden;
-}
-
-.algorithm-page-container {
-    /* Убираем лишние отступы, чтобы таблица была шире */
-    padding: 0; 
-    height: 100%;
-    display: flex;
-    flex-direction: column;
-    overflow: hidden;
-}
-
-/* Заголовок над таблицей */
-.algorithm-page-title {
-    font-size: 18px;
-    font-weight: 700;
-    text-align: center;
-    color: var(--text-color);
-    margin: 10px 0;
-    flex-shrink: 0;
-}
-
-/* Обертка для скролла всей таблицы */
-.algorithm-scroll-wrapper {
-    flex: 1;
-    min-height: 0;
-    overflow: auto; /* Вертикальный и горизонтальный скролл */
-    border-top: 1px solid var(--panel-border);
-    border-bottom: 1px solid var(--panel-border);
-    background-color: var(--panel-bg);
-    -webkit-overflow-scrolling: touch;
-}
-
-/* Таблица */
-.algorithm-table {
-    width: 100%;
-    min-width: 600px; /* Чтобы правая колонка не сплющивалась */
-    border-collapse: collapse;
-}
-
-/* Заголовки */
-.algorithm-table th {
-    background-color: #e2e8f0;
-    color: #1a202c;
-    font-weight: 700;
-    padding: 12px 10px;
-    text-align: left;
-    border-bottom: 2px solid var(--panel-border);
-    border-right: 1px solid var(--panel-border);
-    position: sticky;
-    top: 0;
-    z-index: 10;
-}
-
-body.dark-theme .algorithm-table th {
-    background-color: #2d3748;
-    color: #e2e8f0;
-}
-
-/* Ячейки */
-.algorithm-table td {
-    padding: 12px 10px;
-    border-bottom: 1px solid var(--panel-border);
-    border-right: 1px solid var(--panel-border);
-    font-size: 14px;
-    line-height: 1.4;
-    color: var(--text-color);
-    vertical-align: top;
-    white-space: pre-wrap;
-}
-
-/* Левая колонка (Диагнозы) */
-.algorithm-table .sticky-col {
-    width: 35%; /* Ровно 35% ширины */
-    min-width: 130px;
-    background-color: var(--panel-sub-bg);
-    position: sticky;
-    left: 0;
-    z-index: 5;
-    border-right: 2px solid var(--btn-main);
-}
-
-.algorithm-table th.sticky-col {
-    z-index: 15; 
-}
-
-/* Правая колонка (Помощь/Тактика) */
-.algorithm-table .slidable-cell {
-    position: relative;
-    width: 65%; /* Оставшиеся 65% */
-}
-
-/* Слайды внутри правой колонки */
-.swipe-container {
-    display: flex;
-    flex-direction: column;
-}
-
-.slide-content {
-    display: none;
-    width: 100%;
-}
-.slide-content[data-slide="0"] {
-    display: block;
-}
-
-/* Индикатор свайпа */
-.swipe-indicator-container {
-    display: flex;
-    justify-content: center;
-    gap: 8px;
-    padding: 10px 0;
-    background-color: var(--panel-bg);
-    flex-shrink: 0;
-}
-
-.swipe-dot {
-    width: 10px;
-    height: 10px;
-    border-radius: 50%;
-    background-color: var(--panel-border);
-    transition: background-color 0.2s;
-    cursor: pointer;
-}
-
-.swipe-dot.active {
-    background-color: var(--btn-main);
-}
-
-/* Списки */
-.algorithm-table ul {
-    padding-left: 18px;
-    margin: 0;
-}
-.algorithm-table li {
-    margin-bottom: 6px;
-}
-/* =========================================
    22. СТРАНИЦА МКБ-10 (РАЗДЕЛЫ)
    ========================================= */
 #page-icd10-sections {
@@ -1186,4 +1041,148 @@ body.dark-theme .algorithm-table th {
     font-size: 15px;
     font-weight: 500;
     line-height: 1.3;
+}
+
+/* =========================================
+   21. СТРАНИЦА ОТДЕЛЬНОГО АЛГОРИТМА (ТАБЛИЦА)
+   ========================================= */
+#page-single-algorithm {
+    padding-top: 10px; 
+    height: calc(100vh - var(--header-height)); 
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.algorithm-page-container {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+/* Заголовок над таблицей */
+.algorithm-page-title {
+    font-size: 18px;
+    font-weight: 700;
+    text-align: center;
+    color: var(--text-color);
+    margin: 10px 0;
+    flex-shrink: 0;
+}
+
+/* Обертка для таблицы */
+.algorithm-scroll-wrapper {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto; /* Только вертикальный скролл */
+    overflow-x: hidden; /* Горизонтальный скролл выключен */
+    border-top: 1px solid var(--panel-border);
+    border-bottom: 1px solid var(--panel-border);
+    background-color: var(--panel-bg);
+    -webkit-overflow-scrolling: touch;
+}
+
+/* Таблица */
+.algorithm-table {
+    width: 100%;
+    table-layout: fixed; /* Фиксированная ширина колонок */
+    border-collapse: collapse;
+}
+
+/* Заголовки */
+.algorithm-table th {
+    background-color: #e2e8f0;
+    color: #1a202c;
+    font-weight: 700;
+    padding: 12px 10px;
+    text-align: left;
+    border-bottom: 2px solid var(--panel-border);
+    border-right: 1px solid var(--panel-border);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+body.dark-theme .algorithm-table th {
+    background-color: #2d3748;
+    color: #e2e8f0;
+}
+
+/* Ячейки */
+.algorithm-table td {
+    padding: 12px 10px;
+    border-bottom: 1px solid var(--panel-border);
+    border-right: 1px solid var(--panel-border);
+    font-size: 14px;
+    line-height: 1.4;
+    color: var(--text-color);
+    vertical-align: top;
+    white-space: normal; /* Текст переносится */
+    word-wrap: break-word; /* Длинные слова ломаются */
+}
+
+/* Левая колонка (Диагнозы) - ровно 35% */
+.algorithm-table .sticky-col {
+    width: 35%; 
+    background-color: var(--panel-sub-bg);
+    position: sticky;
+    left: 0;
+    z-index: 5;
+    border-right: 2px solid var(--btn-main);
+}
+
+/* Заголовок левой колонки выше всех */
+.algorithm-table th.sticky-col {
+    z-index: 15; 
+}
+
+/* Правая колонка (Помощь/Тактика) - ровно 65% */
+.algorithm-table .slidable-head,
+.algorithm-table .slidable-cell {
+    width: 65%;
+}
+
+/* Слайды внутри правой колонки */
+.swipe-container {
+    display: flex;
+    flex-direction: column;
+}
+.slide-content {
+    display: none;
+}
+.slide-content[data-slide="0"] {
+    display: block;
+}
+
+/* Индикатор свайпа */
+.swipe-indicator-container {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px 0;
+    background-color: var(--panel-bg);
+    flex-shrink: 0;
+}
+
+.swipe-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background-color: var(--panel-border);
+    transition: background-color 0.2s;
+    cursor: pointer;
+}
+
+.swipe-dot.active {
+    background-color: var(--btn-main);
+}
+
+/* Списки */
+.algorithm-table ul {
+    padding-left: 18px;
+    margin: 0;
+}
+.algorithm-table li {
+    margin-bottom: 6px;
 }
