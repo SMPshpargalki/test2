@@ -951,7 +951,8 @@ body.dark-theme .calc-search-btn {
 }
 
 .algorithm-page-container {
-    padding: 10px 15px 15px;
+    /* Убираем лишние отступы, чтобы таблица была шире */
+    padding: 0; 
     height: 100%;
     display: flex;
     flex-direction: column;
@@ -960,56 +961,33 @@ body.dark-theme .calc-search-btn {
 
 /* Заголовок над таблицей */
 .algorithm-page-title {
-    font-size: 20px;
+    font-size: 18px;
     font-weight: 700;
     text-align: center;
     color: var(--text-color);
-    margin-bottom: 15px;
+    margin: 10px 0;
     flex-shrink: 0;
 }
 
-/* Общий контейнер, разделенный на две части */
-.algorithm-split-view {
-    display: flex;
+/* Обертка для скролла всей таблицы */
+.algorithm-scroll-wrapper {
     flex: 1;
     min-height: 0;
-    border: 1px solid var(--panel-border);
-    border-radius: 10px;
+    overflow: auto; /* Вертикальный и горизонтальный скролл */
+    border-top: 1px solid var(--panel-border);
+    border-bottom: 1px solid var(--panel-border);
     background-color: var(--panel-bg);
-    box-shadow: var(--shadow);
-    overflow: hidden;
-}
-
-/* ЛЕВАЯ КОЛОНКА (35%) */
-.algorithm-left-col {
-    width: 35%;
-    min-width: 120px;
-    background-color: var(--panel-sub-bg);
-    border-right: 2px solid var(--btn-main);
-    overflow-y: auto;
-    flex-shrink: 0;
-}
-
-/* ПРАВАЯ КОЛОНКА (65% со скроллом) */
-.algorithm-right-col {
-    width: 65%;
-    flex: 1;
-    overflow: auto; /* Скролл вправо-влево и вниз */
     -webkit-overflow-scrolling: touch;
 }
 
-/* Общие стили для таблиц */
+/* Таблица */
 .algorithm-table {
     width: 100%;
+    min-width: 600px; /* Чтобы правая колонка не сплющивалась */
     border-collapse: collapse;
 }
 
-/* Правая таблица должна быть широкой, чтобы появился скролл */
-.algorithm-scroll-table {
-    min-width: 600px; 
-}
-
-/* Заголовки таблиц */
+/* Заголовки */
 .algorithm-table th {
     background-color: #e2e8f0;
     color: #1a202c;
@@ -1019,7 +997,7 @@ body.dark-theme .calc-search-btn {
     border-bottom: 2px solid var(--panel-border);
     border-right: 1px solid var(--panel-border);
     position: sticky;
-    top: 0; /* Прилипает при вертикальном скролле */
+    top: 0;
     z-index: 10;
 }
 
@@ -1028,7 +1006,7 @@ body.dark-theme .algorithm-table th {
     color: #e2e8f0;
 }
 
-/* Ячейки таблиц */
+/* Ячейки */
 .algorithm-table td {
     padding: 12px 10px;
     border-bottom: 1px solid var(--panel-border);
@@ -1040,13 +1018,65 @@ body.dark-theme .algorithm-table th {
     white-space: pre-wrap;
 }
 
-/* Убираем лишнюю границу у последней ячейки правой таблицы */
-.algorithm-scroll-table td:last-child,
-.algorithm-scroll-table th:last-child {
-    border-right: none;
+/* Левая колонка (Диагнозы) */
+.algorithm-table .sticky-col {
+    width: 35%; /* Ровно 35% ширины */
+    min-width: 130px;
+    background-color: var(--panel-sub-bg);
+    position: sticky;
+    left: 0;
+    z-index: 5;
+    border-right: 2px solid var(--btn-main);
 }
 
-/* Списки внутри таблицы */
+.algorithm-table th.sticky-col {
+    z-index: 15; 
+}
+
+/* Правая колонка (Помощь/Тактика) */
+.algorithm-table .slidable-cell {
+    position: relative;
+    width: 65%; /* Оставшиеся 65% */
+}
+
+/* Слайды внутри правой колонки */
+.swipe-container {
+    display: flex;
+    flex-direction: column;
+}
+
+.slide-content {
+    display: none;
+    width: 100%;
+}
+.slide-content[data-slide="0"] {
+    display: block;
+}
+
+/* Индикатор свайпа */
+.swipe-indicator-container {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px 0;
+    background-color: var(--panel-bg);
+    flex-shrink: 0;
+}
+
+.swipe-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background-color: var(--panel-border);
+    transition: background-color 0.2s;
+    cursor: pointer;
+}
+
+.swipe-dot.active {
+    background-color: var(--btn-main);
+}
+
+/* Списки */
 .algorithm-table ul {
     padding-left: 18px;
     margin: 0;
@@ -1054,15 +1084,6 @@ body.dark-theme .algorithm-table th {
 .algorithm-table li {
     margin-bottom: 6px;
 }
-
-/* Ссылки на другие алгоритмы (красный текст) */
-.algo-link {
-    color: var(--btn-main);
-    font-weight: 600;
-    text-decoration: underline;
-    cursor: pointer;
-}
-
 /* =========================================
    22. СТРАНИЦА МКБ-10 (РАЗДЕЛЫ)
    ========================================= */
