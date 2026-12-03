@@ -1071,79 +1071,106 @@ body.dark-theme .calc-search-btn {
     flex-shrink: 0;
 }
 
-/* Обертка для таблицы (теперь с горизонтальным скроллом) */
-.algorithm-scroll-wrapper {
+/* Контейнер, разделенный на 40% и 60% */
+.algorithm-split-container {
+    display: flex;
     flex: 1;
     min-height: 0;
-    overflow: auto; /* Включает скролл во все стороны */
+    width: 100%;
+    overflow: hidden; /* Весь контейнер не скроллится вбок */
     border-top: 1px solid var(--panel-border);
     border-bottom: 1px solid var(--panel-border);
     background-color: var(--panel-bg);
-    -webkit-overflow-scrolling: touch;
 }
 
-/* Таблица */
-.algorithm-table {
+/* ЛЕВАЯ КОЛОНКА (40% - ДИАГНОЗЫ) */
+.algorithm-left-col {
+    width: 40%;
+    flex-shrink: 0;
+    overflow-y: auto; /* Скролл только вниз */
+    overflow-x: hidden;
+    background-color: var(--panel-sub-bg);
+    border-right: 2px solid var(--btn-main);
+}
+
+/* ПРАВАЯ КОЛОНКА (60% - ПОМОЩЬ/ТАКТИКА) */
+.algorithm-right-col {
+    width: 60%;
+    flex-shrink: 0;
+    overflow: hidden;
+    position: relative;
+}
+
+/* Карусель внутри правой колонки */
+.algorithm-scroll-content {
+    display: flex;
+    width: 200%; /* Две колонки по 100% */
+    height: 100%;
+    overflow-x: auto; /* Горизонтальный скролл */
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none; /* Скрываем скроллбар */
+}
+.algorithm-scroll-content::-webkit-scrollbar {
+    display: none;
+}
+
+/* Каждый слайд (Помощь или Тактика) */
+.algorithm-slide-block {
+    width: 50%; /* 50% от 200% = 100% ширины окна */
+    flex-shrink: 0;
+    scroll-snap-align: start;
+    overflow-y: auto; /* Внутри слайда скролл вниз */
+    height: 100%;
+}
+
+/* Таблицы внутри колонок */
+.algorithm-table-left,
+.algorithm-table-right {
     width: 100%;
-    min-width: 800px; /* Заставляем таблицу быть шире экрана, чтобы работал свайп */
     border-collapse: collapse;
     table-layout: fixed;
 }
 
-/* Заголовки */
-.algorithm-table th {
+/* Заголовки таблиц */
+.algorithm-table-left th,
+.algorithm-table-right th {
     background-color: #e2e8f0;
     color: #1a202c;
     font-weight: 700;
-    padding: 10px 8px; /* Уменьшили отступы */
+    padding: 10px 8px;
     text-align: left;
     border-bottom: 2px solid var(--panel-border);
-    border-right: 1px solid var(--panel-border);
     position: sticky;
     top: 0;
     z-index: 10;
-    font-size: 13px; /* Уменьшили шрифт заголовков */
+    font-size: 13px;
 }
-
-body.dark-theme .algorithm-table th {
+body.dark-theme .algorithm-table-left th,
+body.dark-theme .algorithm-table-right th {
     background-color: #2d3748;
     color: #e2e8f0;
 }
 
-/* Ячейки */
-.algorithm-table td {
-    padding: 10px 8px; /* Уменьшили отступы */
+/* Ячейки таблиц */
+.algorithm-table-left td,
+.algorithm-table-right td {
+    padding: 10px 8px;
     border-bottom: 1px solid var(--panel-border);
-    border-right: 1px solid var(--panel-border);
-    font-size: 12px; /* Уменьшили шрифт текста */
-    line-height: 1.3; /* Сделали строки чуть плотнее */
+    font-size: 12px;
+    line-height: 1.3;
     color: var(--text-color);
     vertical-align: top;
     word-wrap: break-word;
 }
 
-/* Левая колонка (Диагнозы) - 40% */
-.algorithm-table .sticky-col {
-    width: 40%; /* ИЗМЕНЕНО на 40% */
-    background-color: var(--panel-sub-bg);
-    position: sticky;
-    left: 0;
-    z-index: 5;
-    border-right: 2px solid var(--btn-main);
-    word-break: normal;
-    overflow-wrap: break-word;
-}
-
-/* Заголовок левой колонки выше всех */
-.algorithm-table th.sticky-col {
-    z-index: 15; 
-}
-
 /* Списки */
-.algorithm-table ul {
+.algorithm-table-left ul,
+.algorithm-table-right ul {
     padding-left: 15px;
     margin: 0;
 }
-.algorithm-table li {
+.algorithm-table-left li,
+.algorithm-table-right li {
     margin-bottom: 4px;
 }
