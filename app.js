@@ -226,8 +226,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
         icd10ListContent.innerHTML = '';
 
-        // УБРАНО СОЗДАНИЕ БОЛЬШОГО ЗАГОЛОВКА (titleEl)
-
         data.forEach(item => {
             const btn = document.createElement('button');
             btn.className = 'icd10-code-btn';
@@ -282,25 +280,45 @@ document.addEventListener('DOMContentLoaded', () => {
         if (themeToggle) themeToggle.style.display = 'none';
 
         if (algorithmRenderContainer) {
+            // 1. Заголовок
             let html = `<h2 class="algorithm-page-title">${title}</h2>`;
             
+            // 2. Контейнер для таблицы (разделен на 35% и 65%)
             html += `
-                <div class="algorithm-scroll-wrapper">
-                    <table class="algorithm-table">
-                        <thead>
-                            <tr>
-                                <th class="sticky-col">Диагнозы</th>
-                                <th>Объем медицинской помощи</th>
-                                <th>Тактика</th>
-                            </tr>
-                        </thead>
-                        <tbody>
+                <div class="algorithm-split-view">
+                    <!-- ЛЕВАЯ КОЛОНКА (35%) -->
+                    <div class="algorithm-left-col">
+                        <table class="algorithm-table">
+                            <thead>
+                                <tr><th>Диагнозы</th></tr>
+                            </thead>
+                            <tbody>
+            `;
+            
+            rows.forEach((row) => {
+                html += `<tr><td>${row.diag.replace(/\n/g, '<br>')}</td></tr>`;
+            });
+
+            html += `
+                            </tbody>
+                        </table>
+                    </div>
+                    
+                    <!-- ПРАВАЯ КОЛОНКА (65% со скроллом) -->
+                    <div class="algorithm-right-col">
+                        <table class="algorithm-table algorithm-scroll-table">
+                            <thead>
+                                <tr>
+                                    <th>Объем медицинской помощи</th>
+                                    <th>Тактика</th>
+                                </tr>
+                            </thead>
+                            <tbody>
             `;
             
             rows.forEach((row) => {
                 html += `
                     <tr>
-                        <td class="sticky-col">${row.diag.replace(/\n/g, '<br>')}</td>
                         <td>${row.help}</td>
                         <td>${row.taktika || ''}</td>
                     </tr>
@@ -308,8 +326,9 @@ document.addEventListener('DOMContentLoaded', () => {
             });
 
             html += `
-                        </tbody>
-                    </table>
+                            </tbody>
+                        </table>
+                    </div>
                 </div>
             `;
             
