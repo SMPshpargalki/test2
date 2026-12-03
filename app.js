@@ -192,7 +192,6 @@ document.addEventListener('DOMContentLoaded', () => {
         hideAllPages();
         if (pageIcd10List) pageIcd10List.style.display = 'block';
         
-        // В шапке теперь всегда "МКБ-10", а не длинное название раздела
         if (headerTitle) headerTitle.textContent = 'МКБ-10';
         if (headerSubtitle) headerSubtitle.style.display = 'none';
         if (backBtn) backBtn.style.display = 'block';
@@ -227,11 +226,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         icd10ListContent.innerHTML = '';
 
-        // Добавляем заголовок страницы (название раздела)
-        const titleEl = document.createElement('h2');
-        titleEl.className = 'icd10-page-title';
-        titleEl.textContent = categoryTitle;
-        icd10ListContent.appendChild(titleEl);
+        // УБРАНО СОЗДАНИЕ БОЛЬШОГО ЗАГОЛОВКА (titleEl)
 
         data.forEach(item => {
             const btn = document.createElement('button');
@@ -249,7 +244,6 @@ document.addEventListener('DOMContentLoaded', () => {
             btn.appendChild(rightDiv);
 
             btn.onclick = () => {
-                // Передаем пустой заголовок, так как он нам не нужен в модалке
                 window.openModal("", item.content);
             };
             
@@ -499,7 +493,6 @@ document.addEventListener('DOMContentLoaded', () => {
     window.openModal = function (title, content) {
         if (!templateModal || !modalTitle || !modalBody) return;
         
-        // Если передан пустой заголовок, скрываем его
         if (title && title.trim() !== "") {
             modalTitle.textContent = title;
             modalTitle.style.display = 'block';
