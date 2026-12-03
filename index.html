@@ -2,7 +2,6 @@
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
-    <!-- Запрещаем системный зум страницы -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, interactive-widget=resizes-content">
     <title>СМП Шпаргалки 2</title>
     <link rel="stylesheet" href="style.css">
@@ -164,13 +163,10 @@
             </div>
             <main class="accordion-container" id="algorithms-list">
                 <button class="accordion-header" type="button">Анестезиология и реаниматология</button>
-                
-                <!-- Терапия обернута в аккордеон для зеленой кнопки -->
                 <div class="accordion-item">
                     <button class="accordion-header" type="button">Терапия</button>
                     <div class="accordion-content" id="Терапия_Алгоритмы"></div>
                 </div>
-
                 <button class="accordion-header" type="button">Кардиология</button>
                 <button class="accordion-header" type="button">Неврология</button>
                 <button class="accordion-header" type="button">Инфекционные заболевания</button>
@@ -217,6 +213,13 @@
                 <button class="icd10-section-btn" type="button" data-id="19">XIX. Травмы, отравления и некоторые другие последствия воздействия внешних причин</button>
                 <button class="icd10-section-btn" type="button" data-id="20">XX. Внешние причины заболеваемости и смертности</button>
                 <button class="icd10-section-btn" type="button" data-id="21">XXI. Факторы, влияющие на состояние здоровья и обращения в учреждения здравоохранения</button>
+            </main>
+        </div>
+
+        <!-- СТРАНИЦА 9: СПИСОК КОДОВ МКБ-10 (ЗЕЛЕНЫЕ КНОПКИ) -->
+        <div id="page-icd10-list" style="display: none;">
+            <main class="icd10-list-container" id="icd10-list-content">
+                <!-- Зеленые кнопки генерируются динамически -->
             </main>
         </div>
 
