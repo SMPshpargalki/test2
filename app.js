@@ -267,7 +267,7 @@ document.addEventListener('DOMContentLoaded', () => {
     };
 
     // =========================================
-    // 6.1. ОТКРЫТИЕ АЛГОРИТМА (ТАБЛИЦА С ГОРИЗОНТАЛЬНЫМ СКРОЛЛОМ)
+    // 6.1. ОТКРЫТИЕ АЛГОРИТМА (ТАБЛИЦА С ГОРИЗОНТАЛЬНЫМ СКРОЛЛОМ В ПРАВОЙ ЧАСТИ)
     // =========================================
     window.openAlgorithmPage = function (title, rows) {
         hideAllPages();
@@ -282,33 +282,67 @@ document.addEventListener('DOMContentLoaded', () => {
         if (algorithmRenderContainer) {
             let html = `<h2 class="algorithm-page-title">${title}</h2>`;
             
-            // Одна таблица с тремя колонками
+            // Левая колонка (40%) и правая часть (60%) разделены
             html += `
-                <div class="algorithm-scroll-wrapper">
-                    <table class="algorithm-table">
-                        <thead>
-                            <tr>
-                                <th class="sticky-col">Диагнозы</th>
-                                <th>Объем медицинской помощи</th>
-                                <th>Тактика</th>
-                            </tr>
-                        </thead>
-                        <tbody>
+                <div class="algorithm-split-container">
+                    <!-- ЛЕВАЯ КОЛОНКА (ДИАГНОЗЫ) -->
+                    <div class="algorithm-left-col">
+                        <table class="algorithm-table-left">
+                            <thead>
+                                <tr><th>Диагнозы</th></tr>
+                            </thead>
+                            <tbody>
             `;
             
             rows.forEach((row) => {
-                html += `
-                    <tr>
-                        <td class="sticky-col">${row.diag.replace(/\n/g, '<br>')}</td>
-                        <td>${row.help}</td>
-                        <td>${row.taktika || ''}</td>
-                    </tr>
-                `;
+                html += `<tr><td>${row.diag.replace(/\n/g, '<br>')}</td></tr>`;
             });
 
             html += `
-                        </tbody>
-                    </table>
+                            </tbody>
+                        </table>
+                    </div>
+                    
+                    <!-- ПРАВАЯ КОЛОНКА (КАРУСЕЛЬ) -->
+                    <div class="algorithm-right-col">
+                        <div class="algorithm-scroll-content">
+                            <!-- Слайд 1: Помощь -->
+                            <div class="algorithm-slide-block">
+                                <table class="algorithm-table-right">
+                                    <thead>
+                                        <tr><th>Объем медицинской помощи</th></tr>
+                                    </thead>
+                                    <tbody>
+            `;
+            
+            rows.forEach((row) => {
+                html += `<tr><td>${row.help}</td></tr>`;
+            });
+
+            html += `
+                                    </tbody>
+                                </table>
+                            </div>
+                            
+                            <!-- Слайд 2: Тактика -->
+                            <div class="algorithm-slide-block">
+                                <table class="algorithm-table-right">
+                                    <thead>
+                                        <tr><th>Тактика</th></tr>
+                                    </thead>
+                                    <tbody>
+            `;
+            
+            rows.forEach((row) => {
+                html += `<tr><td>${row.taktika || ''}</td></tr>`;
+            });
+
+            html += `
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
                 </div>
             `;
             
