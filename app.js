@@ -267,7 +267,7 @@ document.addEventListener('DOMContentLoaded', () => {
     };
 
     // =========================================
-    // 6.1. ОТКРЫТИЕ АЛГОРИТМА (ТАБЛИЦА С ГОРИЗОНТАЛЬНЫМ СКРОЛЛОМ В ПРАВОЙ ЧАСТИ)
+    // 6.1. ОТКРЫТИЕ АЛГОРИТМА (ТАБЛИЦА С КАРУСЕЛЬЮ)
     // =========================================
     window.openAlgorithmPage = function (title, rows) {
         hideAllPages();
@@ -282,71 +282,113 @@ document.addEventListener('DOMContentLoaded', () => {
         if (algorithmRenderContainer) {
             let html = `<h2 class="algorithm-page-title">${title}</h2>`;
             
-            // Левая колонка (40%) и правая часть (60%) разделены
             html += `
-                <div class="algorithm-split-container">
-                    <!-- ЛЕВАЯ КОЛОНКА (ДИАГНОЗЫ) -->
-                    <div class="algorithm-left-col">
-                        <table class="algorithm-table-left">
-                            <thead>
-                                <tr><th>Диагнозы</th></tr>
-                            </thead>
-                            <tbody>
+                <div class="algorithm-scroll-wrapper">
+                    <table class="algorithm-table">
+                        <thead>
+                            <tr>
+                                <th class="sticky-col">Диагнозы</th>
+                                <th class="slidable-head">
+                                    <div class="slide-header-text" id="active-header-text">Объем медицинской помощи</div>
+                                </th>
+                            </tr>
+                        </thead>
+                        <tbody>
             `;
             
             rows.forEach((row) => {
-                html += `<tr><td>${row.diag.replace(/\n/g, '<br>')}</td></tr>`;
-            });
-
-            html += `
-                            </tbody>
-                        </table>
-                    </div>
-                    
-                    <!-- ПРАВАЯ КОЛОНКА (КАРУСЕЛЬ) -->
-                    <div class="algorithm-right-col">
-                        <div class="algorithm-scroll-content">
-                            <!-- Слайд 1: Помощь -->
-                            <div class="algorithm-slide-block">
-                                <table class="algorithm-table-right">
-                                    <thead>
-                                        <tr><th>Объем медицинской помощи</th></tr>
-                                    </thead>
-                                    <tbody>
-            `;
-            
-            rows.forEach((row) => {
-                html += `<tr><td>${row.help}</td></tr>`;
-            });
-
-            html += `
-                                    </tbody>
-                                </table>
+                html += `
+                    <tr>
+                        <td class="sticky-col">${row.diag.replace(/\n/g, '<br>')}</td>
+                        <td class="slidable-cell">
+                            <div class="swipe-container">
+                                <!-- ВАЖНО: используем active-slide для управления прозрачностью, а не display: none -->
+                                <div class="slide-content active-slide" data-slide="0">
+                                    ${row.help}
+                                </div>
+                                <div class="slide-content" data-slide="1">
+                                    ${row.taktika || ''}
+                                </div>
                             </div>
-                            
-                            <!-- Слайд 2: Тактика -->
-                            <div class="algorithm-slide-block">
-                                <table class="algorithm-table-right">
-                                    <thead>
-                                        <tr><th>Тактика</th></tr>
-                                    </thead>
-                                    <tbody>
-            `;
-            
-            rows.forEach((row) => {
-                html += `<tr><td>${row.taktika || ''}</td></tr>`;
+                        </td>
+                    </tr>
+                `;
             });
 
             html += `
-                                    </tbody>
-                                </table>
-                            </div>
-                        </div>
-                    </div>
+                        </tbody>
+                    </table>
+                </div>
+                
+                <div class="swipe-indicator-container">
+                    <div class="swipe-dot active"></div>
+                    <div class="swipe-dot"></div>
                 </div>
             `;
             
             algorithmRenderContainer.innerHTML = html;
+
+            const headerText = algorithmRenderContainer.querySelector('#active-header-text');
+            const dots = algorithmRenderContainer.querySelectorAll('.swipe-dot');
+            const slideContents = algorithmRenderContainer.querySelectorAll('.slide-content');
+            const scrollWrapper = algorithmRenderContainer.querySelector('.algorithm-scroll-wrapper');
+
+            let touchStartX = 0;
+            let touchStartY = 0;
+            let currentSlide = 0;
+
+            function updateSlide(index) {
+                currentSlide = index;
+                headerText.textContent = (index === 0) ? 'Объем медицинской помощи' : 'Тактика';
+                
+                // Переключаем классы активного слайда
+                slideContents.forEach(el => {
+                    if (parseInt(el.getAttribute('data-slide')) === index) {
+                        el.classList.add('active-slide');
+                    } else {
+                        el.classList.remove('active-slide');
+                    }
+                });
+
+                dots.forEach((dot, i) => {
+                    dot.classList.toggle('active', i === index);
+                });
+            }
+
+            // Логика свайпа с определением направления
+            scrollWrapper.addEventListener('touchstart', (e) => {
+                if (e.target.closest('.slidable-cell')) {
+                    touchStartX = e.changedTouches[0].screenX;
+                    touchStartY = e.changedTouches[0].screenY;
+                } else {
+                    touchStartX = 0;
+                }
+            }, { passive: true });
+
+            scrollWrapper.addEventListener('touchend', (e) => {
+                if (touchStartX === 0) return;
+                
+                const touchEndX = e.changedTouches[0].screenX;
+                const touchEndY = e.changedTouches[0].screenY;
+                
+                const diffX = touchEndX - touchStartX;
+                const diffY = touchEndY - touchStartY;
+                
+                if (Math.abs(diffX) > Math.abs(diffY) && Math.abs(diffX) > 50) {
+                    if (diffX < 0 && currentSlide === 0) {
+                        updateSlide(1);
+                    } else if (diffX > 0 && currentSlide === 1) {
+                        updateSlide(0);
+                    }
+                }
+                
+                touchStartX = 0;
+                touchStartY = 0;
+            }, { passive: true });
+
+            dots.forEach((dot, index) => {
+                dot.addEventListener('click', () => updateSlide(index));
+            });
         }
 
         resetPageScroll();
