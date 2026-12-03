@@ -955,7 +955,6 @@ body.dark-theme .calc-search-btn {
     flex-direction: column;
 }
 
-/* Заголовок над таблицей */
 .algorithm-page-title {
     font-size: 20px;
     font-weight: 700;
@@ -964,10 +963,9 @@ body.dark-theme .calc-search-btn {
     margin-bottom: 15px;
 }
 
-/* Контейнер для скролла (и вертикального, и горизонтального) */
 .algorithm-scroll-wrapper {
     width: 100%;
-    overflow: auto; /* Скролл во все стороны */
+    overflow: auto; 
     border: 1px solid var(--panel-border);
     border-radius: 10px;
     background-color: var(--panel-bg);
@@ -975,14 +973,12 @@ body.dark-theme .calc-search-btn {
     -webkit-overflow-scrolling: touch;
 }
 
-/* Сама таблица */
 .algorithm-table {
     width: 100%;
-    min-width: 800px; /* Заставляем таблицу быть широкой, чтобы появился горизонтальный скролл */
+    min-width: 800px; 
     border-collapse: collapse;
 }
 
-/* Заголовки таблицы */
 .algorithm-table th {
     background-color: #e2e8f0;
     color: #1a202c;
@@ -992,7 +988,7 @@ body.dark-theme .calc-search-btn {
     border-bottom: 2px solid var(--panel-border);
     border-right: 1px solid var(--panel-border);
     position: sticky;
-    top: 0; /* Прилипает при вертикальном скролле */
+    top: 0; 
     z-index: 10;
 }
 
@@ -1001,7 +997,6 @@ body.dark-theme .algorithm-table th {
     color: #e2e8f0;
 }
 
-/* Ячейки таблицы */
 .algorithm-table td {
     padding: 12px 10px;
     border-bottom: 1px solid var(--panel-border);
@@ -1013,23 +1008,20 @@ body.dark-theme .algorithm-table th {
     white-space: pre-wrap;
 }
 
-/* Левая колонка (Диагнозы) */
 .algorithm-table .sticky-col {
-    width: 35%; /* Ширина колонки */
+    width: 35%; 
     min-width: 140px;
     background-color: var(--panel-sub-bg);
     position: sticky;
-    left: 0; /* Прилипает при горизонтальном скролле */
+    left: 0; 
     z-index: 5;
     border-right: 2px solid var(--btn-main);
 }
 
-/* Заголовок левой колонки должен быть выше всех */
 .algorithm-table th.sticky-col {
     z-index: 15; 
 }
 
-/* Списки внутри таблицы */
 .algorithm-table ul {
     padding-left: 18px;
     margin: 0;
@@ -1038,7 +1030,6 @@ body.dark-theme .algorithm-table th {
     margin-bottom: 6px;
 }
 
-/* Ссылки на другие алгоритмы (красный текст со стрелочкой) */
 .algo-link {
     color: var(--btn-main);
     font-weight: 600;
@@ -1132,7 +1123,7 @@ body.dark-theme .algorithm-table th {
     display: flex;
     flex-direction: column;
     flex-shrink: 0;
-    width: 80px;
+    width: 65px;
     font-size: 13px;
     font-weight: 700;
     line-height: 1.3;
@@ -1153,12 +1144,11 @@ body.dark-theme .algorithm-table th {
 /* =========================================
    24. КОМПАКТНЫЙ ТЕКСТ ДЛЯ МКБ-10 В МОДАЛКЕ
    ========================================= */
-/* Убираем большие отступы между абзацами */
 #modal-body p {
     margin-bottom: 5px;
 }
 
-/* Делаем текст в модалке более плотным для МКБ */
 #modal-body div {
     line-height: 1.4;
+    text-align: left;
 }
