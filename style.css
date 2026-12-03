@@ -1071,12 +1071,11 @@ body.dark-theme .calc-search-btn {
     flex-shrink: 0;
 }
 
-/* Обертка для таблицы */
+/* Обертка для таблицы (теперь с горизонтальным скроллом) */
 .algorithm-scroll-wrapper {
     flex: 1;
     min-height: 0;
-    overflow-y: auto; /* Вертикальный скролл */
-    overflow-x: hidden; /* Горизонтальный скролл выключен */
+    overflow: auto; /* Включает скролл во все стороны */
     border-top: 1px solid var(--panel-border);
     border-bottom: 1px solid var(--panel-border);
     background-color: var(--panel-bg);
@@ -1086,8 +1085,9 @@ body.dark-theme .calc-search-btn {
 /* Таблица */
 .algorithm-table {
     width: 100%;
-    table-layout: fixed; /* Фиксированная ширина колонок */
+    min-width: 800px; /* Заставляем таблицу быть шире экрана, чтобы работал свайп */
     border-collapse: collapse;
+    table-layout: fixed;
 }
 
 /* Заголовки */
@@ -1095,13 +1095,14 @@ body.dark-theme .calc-search-btn {
     background-color: #e2e8f0;
     color: #1a202c;
     font-weight: 700;
-    padding: 12px 10px;
+    padding: 10px 8px; /* Уменьшили отступы */
     text-align: left;
     border-bottom: 2px solid var(--panel-border);
     border-right: 1px solid var(--panel-border);
     position: sticky;
     top: 0;
     z-index: 10;
+    font-size: 13px; /* Уменьшили шрифт заголовков */
 }
 
 body.dark-theme .algorithm-table th {
@@ -1111,25 +1112,24 @@ body.dark-theme .algorithm-table th {
 
 /* Ячейки */
 .algorithm-table td {
-    padding: 12px 10px;
+    padding: 10px 8px; /* Уменьшили отступы */
     border-bottom: 1px solid var(--panel-border);
     border-right: 1px solid var(--panel-border);
-    font-size: 14px;
-    line-height: 1.4;
+    font-size: 12px; /* Уменьшили шрифт текста */
+    line-height: 1.3; /* Сделали строки чуть плотнее */
     color: var(--text-color);
     vertical-align: top;
-    word-wrap: break-word; /* Перенос длинных слов */
+    word-wrap: break-word;
 }
 
-/* Левая колонка (Диагнозы) - ровно 35% */
+/* Левая колонка (Диагнозы) - 40% */
 .algorithm-table .sticky-col {
-    width: 35%; 
+    width: 40%; /* ИЗМЕНЕНО на 40% */
     background-color: var(--panel-sub-bg);
     position: sticky;
     left: 0;
     z-index: 5;
     border-right: 2px solid var(--btn-main);
-    /* Принудительный перенос по словам, а не по буквам */
     word-break: normal;
     overflow-wrap: break-word;
 }
@@ -1139,92 +1139,11 @@ body.dark-theme .algorithm-table th {
     z-index: 15; 
 }
 
-/* Правая колонка (Помощь/Тактика) - ровно 65% */
-.algorithm-table .slidable-head,
-.algorithm-table .slidable-cell {
-    width: 65%;
-}
-
-/* --- Слайды внутри правой колонки --- */
-.swipe-container {
-    position: relative;
-    width: 100%;
-    height: 100%;
-}
-
-.slide-content {
-    width: 100%;
-    height: 100%;
-    transition: opacity 0.2s;
-}
-
-/* 
-   ВАЖНО: Мы не используем display: none. 
-   Вместо этого невидимый слайд занимает место (чтобы задать высоту), 
-   но мы делаем его прозрачным и накладываем поверх друг друга.
-*/
-.slide-content[data-slide="1"] {
-    position: absolute;
-    top: 0;
-    left: 0;
-    opacity: 0;
-    visibility: hidden;
-    pointer-events: none;
-}
-
-/* Активный слайд (0 или 1) делаем видимым */
-.slide-content.active-slide {
-    position: relative;
-    opacity: 1;
-    visibility: visible;
-    pointer-events: auto;
-}
-
-/* Переопределяем поведение для активного слайда 1 */
-.slide-content[data-slide="1"].active-slide {
-    position: absolute; 
-    /* Он все еще absolute, чтобы не влиять на высоту, но видим */
-    opacity: 1;
-    visibility: visible;
-    pointer-events: auto;
-}
-
-/* Слайд 0, когда он НЕ активен, тоже должен быть невидимым, но занимать место */
-.slide-content[data-slide="0"]:not(.active-slide) {
-    opacity: 0;
-    visibility: hidden;
-    pointer-events: none;
-}
-
-
-/* Индикатор свайпа */
-.swipe-indicator-container {
-    display: flex;
-    justify-content: center;
-    gap: 8px;
-    padding: 10px 0;
-    background-color: var(--panel-bg);
-    flex-shrink: 0;
-}
-
-.swipe-dot {
-    width: 10px;
-    height: 10px;
-    border-radius: 50%;
-    background-color: var(--panel-border);
-    transition: background-color 0.2s;
-    cursor: pointer;
-}
-
-.swipe-dot.active {
-    background-color: var(--btn-main);
-}
-
 /* Списки */
 .algorithm-table ul {
-    padding-left: 18px;
+    padding-left: 15px;
     margin: 0;
 }
 .algorithm-table li {
-    margin-bottom: 6px;
+    margin-bottom: 4px;
 }
