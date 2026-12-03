@@ -280,10 +280,8 @@ document.addEventListener('DOMContentLoaded', () => {
         if (themeToggle) themeToggle.style.display = 'none';
 
         if (algorithmRenderContainer) {
-            // 1. Заголовок над таблицей
             let html = `<h2 class="algorithm-page-title">${title}</h2>`;
             
-            // 2. Начинаем таблицу (одна на всё, чтобы строки не съезжали)
             html += `
                 <div class="algorithm-scroll-wrapper">
                     <table class="algorithm-table">
@@ -298,7 +296,6 @@ document.addEventListener('DOMContentLoaded', () => {
                         <tbody>
             `;
             
-            // 3. Заполняем строки
             rows.forEach((row) => {
                 html += `
                     <tr>
@@ -322,7 +319,6 @@ document.addEventListener('DOMContentLoaded', () => {
                     </table>
                 </div>
                 
-                <!-- Индикатор свайпа (точки) -->
                 <div class="swipe-indicator-container">
                     <div class="swipe-dot active"></div>
                     <div class="swipe-dot"></div>
@@ -331,70 +327,61 @@ document.addEventListener('DOMContentLoaded', () => {
             
             algorithmRenderContainer.innerHTML = html;
 
-            // --- Логика свайпа (переключение Помощь/Тактика) ---
-            const wrapper = algorithmRenderContainer.querySelector('.algorithm-scroll-wrapper');
             const headerText = algorithmRenderContainer.querySelector('#active-header-text');
             const dots = algorithmRenderContainer.querySelectorAll('.swipe-dot');
             const slideContents = algorithmRenderContainer.querySelectorAll('.slide-content');
+            const scrollWrapper = algorithmRenderContainer.querySelector('.algorithm-scroll-wrapper');
 
             let touchStartX = 0;
-            let touchEndX = 0;
+            let touchStartY = 0;
             let currentSlide = 0;
 
             function updateSlide(index) {
                 currentSlide = index;
-                if (index === 0) {
-                    headerText.textContent = 'Объем медицинской помощи';
-                } else {
-                    headerText.textContent = 'Тактика';
-                }
+                headerText.textContent = (index === 0) ? 'Объем медицинской помощи' : 'Тактика';
                 
-                // Показываем нужный контент в каждой строке
                 slideContents.forEach(el => {
-                    if (parseInt(el.getAttribute('data-slide')) === index) {
-                        el.style.display = 'block';
-                    } else {
-                        el.style.display = 'none';
-                    }
+                    el.style.display = (parseInt(el.getAttribute('data-slide')) === index) ? 'block' : 'none';
                 });
 
-                // Обновляем точки
                 dots.forEach((dot, i) => {
-                    if (i === index) dot.classList.add('active');
-                    else dot.classList.remove('active');
+                    dot.classList.toggle('active', i === index);
                 });
             }
 
-            // Обработка свайпа (только на правой части)
-            const tableWrapper = algorithmRenderContainer.querySelector('.algorithm-table');
-            
-            tableWrapper.addEventListener('touchstart', (e) => {
-                // Проверяем, что свайп начался именно по правой части (не по фиксированной колонке)
+            // Логика свайпа с определением направления
+            scrollWrapper.addEventListener('touchstart', (e) => {
+                // Запоминаем координаты только если коснулись правой части
                 if (e.target.closest('.slidable-cell')) {
                     touchStartX = e.changedTouches[0].screenX;
+                    touchStartY = e.changedTouches[0].screenY;
                 } else {
                     touchStartX = 0;
                 }
             }, { passive: true });
 
-            tableWrapper.addEventListener('touchend', (e) => {
+            scrollWrapper.addEventListener('touchend', (e) => {
                 if (touchStartX === 0) return;
-                touchEndX = e.changedTouches[0].screenX;
-                handleSwipe();
+                
+                const touchEndX = e.changedTouches[0].screenX;
+                const touchEndY = e.changedTouches[0].screenY;
+                
+                const diffX = touchEndX - touchStartX;
+                const diffY = touchEndY - touchStartY;
+                
+                // Проверяем, что свайп был больше горизонтальным, чем вертикальным
+                if (Math.abs(diffX) > Math.abs(diffY) && Math.abs(diffX) > 50) {
+                    if (diffX < 0 && currentSlide === 0) {
+                        updateSlide(1); // Свайп влево
+                    } else if (diffX > 0 && currentSlide === 1) {
+                        updateSlide(0); // Свайп вправо
+                    }
+                }
+                
                 touchStartX = 0;
+                touchStartY = 0;
             }, { passive: true });
 
-            function handleSwipe() {
-                const swipeThreshold = 50; // Минимальная длина свайпа
-                if (touchEndX < touchStartX - swipeThreshold) {
-                    if (currentSlide === 0) updateSlide(1);
-                }
-                if (touchEndX > touchStartX + swipeThreshold) {
-                    if (currentSlide === 1) updateSlide(0);
-                }
-            }
-
-            // Клик по точкам
             dots.forEach((dot, index) => {
                 dot.addEventListener('click', () => updateSlide(index));
             });
