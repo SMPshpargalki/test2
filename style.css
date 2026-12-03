@@ -944,41 +944,72 @@ body.dark-theme .calc-search-btn {
    ========================================= */
 #page-single-algorithm {
     padding-top: 10px; 
-    min-height: calc(100vh - var(--header-height)); 
+    height: calc(100vh - var(--header-height)); 
     display: flex;
     flex-direction: column;
+    overflow: hidden;
 }
 
 .algorithm-page-container {
-    padding: 10px 15px 20px;
+    padding: 10px 15px 15px;
+    height: 100%;
     display: flex;
     flex-direction: column;
+    overflow: hidden;
 }
 
+/* Заголовок над таблицей */
 .algorithm-page-title {
     font-size: 20px;
     font-weight: 700;
     text-align: center;
     color: var(--text-color);
     margin-bottom: 15px;
+    flex-shrink: 0;
 }
 
-.algorithm-scroll-wrapper {
-    width: 100%;
-    overflow: auto; 
+/* Общий контейнер, разделенный на две части */
+.algorithm-split-view {
+    display: flex;
+    flex: 1;
+    min-height: 0;
     border: 1px solid var(--panel-border);
     border-radius: 10px;
     background-color: var(--panel-bg);
     box-shadow: var(--shadow);
+    overflow: hidden;
+}
+
+/* ЛЕВАЯ КОЛОНКА (35%) */
+.algorithm-left-col {
+    width: 35%;
+    min-width: 120px;
+    background-color: var(--panel-sub-bg);
+    border-right: 2px solid var(--btn-main);
+    overflow-y: auto;
+    flex-shrink: 0;
+}
+
+/* ПРАВАЯ КОЛОНКА (65% со скроллом) */
+.algorithm-right-col {
+    width: 65%;
+    flex: 1;
+    overflow: auto; /* Скролл вправо-влево и вниз */
     -webkit-overflow-scrolling: touch;
 }
 
+/* Общие стили для таблиц */
 .algorithm-table {
     width: 100%;
-    min-width: 800px; 
     border-collapse: collapse;
 }
 
+/* Правая таблица должна быть широкой, чтобы появился скролл */
+.algorithm-scroll-table {
+    min-width: 600px; 
+}
+
+/* Заголовки таблиц */
 .algorithm-table th {
     background-color: #e2e8f0;
     color: #1a202c;
@@ -988,7 +1019,7 @@ body.dark-theme .calc-search-btn {
     border-bottom: 2px solid var(--panel-border);
     border-right: 1px solid var(--panel-border);
     position: sticky;
-    top: 0; 
+    top: 0; /* Прилипает при вертикальном скролле */
     z-index: 10;
 }
 
@@ -997,31 +1028,25 @@ body.dark-theme .algorithm-table th {
     color: #e2e8f0;
 }
 
+/* Ячейки таблиц */
 .algorithm-table td {
     padding: 12px 10px;
     border-bottom: 1px solid var(--panel-border);
     border-right: 1px solid var(--panel-border);
-    font-size: 15px;
+    font-size: 14px;
     line-height: 1.4;
     color: var(--text-color);
     vertical-align: top;
     white-space: pre-wrap;
 }
 
-.algorithm-table .sticky-col {
-    width: 35%; 
-    min-width: 140px;
-    background-color: var(--panel-sub-bg);
-    position: sticky;
-    left: 0; 
-    z-index: 5;
-    border-right: 2px solid var(--btn-main);
+/* Убираем лишнюю границу у последней ячейки правой таблицы */
+.algorithm-scroll-table td:last-child,
+.algorithm-scroll-table th:last-child {
+    border-right: none;
 }
 
-.algorithm-table th.sticky-col {
-    z-index: 15; 
-}
-
+/* Списки внутри таблицы */
 .algorithm-table ul {
     padding-left: 18px;
     margin: 0;
@@ -1030,6 +1055,7 @@ body.dark-theme .algorithm-table th {
     margin-bottom: 6px;
 }
 
+/* Ссылки на другие алгоритмы (красный текст) */
 .algo-link {
     color: var(--btn-main);
     font-weight: 600;
