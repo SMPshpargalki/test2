@@ -192,7 +192,8 @@ document.addEventListener('DOMContentLoaded', () => {
         hideAllPages();
         if (pageIcd10List) pageIcd10List.style.display = 'block';
         
-        if (headerTitle) headerTitle.textContent = categoryTitle;
+        // В шапке теперь всегда "МКБ-10", а не длинное название раздела
+        if (headerTitle) headerTitle.textContent = 'МКБ-10';
         if (headerSubtitle) headerSubtitle.style.display = 'none';
         if (backBtn) backBtn.style.display = 'block';
         if (headerLogo) headerLogo.style.display = 'none';
@@ -204,48 +205,42 @@ document.addEventListener('DOMContentLoaded', () => {
 
         const scriptSrc = `МКБ/КЛАСС ${scriptId}.js`;
         
-        // Если скрипт еще не загружен, загружаем его динамически
         if (!document.querySelector(`script[src="${scriptSrc}"]`)) {
             const script = document.createElement('script');
             script.src = scriptSrc;
-            script.onload = () => renderIcd10Codes(scriptId);
+            script.onload = () => renderIcd10Codes(scriptId, categoryTitle);
             script.onerror = () => {
                 if (icd10ListContent) icd10ListContent.innerHTML = '<div style="text-align:center; padding:20px; color:red;">Ошибка загрузки раздела</div>';
             };
             document.body.appendChild(script);
         } else {
-            renderIcd10Codes(scriptId);
+            renderIcd10Codes(scriptId, categoryTitle);
         }
 
         resetPageScroll();
         history.pushState({ page: 'icd10-list' }, '', '#icd10-section');
     };
 
-    function renderIcd10Codes(scriptId) {
+    function renderIcd10Codes(scriptId, categoryTitle) {
         const data = window[`icd10Data_${scriptId}`];
         if (!data || !icd10ListContent) return;
 
-        icd10ListContent.innerHTML = ''; // Очищаем "Загрузку..."
+        icd10ListContent.innerHTML = '';
 
-        // Добавляем заголовок страницы
+        // Добавляем заголовок страницы (название раздела)
         const titleEl = document.createElement('h2');
         titleEl.className = 'icd10-page-title';
-        // Получаем заголовок из первой кнопки, если он там есть, иначе оставляем пустым
-        const categoryTitle = headerTitle ? headerTitle.textContent : '';
         titleEl.textContent = categoryTitle;
         icd10ListContent.appendChild(titleEl);
 
-        // Рисуем зеленые кнопки
         data.forEach(item => {
             const btn = document.createElement('button');
             btn.className = 'icd10-code-btn';
             
-            // Создаем левую часть (коды)
             const leftDiv = document.createElement('div');
             leftDiv.className = 'icd10-code-left';
             leftDiv.innerHTML = `<span>${item.stationCode}</span><span>${item.icdCode}</span>`;
             
-            // Создаем правую часть (название)
             const rightDiv = document.createElement('div');
             rightDiv.className = 'icd10-code-right';
             rightDiv.textContent = item.name;
@@ -254,7 +249,8 @@ document.addEventListener('DOMContentLoaded', () => {
             btn.appendChild(rightDiv);
 
             btn.onclick = () => {
-                window.openModal(item.name, item.content);
+                // Передаем пустой заголовок, так как он нам не нужен в модалке
+                window.openModal("", item.content);
             };
             
             icd10ListContent.appendChild(btn);
@@ -339,7 +335,6 @@ document.addEventListener('DOMContentLoaded', () => {
     if (algorithmsMenuBtn) algorithmsMenuBtn.addEventListener('click', () => window.goToAlgorithms());
     if (icd10MenuBtn) icd10MenuBtn.addEventListener('click', () => window.goToIcd10Sections());
     
-    // Обработчик для синих кнопок МКБ-10
     document.querySelectorAll('.icd10-section-btn').forEach(btn => {
         btn.addEventListener('click', () => {
             const id = btn.getAttribute('data-id');
@@ -503,7 +498,16 @@ document.addEventListener('DOMContentLoaded', () => {
     // =========================================
     window.openModal = function (title, content) {
         if (!templateModal || !modalTitle || !modalBody) return;
-        modalTitle.textContent = title;
+        
+        // Если передан пустой заголовок, скрываем его
+        if (title && title.trim() !== "") {
+            modalTitle.textContent = title;
+            modalTitle.style.display = 'block';
+        } else {
+            modalTitle.textContent = "";
+            modalTitle.style.display = 'none';
+        }
+
         modalBody.innerHTML = content;
         templateModal.style.display = 'flex';
         document.documentElement.style.overflow = 'hidden';
@@ -546,13 +550,11 @@ document.addEventListener('DOMContentLoaded', () => {
         if (pageSingleCalculator && pageSingleCalculator.style.display === 'block') { showCalculatorsPage(); return; }
         if (pageSingleAlgorithm && pageSingleAlgorithm.style.display === 'block') { showAlgorithmsPage(); return; }
 
-        // Если открыт список кодов МКБ-10 — возвращаемся к разделам
         if (pageIcd10List && pageIcd10List.style.display === 'block') { 
             showIcd10SectionsPage(); 
             return; 
         }
 
-        // Если мы на странице разделов МКБ-10 — на главную
         if (pageIcd10Sections && pageIcd10Sections.style.display === 'block') { 
             showMainPage(); 
             return; 
