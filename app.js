@@ -302,10 +302,11 @@ document.addEventListener('DOMContentLoaded', () => {
                         <td class="sticky-col">${row.diag.replace(/\n/g, '<br>')}</td>
                         <td class="slidable-cell">
                             <div class="swipe-container">
-                                <div class="slide-content" data-slide="0">
+                                <!-- ВАЖНО: используем active-slide для управления прозрачностью, а не display: none -->
+                                <div class="slide-content active-slide" data-slide="0">
                                     ${row.help}
                                 </div>
-                                <div class="slide-content" data-slide="1" style="display: none;">
+                                <div class="slide-content" data-slide="1">
                                     ${row.taktika || ''}
                                 </div>
                             </div>
@@ -340,8 +341,13 @@ document.addEventListener('DOMContentLoaded', () => {
                 currentSlide = index;
                 headerText.textContent = (index === 0) ? 'Объем медицинской помощи' : 'Тактика';
                 
+                // Переключаем классы активного слайда
                 slideContents.forEach(el => {
-                    el.style.display = (parseInt(el.getAttribute('data-slide')) === index) ? 'block' : 'none';
+                    if (parseInt(el.getAttribute('data-slide')) === index) {
+                        el.classList.add('active-slide');
+                    } else {
+                        el.classList.remove('active-slide');
+                    }
                 });
 
                 dots.forEach((dot, i) => {
@@ -351,7 +357,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
             // Логика свайпа с определением направления
             scrollWrapper.addEventListener('touchstart', (e) => {
-                // Запоминаем координаты только если коснулись правой части
                 if (e.target.closest('.slidable-cell')) {
                     touchStartX = e.changedTouches[0].screenX;
                     touchStartY = e.changedTouches[0].screenY;
@@ -369,12 +374,11 @@ document.addEventListener('DOMContentLoaded', () => {
                 const diffX = touchEndX - touchStartX;
                 const diffY = touchEndY - touchStartY;
                 
-                // Проверяем, что свайп был больше горизонтальным, чем вертикальным
                 if (Math.abs(diffX) > Math.abs(diffY) && Math.abs(diffX) > 50) {
                     if (diffX < 0 && currentSlide === 0) {
-                        updateSlide(1); // Свайп влево
+                        updateSlide(1);
                     } else if (diffX > 0 && currentSlide === 1) {
-                        updateSlide(0); // Свайп вправо
+                        updateSlide(0);
                     }
                 }
                 
