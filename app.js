@@ -134,7 +134,7 @@ document.addEventListener('DOMContentLoaded', () => {
     function showAlgorithmsPage() {
         hideAllPages();
         if (pageAlgorithms) pageAlgorithms.style.display = 'block';
-        if (headerTitle) headerTitle.textContent = 'Взрослые алгоритмы';
+        if (headerTitle) headerTitle.textContent = 'Взрослые';
         if (headerSubtitle) headerSubtitle.style.display = 'none';
         if (backBtn) backBtn.style.display = 'block';
         if (headerLogo) headerLogo.style.display = 'none';
@@ -158,7 +158,7 @@ document.addEventListener('DOMContentLoaded', () => {
     function showAlgorithmsChildPage() {
         hideAllPages();
         if (pageAlgorithmsChild) pageAlgorithmsChild.style.display = 'block';
-        if (headerTitle) headerTitle.textContent = 'Детские алгоритмы';
+        if (headerTitle) headerTitle.textContent = 'Детские';
         if (headerSubtitle) headerSubtitle.style.display = 'none';
         if (backBtn) backBtn.style.display = 'block';
         if (headerLogo) headerLogo.style.display = 'none';
