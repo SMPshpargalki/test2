@@ -912,6 +912,7 @@ body.dark-theme .calc-search-btn {
     padding: 10px 20px 40px;
 }
 
+/* Одиночные разделы-заглушки (без контента) */
 #page-algorithms .accordion-header {
     width: 100%;
     border-radius: 12px;
@@ -935,7 +936,40 @@ body.dark-theme .calc-search-btn {
     opacity: 0.9;
 }
 
+/* Разделы с контентом — аккордеон как в шаблонах */
+#page-algorithms .accordion-item {
+    width: 100%;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    background-color: var(--panel-bg);
+}
+
+#page-algorithms .accordion-item .accordion-header {
+    border-radius: 0;
+    box-shadow: none;
+}
+
+#page-algorithms .accordion-content {
+    display: none;
+    width: 100%;
+    background-color: var(--bg-color);
+    padding: 5px 0 15px;
+}
+
+#page-algorithms .accordion-item.active .accordion-content {
+    display: block;
+}
+
 #page-algorithms .accordion-header.search-hidden {
+    display: none !important;
+}
+
+#page-algorithms .accordion-item.search-hidden {
+    display: none !important;
+}
+
+#page-algorithms .template-btn.search-hidden {
     display: none !important;
 }
 
