@@ -269,11 +269,13 @@ document.addEventListener('DOMContentLoaded', () => {
     // =========================================
     // 6.1. ОТКРЫТИЕ АЛГОРИТМА (ТАБЛИЦА С КАРУСЕЛЬЮ)
     // =========================================
-    window.openAlgorithmPage = function (title, rows) {
+    // nosology — третий необязательный аргумент: нозология (раздел) для шапки,
+    // например "Терапия". Если не передана, в шапке показывается title.
+    window.openAlgorithmPage = function (title, rows, nosology) {
         hideAllPages();
         if (pageSingleAlgorithm) pageSingleAlgorithm.style.display = 'block';
         
-        if (headerTitle) headerTitle.textContent = title || 'Алгоритм';
+        if (headerTitle) headerTitle.textContent = nosology || title || 'Алгоритм';
         if (headerSubtitle) headerSubtitle.style.display = 'none';
         if (backBtn) backBtn.style.display = 'block';
         if (headerLogo) headerLogo.style.display = 'none';
@@ -600,7 +602,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     document.addEventListener('keydown', event => {
-        if (event.key === 'Escape' && templateModal.style.display === 'flex') window.closeModal();
+        if (event.key === 'Escape' && templateModal && templateModal.style.display === 'flex') window.closeModal();
     });
 
     // =========================================
