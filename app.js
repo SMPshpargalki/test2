@@ -268,8 +268,40 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // =========================================
+    // 5.0. СОЗДАНИЕ ЗЕЛЕНОЙ КНОПКИ КОДА МКБ-10
+    // (используется и в списке кодов, и в результатах поиска)
+    // =========================================
+    function createIcd10CodeButton(item) {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'icd10-code-btn';
+
+        // Индекс для поиска: коды + название + текст содержимого (без тегов)
+        btn.dataset.searchText = `${item.stationCode || ''} ${item.icdCode || ''} ${item.name || ''} ${stripHtml(item.content || '')}`.toLowerCase();
+
+        const leftDiv = document.createElement('div');
+        leftDiv.className = 'icd10-code-left';
+        leftDiv.innerHTML = `<span>${item.stationCode}</span><span>${item.icdCode}</span>`;
+
+        const rightDiv = document.createElement('div');
+        rightDiv.className = 'icd10-code-right';
+        rightDiv.textContent = item.name;
+
+        btn.appendChild(leftDiv);
+        btn.appendChild(rightDiv);
+
+        btn.onclick = () => {
+            window.openModal("", item.content);
+        };
+
+        return btn;
+    }
+
+    // =========================================
     // 5.1. ПОИСК НА СТРАНИЦЕ РАЗДЕЛОВ МКБ-10
-    // Совпадение: название раздела, название кода или текст содержимого
+    // Совпадение: название раздела, название кода или текст содержимого.
+    // При совпадении по содержимому под разделом сразу раскрывается
+    // список найденных кодов (аккордеон) — клик открывает модальное окно.
     // =========================================
     function filterIcd10Sections() {
         if (!icd10SearchInput) return;
@@ -280,17 +312,36 @@ document.addEventListener('DOMContentLoaded', () => {
         document.querySelectorAll('.icd10-section-btn').forEach(btn => {
             const id = btn.getAttribute('data-id');
             const title = btn.textContent.trim().toLowerCase();
-            let isMatch = title.includes(searchValue);
-            if (!isMatch && searchValue !== '') {
-                const data = window[`icd10Data_${id}`];
-                if (data) {
-                    isMatch = data.some(item => {
-                        const text = `${item.name || ''} ${stripHtml(item.content || '')}`.toLowerCase();
-                        return text.includes(searchValue);
-                    });
-                }
+
+            // Убираем старый блок совпадений, если он был раскрыт
+            const next = btn.nextElementSibling;
+            if (next && next.classList.contains('icd10-search-matches')) next.remove();
+
+            if (searchValue === '') {
+                btn.style.display = '';
+                return;
             }
+
+            const titleMatch = title.includes(searchValue);
+            const data = window[`icd10Data_${id}`];
+            let matchedCodes = [];
+            if (data) {
+                matchedCodes = data.filter(item => {
+                    const text = `${item.name || ''} ${stripHtml(item.content || '')}`.toLowerCase();
+                    return text.includes(searchValue);
+                });
+            }
+
+            const isMatch = titleMatch || matchedCodes.length > 0;
             btn.style.display = isMatch ? '' : 'none';
+
+            // Совпадения по содержимому раскрываем сразу под разделом
+            if (matchedCodes.length > 0) {
+                const block = document.createElement('div');
+                block.className = 'icd10-search-matches';
+                matchedCodes.forEach(item => block.appendChild(createIcd10CodeButton(item)));
+                btn.after(block);
+            }
         });
     }
 
@@ -355,28 +406,7 @@ document.addEventListener('DOMContentLoaded', () => {
         icd10ListContent.innerHTML = '';
 
         data.forEach(item => {
-            const btn = document.createElement('button');
-            btn.className = 'icd10-code-btn';
-
-            // Индекс для поиска: коды + название + текст содержимого (без тегов)
-            btn.dataset.searchText = `${item.stationCode || ''} ${item.icdCode || ''} ${item.name || ''} ${stripHtml(item.content || '')}`.toLowerCase();
-
-            const leftDiv = document.createElement('div');
-            leftDiv.className = 'icd10-code-left';
-            leftDiv.innerHTML = `<span>${item.stationCode}</span><span>${item.icdCode}</span>`;
-
-            const rightDiv = document.createElement('div');
-            rightDiv.className = 'icd10-code-right';
-            rightDiv.textContent = item.name;
-
-            btn.appendChild(leftDiv);
-            btn.appendChild(rightDiv);
-
-            btn.onclick = () => {
-                window.openModal("", item.content);
-            };
-
-            icd10ListContent.appendChild(btn);
+            icd10ListContent.appendChild(createIcd10CodeButton(item));
         });
 
         // Если поиск уже заполнен (например, вернулись назад) — применяем его
