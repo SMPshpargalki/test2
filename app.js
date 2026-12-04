@@ -306,10 +306,10 @@ document.addEventListener('DOMContentLoaded', () => {
                             <div class="swipe-container">
                                 <!-- ВАЖНО: используем active-slide для управления прозрачностью, а не display: none -->
                                 <div class="slide-content active-slide" data-slide="0">
-                                    ${row.help.replace(/\n/g, '<br>')}
+                                    ${row.help}
                                 </div>
                                 <div class="slide-content" data-slide="1">
-                                    ${(row.taktika || '').replace(/\n/g, '<br>')}
+                                    ${row.taktika || ''}
                                 </div>
                             </div>
                         </td>
