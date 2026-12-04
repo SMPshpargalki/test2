@@ -42,7 +42,10 @@
                 <button class="menu-btn" id="shpargalki-menu-btn" type="button" data-title="Шпаргалки">Шпаргалки</button>
                 <button class="menu-btn" id="calculators-menu-btn" type="button" data-title="Калькуляторы">Калькуляторы</button>
                 <button class="menu-btn" id="icd10-menu-btn" type="button" data-title="МКБ-10">МКБ-10</button>
-                <button class="menu-btn" id="algorithms-menu-btn" type="button" data-title="Алгоритмы">Алгоритмы</button>
+                <div class="menu-row">
+                    <button class="menu-btn menu-btn-half" id="algorithms-adult-menu-btn" type="button" data-title="Взрослые алгоритмы">Взрослые алгоритмы</button>
+                    <button class="menu-btn menu-btn-half" id="algorithms-child-menu-btn" type="button" data-title="Детские алгоритмы">Детские алгоритмы</button>
+                </div>
                 <button class="menu-btn" type="button" data-title="Установка приложения на телефон">Установка приложения на телефон</button>
             </main>
         </div>
@@ -153,7 +156,7 @@
             </div>
         </div>
 
-        <!-- СТРАНИЦА 6: АЛГОРИТМЫ -->
+        <!-- СТРАНИЦА 6: ВЗРОСЛЫЕ АЛГОРИТМЫ -->
         <div id="page-algorithms" style="display: none;">
             <div class="search-container algorithms-search-container">
                 <div class="search-wrapper">
@@ -174,6 +177,33 @@
                 <button class="accordion-header" type="button">Хирургия</button>
                 <button class="accordion-header" type="button">Урология</button>
                 <button class="accordion-header" type="button">Акушерство и гинекология</button>
+                <button class="accordion-header" type="button">Офтальмология</button>
+                <button class="accordion-header" type="button">Оториноларингология</button>
+                <button class="accordion-header" type="button">Стоматология</button>
+                <button class="accordion-header" type="button">Токсикология</button>
+                <button class="accordion-header" type="button">Психиатрия и наркология</button>
+            </main>
+        </div>
+
+        <!-- СТРАНИЦА 6.1: ДЕТСКИЕ АЛГОРИТМЫ -->
+        <div id="page-algorithms-child" style="display: none;">
+            <div class="search-container algorithms-child-search-container">
+                <div class="search-wrapper">
+                    <input type="text" id="algorithms-child-search-input" placeholder="Поиск алгоритма" autocomplete="off">
+                    <button type="button" id="clear-algorithms-child-search" class="clear-search-btn" style="display: none;">✕</button>
+                </div>
+            </div>
+            <main class="accordion-container" id="algorithms-child-list">
+                <button class="accordion-header" type="button">Анестезиология и реаниматология</button>
+                <button class="accordion-header" type="button">Общая педиатрия</button>
+                <button class="accordion-header" type="button">Неонатология</button>
+                <button class="accordion-header" type="button">Кардиология</button>
+                <button class="accordion-header" type="button">Неврология</button>
+                <button class="accordion-header" type="button">Инфекционные заболевания</button>
+                <button class="accordion-header" type="button">Травматология</button>
+                <button class="accordion-header" type="button">Хирургия</button>
+                <button class="accordion-header" type="button">Урология</button>
+                <button class="accordion-header" type="button">Гинекология</button>
                 <button class="accordion-header" type="button">Офтальмология</button>
                 <button class="accordion-header" type="button">Оториноларингология</button>
                 <button class="accordion-header" type="button">Стоматология</button>
