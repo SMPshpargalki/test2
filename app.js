@@ -528,10 +528,36 @@ document.addEventListener('DOMContentLoaded', () => {
         if (clearAlgorithmsSearchBtn) {
             clearAlgorithmsSearchBtn.style.display = searchValue.length > 0 ? 'flex' : 'none';
         }
-        document.querySelectorAll('#page-algorithms .accordion-header').forEach(button => {
-            const title = button.textContent.trim().toLowerCase();
-            const isMatch = title.includes(searchValue);
-            button.style.display = isMatch ? '' : 'none';
+        // Разделы с контентом: фильтруем зеленые кнопки и раскрываем раздел, если есть совпадения
+        document.querySelectorAll('#page-algorithms .accordion-item').forEach(item => {
+            const buttons = item.querySelectorAll('.template-btn');
+            const content = item.querySelector('.accordion-content');
+            let hasMatches = false;
+            buttons.forEach(button => {
+                const isMatch = button.textContent.toLowerCase().includes(searchValue);
+                button.style.display = isMatch ? '' : 'none';
+                if (isMatch) hasMatches = true;
+            });
+            if (searchValue === '') {
+                item.classList.remove('search-hidden', 'active');
+                if (content) content.style.display = 'none';
+            } else {
+                if (hasMatches) {
+                    item.classList.remove('search-hidden');
+                    item.classList.add('active');
+                    if (content) content.style.display = 'block';
+                } else {
+                    item.classList.add('search-hidden');
+                    item.classList.remove('active');
+                    if (content) content.style.display = 'none';
+                }
+            }
+        });
+        // Разделы-заглушки без контента: фильтруем по названию
+        document.querySelectorAll('#page-algorithms > .accordion-header').forEach(header => {
+            if (header.closest('.accordion-item')) return; // заголовки внутри item не трогаем
+            const title = header.textContent.trim().toLowerCase();
+            header.classList.toggle('search-hidden', searchValue !== '' && !title.includes(searchValue));
         });
     }
     window.filterAlgorithms = filterAlgorithms;
@@ -544,7 +570,8 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    document.querySelectorAll('.accordion-header').forEach(header => {
+    // Аккордеон шаблонов — только на странице шаблонов
+    document.querySelectorAll('#page-templates .accordion-header').forEach(header => {
         header.addEventListener('click', () => {
             const accordionItem = header.closest('.accordion-item');
             if (!accordionItem) return;
@@ -553,6 +580,27 @@ document.addEventListener('DOMContentLoaded', () => {
             if (templateSearchInput && templateSearchInput.value.trim() !== '') return;
             const isActive = accordionItem.classList.contains('active');
             document.querySelectorAll('#page-templates .accordion-item').forEach(item => {
+                item.classList.remove('active');
+                const itemContent = item.querySelector('.accordion-content');
+                if (itemContent) itemContent.style.display = 'none';
+            });
+            if (!isActive) {
+                accordionItem.classList.add('active');
+                content.style.display = 'block';
+            }
+        });
+    });
+
+    // Аккордеон алгоритмов — как в шаблонах: открыт один раздел, клик по нему во время поиска заблокирован
+    document.querySelectorAll('#page-algorithms .accordion-item > .accordion-header').forEach(header => {
+        header.addEventListener('click', () => {
+            const accordionItem = header.closest('.accordion-item');
+            if (!accordionItem) return;
+            if (algorithmsSearchInput && algorithmsSearchInput.value.trim() !== '') return;
+            const content = accordionItem.querySelector('.accordion-content');
+            if (!content) return;
+            const isActive = accordionItem.classList.contains('active');
+            document.querySelectorAll('#page-algorithms .accordion-item').forEach(item => {
                 item.classList.remove('active');
                 const itemContent = item.querySelector('.accordion-content');
                 if (itemContent) itemContent.style.display = 'none';
