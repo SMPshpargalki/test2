@@ -113,6 +113,8 @@ document.addEventListener('DOMContentLoaded', () => {
         resetPageScroll();
     }
 
+    // Поиск НЕ сбрасывается: при возврате с алгоритма значение остается,
+    // фильтрация применяется заново к текущему тексту поиска
     function showAlgorithmsPage() {
         hideAllPages();
         if (pageAlgorithms) pageAlgorithms.style.display = 'block';
@@ -122,12 +124,11 @@ document.addEventListener('DOMContentLoaded', () => {
         if (headerLogo) headerLogo.style.display = 'none';
         if (themeToggle) themeToggle.style.display = 'none';
         if (algorithmsSearchInput) {
-            // Запоминаем раскрытые разделы до сброса поиска, чтобы вернуть их после
+            // Запоминаем раскрытые разделы — актуально для пустого поиска
             const openItems = [];
             document.querySelectorAll('#page-algorithms .accordion-item.active').forEach(item => {
                 openItems.push(item);
             });
-            algorithmsSearchInput.value = '';
             filterAlgorithms();
             openItems.forEach(item => {
                 item.classList.add('active');
@@ -180,8 +181,13 @@ document.addEventListener('DOMContentLoaded', () => {
         history.pushState({ page: 'calculators' }, '', '#calculators');
     };
 
+    // Вход из главного меню: поиск сбрасывается (чистый вход)
     window.goToAlgorithms = function () {
         showAlgorithmsPage();
+        if (algorithmsSearchInput) {
+            algorithmsSearchInput.value = '';
+            filterAlgorithms();
+        }
         history.pushState({ page: 'algorithms' }, '', '#algorithms');
     };
 
