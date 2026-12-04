@@ -191,6 +191,12 @@
 
         <!-- СТРАНИЦА 8: РАЗДЕЛЫ МКБ-10 -->
         <div id="page-icd10-sections" style="display: none;">
+            <div class="search-container icd10-search-container">
+                <div class="search-wrapper">
+                    <input type="text" id="icd10-search-input" placeholder="Поиск по МКБ-10" autocomplete="off">
+                    <button type="button" id="clear-icd10-search" class="clear-search-btn" style="display: none;">✕</button>
+                </div>
+            </div>
             <main class="icd10-sections-grid" id="icd10-sections-list">
                 <button class="icd10-section-btn" type="button" data-id="1">I. Некоторые инфекционные и паразитарные болезни</button>
                 <button class="icd10-section-btn" type="button" data-id="2">II. Новообразования</button>
@@ -218,6 +224,12 @@
 
         <!-- СТРАНИЦА 9: СПИСОК КОДОВ МКБ-10 (ЗЕЛЕНЫЕ КНОПКИ) -->
         <div id="page-icd10-list" style="display: none;">
+            <div class="search-container icd10-list-search-container">
+                <div class="search-wrapper">
+                    <input type="text" id="icd10-list-search-input" placeholder="Поиск по кодам" autocomplete="off">
+                    <button type="button" id="clear-icd10-list-search" class="clear-search-btn" style="display: none;">✕</button>
+                </div>
+            </div>
             <main class="icd10-list-container" id="icd10-list-content">
                 <!-- Зеленые кнопки генерируются динамически -->
             </main>
