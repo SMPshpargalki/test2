@@ -109,7 +109,7 @@ body.dark-theme .cross { background-color: #ffffff; }
     box-shadow: 0 2px 5px rgba(0,0,0,0.05);
 }
 
-#search-input, #template-search-input, #shpargalki-search-input, #calculators-search-input, #algorithms-search-input, #icd10-search-input {
+#search-input, #template-search-input, #shpargalki-search-input, #calculators-search-input, #algorithms-search-input, #algorithms-child-search-input, #icd10-search-input {
     display: block;
     width: 100%;
     padding: 14px 16px;
@@ -124,7 +124,7 @@ body.dark-theme .cross { background-color: #ffffff; }
     -webkit-appearance: none;
 }
 
-#search-input:focus, #template-search-input:focus, #shpargalki-search-input:focus, #calculators-search-input:focus, #algorithms-search-input:focus, #icd10-search-input:focus {
+#search-input:focus, #template-search-input:focus, #shpargalki-search-input:focus, #calculators-search-input:focus, #algorithms-search-input:focus, #algorithms-child-search-input:focus, #icd10-search-input:focus {
     border-color: var(--btn-main);
 }
 
@@ -146,6 +146,22 @@ body.dark-theme .cross { background-color: #ffffff; }
 .menu-btn { display: block; width: 100%; padding: 20px 15px; background-color: var(--btn-main); color: var(--btn-text); border: none; border-radius: 14px; font-size: 18px; font-weight: 500; cursor: pointer; box-shadow: var(--shadow); transition: transform 0.1s, opacity 0.2s; flex-shrink: 0; }
 .menu-btn:active { transform: scale(0.98); opacity: 0.9; }
 .menu-btn.hidden { display: none; }
+
+/* Ряд из двух кнопок (взрослые/детские алгоритмы) */
+.menu-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.menu-btn-half {
+    padding: 20px 8px;
+    font-size: 17px;
+}
+
+@media (max-width: 360px) {
+    .menu-btn-half { font-size: 15px; }
+}
 
 /* =========================================
    6. СТРАНИЦА ШАБЛОНОВ
@@ -333,7 +349,7 @@ body.dark-theme .cross { background-color: #ffffff; }
     width: 100%;
 }
 
-#template-search-input, #calculators-search-input, #algorithms-search-input, #icd10-search-input {
+#template-search-input, #calculators-search-input, #algorithms-search-input, #algorithms-child-search-input, #icd10-search-input {
     padding-right: 40px; 
 }
 
@@ -898,14 +914,16 @@ body.dark-theme .calc-search-btn {
 }
 
 /* =========================================
-   20. СТИЛИ ДЛЯ СТРАНИЦЫ АЛГОРИТМОВ
+   20. СТИЛИ ДЛЯ СТРАНИЦ АЛГОРИТМОВ (ВЗРОСЛЫЕ И ДЕТСКИЕ)
    ========================================= */
-#page-algorithms {
+#page-algorithms,
+#page-algorithms-child {
     padding-top: var(--search-height);
     min-height: 100%;
 }
 
-#page-algorithms .accordion-container {
+#page-algorithms .accordion-container,
+#page-algorithms-child .accordion-container {
     display: flex;
     flex-direction: column;
     gap: 12px;
@@ -913,7 +931,8 @@ body.dark-theme .calc-search-btn {
 }
 
 /* Одиночные разделы-заглушки (без контента) */
-#page-algorithms .accordion-header {
+#page-algorithms .accordion-header,
+#page-algorithms-child .accordion-header {
     width: 100%;
     border-radius: 12px;
     box-shadow: var(--shadow);
@@ -932,12 +951,14 @@ body.dark-theme .calc-search-btn {
     align-items: center;
 }
 
-#page-algorithms .accordion-header:active {
+#page-algorithms .accordion-header:active,
+#page-algorithms-child .accordion-header:active {
     opacity: 0.9;
 }
 
 /* Разделы с контентом — аккордеон как в шаблонах */
-#page-algorithms .accordion-item {
+#page-algorithms .accordion-item,
+#page-algorithms-child .accordion-item {
     width: 100%;
     border-radius: 12px;
     overflow: hidden;
@@ -945,31 +966,37 @@ body.dark-theme .calc-search-btn {
     background-color: var(--panel-bg);
 }
 
-#page-algorithms .accordion-item .accordion-header {
+#page-algorithms .accordion-item .accordion-header,
+#page-algorithms-child .accordion-item .accordion-header {
     border-radius: 0;
     box-shadow: none;
 }
 
-#page-algorithms .accordion-content {
+#page-algorithms .accordion-content,
+#page-algorithms-child .accordion-content {
     display: none;
     width: 100%;
     background-color: var(--bg-color);
     padding: 5px 0 15px;
 }
 
-#page-algorithms .accordion-item.active .accordion-content {
+#page-algorithms .accordion-item.active .accordion-content,
+#page-algorithms-child .accordion-item.active .accordion-content {
     display: block;
 }
 
-#page-algorithms .accordion-header.search-hidden {
+#page-algorithms .accordion-header.search-hidden,
+#page-algorithms-child .accordion-header.search-hidden {
     display: none !important;
 }
 
-#page-algorithms .accordion-item.search-hidden {
+#page-algorithms .accordion-item.search-hidden,
+#page-algorithms-child .accordion-item.search-hidden {
     display: none !important;
 }
 
-#page-algorithms .template-btn.search-hidden {
+#page-algorithms .template-btn.search-hidden,
+#page-algorithms-child .template-btn.search-hidden {
     display: none !important;
 }
 
