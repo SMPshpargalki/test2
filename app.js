@@ -13,11 +13,9 @@ document.addEventListener('DOMContentLoaded', () => {
     const algorithmsSearchInput = document.getElementById('algorithms-search-input');
     const clearAlgorithmsSearchBtn = document.getElementById('clear-algorithms-search');
 
-    // МКБ-10: поиск на странице разделов и на странице списка кодов
+    // МКБ-10: поиск на странице разделов
     const icd10SearchInput = document.getElementById('icd10-search-input');
     const clearIcd10SearchBtn = document.getElementById('clear-icd10-search');
-    const icd10ListSearchInput = document.getElementById('icd10-list-search-input');
-    const clearIcd10ListSearchBtn = document.getElementById('clear-icd10-list-search');
 
     const pageMain = document.getElementById('page-main');
     const pageTemplates = document.getElementById('page-templates');
@@ -207,11 +205,10 @@ document.addEventListener('DOMContentLoaded', () => {
         history.pushState({ page: 'algorithms' }, '', '#algorithms');
     };
 
-    // Вход в МКБ-10 из главного меню: оба поиска сбрасываются
+    // Вход в МКБ-10 из главного меню: поиск сбрасывается
     window.goToIcd10Sections = function () {
         showIcd10SectionsPage();
         if (icd10SearchInput) { icd10SearchInput.value = ''; filterIcd10Sections(); }
-        if (icd10ListSearchInput) { icd10ListSearchInput.value = ''; filterIcd10List(); }
         history.pushState({ page: 'icd10-sections' }, '', '#icd10');
     };
 
@@ -246,9 +243,8 @@ document.addEventListener('DOMContentLoaded', () => {
             if (remaining <= 0) {
                 icd10ScriptsLoading = false;
                 icd10ScriptsLoadedOnce = true;
-                // Данные дошли — пересчитываем оба поиска
+                // Данные дошли — пересчитываем поиск
                 filterIcd10Sections();
-                filterIcd10List();
             }
         }
 
@@ -276,9 +272,6 @@ document.addEventListener('DOMContentLoaded', () => {
         btn.type = 'button';
         btn.className = 'icd10-code-btn';
 
-        // Индекс для поиска: коды + название + текст содержимого (без тегов)
-        btn.dataset.searchText = `${item.stationCode || ''} ${item.icdCode || ''} ${item.name || ''} ${stripHtml(item.content || '')}`.toLowerCase();
-
         const leftDiv = document.createElement('div');
         leftDiv.className = 'icd10-code-left';
         leftDiv.innerHTML = `<span>${item.stationCode}</span><span>${item.icdCode}</span>`;
@@ -301,7 +294,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // 5.1. ПОИСК НА СТРАНИЦЕ РАЗДЕЛОВ МКБ-10
     // Совпадение: название раздела, название кода или текст содержимого.
     // При совпадении по содержимому под разделом сразу раскрывается
-    // список найденных кодов (аккордеон) — клик открывает модальное окно.
+    // список найденных кодов — клик открывает модальное окно.
     // =========================================
     function filterIcd10Sections() {
         if (!icd10SearchInput) return;
@@ -346,23 +339,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // =========================================
-    // 5.2. ПОИСК НА СТРАНИЦЕ СПИСКА КОДОВ МКБ-10
-    // Совпадение: код, название или текст содержимого
-    // =========================================
-    function filterIcd10List() {
-        if (!icd10ListSearchInput) return;
-        const searchValue = icd10ListSearchInput.value.trim().toLowerCase();
-        if (clearIcd10ListSearchBtn) {
-            clearIcd10ListSearchBtn.style.display = searchValue.length > 0 ? 'flex' : 'none';
-        }
-        document.querySelectorAll('#icd10-list-content .icd10-code-btn').forEach(btn => {
-            const text = btn.dataset.searchText || btn.textContent.toLowerCase();
-            btn.style.display = text.includes(searchValue) ? '' : 'none';
-        });
-    }
-
-    // =========================================
-    // 5.3. ОТКРЫТИЕ СПИСКА КОДОВ МКБ-10
+    // 5.2. ОТКРЫТИЕ СПИСКА КОДОВ МКБ-10
     // =========================================
     window.openIcd10Category = function (categoryTitle, scriptId) {
         hideAllPages();
@@ -373,9 +350,6 @@ document.addEventListener('DOMContentLoaded', () => {
         if (backBtn) backBtn.style.display = 'block';
         if (headerLogo) headerLogo.style.display = 'none';
         if (themeToggle) themeToggle.style.display = 'none';
-
-        // Новый раздел — поиск по кодам начинаем с чистого листа
-        if (icd10ListSearchInput) icd10ListSearchInput.value = '';
 
         if (icd10ListContent) {
             icd10ListContent.innerHTML = '<div style="text-align:center; padding:20px;">Загрузка...</div>';
@@ -408,9 +382,6 @@ document.addEventListener('DOMContentLoaded', () => {
         data.forEach(item => {
             icd10ListContent.appendChild(createIcd10CodeButton(item));
         });
-
-        // Если поиск уже заполнен (например, вернулись назад) — применяем его
-        filterIcd10List();
     }
 
     // =========================================
@@ -746,18 +717,6 @@ document.addEventListener('DOMContentLoaded', () => {
             icd10SearchInput.value = '';
             filterIcd10Sections();
             icd10SearchInput.focus();
-        });
-    }
-
-    // Поиск по списку кодов МКБ-10
-    if (icd10ListSearchInput) {
-        icd10ListSearchInput.addEventListener('input', filterIcd10List);
-    }
-    if (clearIcd10ListSearchBtn) {
-        clearIcd10ListSearchBtn.addEventListener('click', () => {
-            icd10ListSearchInput.value = '';
-            filterIcd10List();
-            icd10ListSearchInput.focus();
         });
     }
 
