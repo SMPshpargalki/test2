@@ -121,7 +121,20 @@ document.addEventListener('DOMContentLoaded', () => {
         if (backBtn) backBtn.style.display = 'block';
         if (headerLogo) headerLogo.style.display = 'none';
         if (themeToggle) themeToggle.style.display = 'none';
-        if (algorithmsSearchInput) { algorithmsSearchInput.value = ''; filterAlgorithms(); }
+        if (algorithmsSearchInput) {
+            // Запоминаем раскрытые разделы до сброса поиска, чтобы вернуть их после
+            const openItems = [];
+            document.querySelectorAll('#page-algorithms .accordion-item.active').forEach(item => {
+                openItems.push(item);
+            });
+            algorithmsSearchInput.value = '';
+            filterAlgorithms();
+            openItems.forEach(item => {
+                item.classList.add('active');
+                const content = item.querySelector('.accordion-content');
+                if (content) content.style.display = 'block';
+            });
+        }
         resetPageScroll();
     }
 
