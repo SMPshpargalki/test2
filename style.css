@@ -1155,16 +1155,10 @@ body.dark-theme .algorithm-table th {
 
 .slide-content {
     width: 100%;
-    height: 100%;
     transition: opacity 0.2s;
-}
 
-/* 
-   ВАЖНО: Мы не используем display: none. 
-   Вместо этого невидимый слайд занимает место (чтобы задать высоту), 
-   но мы делаем его прозрачным и накладываем поверх друг друга.
-*/
-.slide-content[data-slide="1"] {
+    /* По умолчанию слайд неактивен: он абсолютный и невидимый,
+       высоту строки не задает */
     position: absolute;
     top: 0;
     left: 0;
@@ -1173,30 +1167,15 @@ body.dark-theme .algorithm-table th {
     pointer-events: none;
 }
 
-/* Активный слайд (0 или 1) делаем видимым */
+/* Активный слайд возвращается в поток и задает высоту строки.
+   Строка таблицы выравнивается по самой высокой ячейке —
+   левой колонке или этому слайду. */
 .slide-content.active-slide {
     position: relative;
     opacity: 1;
     visibility: visible;
     pointer-events: auto;
 }
-
-/* Переопределяем поведение для активного слайда 1 */
-.slide-content[data-slide="1"].active-slide {
-    position: absolute; 
-    /* Он все еще absolute, чтобы не влиять на высоту, но видим */
-    opacity: 1;
-    visibility: visible;
-    pointer-events: auto;
-}
-
-/* Слайд 0, когда он НЕ активен, тоже должен быть невидимым, но занимать место */
-.slide-content[data-slide="0"]:not(.active-slide) {
-    opacity: 0;
-    visibility: hidden;
-    pointer-events: none;
-}
-
 
 /* Индикатор свайпа */
 .swipe-indicator-container {
