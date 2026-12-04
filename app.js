@@ -12,6 +12,8 @@ document.addEventListener('DOMContentLoaded', () => {
     const clearCalculatorsSearchBtn = document.getElementById('clear-calculators-search');
     const algorithmsSearchInput = document.getElementById('algorithms-search-input');
     const clearAlgorithmsSearchBtn = document.getElementById('clear-algorithms-search');
+    const algorithmsChildSearchInput = document.getElementById('algorithms-child-search-input');
+    const clearAlgorithmsChildSearchBtn = document.getElementById('clear-algorithms-child-search');
 
     // МКБ-10: поиск на странице разделов
     const icd10SearchInput = document.getElementById('icd10-search-input');
@@ -22,6 +24,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const pageShpargalki = document.getElementById('page-shpargalki');
     const pageCalculators = document.getElementById('page-calculators');
     const pageAlgorithms = document.getElementById('page-algorithms');
+    const pageAlgorithmsChild = document.getElementById('page-algorithms-child');
 
     // МКБ-10
     const pageIcd10Sections = document.getElementById('page-icd10-sections');
@@ -38,7 +41,8 @@ document.addEventListener('DOMContentLoaded', () => {
     const templatesMenuBtn = document.getElementById('templates-menu-btn');
     const shpargalkiMenuBtn = document.getElementById('shpargalki-menu-btn');
     const calculatorsMenuBtn = document.getElementById('calculators-menu-btn');
-    const algorithmsMenuBtn = document.getElementById('algorithms-menu-btn');
+    const algorithmsAdultMenuBtn = document.getElementById('algorithms-adult-menu-btn');
+    const algorithmsChildMenuBtn = document.getElementById('algorithms-child-menu-btn');
 
     const backBtn = document.getElementById('back-btn');
     const headerLogo = document.getElementById('header-logo');
@@ -130,7 +134,7 @@ document.addEventListener('DOMContentLoaded', () => {
     function showAlgorithmsPage() {
         hideAllPages();
         if (pageAlgorithms) pageAlgorithms.style.display = 'block';
-        if (headerTitle) headerTitle.textContent = 'Алгоритмы';
+        if (headerTitle) headerTitle.textContent = 'Взрослые алгоритмы';
         if (headerSubtitle) headerSubtitle.style.display = 'none';
         if (backBtn) backBtn.style.display = 'block';
         if (headerLogo) headerLogo.style.display = 'none';
@@ -142,6 +146,30 @@ document.addEventListener('DOMContentLoaded', () => {
                 openItems.push(item);
             });
             filterAlgorithms();
+            openItems.forEach(item => {
+                item.classList.add('active');
+                const content = item.querySelector('.accordion-content');
+                if (content) content.style.display = 'block';
+            });
+        }
+        resetPageScroll();
+    }
+
+    function showAlgorithmsChildPage() {
+        hideAllPages();
+        if (pageAlgorithmsChild) pageAlgorithmsChild.style.display = 'block';
+        if (headerTitle) headerTitle.textContent = 'Детские алгоритмы';
+        if (headerSubtitle) headerSubtitle.style.display = 'none';
+        if (backBtn) backBtn.style.display = 'block';
+        if (headerLogo) headerLogo.style.display = 'none';
+        if (themeToggle) themeToggle.style.display = 'none';
+        if (algorithmsChildSearchInput) {
+            // Запоминаем раскрытые разделы — актуально для пустого поиска
+            const openItems = [];
+            document.querySelectorAll('#page-algorithms-child .accordion-item.active').forEach(item => {
+                openItems.push(item);
+            });
+            filterAlgorithmsChild();
             openItems.forEach(item => {
                 item.classList.add('active');
                 const content = item.querySelector('.accordion-content');
@@ -171,6 +199,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (pageShpargalki) pageShpargalki.style.display = 'none';
         if (pageCalculators) pageCalculators.style.display = 'none';
         if (pageAlgorithms) pageAlgorithms.style.display = 'none';
+        if (pageAlgorithmsChild) pageAlgorithmsChild.style.display = 'none';
         if (pageIcd10Sections) pageIcd10Sections.style.display = 'none';
         if (pageIcd10List) pageIcd10List.style.display = 'none';
         if (pageSingleCalculator) pageSingleCalculator.style.display = 'none';
@@ -203,6 +232,15 @@ document.addEventListener('DOMContentLoaded', () => {
             filterAlgorithms();
         }
         history.pushState({ page: 'algorithms' }, '', '#algorithms');
+    };
+
+    window.goToAlgorithmsChild = function () {
+        showAlgorithmsChildPage();
+        if (algorithmsChildSearchInput) {
+            algorithmsChildSearchInput.value = '';
+            filterAlgorithmsChild();
+        }
+        history.pushState({ page: 'algorithms-child' }, '', '#algorithms-child');
     };
 
     // Вход в МКБ-10 из главного меню: поиск сбрасывается
@@ -406,7 +444,9 @@ document.addEventListener('DOMContentLoaded', () => {
     // =========================================
     // nosology — третий необязательный аргумент: нозология (раздел) для шапки,
     // например "Терапия". Если не передана, в шапке показывается title.
-    window.openAlgorithmPage = function (title, rows, nosology) {
+    // pageType — необязательный четвертый аргумент: "child" означает,
+    // что после закрытия алгоритма нужно вернуться на детские алгоритмы.
+    window.openAlgorithmPage = function (title, rows, nosology, pageType) {
         hideAllPages();
         if (pageSingleAlgorithm) pageSingleAlgorithm.style.display = 'block';
 
@@ -529,7 +569,11 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         resetPageScroll();
-        history.pushState({ page: 'single-algorithm' }, '', '#algorithm');
+        if (pageType === 'child') {
+            history.pushState({ page: 'single-algorithm-child' }, '', '#algorithm-child');
+        } else {
+            history.pushState({ page: 'single-algorithm' }, '', '#algorithm');
+        }
     };
 
     // =========================================
@@ -538,7 +582,8 @@ document.addEventListener('DOMContentLoaded', () => {
     if (templatesMenuBtn) templatesMenuBtn.addEventListener('click', () => window.goToTemplates());
     if (shpargalkiMenuBtn) shpargalkiMenuBtn.addEventListener('click', () => window.goToShpargalki());
     if (calculatorsMenuBtn) calculatorsMenuBtn.addEventListener('click', () => window.goToCalculators());
-    if (algorithmsMenuBtn) algorithmsMenuBtn.addEventListener('click', () => window.goToAlgorithms());
+    if (algorithmsAdultMenuBtn) algorithmsAdultMenuBtn.addEventListener('click', () => window.goToAlgorithms());
+    if (algorithmsChildMenuBtn) algorithmsChildMenuBtn.addEventListener('click', () => window.goToAlgorithmsChild());
     if (icd10MenuBtn) icd10MenuBtn.addEventListener('click', () => window.goToIcd10Sections());
 
     document.querySelectorAll('.icd10-section-btn').forEach(btn => {
@@ -705,6 +750,54 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
+    function filterAlgorithmsChild() {
+        if (!algorithmsChildSearchInput) return;
+        const searchValue = algorithmsChildSearchInput.value.trim().toLowerCase();
+        if (clearAlgorithmsChildSearchBtn) {
+            clearAlgorithmsChildSearchBtn.style.display = searchValue.length > 0 ? 'flex' : 'none';
+        }
+        // Разделы с контентом: фильтруем зеленые кнопки и раскрываем раздел, если есть совпадения
+        document.querySelectorAll('#page-algorithms-child .accordion-item').forEach(item => {
+            const buttons = item.querySelectorAll('.template-btn');
+            const content = item.querySelector('.accordion-content');
+            let hasMatches = false;
+            buttons.forEach(button => {
+                const isMatch = button.textContent.toLowerCase().includes(searchValue);
+                button.style.display = isMatch ? '' : 'none';
+                if (isMatch) hasMatches = true;
+            });
+            if (searchValue === '') {
+                item.classList.remove('search-hidden', 'active');
+                if (content) content.style.display = 'none';
+            } else {
+                if (hasMatches) {
+                    item.classList.remove('search-hidden');
+                    item.classList.add('active');
+                    if (content) content.style.display = 'block';
+                } else {
+                    item.classList.add('search-hidden');
+                    item.classList.remove('active');
+                    if (content) content.style.display = 'none';
+                }
+            }
+        });
+        // Разделы-заглушки без контента: фильтруем по названию
+        document.querySelectorAll('#page-algorithms-child > .accordion-header').forEach(header => {
+            if (header.closest('.accordion-item')) return; // заголовки внутри item не трогаем
+            const title = header.textContent.trim().toLowerCase();
+            header.classList.toggle('search-hidden', searchValue !== '' && !title.includes(searchValue));
+        });
+    }
+    window.filterAlgorithmsChild = filterAlgorithmsChild;
+    if (algorithmsChildSearchInput) algorithmsChildSearchInput.addEventListener('input', filterAlgorithmsChild);
+    if (clearAlgorithmsChildSearchBtn) {
+        clearAlgorithmsChildSearchBtn.addEventListener('click', () => {
+            algorithmsChildSearchInput.value = '';
+            filterAlgorithmsChild();
+            algorithmsChildSearchInput.focus();
+        });
+    }
+
     // Поиск по разделам МКБ-10: при вводе подгружаем все классы (если еще не загружены)
     if (icd10SearchInput) {
         icd10SearchInput.addEventListener('input', () => {
@@ -741,7 +834,7 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
-    // Аккордеон алгоритмов — как в шаблонах: открыт один раздел, клик по нему во время поиска заблокирован
+    // Аккордеон алгоритмов (взрослые) — как в шаблонах: открыт один раздел, клик по нему во время поиска заблокирован
     document.querySelectorAll('#page-algorithms .accordion-item > .accordion-header').forEach(header => {
         header.addEventListener('click', () => {
             const accordionItem = header.closest('.accordion-item');
@@ -751,6 +844,27 @@ document.addEventListener('DOMContentLoaded', () => {
             if (!content) return;
             const isActive = accordionItem.classList.contains('active');
             document.querySelectorAll('#page-algorithms .accordion-item').forEach(item => {
+                item.classList.remove('active');
+                const itemContent = item.querySelector('.accordion-content');
+                if (itemContent) itemContent.style.display = 'none';
+            });
+            if (!isActive) {
+                accordionItem.classList.add('active');
+                content.style.display = 'block';
+            }
+        });
+    });
+
+    // Аккордеон алгоритмов (детские) — та же механика, что во взрослых
+    document.querySelectorAll('#page-algorithms-child .accordion-item > .accordion-header').forEach(header => {
+        header.addEventListener('click', () => {
+            const accordionItem = header.closest('.accordion-item');
+            if (!accordionItem) return;
+            if (algorithmsChildSearchInput && algorithmsChildSearchInput.value.trim() !== '') return;
+            const content = accordionItem.querySelector('.accordion-content');
+            if (!content) return;
+            const isActive = accordionItem.classList.contains('active');
+            document.querySelectorAll('#page-algorithms-child .accordion-item').forEach(item => {
                 item.classList.remove('active');
                 const itemContent = item.querySelector('.accordion-content');
                 if (itemContent) itemContent.style.display = 'none';
@@ -816,7 +930,12 @@ document.addEventListener('DOMContentLoaded', () => {
     window.addEventListener('popstate', () => {
         if (templateModal && templateModal.style.display === 'flex') { closeModalUI(); return; }
         if (pageSingleCalculator && pageSingleCalculator.style.display === 'block') { showCalculatorsPage(); return; }
-        if (pageSingleAlgorithm && pageSingleAlgorithm.style.display === 'block') { showAlgorithmsPage(); return; }
+        if (pageSingleAlgorithm && pageSingleAlgorithm.style.display === 'block') {
+            // Возврат на ту страницу алгоритмов, с которой открыли
+            if (history.state && history.state.page === 'single-algorithm-child') showAlgorithmsChildPage();
+            else showAlgorithmsPage();
+            return;
+        }
 
         if (pageIcd10List && pageIcd10List.style.display === 'block') {
             showIcd10SectionsPage();
@@ -824,6 +943,11 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         if (pageIcd10Sections && pageIcd10Sections.style.display === 'block') {
+            showMainPage();
+            return;
+        }
+
+        if (pageAlgorithmsChild && pageAlgorithmsChild.style.display === 'block') {
             showMainPage();
             return;
         }
