@@ -1095,7 +1095,8 @@ body.dark-theme .calc-search-btn {
     background-color: #e2e8f0;
     color: #1a202c;
     font-weight: 700;
-    padding: 12px 10px;
+    font-size: 13px;          /* было наследование — добавили */
+    padding: 10px 8px;        /* ужали отступы под мелкий шрифт */
     text-align: left;
     border-bottom: 2px solid var(--panel-border);
     border-right: 1px solid var(--panel-border);
@@ -1111,11 +1112,11 @@ body.dark-theme .algorithm-table th {
 
 /* Ячейки */
 .algorithm-table td {
-    padding: 12px 10px;
+    padding: 10px 8px;
     border-bottom: 1px solid var(--panel-border);
     border-right: 1px solid var(--panel-border);
-    font-size: 14px;
-    line-height: 1.4;
+    font-size: 12px;          /* было 14px */
+    line-height: 1.35;
     color: var(--text-color);
     vertical-align: top;
     word-wrap: break-word; /* Перенос длинных слов */
@@ -1227,4 +1228,5 @@ body.dark-theme .algorithm-table th {
 }
 .algorithm-table li {
     margin-bottom: 6px;
+    font-size: 12px;   /* чтобы пункты списков не откатывались к унаследованному размеру */
 }
