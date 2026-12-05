@@ -374,6 +374,28 @@ document.addEventListener('DOMContentLoaded', () => {
                 btn.after(block);
             }
         });
+
+        // Аккордеон XIX: при поиске раскрываем, если виден хотя бы один подраздел
+        const xixItem = document.querySelector('#icd10-sections-list .accordion-item');
+        if (xixItem) {
+            const content = xixItem.querySelector('.accordion-content');
+            if (searchValue === '') {
+                xixItem.classList.remove('search-hidden', 'active');
+                if (content) content.style.display = 'none';
+            } else {
+                const subs = Array.from(xixItem.querySelectorAll('.icd10-sub-btn'));
+                const hasVisible = subs.some(b => b.style.display !== 'none');
+                if (hasVisible) {
+                    xixItem.classList.remove('search-hidden');
+                    xixItem.classList.add('active');
+                    if (content) content.style.display = 'block';
+                } else {
+                    xixItem.classList.add('search-hidden');
+                    xixItem.classList.remove('active');
+                    if (content) content.style.display = 'none';
+                }
+            }
+        }
     }
 
     // =========================================
@@ -593,6 +615,21 @@ document.addEventListener('DOMContentLoaded', () => {
             window.openIcd10Category(title, id);
         });
     });
+
+    // Аккордеон XIX на странице разделов МКБ-10: клик по шапке раскрывает подразделы
+    const icd10XixHeader = document.querySelector('#icd10-sections-list .accordion-header');
+    if (icd10XixHeader) {
+        icd10XixHeader.addEventListener('click', () => {
+            const accordionItem = icd10XixHeader.closest('.accordion-item');
+            if (!accordionItem) return;
+            if (icd10SearchInput && icd10SearchInput.value.trim() !== '') return;
+            const content = accordionItem.querySelector('.accordion-content');
+            if (!content) return;
+            const isActive = accordionItem.classList.contains('active');
+            accordionItem.classList.toggle('active', !isActive);
+            content.style.display = isActive ? 'none' : 'block';
+        });
+    }
 
     if (backBtn) backBtn.addEventListener('click', () => history.back());
 
