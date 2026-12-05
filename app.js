@@ -114,10 +114,24 @@ document.addEventListener('DOMContentLoaded', () => {
     // =========================================
     if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
 
-    function resetPageScroll() {
-        window.scrollTo(0, 0);
+    // Хранилище позиций скролла для возврата назад
+    // Ключи: 'icd10-sections', 'icd10-sublist-<subId>' и т.п.
+    const scrollPositions = {};
+
+    // Текущая позиция скролла: скроллится контейнер .app-content
+    function getScrollTop() {
         const content = document.querySelector('.app-content');
-        if (content) content.scrollTop = 0;
+        return content ? content.scrollTop : (window.scrollY || 0);
+    }
+
+    function setScrollTop(pos) {
+        const content = document.querySelector('.app-content');
+        if (content) content.scrollTop = pos;
+        window.scrollTo(0, pos);
+    }
+
+    function resetPageScroll() {
+        setScrollTop(0);
     }
 
     // =========================================
@@ -236,9 +250,10 @@ document.addEventListener('DOMContentLoaded', () => {
         resetPageScroll();
     }
 
-    // Возврат на разделы МКБ-10 (например, из списка кодов):
-    // поиск на странице разделов сохраняется
-    function showIcd10SectionsPage() {
+    // Показ разделов МКБ-10.
+    // restoreScroll = true — вернуться на сохраненную позицию (системная "назад"),
+    // false или без аргумента — показать с начала (вход из главного меню).
+    function showIcd10SectionsPage(restoreScroll) {
         hideAllPages();
         currentIcd10SubList = null;
         if (pageIcd10Sections) pageIcd10Sections.style.display = 'block';
@@ -248,7 +263,12 @@ document.addEventListener('DOMContentLoaded', () => {
         if (headerLogo) headerLogo.style.display = 'none';
         if (themeToggle) themeToggle.style.display = 'none';
         if (icd10SearchInput) filterIcd10Sections();
-        resetPageScroll();
+        if (restoreScroll && typeof scrollPositions['icd10-sections'] === 'number') {
+            // Восстанавливаем позицию, где пользователь остановился
+            setScrollTop(scrollPositions['icd10-sections']);
+        } else {
+            resetPageScroll();
+        }
     }
 
     function hideAllPages() {
@@ -301,9 +321,9 @@ document.addEventListener('DOMContentLoaded', () => {
         history.pushState({ page: 'algorithms-child' }, '', '#algorithms-child');
     };
 
-    // Вход в МКБ-10 из главного меню: поиск сбрасывается
+    // Вход в МКБ-10 из главного меню: поиск сбрасывается, скролл с начала
     window.goToIcd10Sections = function () {
-        showIcd10SectionsPage();
+        showIcd10SectionsPage(false);
         if (icd10SearchInput) { icd10SearchInput.value = ''; filterIcd10Sections(); }
         history.pushState({ page: 'icd10-sections' }, '', '#icd10');
     };
@@ -344,7 +364,7 @@ document.addEventListener('DOMContentLoaded', () => {
             if (remaining <= 0) {
                 icd10ScriptsLoading = false;
                 icd10ScriptsLoadedOnce = true;
-                // Датели дошли — пересчитываем поиск
+                // Данные дошли — пересчитываем поиск
                 filterIcd10Sections();
             }
         }
@@ -484,6 +504,11 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     window.openIcd10SubList = function (title, subId) {
+        // Уходим со страницы разделов — сохраняем её позицию скролла
+        if (pageIcd10Sections && pageIcd10Sections.style.display === 'block') {
+            scrollPositions['icd10-sections'] = getScrollTop();
+        }
+
         hideAllPages();
         if (pageIcd10List) pageIcd10List.style.display = 'block';
 
@@ -511,13 +536,23 @@ document.addEventListener('DOMContentLoaded', () => {
         if (themeToggle) themeToggle.style.display = 'none';
         currentIcd10SubList = subId;
         renderIcd10SubListItems(subId);
-        resetPageScroll();
+        // Восстанавливаем позицию этого списка подразделов (если была сохранена)
+        const saved = scrollPositions['icd10-sublist-' + subId];
+        setScrollTop(typeof saved === 'number' ? saved : 0);
     }
 
     // =========================================
     // 5.3. ОТКРЫТИЕ СПИСКА КОДОВ МКБ-10
     // =========================================
     window.openIcd10Category = function (categoryTitle, scriptId) {
+        // Уходим с текущей страницы — сохраняем её позицию скролла:
+        // со страницы разделов или со списка подразделов
+        if (pageIcd10Sections && pageIcd10Sections.style.display === 'block') {
+            scrollPositions['icd10-sections'] = getScrollTop();
+        } else if (currentIcd10SubList) {
+            scrollPositions['icd10-sublist-' + currentIcd10SubList] = getScrollTop();
+        }
+
         hideAllPages();
         if (pageIcd10List) pageIcd10List.style.display = 'block';
 
@@ -1082,11 +1117,12 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         if (pageIcd10List && pageIcd10List.style.display === 'block') {
-            // Если до этого был открыт подраздел второго уровня — возвращаемся в него
+            // Если до этого был открыт подраздел второго уровня — возвращаемся в него,
+            // иначе возвращаемся на разделы МКБ-10 с сохраненной позицией скролла
             if (history.state && history.state.page === 'icd10-sublist' && history.state.sub) {
                 showIcd10SubListFromHistory(history.state.sub);
             } else {
-                showIcd10SectionsPage();
+                showIcd10SectionsPage(true);
             }
             return;
         }
