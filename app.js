@@ -53,6 +53,63 @@ document.addEventListener('DOMContentLoaded', () => {
     const modalBody = document.getElementById('modal-body');
 
     // =========================================
+    // 1.1. ПОДРАЗДЕЛЫ МКБ-10 ВТОРОГО УРОВНЯ
+    // Кнопка с data-sub открывает страницу со своими синими подразделами,
+    // каждый из которых открывает страницу зеленых кодов (файл КЛАСС id.js).
+    // Чтобы добавить вложенность другому разделу, допишите его сюда
+    // и поставьте у кнопки data-sub вместо data-id.
+    // =========================================
+    const icd10SubSections = {
+        "19-1": [
+            { id: "19-1-1",  name: "Поверхностная травма головы" },
+            { id: "19-1-2",  name: "Открытая травма головы" },
+            { id: "19-1-3",  name: "Перелом костей черепа" },
+            { id: "19-1-4",  name: "Вывихи, растяжения суставов и связок головы и травма глаза" },
+            { id: "19-1-5",  name: "Внутричерепная травма" },
+            { id: "19-1-6",  name: "Другая травма головы" },
+            { id: "19-1-7",  name: "Травмы шеи" },
+            { id: "19-1-8",  name: "Поверхностная травма грудной клетки и молочной железы" },
+            { id: "19-1-9",  name: "Открытые раны стенки грудной клетки и молочной железы" },
+            { id: "19-1-10", name: "Переломы костных структур грудной клетки. Вывихи, растяжения." },
+            { id: "19-1-11", name: "Травма спинного мозга в грудном отделе и травма органов грудной полости" },
+            { id: "19-1-12", name: "Другая травма грудной клетки" },
+            { id: "19-1-13", name: "Поверхностная травма живота, нижней части спины и таза" },
+            { id: "19-1-14", name: "Открытые раны живота, нижней части спины и таза" },
+            { id: "19-1-15", name: "Перелом поясничного (пояснично-крестцового) отдела позвоночника, костей таза" },
+            { id: "19-1-16", name: "Вывих поясничного позвонка, разрыв симфиза" },
+            { id: "19-1-17", name: "Травма нервов, сосудов и органов на уровне живота нижней части спины и таза" },
+            { id: "19-1-18", name: "Другая травма живота, нижней части спины и таза" },
+            { id: "19-1-19", name: "Поверхностная травма плечевого пояса и плеча" },
+            { id: "19-1-20", name: "Открытая рана плечевого пояса и плеча" },
+            { id: "19-1-21", name: "Перелом костей плечевого пояса и плеча" },
+            { id: "19-1-22", name: "Другая травма плечевого пояса и плеча" },
+            { id: "19-1-23", name: "Поверхностная травма локтя и предплечья" },
+            { id: "19-1-24", name: "Открытые раны предплечья" },
+            { id: "19-1-25", name: "Перелом костей предплечья" },
+            { id: "19-1-26", name: "Другая травма предплечья" },
+            { id: "19-1-27", name: "Поверхностная травма запястья и кисти" },
+            { id: "19-1-28", name: "Переломы костей запястья и кисти" },
+            { id: "19-1-29", name: "Другая травма запястья и кисти" },
+            { id: "19-1-30", name: "Поверхностная травма области тазобедренного сустава и бедра" },
+            { id: "19-1-31", name: "Открытая рана области тазобедренного сустава и бедра" },
+            { id: "19-1-32", name: "Переломы бедренной кости" },
+            { id: "19-1-33", name: "Другая травма бедра" },
+            { id: "19-1-34", name: "Поверхностная травма голени и коленного сустава" },
+            { id: "19-1-35", name: "Открытые раны голени и коленного сустава" },
+            { id: "19-1-36", name: "Переломы надколенника и костей голени" },
+            { id: "19-1-37", name: "Другая травма голени и коленного сустава" },
+            { id: "19-1-38", name: "Поверхностная травма голеностопного сустава и стопы" },
+            { id: "19-1-39", name: "Открытые раны голеностопного сустава и стопы" },
+            { id: "19-1-40", name: "Переломы костей стопы" },
+            { id: "19-1-41", name: "Другая травма голеностопного сустава и стопы" },
+            { id: "19-1-42", name: "Травмы, захватывающие несколько областей тела" }
+        ]
+    };
+
+    // Текущий открытый подраздел второго уровня (для правильного возврата назад)
+    let currentIcd10SubList = null;
+
+    // =========================================
     // 2. УПРАВЛЕНИЕ ПРОКРУТКОЙ
     // =========================================
     if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
@@ -183,6 +240,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // поиск на странице разделов сохраняется
     function showIcd10SectionsPage() {
         hideAllPages();
+        currentIcd10SubList = null;
         if (pageIcd10Sections) pageIcd10Sections.style.display = 'block';
         if (headerTitle) headerTitle.textContent = 'МКБ-10';
         if (headerSubtitle) headerSubtitle.style.display = 'none';
@@ -272,6 +330,11 @@ document.addEventListener('DOMContentLoaded', () => {
         document.querySelectorAll('.icd10-section-btn').forEach(btn => {
             const id = btn.getAttribute('data-id');
             if (id) ids.add(id);
+            // У кнопок-хабов (data-sub) подгружаем данные их подразделов
+            const subId = btn.getAttribute('data-sub');
+            if (subId && icd10SubSections[subId]) {
+                icd10SubSections[subId].forEach(item => ids.add(item.id));
+            }
         });
         if (ids.size === 0) return;
         icd10ScriptsLoading = true;
@@ -331,8 +394,9 @@ document.addEventListener('DOMContentLoaded', () => {
     // =========================================
     // 5.1. ПОИСК НА СТРАНИЦЕ РАЗДЕЛОВ МКБ-10
     // Совпадение: название раздела, название кода или текст содержимого.
-    // При совпадении по содержимому под разделом сразу раскрывается
-    // список найденных кодов — клик открывает модальное окно.
+    // У кнопок-хабов (data-sub) содержимое собирается из данных
+    // их подразделов. При совпадении по содержимому под разделом
+    // сразу раскрывается список найденных кодов — клик открывает окно.
     // =========================================
     function filterIcd10Sections() {
         if (!icd10SearchInput) return;
@@ -342,6 +406,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
         document.querySelectorAll('.icd10-section-btn').forEach(btn => {
             const id = btn.getAttribute('data-id');
+            const subId = btn.getAttribute('data-sub');
             const title = btn.textContent.trim().toLowerCase();
 
             // Убираем старый блок совпадений, если он был раскрыт
@@ -354,10 +419,21 @@ document.addEventListener('DOMContentLoaded', () => {
             }
 
             const titleMatch = title.includes(searchValue);
+
+            // Данные: свои у обычных разделов, собранные из подразделов у хабов
+            let dataArr = [];
             const data = window[`icd10Data_${id}`];
+            if (data) dataArr = data;
+            if (subId && icd10SubSections[subId]) {
+                icd10SubSections[subId].forEach(child => {
+                    const childData = window[`icd10Data_${child.id}`];
+                    if (childData) dataArr = dataArr.concat(childData);
+                });
+            }
+
             let matchedCodes = [];
-            if (data) {
-                matchedCodes = data.filter(item => {
+            if (dataArr.length > 0) {
+                matchedCodes = dataArr.filter(item => {
                     const text = `${item.name || ''} ${stripHtml(item.content || '')}`.toLowerCase();
                     return text.includes(searchValue);
                 });
@@ -399,7 +475,61 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // =========================================
-    // 5.2. ОТКРЫТИЕ СПИСКА КОДОВ МКБ-10
+    // 5.2. ОТКРЫТИЕ СПИСКА ПОДРАЗДЕЛОВ ВТОРОГО УРОВНЯ
+    // (например, "Травма" внутри XIX: страница с синими кнопками)
+    // =========================================
+    function renderIcd10SubListItems(subId) {
+        if (!icd10ListContent) return;
+        const items = icd10SubSections[subId] || [];
+        icd10ListContent.innerHTML = '';
+        items.forEach(item => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'icd10-section-btn';
+            btn.textContent = item.name;
+            btn.addEventListener('click', () => {
+                window.openIcd10Category(item.name, item.id);
+            });
+            icd10ListContent.appendChild(btn);
+        });
+        if (items.length === 0) {
+            icd10ListContent.innerHTML = '<div style="text-align:center; padding:20px;">Подразделы не найдены</div>';
+        }
+    }
+
+    window.openIcd10SubList = function (title, subId) {
+        hideAllPages();
+        if (pageIcd10List) pageIcd10List.style.display = 'block';
+
+        if (headerTitle) headerTitle.textContent = 'МКБ-10';
+        if (headerSubtitle) headerSubtitle.style.display = 'none';
+        if (backBtn) backBtn.style.display = 'block';
+        if (headerLogo) headerLogo.style.display = 'none';
+        if (themeToggle) themeToggle.style.display = 'none';
+
+        currentIcd10SubList = subId;
+        renderIcd10SubListItems(subId);
+
+        resetPageScroll();
+        history.pushState({ page: 'icd10-sublist', sub: subId }, '', '#icd10-sub');
+    };
+
+    // Показ списка подразделов без записи в историю (для системной "назад")
+    function showIcd10SubListFromHistory(subId) {
+        hideAllPages();
+        if (pageIcd10List) pageIcd10List.style.display = 'block';
+        if (headerTitle) headerTitle.textContent = 'МКБ-10';
+        if (headerSubtitle) headerSubtitle.style.display = 'none';
+        if (backBtn) backBtn.style.display = 'block';
+        if (headerLogo) headerLogo.style.display = 'none';
+        if (themeToggle) themeToggle.style.display = 'none';
+        currentIcd10SubList = subId;
+        renderIcd10SubListItems(subId);
+        resetPageScroll();
+    }
+
+    // =========================================
+    // 5.3. ОТКРЫТИЕ СПИСКА КОДОВ МКБ-10
     // =========================================
     window.openIcd10Category = function (categoryTitle, scriptId) {
         hideAllPages();
@@ -430,7 +560,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         resetPageScroll();
-        history.pushState({ page: 'icd10-list' }, '', '#icd10-section');
+        history.pushState({ page: 'icd10-list', from: currentIcd10SubList || null }, '', '#icd10-section');
     };
 
     function renderIcd10Codes(scriptId, categoryTitle) {
@@ -610,9 +740,15 @@ document.addEventListener('DOMContentLoaded', () => {
 
     document.querySelectorAll('.icd10-section-btn').forEach(btn => {
         btn.addEventListener('click', () => {
-            const id = btn.getAttribute('data-id');
-            const title = btn.textContent.trim();
-            window.openIcd10Category(title, id);
+            const subId = btn.getAttribute('data-sub');
+            if (subId) {
+                // Кнопка-хаб: открываем страницу её подразделов
+                window.openIcd10SubList(btn.textContent.trim(), subId);
+            } else {
+                const id = btn.getAttribute('data-id');
+                const title = btn.textContent.trim();
+                window.openIcd10Category(title, id);
+            }
         });
     });
 
@@ -975,7 +1111,12 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         if (pageIcd10List && pageIcd10List.style.display === 'block') {
-            showIcd10SectionsPage();
+            // Если до этого был открыт подраздел второго уровня — возвращаемся в него
+            if (history.state && history.state.page === 'icd10-sublist' && history.state.sub) {
+                showIcd10SubListFromHistory(history.state.sub);
+            } else {
+                showIcd10SectionsPage();
+            }
             return;
         }
 
