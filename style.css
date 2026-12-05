@@ -1270,3 +1270,30 @@ body.dark-theme .algorithm-table th {
     margin-bottom: 6px;
     font-size: 12px;   /* чтобы пункты списков не откатывались к унаследованному размеру */
 }
+
+/* =========================================
+   24. АККОРДЕОН XIX НА СТРАНИЦЕ РАЗДЕЛОВ МКБ-10
+   ========================================= */
+.icd10-sections-grid .accordion-item {
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    background-color: var(--panel-bg);
+}
+
+.icd10-sections-grid .accordion-header {
+    padding: 15px 20px;
+    text-align: left;
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 1.4;
+}
+
+.icd10-sections-grid .accordion-content {
+    padding: 10px 12px 12px;
+    background-color: var(--bg-color);
+}
+
+.icd10-sub-btn {
+    margin: 8px 0;
+}
