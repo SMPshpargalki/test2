@@ -1297,3 +1297,12 @@ body.dark-theme .algorithm-table th {
 .icd10-sub-btn {
     margin: 8px 0;
 }
+
+/* Аккордеон XIX всегда раскрыт */
+.icd10-accordion-item .accordion-content {
+    display: block !important;
+}
+
+.icd10-accordion-item.search-hidden {
+    display: none !important;
+}
