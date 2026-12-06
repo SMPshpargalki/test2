@@ -1,26 +1,22 @@
 document.addEventListener('DOMContentLoaded', () => {
     const calculatorsList = document.getElementById('calculators-list');
 
-    // ==========================================
-    // ТАБЛИЦА ПРОЦЕНТОВ (На основе ваших данных)
-    // Общие зоны разделены на правую/левую и верхнюю/нижнюю части
-    // ==========================================
     const burnData = {
         "0-1": {
             head_front: 9.5, head_back: 9.5, 
             neck_f_r: 0.5, neck_f_l: 0.5, neck_b_r: 0.5, neck_b_l: 0.5,
             chest_f_r: 4, chest_f_l: 4, chest_b_r: 4, chest_b_l: 4, 
-            abdomen_up_r: 1.75, abdomen_up_l: 1.75, abdomen_down_r: 1.75, abdomen_down_l: 1.75, // 7% на 4
-            lower_back_up_r: 1, lower_back_up_l: 1, lower_back_down_r: 1, lower_back_down_l: 1, // 4% на 4
+            abdomen_up_r: 1.75, abdomen_up_l: 1.75, abdomen_down_r: 1.75, abdomen_down_l: 1.75, 
+            lower_back_up_r: 1, lower_back_up_l: 1, lower_back_down_r: 1, lower_back_down_l: 1, 
             perineum: 1, r_butt: 2, l_butt: 2,
             r_sh_up_f: 0.75, r_sh_down_f: 0.75, l_sh_up_f: 0.75, l_sh_down_f: 0.75,
             r_sh_up_b: 0.75, r_sh_down_b: 0.75, l_sh_up_b: 0.75, l_sh_down_b: 0.75,
-            r_fa_up_f: 1, r_fa_down_f: 1, l_fa_up_f: 1, l_fa_down_f: 1, // Предплечье 2% на 2
+            r_fa_up_f: 1, r_fa_down_f: 1, l_fa_up_f: 1, l_fa_down_f: 1, 
             r_fa_up_b: 1, r_fa_down_b: 1, l_fa_up_b: 1, l_fa_down_b: 1,
-            r_hand_f: 2.5, l_hand_f: 2.5, r_hand_b: 2.5, l_hand_b: 2.5, // Кисти 2.5%
-            r_th_up_f: 1.125, r_th_down_f: 1.125, l_th_up_f: 1.125, l_th_down_f: 1.125, // Бедро 2.25% на 2
+            r_hand_f: 2.5, l_hand_f: 2.5, r_hand_b: 2.5, l_hand_b: 2.5, 
+            r_th_up_f: 1.125, r_th_down_f: 1.125, l_th_up_f: 1.125, l_th_down_f: 1.125, 
             r_th_up_b: 1.125, r_th_down_b: 1.125, l_th_up_b: 1.125, l_th_down_b: 1.125,
-            r_ca_up_f: 1.75, r_ca_down_f: 1.75, l_ca_up_f: 1.75, l_ca_down_f: 1.75, // Голень 3.5% на 2
+            r_ca_up_f: 1.75, r_ca_down_f: 1.75, l_ca_up_f: 1.75, l_ca_down_f: 1.75, 
             r_ca_up_b: 1.75, r_ca_down_b: 1.75, l_ca_up_b: 1.75, l_ca_down_b: 1.75,
             r_foot: 2.5, l_foot: 2.5
         },
@@ -36,9 +32,9 @@ document.addEventListener('DOMContentLoaded', () => {
             r_fa_up_f: 1, r_fa_down_f: 1, l_fa_up_f: 1, l_fa_down_f: 1, 
             r_fa_up_b: 1, r_fa_down_b: 1, l_fa_up_b: 1, l_fa_down_b: 1,
             r_hand_f: 2.5, l_hand_f: 2.5, r_hand_b: 2.5, l_hand_b: 2.5, 
-            r_th_up_f: 1.625, r_th_down_f: 1.625, l_th_up_f: 1.625, l_th_down_f: 1.625, // Бедро 3.25% на 2
+            r_th_up_f: 1.625, r_th_down_f: 1.625, l_th_up_f: 1.625, l_th_down_f: 1.625, 
             r_th_up_b: 1.625, r_th_down_b: 1.625, l_th_up_b: 1.625, l_th_down_b: 1.625,
-            r_ca_up_f: 1.625, r_ca_down_f: 1.625, l_ca_up_f: 1.625, l_ca_down_f: 1.625, // Голень 3.25% на 2
+            r_ca_up_f: 1.625, r_ca_down_f: 1.625, l_ca_up_f: 1.625, l_ca_down_f: 1.625, 
             r_ca_up_b: 1.625, r_ca_down_b: 1.625, l_ca_up_b: 1.625, l_ca_down_b: 1.625,
             r_foot: 2, l_foot: 2
         },
@@ -54,9 +50,9 @@ document.addEventListener('DOMContentLoaded', () => {
             r_fa_up_f: 1, r_fa_down_f: 1, l_fa_up_f: 1, l_fa_down_f: 1, 
             r_fa_up_b: 1, r_fa_down_b: 1, l_fa_up_b: 1, l_fa_down_b: 1,
             r_hand_f: 2.5, l_hand_f: 2.5, r_hand_b: 2.5, l_hand_b: 2.5, 
-            r_th_up_f: 2, r_th_down_f: 2, l_th_up_f: 2, l_th_down_f: 2, // Бедро 4% на 2
+            r_th_up_f: 2, r_th_down_f: 2, l_th_up_f: 2, l_th_down_f: 2, 
             r_th_up_b: 2, r_th_down_b: 2, l_th_up_b: 2, l_th_down_b: 2,
-            r_ca_up_f: 1.75, r_ca_down_f: 1.75, l_ca_up_f: 1.75, l_ca_down_f: 1.75, // Голень 3.5% на 2
+            r_ca_up_f: 1.75, r_ca_down_f: 1.75, l_ca_up_f: 1.75, l_ca_down_f: 1.75, 
             r_ca_up_b: 1.75, r_ca_down_b: 1.75, l_ca_up_b: 1.75, l_ca_down_b: 1.75,
             r_foot: 2, l_foot: 2
         },
@@ -64,14 +60,14 @@ document.addEventListener('DOMContentLoaded', () => {
             head_front: 4, head_back: 4, 
             neck_f_r: 0.5, neck_f_l: 0.5, neck_b_r: 0.5, neck_b_l: 0.5,
             chest_f_r: 4.5, chest_f_l: 4.5, chest_b_r: 4.5, chest_b_l: 4.5, 
-            abdomen_up_r: 2.25, abdomen_up_l: 2.25, abdomen_down_r: 2.25, abdomen_down_l: 2.25, // 9% на 4
-            lower_back_up_r: 1, lower_back_up_l: 1, lower_back_down_r: 1, lower_back_down_l: 1, // 4% на 4
+            abdomen_up_r: 2.25, abdomen_up_l: 2.25, abdomen_down_r: 2.25, abdomen_down_l: 2.25, 
+            lower_back_up_r: 1, lower_back_up_l: 1, lower_back_down_r: 1, lower_back_down_l: 1, 
             perineum: 1, r_butt: 2, l_butt: 2,
             r_sh_up_f: 0.75, r_sh_down_f: 0.75, l_sh_up_f: 0.75, l_sh_down_f: 0.75,
             r_sh_up_b: 0.75, r_sh_down_b: 0.75, l_sh_up_b: 0.75, l_sh_down_b: 0.75,
             r_fa_up_f: 1, r_fa_down_f: 1, l_fa_up_f: 1, l_fa_down_f: 1, 
             r_fa_up_b: 1, r_fa_down_b: 1, l_fa_up_b: 1, l_fa_down_b: 1,
-            r_hand_f: 2, l_hand_f: 2, r_hand_b: 2, l_hand_b: 2, // Кисти 2%
+            r_hand_f: 2, l_hand_f: 2, r_hand_b: 2, l_hand_b: 2, 
             r_th_up_f: 2, r_th_down_f: 2, l_th_up_f: 2, l_th_down_f: 2, 
             r_th_up_b: 2, r_th_down_b: 2, l_th_up_b: 2, l_th_down_b: 2,
             r_ca_up_f: 1.75, r_ca_down_f: 1.75, l_ca_up_f: 1.75, l_ca_down_f: 1.75, 
@@ -83,7 +79,7 @@ document.addEventListener('DOMContentLoaded', () => {
             neck_f_r: 0.5, neck_f_l: 0.5, neck_b_r: 0.5, neck_b_l: 0.5,
             chest_f_r: 4.5, chest_f_l: 4.5, chest_b_r: 4.5, chest_b_l: 4.5, 
             abdomen_up_r: 2.25, abdomen_up_l: 2.25, abdomen_down_r: 2.25, abdomen_down_l: 2.25, 
-            lower_back_up_r: 1.25, lower_back_up_l: 1.25, lower_back_down_r: 1.25, lower_back_down_l: 1.25, // 5% на 4
+            lower_back_up_r: 1.25, lower_back_up_l: 1.25, lower_back_down_r: 1.25, lower_back_down_l: 1.25, 
             perineum: 1, r_butt: 2, l_butt: 2,
             r_sh_up_f: 0.75, r_sh_down_f: 0.75, l_sh_up_f: 0.75, l_sh_down_f: 0.75,
             r_sh_up_b: 0.75, r_sh_down_b: 0.75, l_sh_up_b: 0.75, l_sh_down_b: 0.75,
@@ -199,77 +195,89 @@ document.addEventListener('DOMContentLoaded', () => {
 
                     if (currentView === 'front') {
                         shapes = [
-                            { id: "head_front", type: "ellipse", cx: 100, cy: 40, rx: 22, ry: 28 },
-                            { id: "neck_f_r", type: "rect", x: 100, y: 70, w: 10, h: 20, rx: 2 },
-                            { id: "neck_f_l", type: "rect", x: 90, y: 70, w: 10, h: 20, rx: 2 },
-                            { id: "chest_f_r", type: "rect", x: 100, y: 90, w: 32, h: 50, rx: 4 },
-                            { id: "chest_f_l", type: "rect", x: 68, y: 90, w: 32, h: 50, rx: 4 },
-                            { id: "abdomen_up_r", type: "rect", x: 100, y: 140, w: 28, h: 30, rx: 4 },
-                            { id: "abdomen_up_l", type: "rect", x: 72, y: 140, w: 28, h: 30, rx: 4 },
-                            { id: "abdomen_down_r", type: "rect", x: 100, y: 170, w: 28, h: 30, rx: 4 },
-                            { id: "abdomen_down_l", type: "rect", x: 72, y: 170, w: 28, h: 30, rx: 4 },
-                            { id: "perineum", type: "ellipse", cx: 100, cy: 205, rx: 8, ry: 10 },
+                            // Голова и Шея (более реалистичные скругления)
+                            { id: "head_front", type: "ellipse", cx: 100, cy: 40, rx: 20, ry: 26 },
+                            { id: "neck_f_r", type: "rect", x: 100, y: 66, w: 10, h: 18, rx: 5 },
+                            { id: "neck_f_l", type: "rect", x: 90, y: 66, w: 10, h: 18, rx: 5 },
                             
-                            { id: "l_sh_up_f", type: "rect", x: 140, y: 90, w: 16, h: 30, rx: 4 },
-                            { id: "l_sh_down_f", type: "rect", x: 140, y: 120, w: 16, h: 30, rx: 4 },
-                            { id: "l_fa_up_f", type: "rect", x: 140, y: 150, w: 14, h: 40, rx: 4 },
-                            { id: "l_fa_down_f", type: "rect", x: 140, y: 190, w: 14, h: 40, rx: 4 },
-                            { id: "l_hand_f", type: "ellipse", cx: 147, cy: 245, rx: 10, ry: 15 },
+                            // Туловище (с большими радиусами)
+                            { id: "chest_f_r", type: "rect", x: 100, y: 84, w: 34, h: 55, rx: 10 },
+                            { id: "chest_f_l", type: "rect", x: 66, y: 84, w: 34, h: 55, rx: 10 },
                             
-                            { id: "r_sh_up_f", type: "rect", x: 44, y: 90, w: 16, h: 30, rx: 4 },
-                            { id: "r_sh_down_f", type: "rect", x: 44, y: 120, w: 16, h: 30, rx: 4 },
-                            { id: "r_fa_up_f", type: "rect", x: 46, y: 150, w: 14, h: 40, rx: 4 },
-                            { id: "r_fa_down_f", type: "rect", x: 46, y: 190, w: 14, h: 40, rx: 4 },
-                            { id: "r_hand_f", type: "ellipse", cx: 53, cy: 245, rx: 10, ry: 15 },
+                            { id: "abdomen_up_r", type: "rect", x: 100, y: 139, w: 30, h: 30, rx: 8 },
+                            { id: "abdomen_up_l", type: "rect", x: 70, y: 139, w: 30, h: 30, rx: 8 },
                             
-                            { id: "l_th_up_f", type: "rect", x: 104, y: 215, w: 26, h: 45, rx: 5 },
-                            { id: "l_th_down_f", type: "rect", x: 104, y: 260, w: 26, h: 45, rx: 5 },
-                            { id: "l_ca_up_f", type: "rect", x: 106, y: 305, w: 22, h: 45, rx: 5 },
-                            { id: "l_ca_down_f", type: "rect", x: 106, y: 350, w: 22, h: 45, rx: 5 },
+                            { id: "abdomen_down_r", type: "rect", x: 100, y: 169, w: 30, h: 30, rx: 8 },
+                            { id: "abdomen_down_l", type: "rect", x: 70, y: 169, w: 30, h: 30, rx: 8 },
+                            
+                            { id: "perineum", type: "ellipse", cx: 100, cy: 204, rx: 8, ry: 10 },
+                            
+                            // Руки (сделаны в виде капсул)
+                            { id: "l_sh_up_f", type: "rect", x: 142, y: 84, w: 16, h: 35, rx: 8 },
+                            { id: "l_sh_down_f", type: "rect", x: 142, y: 119, w: 16, h: 35, rx: 8 },
+                            { id: "l_fa_up_f", type: "rect", x: 142, y: 154, w: 14, h: 40, rx: 7 },
+                            { id: "l_fa_down_f", type: "rect", x: 142, y: 194, w: 14, h: 40, rx: 7 },
+                            { id: "l_hand_f", type: "ellipse", cx: 149, cy: 248, rx: 10, ry: 15 },
+                            
+                            { id: "r_sh_up_f", type: "rect", x: 42, y: 84, w: 16, h: 35, rx: 8 },
+                            { id: "r_sh_down_f", type: "rect", x: 42, y: 119, w: 16, h: 35, rx: 8 },
+                            { id: "r_fa_up_f", type: "rect", x: 44, y: 154, w: 14, h: 40, rx: 7 },
+                            { id: "r_fa_down_f", type: "rect", x: 44, y: 194, w: 14, h: 40, rx: 7 },
+                            { id: "r_hand_f", type: "ellipse", cx: 51, cy: 248, rx: 10, ry: 15 },
+                            
+                            // Ноги (сужены к низу и скруглены)
+                            { id: "l_th_up_f", type: "rect", x: 102, y: 214, w: 28, h: 50, rx: 10 },
+                            { id: "l_th_down_f", type: "rect", x: 104, y: 264, w: 24, h: 45, rx: 10 },
+                            { id: "l_ca_up_f", type: "rect", x: 106, y: 309, w: 20, h: 45, rx: 10 },
+                            { id: "l_ca_down_f", type: "rect", x: 106, y: 354, w: 20, h: 45, rx: 10 },
                             { id: "l_foot", type: "ellipse", cx: 115, cy: 415, rx: 15, ry: 12 }, 
                             
-                            { id: "r_th_up_f", type: "rect", x: 70, y: 215, w: 26, h: 45, rx: 5 },
-                            { id: "r_th_down_f", type: "rect", x: 70, y: 260, w: 26, h: 45, rx: 5 },
-                            { id: "r_ca_up_f", type: "rect", x: 72, y: 305, w: 22, h: 45, rx: 5 },
-                            { id: "r_ca_down_f", type: "rect", x: 72, y: 350, w: 22, h: 45, rx: 5 },
+                            { id: "r_th_up_f", type: "rect", x: 70, y: 214, w: 28, h: 50, rx: 10 },
+                            { id: "r_th_down_f", type: "rect", x: 72, y: 264, w: 24, h: 45, rx: 10 },
+                            { id: "r_ca_up_f", type: "rect", x: 74, y: 309, w: 20, h: 45, rx: 10 },
+                            { id: "r_ca_down_f", type: "rect", x: 74, y: 354, w: 20, h: 45, rx: 10 },
                             { id: "r_foot", type: "ellipse", cx: 85, cy: 415, rx: 15, ry: 12 } 
                         ];
                     } else {
                         shapes = [
-                            { id: "head_back", type: "ellipse", cx: 100, cy: 40, rx: 22, ry: 28 },
-                            { id: "neck_b_r", type: "rect", x: 100, y: 70, w: 10, h: 20, rx: 2 },
-                            { id: "neck_b_l", type: "rect", x: 90, y: 70, w: 10, h: 20, rx: 2 },
-                            { id: "chest_b_r", type: "rect", x: 100, y: 90, w: 32, h: 50, rx: 4 },
-                            { id: "chest_b_l", type: "rect", x: 68, y: 90, w: 32, h: 50, rx: 4 },
-                            { id: "lower_back_up_r", type: "rect", x: 100, y: 140, w: 28, h: 30, rx: 4 },
-                            { id: "lower_back_up_l", type: "rect", x: 72, y: 140, w: 28, h: 30, rx: 4 },
-                            { id: "lower_back_down_r", type: "rect", x: 100, y: 170, w: 28, h: 30, rx: 4 },
-                            { id: "lower_back_down_l", type: "rect", x: 72, y: 170, w: 28, h: 30, rx: 4 },
-                            { id: "l_butt", type: "ellipse", cx: 115, cy: 205, rx: 15, ry: 18 }, 
-                            { id: "r_butt", type: "ellipse", cx: 85, cy: 205, rx: 15, ry: 18 },
+                            { id: "head_back", type: "ellipse", cx: 100, cy: 40, rx: 20, ry: 26 },
+                            { id: "neck_b_r", type: "rect", x: 100, y: 66, w: 10, h: 18, rx: 5 },
+                            { id: "neck_b_l", type: "rect", x: 90, y: 66, w: 10, h: 18, rx: 5 },
                             
-                            { id: "l_sh_up_b", type: "rect", x: 140, y: 90, w: 16, h: 30, rx: 4 },
-                            { id: "l_sh_down_b", type: "rect", x: 140, y: 120, w: 16, h: 30, rx: 4 },
-                            { id: "l_fa_up_b", type: "rect", x: 140, y: 150, w: 14, h: 40, rx: 4 },
-                            { id: "l_fa_down_b", type: "rect", x: 140, y: 190, w: 14, h: 40, rx: 4 },
-                            { id: "l_hand_b", type: "ellipse", cx: 147, cy: 245, rx: 10, ry: 15 },
+                            { id: "chest_b_r", type: "rect", x: 100, y: 84, w: 34, h: 55, rx: 10 },
+                            { id: "chest_b_l", type: "rect", x: 66, y: 84, w: 34, h: 55, rx: 10 },
                             
-                            { id: "r_sh_up_b", type: "rect", x: 44, y: 90, w: 16, h: 30, rx: 4 },
-                            { id: "r_sh_down_b", type: "rect", x: 44, y: 120, w: 16, h: 30, rx: 4 },
-                            { id: "r_fa_up_b", type: "rect", x: 46, y: 150, w: 14, h: 40, rx: 4 },
-                            { id: "r_fa_down_b", type: "rect", x: 46, y: 190, w: 14, h: 40, rx: 4 },
-                            { id: "r_hand_b", type: "ellipse", cx: 53, cy: 245, rx: 10, ry: 15 },
+                            { id: "lower_back_up_r", type: "rect", x: 100, y: 139, w: 30, h: 30, rx: 8 },
+                            { id: "lower_back_up_l", type: "rect", x: 70, y: 139, w: 30, h: 30, rx: 8 },
                             
-                            { id: "l_th_up_b", type: "rect", x: 104, y: 215, w: 26, h: 45, rx: 5 },
-                            { id: "l_th_down_b", type: "rect", x: 104, y: 260, w: 26, h: 45, rx: 5 },
-                            { id: "l_ca_up_b", type: "rect", x: 106, y: 305, w: 22, h: 45, rx: 5 },
-                            { id: "l_ca_down_b", type: "rect", x: 106, y: 350, w: 22, h: 45, rx: 5 },
+                            { id: "lower_back_down_r", type: "rect", x: 100, y: 169, w: 30, h: 30, rx: 8 },
+                            { id: "lower_back_down_l", type: "rect", x: 70, y: 169, w: 30, h: 30, rx: 8 },
+                            
+                            { id: "l_butt", type: "ellipse", cx: 115, cy: 205, rx: 14, ry: 18 }, 
+                            { id: "r_butt", type: "ellipse", cx: 85, cy: 205, rx: 14, ry: 18 },
+                            
+                            { id: "l_sh_up_b", type: "rect", x: 142, y: 84, w: 16, h: 35, rx: 8 },
+                            { id: "l_sh_down_b", type: "rect", x: 142, y: 119, w: 16, h: 35, rx: 8 },
+                            { id: "l_fa_up_b", type: "rect", x: 142, y: 154, w: 14, h: 40, rx: 7 },
+                            { id: "l_fa_down_b", type: "rect", x: 142, y: 194, w: 14, h: 40, rx: 7 },
+                            { id: "l_hand_b", type: "ellipse", cx: 149, cy: 248, rx: 10, ry: 15 },
+                            
+                            { id: "r_sh_up_b", type: "rect", x: 42, y: 84, w: 16, h: 35, rx: 8 },
+                            { id: "r_sh_down_b", type: "rect", x: 42, y: 119, w: 16, h: 35, rx: 8 },
+                            { id: "r_fa_up_b", type: "rect", x: 44, y: 154, w: 14, h: 40, rx: 7 },
+                            { id: "r_fa_down_b", type: "rect", x: 44, y: 194, w: 14, h: 40, rx: 7 },
+                            { id: "r_hand_b", type: "ellipse", cx: 51, cy: 248, rx: 10, ry: 15 },
+                            
+                            { id: "l_th_up_b", type: "rect", x: 102, y: 214, w: 28, h: 50, rx: 10 },
+                            { id: "l_th_down_b", type: "rect", x: 104, y: 264, w: 24, h: 45, rx: 10 },
+                            { id: "l_ca_up_b", type: "rect", x: 106, y: 309, w: 20, h: 45, rx: 10 },
+                            { id: "l_ca_down_b", type: "rect", x: 106, y: 354, w: 20, h: 45, rx: 10 },
                             { id: "l_foot", type: "ellipse", cx: 115, cy: 415, rx: 15, ry: 12 },
                             
-                            { id: "r_th_up_b", type: "rect", x: 70, y: 215, w: 26, h: 45, rx: 5 },
-                            { id: "r_th_down_b", type: "rect", x: 70, y: 260, w: 26, h: 45, rx: 5 },
-                            { id: "r_ca_up_b", type: "rect", x: 72, y: 305, w: 22, h: 45, rx: 5 },
-                            { id: "r_ca_down_b", type: "rect", x: 72, y: 350, w: 22, h: 45, rx: 5 },
+                            { id: "r_th_up_b", type: "rect", x: 70, y: 214, w: 28, h: 50, rx: 10 },
+                            { id: "r_th_down_b", type: "rect", x: 72, y: 264, w: 24, h: 45, rx: 10 },
+                            { id: "r_ca_up_b", type: "rect", x: 74, y: 309, w: 20, h: 45, rx: 10 },
+                            { id: "r_ca_down_b", type: "rect", x: 74, y: 354, w: 20, h: 45, rx: 10 },
                             { id: "r_foot", type: "ellipse", cx: 85, cy: 415, rx: 15, ry: 12 }
                         ];
                     }
@@ -294,7 +302,6 @@ document.addEventListener('DOMContentLoaded', () => {
                         el.style.transition = "fill 0.2s";
 
                         el.addEventListener('click', () => {
-                            // Синхронизация стоп и кистей
                             let syncIds = [s.id];
                             if (s.id === 'r_foot') syncIds = ['r_foot'];
                             if (s.id === 'l_foot') syncIds = ['l_foot'];
