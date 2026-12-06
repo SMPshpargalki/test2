@@ -1294,8 +1294,14 @@ body.dark-theme .algorithm-table th {
     background-color: var(--bg-color);
 }
 
+/* Вложенные кнопки подраздела XIX — темнее, чтобы выделялись */
 .icd10-sub-btn {
     margin: 8px 0;
+    background-color: #2f6b9a;
+}
+
+body.dark-theme .icd10-sub-btn {
+    background-color: #4a78ab;
 }
 
 /* Аккордеон XIX всегда раскрыт */
