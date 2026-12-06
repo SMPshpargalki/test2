@@ -12,7 +12,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.className = 'calculator-btn';
-        btn.textContent = 'Шкала комы Глазго (GCS)';
+        btn.textContent = 'Шкала комы Глазго'; // Убрали (GCS)
         
         btn.addEventListener('click', () => {
             
@@ -104,7 +104,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 </style>
 
                 <div class="gcs-container">
-                    <div class="gcs-title">Шкала комы Глазго (GCS)</div>
+                    <div class="gcs-title">Шкала комы Глазго</div>
                     
                     <div class="gcs-list" id="gcs-rows-container"></div>
                     
