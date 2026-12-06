@@ -82,14 +82,14 @@ document.addEventListener('DOMContentLoaded', () => {
             
             const contentHtml = `
                 <style>
-                    .burn-container { display: flex; flex-direction: column; gap: 8px; height: 100%; }
-                    .burn-age-select { width: 100%; padding: 12px; border-radius: 8px; border: 1px solid var(--panel-border); background: var(--panel-bg); color: var(--text-color); font-size: 15px; font-weight: 500; outline: none; }
+                    .burn-container { display: flex; flex-direction: column; gap: 5px; height: 100%; }
+                    .burn-age-select { width: 100%; padding: 10px; border-radius: 8px; border: 1px solid var(--panel-border); background: var(--panel-bg); color: var(--text-color); font-size: 15px; font-weight: 500; outline: none; }
                     .burn-view-toggle { display: flex; gap: 10px; margin-top: 5px; }
                     .burn-view-toggle button { flex: 1; padding: 10px; border: none; border-radius: 8px; font-size: 15px; font-weight: bold; background: var(--panel-sub-bg); color: var(--text-color); cursor: pointer; transition: 0.2s; }
                     .burn-view-toggle button.active { background: var(--btn-main); color: #fff; }
-                    .burn-svg-wrapper { display: flex; justify-content: center; background: var(--panel-sub-bg); border-radius: 12px; padding: 5px; margin-top: 5px; border: 1px solid var(--panel-border); }
-                    .burn-svg-wrapper svg { width: 100%; max-height: 40vh; } /* Ограничение высоты для мобилок */
-                    .burn-total-box { display: flex; justify-content: space-between; padding: 12px 15px; background: var(--panel-sub-bg); border-radius: 8px; border: 1px solid var(--panel-border); font-size: 18px; font-weight: bold; color: var(--text-color); margin-top: 5px; }
+                    .burn-svg-wrapper { flex: 1; display: flex; justify-content: center; align-items: stretch; background: var(--panel-sub-bg); border-radius: 12px; padding: 5px; margin-top: 5px; border: 1px solid var(--panel-border); min-height: 0; }
+                    .burn-svg-wrapper svg { height: 100%; width: 100%; max-width: 300px; } /* Максимальная ширина, чтобы не растягивался на планшетах */
+                    .burn-total-box { display: flex; justify-content: space-between; padding: 12px 15px; background: var(--panel-sub-bg); border-radius: 8px; border: 1px solid var(--panel-border); font-size: 18px; font-weight: bold; color: var(--text-color); margin-top: 5px; flex-shrink: 0; }
                     .burn-selected-text { font-size: 13px; color: var(--text-color); line-height: 1.4; white-space: pre-wrap; margin-top: 5px; }
                 </style>
 
@@ -139,117 +139,115 @@ document.addEventListener('DOMContentLoaded', () => {
                     container.innerHTML = '';
                     const svgNS = "http://www.w3.org/2000/svg";
                     const svg = document.createElementNS(svgNS, "svg");
-                    svg.setAttribute("viewBox", "0 0 200 400"); // Пропорции 1:2
+                    // viewBox теперь 200x500, человечек вытянут по вертикали
+                    svg.setAttribute("viewBox", "0 0 200 500");
                     
-                    // Базовый контур (для красоты)
+                    // Базовый контур (эллипс за спиной для красоты)
                     const bg = document.createElementNS(svgNS, "ellipse");
-                    bg.setAttribute("cx", "100"); bg.setAttribute("cy", "200");
-                    bg.setAttribute("rx", "90"); bg.setAttribute("ry", "195");
+                    bg.setAttribute("cx", "100"); bg.setAttribute("cy", "250");
+                    bg.setAttribute("rx", "85"); bg.setAttribute("ry", "245");
                     bg.setAttribute("fill", "none"); bg.setAttribute("stroke", "var(--panel-border)");
                     bg.setAttribute("stroke-width", "1"); bg.setAttribute("stroke-dasharray", "4,4");
                     svg.appendChild(bg);
 
                     let shapes = [];
 
-                    // --- ФИГУРЫ СПЕРЕДИ ---
+                    // УВЕЛИЧЕННЫЕ ФИГУРЫ (Пропорции взрослого)
                     if (currentView === 'front') {
                         shapes = [
                             // Голова
-                            { id: "head_front", type: "ellipse", cx: 100, cy: 35, rx: 20, ry: 25 },
-                            // Шея
-                            { id: "neck_f_r", type: "rect", x: 100, y: 60, w: 8, h: 15 }, // Правая часть (по центру вправо)
-                            { id: "neck_f_l", type: "rect", x: 92, y: 60, w: 8, h: 15 },
+                            { id: "head_front", type: "ellipse", cx: 100, cy: 40, rx: 22, ry: 28 },
+                            // Шея (делим по центру)
+                            { id: "neck_f_r", type: "rect", x: 100, y: 70, w: 10, h: 20, rx: 2 },
+                            { id: "neck_f_l", type: "rect", x: 90, y: 70, w: 10, h: 20, rx: 2 },
                             // Грудь
-                            { id: "chest_f_r", type: "rect", x: 100, y: 75, w: 25, h: 40, rx: 5, ry: 5 },
-                            { id: "chest_f_l", type: "rect", x: 75, y: 75, w: 25, h: 40, rx: 5, ry: 5 },
+                            { id: "chest_f_r", type: "rect", x: 100, y: 90, w: 32, h: 50, rx: 4 },
+                            { id: "chest_f_l", type: "rect", x: 68, y: 90, w: 32, h: 50, rx: 4 },
                             // Живот
-                            { id: "abdomen_up_r", type: "rect", x: 100, y: 115, w: 20, h: 20, rx: 4, ry: 4 },
-                            { id: "abdomen_up_l", type: "rect", x: 80, y: 115, w: 20, h: 20, rx: 4, ry: 4 },
-                            { id: "abdomen_down_r", type: "rect", x: 100, y: 135, w: 20, h: 20, rx: 4, ry: 4 },
-                            { id: "abdomen_down_l", type: "rect", x: 80, y: 135, w: 20, h: 20, rx: 4, ry: 4 },
+                            { id: "abdomen_up_r", type: "rect", x: 100, y: 140, w: 28, h: 30, rx: 4 },
+                            { id: "abdomen_up_l", type: "rect", x: 72, y: 140, w: 28, h: 30, rx: 4 },
+                            { id: "abdomen_down_r", type: "rect", x: 100, y: 170, w: 28, h: 30, rx: 4 },
+                            { id: "abdomen_down_l", type: "rect", x: 72, y: 170, w: 28, h: 30, rx: 4 },
                             // Промежность
-                            { id: "perineum", type: "ellipse", cx: 100, cy: 160, rx: 6, ry: 8 },
+                            { id: "perineum", type: "ellipse", cx: 100, cy: 205, rx: 8, ry: 10 },
                             
-                            // Левая рука пациента (справа на экране)
-                            { id: "l_sh_up_f", type: "rect", x: 130, y: 75, w: 12, h: 20, rx: 4, ry: 4 },
-                            { id: "l_sh_down_f", type: "rect", x: 130, y: 95, w: 12, h: 20, rx: 4, ry: 4 },
-                            { id: "l_fa_up_f", type: "rect", x: 130, y: 115, w: 10, h: 25, rx: 4, ry: 4 },
-                            { id: "l_fa_down_f", type: "rect", x: 130, y: 140, w: 10, h: 25, rx: 4, ry: 4 },
-                            { id: "l_hand_f", type: "ellipse", cx: 135, cy: 175, rx: 8, ry: 12 },
+                            // Рука пациента Левая (справа на экране)
+                            { id: "l_sh_up_f", type: "rect", x: 140, y: 90, w: 16, h: 30, rx: 4 },
+                            { id: "l_sh_down_f", type: "rect", x: 140, y: 120, w: 16, h: 30, rx: 4 },
+                            { id: "l_fa_up_f", type: "rect", x: 140, y: 150, w: 14, h: 40, rx: 4 },
+                            { id: "l_fa_down_f", type: "rect", x: 140, y: 190, w: 14, h: 40, rx: 4 },
+                            { id: "l_hand_f", type: "ellipse", cx: 147, cy: 245, rx: 10, ry: 15 },
                             
-                            // Правая рука пациента (слева на экране)
-                            { id: "r_sh_up_f", type: "rect", x: 58, y: 75, w: 12, h: 20, rx: 4, ry: 4 },
-                            { id: "r_sh_down_f", type: "rect", x: 58, y: 95, w: 12, h: 20, rx: 4, ry: 4 },
-                            { id: "r_fa_up_f", type: "rect", x: 60, y: 115, w: 10, h: 25, rx: 4, ry: 4 },
-                            { id: "r_fa_down_f", type: "rect", x: 60, y: 140, w: 10, h: 25, rx: 4, ry: 4 },
-                            { id: "r_hand_f", type: "ellipse", cx: 65, cy: 175, rx: 8, ry: 12 },
+                            // Рука пациента Правая (слева на экране)
+                            { id: "r_sh_up_f", type: "rect", x: 44, y: 90, w: 16, h: 30, rx: 4 },
+                            { id: "r_sh_down_f", type: "rect", x: 44, y: 120, w: 16, h: 30, rx: 4 },
+                            { id: "r_fa_up_f", type: "rect", x: 46, y: 150, w: 14, h: 40, rx: 4 },
+                            { id: "r_fa_down_f", type: "rect", x: 46, y: 190, w: 14, h: 40, rx: 4 },
+                            { id: "r_hand_f", type: "ellipse", cx: 53, cy: 245, rx: 10, ry: 15 },
                             
-                            // Левая нога пациента (справа на экране)
-                            { id: "l_th_up_f", type: "rect", x: 102, y: 170, w: 18, h: 30, rx: 5, ry: 5 },
-                            { id: "l_th_down_f", type: "rect", x: 102, y: 200, w: 18, h: 30, rx: 5, ry: 5 },
-                            { id: "l_ca_up_f", type: "rect", x: 102, y: 230, w: 16, h: 30, rx: 5, ry: 5 },
-                            { id: "l_ca_down_f", type: "rect", x: 102, y: 260, w: 16, h: 30, rx: 5, ry: 5 },
-                            { id: "l_foot", type: "ellipse", cx: 110, cy: 300, rx: 10, ry: 8 }, // Стопа общая
+                            // Нога пациента Левая (справа на экране)
+                            { id: "l_th_up_f", type: "rect", x: 104, y: 215, w: 26, h: 45, rx: 5 },
+                            { id: "l_th_down_f", type: "rect", x: 104, y: 260, w: 26, h: 45, rx: 5 },
+                            { id: "l_ca_up_f", type: "rect", x: 106, y: 305, w: 22, h: 45, rx: 5 },
+                            { id: "l_ca_down_f", type: "rect", x: 106, y: 350, w: 22, h: 45, rx: 5 },
+                            { id: "l_foot", type: "ellipse", cx: 115, cy: 415, rx: 15, ry: 12 }, // Стопа
                             
-                            // Правая нога пациента (слева на экране)
-                            { id: "r_th_up_f", type: "rect", x: 80, y: 170, w: 18, h: 30, rx: 5, ry: 5 },
-                            { id: "r_th_down_f", type: "rect", x: 80, y: 200, w: 18, h: 30, rx: 5, ry: 5 },
-                            { id: "r_ca_up_f", type: "rect", x: 82, y: 230, w: 16, h: 30, rx: 5, ry: 5 },
-                            { id: "r_ca_down_f", type: "rect", x: 82, y: 260, w: 16, h: 30, rx: 5, ry: 5 },
-                            { id: "r_foot", type: "ellipse", cx: 90, cy: 300, rx: 10, ry: 8 } // Стопа общая
+                            // Нога пациента Правая (слева на экране)
+                            { id: "r_th_up_f", type: "rect", x: 70, y: 215, w: 26, h: 45, rx: 5 },
+                            { id: "r_th_down_f", type: "rect", x: 70, y: 260, w: 26, h: 45, rx: 5 },
+                            { id: "r_ca_up_f", type: "rect", x: 72, y: 305, w: 22, h: 45, rx: 5 },
+                            { id: "r_ca_down_f", type: "rect", x: 72, y: 350, w: 22, h: 45, rx: 5 },
+                            { id: "r_foot", type: "ellipse", cx: 85, cy: 415, rx: 15, ry: 12 } // Стопа
                         ];
-                    } 
-                    // --- ФИГУРЫ СЗАДИ ---
-                    else {
+                    } else {
+                        // СЗАДИ
                         shapes = [
                             // Голова
-                            { id: "head_back", type: "ellipse", cx: 100, cy: 35, rx: 20, ry: 25 },
+                            { id: "head_back", type: "ellipse", cx: 100, cy: 40, rx: 22, ry: 28 },
                             // Шея
-                            { id: "neck_b_r", type: "rect", x: 100, y: 60, w: 8, h: 15 },
-                            { id: "neck_b_l", type: "rect", x: 92, y: 60, w: 8, h: 15 },
-                            // Спина/Грудь
-                            { id: "chest_b_r", type: "rect", x: 100, y: 75, w: 25, h: 40, rx: 5, ry: 5 },
-                            { id: "chest_b_l", type: "rect", x: 75, y: 75, w: 25, h: 40, rx: 5, ry: 5 },
+                            { id: "neck_b_r", type: "rect", x: 100, y: 70, w: 10, h: 20, rx: 2 },
+                            { id: "neck_b_l", type: "rect", x: 90, y: 70, w: 10, h: 20, rx: 2 },
+                            // Спина
+                            { id: "chest_b_r", type: "rect", x: 100, y: 90, w: 32, h: 50, rx: 4 },
+                            { id: "chest_b_l", type: "rect", x: 68, y: 90, w: 32, h: 50, rx: 4 },
                             // Поясница
-                            { id: "lower_back_up_r", type: "rect", x: 100, y: 115, w: 20, h: 20, rx: 4, ry: 4 },
-                            { id: "lower_back_up_l", type: "rect", x: 80, y: 115, w: 20, h: 20, rx: 4, ry: 4 },
-                            { id: "lower_back_down_r", type: "rect", x: 100, y: 135, w: 20, h: 20, rx: 4, ry: 4 },
-                            { id: "lower_back_down_l", type: "rect", x: 80, y: 135, w: 20, h: 20, rx: 4, ry: 4 },
+                            { id: "lower_back_up_r", type: "rect", x: 100, y: 140, w: 28, h: 30, rx: 4 },
+                            { id: "lower_back_up_l", type: "rect", x: 72, y: 140, w: 28, h: 30, rx: 4 },
+                            { id: "lower_back_down_r", type: "rect", x: 100, y: 170, w: 28, h: 30, rx: 4 },
+                            { id: "lower_back_down_l", type: "rect", x: 72, y: 170, w: 28, h: 30, rx: 4 },
                             // Ягодицы
-                            { id: "l_butt", type: "ellipse", cx: 110, cy: 160, rx: 12, ry: 15 }, // Левая ягодица (справа)
-                            { id: "r_butt", type: "ellipse", cx: 90, cy: 160, rx: 12, ry: 15 },  // Правая ягодица (слева)
+                            { id: "l_butt", type: "ellipse", cx: 115, cy: 205, rx: 15, ry: 18 }, 
+                            { id: "r_butt", type: "ellipse", cx: 85, cy: 205, rx: 15, ry: 18 },
                             
-                            // Левая рука (справа)
-                            { id: "l_sh_up_b", type: "rect", x: 130, y: 75, w: 12, h: 20, rx: 4, ry: 4 },
-                            { id: "l_sh_down_b", type: "rect", x: 130, y: 95, w: 12, h: 20, rx: 4, ry: 4 },
-                            { id: "l_fa_up_b", type: "rect", x: 130, y: 115, w: 10, h: 25, rx: 4, ry: 4 },
-                            { id: "l_fa_down_b", type: "rect", x: 130, y: 140, w: 10, h: 25, rx: 4, ry: 4 },
-                            { id: "l_hand_b", type: "ellipse", cx: 135, cy: 175, rx: 8, ry: 12 },
+                            // Руки
+                            { id: "l_sh_up_b", type: "rect", x: 140, y: 90, w: 16, h: 30, rx: 4 },
+                            { id: "l_sh_down_b", type: "rect", x: 140, y: 120, w: 16, h: 30, rx: 4 },
+                            { id: "l_fa_up_b", type: "rect", x: 140, y: 150, w: 14, h: 40, rx: 4 },
+                            { id: "l_fa_down_b", type: "rect", x: 140, y: 190, w: 14, h: 40, rx: 4 },
+                            { id: "l_hand_b", type: "ellipse", cx: 147, cy: 245, rx: 10, ry: 15 },
                             
-                            // Правая рука (слева)
-                            { id: "r_sh_up_b", type: "rect", x: 58, y: 75, w: 12, h: 20, rx: 4, ry: 4 },
-                            { id: "r_sh_down_b", type: "rect", x: 58, y: 95, w: 12, h: 20, rx: 4, ry: 4 },
-                            { id: "r_fa_up_b", type: "rect", x: 60, y: 115, w: 10, h: 25, rx: 4, ry: 4 },
-                            { id: "r_fa_down_b", type: "rect", x: 60, y: 140, w: 10, h: 25, rx: 4, ry: 4 },
-                            { id: "r_hand_b", type: "ellipse", cx: 65, cy: 175, rx: 8, ry: 12 },
+                            { id: "r_sh_up_b", type: "rect", x: 44, y: 90, w: 16, h: 30, rx: 4 },
+                            { id: "r_sh_down_b", type: "rect", x: 44, y: 120, w: 16, h: 30, rx: 4 },
+                            { id: "r_fa_up_b", type: "rect", x: 46, y: 150, w: 14, h: 40, rx: 4 },
+                            { id: "r_fa_down_b", type: "rect", x: 46, y: 190, w: 14, h: 40, rx: 4 },
+                            { id: "r_hand_b", type: "ellipse", cx: 53, cy: 245, rx: 10, ry: 15 },
                             
-                            // Левая нога (справа)
-                            { id: "l_th_up_b", type: "rect", x: 102, y: 170, w: 18, h: 30, rx: 5, ry: 5 },
-                            { id: "l_th_down_b", type: "rect", x: 102, y: 200, w: 18, h: 30, rx: 5, ry: 5 },
-                            { id: "l_ca_up_b", type: "rect", x: 102, y: 230, w: 16, h: 30, rx: 5, ry: 5 },
-                            { id: "l_ca_down_b", type: "rect", x: 102, y: 260, w: 16, h: 30, rx: 5, ry: 5 },
-                            { id: "l_foot", type: "ellipse", cx: 110, cy: 300, rx: 10, ry: 8 }, // Стопа общая
+                            // Ноги
+                            { id: "l_th_up_b", type: "rect", x: 104, y: 215, w: 26, h: 45, rx: 5 },
+                            { id: "l_th_down_b", type: "rect", x: 104, y: 260, w: 26, h: 45, rx: 5 },
+                            { id: "l_ca_up_b", type: "rect", x: 106, y: 305, w: 22, h: 45, rx: 5 },
+                            { id: "l_ca_down_b", type: "rect", x: 106, y: 350, w: 22, h: 45, rx: 5 },
+                            { id: "l_foot", type: "ellipse", cx: 115, cy: 415, rx: 15, ry: 12 },
                             
-                            // Правая нога (слева)
-                            { id: "r_th_up_b", type: "rect", x: 80, y: 170, w: 18, h: 30, rx: 5, ry: 5 },
-                            { id: "r_th_down_b", type: "rect", x: 80, y: 200, w: 18, h: 30, rx: 5, ry: 5 },
-                            { id: "r_ca_up_b", type: "rect", x: 82, y: 230, w: 16, h: 30, rx: 5, ry: 5 },
-                            { id: "r_ca_down_b", type: "rect", x: 82, y: 260, w: 16, h: 30, rx: 5, ry: 5 },
-                            { id: "r_foot", type: "ellipse", cx: 90, cy: 300, rx: 10, ry: 8 } // Стопа общая
+                            { id: "r_th_up_b", type: "rect", x: 70, y: 215, w: 26, h: 45, rx: 5 },
+                            { id: "r_th_down_b", type: "rect", x: 70, y: 260, w: 26, h: 45, rx: 5 },
+                            { id: "r_ca_up_b", type: "rect", x: 72, y: 305, w: 22, h: 45, rx: 5 },
+                            { id: "r_ca_down_b", type: "rect", x: 72, y: 350, w: 22, h: 45, rx: 5 },
+                            { id: "r_foot", type: "ellipse", cx: 85, cy: 415, rx: 15, ry: 12 }
                         ];
                     }
 
-                    // Отрисовка фигур
+                    // Отрисовка
                     shapes.forEach(s => {
                         let el;
                         if (s.type === "rect") {
@@ -264,19 +262,18 @@ document.addEventListener('DOMContentLoaded', () => {
                         }
 
                         el.setAttribute("stroke", "var(--text-color)");
-                        el.setAttribute("stroke-width", "0.5");
+                        el.setAttribute("stroke-width", "0.8");
                         el.setAttribute("fill", selectedZones.has(s.id) ? "#e63946" : "#d4d4d4");
                         el.style.cursor = "pointer";
                         el.style.transition = "fill 0.2s";
 
-                        // Обработчик клика
                         el.addEventListener('click', () => {
                             if (selectedZones.has(s.id)) {
                                 selectedZones.delete(s.id);
                             } else {
                                 selectedZones.add(s.id);
                             }
-                            renderSVG(); // Перерисовка
+                            renderSVG();
                             updateTotal();
                         });
 
@@ -292,9 +289,8 @@ document.addEventListener('DOMContentLoaded', () => {
                     
                     const data = burnData[ageKey];
                     let total = 0;
-                    
-                    // Собираем выбранные зоны
                     let selectedArray = [];
+                    
                     selectedZones.forEach(id => {
                         if (data[id] !== undefined) {
                             total += data[id];
@@ -302,7 +298,7 @@ document.addEventListener('DOMContentLoaded', () => {
                         }
                     });
 
-                    // Сортировка для вывода в правильном порядке (сверху вниз)
+                    // Сортировка для правильного вывода
                     const order = [
                         "head_front", "head_back", "neck_f_r", "neck_f_l", "neck_b_r", "neck_b_l",
                         "chest_f_r", "chest_f_l", "chest_b_r", "chest_b_l",
