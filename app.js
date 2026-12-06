@@ -157,6 +157,16 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // =========================================
+    // 3.2. ПОМОЩНИК: ПОИСК ПО НЕСКОЛЬКИМ СЛОВАМ
+    // Запрос разбивается на слова; текст считается найденным,
+    // если содержит ВСЕ слова запроса в любом порядке.
+    // =========================================
+    function matchesQuery(text, query) {
+        const words = query.split(/\s+/).filter(w => w.length > 0);
+        return words.every(w => text.includes(w));
+    }
+
+    // =========================================
     // 4. ПЕРЕХОД НА СТРАНИЦЫ
     // =========================================
     function showMainPage() {
@@ -416,6 +426,8 @@ document.addEventListener('DOMContentLoaded', () => {
     // =========================================
     // 5.1. ПОИСК НА СТРАНИЦЕ РАЗДЕЛОВ МКБ-10
     // Совпадение: название раздела, название кода или текст содержимого.
+    // Поиск работает по нескольким словам: найденным считается текст,
+    // содержащий ВСЕ слова запроса в любом порядке.
     // У кнопок-хабов (data-sub) содержимое собирается из данных
     // их подразделов. При совпадении по содержимому под разделом
     // сразу раскрывается список найденных кодов — клик открывает окно.
@@ -440,7 +452,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 return;
             }
 
-            const titleMatch = title.includes(searchValue);
+            const titleMatch = matchesQuery(title, searchValue);
 
             // Данные: свои у обычных разделов, собранные из подразделов у хабов
             let dataArr = [];
@@ -457,7 +469,7 @@ document.addEventListener('DOMContentLoaded', () => {
             if (dataArr.length > 0) {
                 matchedCodes = dataArr.filter(item => {
                     const text = `${item.name || ''} ${stripHtml(item.content || '')}`.toLowerCase();
-                    return text.includes(searchValue);
+                    return matchesQuery(text, searchValue);
                 });
             }
 
@@ -805,7 +817,7 @@ document.addEventListener('DOMContentLoaded', () => {
             const searchValue = searchInput.value.trim().toLowerCase();
             document.querySelectorAll('.menu-btn').forEach(button => {
                 const title = (button.dataset.title || button.textContent).trim().toLowerCase();
-                button.style.display = title.includes(searchValue) ? '' : 'none';
+                button.style.display = matchesQuery(title, searchValue) ? '' : 'none';
             });
         });
     }
@@ -821,7 +833,7 @@ document.addEventListener('DOMContentLoaded', () => {
             const content = item.querySelector('.accordion-content');
             let hasMatches = false;
             buttons.forEach(button => {
-                const isMatch = button.textContent.toLowerCase().includes(searchValue);
+                const isMatch = matchesQuery(button.textContent.toLowerCase(), searchValue);
                 button.style.display = isMatch ? '' : 'none';
                 if (isMatch) hasMatches = true;
             });
@@ -855,7 +867,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (!shpargalkiSearchInput) return;
         const searchValue = shpargalkiSearchInput.value.trim().toLowerCase();
         document.querySelectorAll('#shpargalki-list .list-item-btn').forEach(button => {
-            const isMatch = button.textContent.toLowerCase().includes(searchValue);
+            const isMatch = matchesQuery(button.textContent.toLowerCase(), searchValue);
             button.style.display = isMatch ? '' : 'none';
         });
     }
@@ -869,7 +881,7 @@ document.addEventListener('DOMContentLoaded', () => {
             clearCalculatorsSearchBtn.style.display = searchValue.length > 0 ? 'flex' : 'none';
         }
         document.querySelectorAll('#calculators-list .calculator-btn').forEach(button => {
-            const isMatch = button.textContent.toLowerCase().includes(searchValue);
+            const isMatch = matchesQuery(button.textContent.toLowerCase(), searchValue);
             if (isMatch) button.classList.remove('search-hidden');
             else button.classList.add('search-hidden');
         });
@@ -895,7 +907,7 @@ document.addEventListener('DOMContentLoaded', () => {
             const content = item.querySelector('.accordion-content');
             let hasMatches = false;
             buttons.forEach(button => {
-                const isMatch = button.textContent.toLowerCase().includes(searchValue);
+                const isMatch = matchesQuery(button.textContent.toLowerCase(), searchValue);
                 button.style.display = isMatch ? '' : 'none';
                 if (isMatch) hasMatches = true;
             });
@@ -918,7 +930,7 @@ document.addEventListener('DOMContentLoaded', () => {
         document.querySelectorAll('#page-algorithms > .accordion-header').forEach(header => {
             if (header.closest('.accordion-item')) return; // заголовки внутри item не трогаем
             const title = header.textContent.trim().toLowerCase();
-            header.classList.toggle('search-hidden', searchValue !== '' && !title.includes(searchValue));
+            header.classList.toggle('search-hidden', searchValue !== '' && !matchesQuery(title, searchValue));
         });
     }
     window.filterAlgorithms = filterAlgorithms;
@@ -943,7 +955,7 @@ document.addEventListener('DOMContentLoaded', () => {
             const content = item.querySelector('.accordion-content');
             let hasMatches = false;
             buttons.forEach(button => {
-                const isMatch = button.textContent.toLowerCase().includes(searchValue);
+                const isMatch = matchesQuery(button.textContent.toLowerCase(), searchValue);
                 button.style.display = isMatch ? '' : 'none';
                 if (isMatch) hasMatches = true;
             });
@@ -966,7 +978,7 @@ document.addEventListener('DOMContentLoaded', () => {
         document.querySelectorAll('#page-algorithms-child > .accordion-header').forEach(header => {
             if (header.closest('.accordion-item')) return; // заголовки внутри item не трогаем
             const title = header.textContent.trim().toLowerCase();
-            header.classList.toggle('search-hidden', searchValue !== '' && !title.includes(searchValue));
+            header.classList.toggle('search-hidden', searchValue !== '' && !matchesQuery(title, searchValue));
         });
     }
     window.filterAlgorithmsChild = filterAlgorithmsChild;
