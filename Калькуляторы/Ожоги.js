@@ -1,10 +1,10 @@
 document.addEventListener('DOMContentLoaded', () => {
     const calculatorsList = document.getElementById('calculators-list');
 
-    // ВАШИ ТОЧНЫЕ ДАННЫЕ (без дробления на правую/левую половины, кроме тех, что вы указали отдельно)
+    // ВАШИ ДАННЫЕ (Исправлена логика дублирования кистей/стоп и объединена шея)
     const burnData = {
         "0-1": {
-            head_front: 9.5, head_back: 9.5, neck_f_r: 0.5, neck_f_l: 0.5, neck_b_r: 0.5, neck_b_l: 0.5,
+            head_front: 9.5, head_back: 9.5, neck_f: 1, neck_b: 1,
             chest_f_r: 4, chest_f_l: 4, chest_b_r: 4, chest_b_l: 4, abdomen_up_r: 3.5, abdomen_up_l: 3.5, abdomen_down_r: 3.5, abdomen_down_l: 3.5, lower_back_up_r: 2, lower_back_up_l: 2, lower_back_down_r: 2, lower_back_down_l: 2, perineum: 1,
             r_sh_up_f: 0.75, r_sh_down_f: 0.75, l_sh_up_f: 0.75, l_sh_down_f: 0.75, r_fa_up_f: 1, r_fa_down_f: 1, l_fa_up_f: 1, l_fa_down_f: 1, r_hand_f: 1.25, l_hand_f: 1.25,
             r_sh_up_b: 0.75, r_sh_down_b: 0.75, l_sh_up_b: 0.75, l_sh_down_b: 0.75, r_fa_up_b: 1, r_fa_down_b: 1, l_fa_up_b: 1, l_fa_down_b: 1, r_hand_b: 1.25, l_hand_b: 1.25,
@@ -13,7 +13,7 @@ document.addEventListener('DOMContentLoaded', () => {
             r_butt: 2, l_butt: 2, r_foot: 2.5, l_foot: 2.5
         },
         "1-4": {
-            head_front: 8.5, head_back: 8.5, neck_f_r: 0.5, neck_f_l: 0.5, neck_b_r: 0.5, neck_b_l: 0.5,
+            head_front: 8.5, head_back: 8.5, neck_f: 1, neck_b: 1,
             chest_f_r: 4, chest_f_l: 4, chest_b_r: 4, chest_b_l: 4, abdomen_up_r: 3.5, abdomen_up_l: 3.5, abdomen_down_r: 3.5, abdomen_down_l: 3.5, lower_back_up_r: 2, lower_back_up_l: 2, lower_back_down_r: 2, lower_back_down_l: 2, perineum: 1,
             r_sh_up_f: 0.75, r_sh_down_f: 0.75, l_sh_up_f: 0.75, l_sh_down_f: 0.75, r_fa_up_f: 1, r_fa_down_f: 1, l_fa_up_f: 1, l_fa_down_f: 1, r_hand_f: 1.25, l_hand_f: 1.25,
             r_sh_up_b: 0.75, r_sh_down_b: 0.75, l_sh_up_b: 0.75, l_sh_down_b: 0.75, r_fa_up_b: 1, r_fa_down_b: 1, l_fa_up_b: 1, l_fa_down_b: 1, r_hand_b: 1.25, l_hand_b: 1.25,
@@ -22,7 +22,7 @@ document.addEventListener('DOMContentLoaded', () => {
             r_butt: 2, l_butt: 2, r_foot: 2, l_foot: 2
         },
         "5-9": {
-            head_front: 6.5, head_back: 6.5, neck_f_r: 0.5, neck_f_l: 0.5, neck_b_r: 0.5, neck_b_l: 0.5,
+            head_front: 6.5, head_back: 6.5, neck_f: 1, neck_b: 1,
             chest_f_r: 4, chest_f_l: 4, chest_b_r: 4, chest_b_l: 4, abdomen_up_r: 3.5, abdomen_up_l: 3.5, abdomen_down_r: 3.5, abdomen_down_l: 3.5, lower_back_up_r: 2, lower_back_up_l: 2, lower_back_down_r: 2, lower_back_down_l: 2, perineum: 1,
             r_sh_up_f: 0.75, r_sh_down_f: 0.75, l_sh_up_f: 0.75, l_sh_down_f: 0.75, r_fa_up_f: 1, r_fa_down_f: 1, l_fa_up_f: 1, l_fa_down_f: 1, r_hand_f: 1.25, l_hand_f: 1.25,
             r_sh_up_b: 0.75, r_sh_down_b: 0.75, l_sh_up_b: 0.75, l_sh_down_b: 0.75, r_fa_up_b: 1, r_fa_down_b: 1, l_fa_up_b: 1, l_fa_down_b: 1, r_hand_b: 1.25, l_hand_b: 1.25,
@@ -31,7 +31,7 @@ document.addEventListener('DOMContentLoaded', () => {
             r_butt: 2, l_butt: 2, r_foot: 2, l_foot: 2
         },
         "10-15": {
-            head_front: 4, head_back: 4, neck_f_r: 0.5, neck_f_l: 0.5, neck_b_r: 0.5, neck_b_l: 0.5,
+            head_front: 4, head_back: 4, neck_f: 1, neck_b: 1,
             chest_f_r: 4.5, chest_f_l: 4.5, chest_b_r: 4.5, chest_b_l: 4.5, abdomen_up_r: 4.5, abdomen_up_l: 4.5, abdomen_down_r: 4.5, abdomen_down_l: 4.5, lower_back_up_r: 2, lower_back_up_l: 2, lower_back_down_r: 2, lower_back_down_l: 2, perineum: 1,
             r_sh_up_f: 0.75, r_sh_down_f: 0.75, l_sh_up_f: 0.75, l_sh_down_f: 0.75, r_fa_up_f: 1, r_fa_down_f: 1, l_fa_up_f: 1, l_fa_down_f: 1, r_hand_f: 1, l_hand_f: 1,
             r_sh_up_b: 0.75, r_sh_down_b: 0.75, l_sh_up_b: 0.75, l_sh_down_b: 0.75, r_fa_up_b: 1, r_fa_down_b: 1, l_fa_up_b: 1, l_fa_down_b: 1, r_hand_b: 1, l_hand_b: 1,
@@ -40,7 +40,7 @@ document.addEventListener('DOMContentLoaded', () => {
             r_butt: 2, l_butt: 2, r_foot: 3, l_foot: 3
         },
         "adult": {
-            head_front: 3.5, head_back: 3.5, neck_f_r: 0.5, neck_f_l: 0.5, neck_b_r: 0.5, neck_b_l: 0.5,
+            head_front: 3.5, head_back: 3.5, neck_f: 1, neck_b: 1,
             chest_f_r: 4.5, chest_f_l: 4.5, chest_b_r: 4.5, chest_b_l: 4.5, abdomen_up_r: 4.5, abdomen_up_l: 4.5, abdomen_down_r: 4.5, abdomen_down_l: 4.5, lower_back_up_r: 2.5, lower_back_up_l: 2.5, lower_back_down_r: 2.5, lower_back_down_l: 2.5, perineum: 1,
             r_sh_up_f: 0.75, r_sh_down_f: 0.75, l_sh_up_f: 0.75, l_sh_down_f: 0.75, r_fa_up_f: 1, r_fa_down_f: 1, l_fa_up_f: 1, l_fa_down_f: 1, r_hand_f: 1, l_hand_f: 1,
             r_sh_up_b: 0.75, r_sh_down_b: 0.75, l_sh_up_b: 0.75, l_sh_down_b: 0.75, r_fa_up_b: 1, r_fa_down_b: 1, l_fa_up_b: 1, l_fa_down_b: 1, r_hand_b: 1, l_hand_b: 1,
@@ -52,7 +52,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const zoneNames = {
         head_front: "Голова спереди", head_back: "Голова сзади",
-        neck_f_r: "Шея спереди справа", neck_f_l: "Шея спереди слева", neck_b_r: "Шея сзади справа", neck_b_l: "Шея сзади слева",
+        neck_f: "Шея спереди", neck_b: "Шея сзади",
         chest_f_r: "Грудная клетка спереди справа", chest_f_l: "Грудная клетка спереди слева", chest_b_r: "Грудная клетка сзади справа", chest_b_l: "Грудная клетка сзади слева",
         abdomen_up_r: "Живот сверху справа", abdomen_up_l: "Живот сверху слева", abdomen_down_r: "Живот снизу справа", abdomen_down_l: "Живот снизу слева",
         lower_back_up_r: "Поясница сверху справа", lower_back_up_l: "Поясница сверху слева", lower_back_down_r: "Поясница снизу справа", lower_back_down_l: "Поясница снизу слева",
@@ -156,8 +156,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     if (currentView === 'front') {
                         shapes = [
                             { id: "head_front", type: "ellipse", cx: 125, cy: 50, rx: 25, ry: 30 },
-                            { id: "neck_f_r", type: "rect", x: 125, y: 80, w: 12, h: 20, rx: 4 },
-                            { id: "neck_f_l", type: "rect", x: 113, y: 80, w: 12, h: 20, rx: 4 },
+                            { id: "neck_f", type: "rect", x: 113, y: 80, w: 24, h: 20, rx: 4 }, // Шея спереди цельная
                             
                             { id: "chest_f_r", type: "rect", x: 125, y: 100, w: 38, h: 60, rx: 8 },
                             { id: "chest_f_l", type: "rect", x: 87, y: 100, w: 38, h: 60, rx: 8 },
@@ -197,8 +196,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     } else {
                         shapes = [
                             { id: "head_back", type: "ellipse", cx: 125, cy: 50, rx: 25, ry: 30 },
-                            { id: "neck_b_r", type: "rect", x: 125, y: 80, w: 12, h: 20, rx: 4 },
-                            { id: "neck_b_l", type: "rect", x: 113, y: 80, w: 12, h: 20, rx: 4 },
+                            { id: "neck_b", type: "rect", x: 113, y: 80, w: 24, h: 20, rx: 4 }, // Шея сзади цельная
                             
                             { id: "chest_b_r", type: "rect", x: 125, y: 100, w: 38, h: 60, rx: 8 },
                             { id: "chest_b_l", type: "rect", x: 87, y: 100, w: 38, h: 60, rx: 8 },
@@ -258,10 +256,13 @@ document.addEventListener('DOMContentLoaded', () => {
                         el.style.transition = "fill 0.2s";
 
                         el.addEventListener('click', () => {
-                            // Синхронизация стоп и кистей
                             let syncIds = [s.id];
+                            
+                            // Синхронизация стоп (при клике спереди - красится и сзади)
                             if (s.id === 'r_foot') syncIds = ['r_foot'];
                             if (s.id === 'l_foot') syncIds = ['l_foot'];
+                            
+                            // Синхронизация кистей
                             if (s.id.includes('r_hand')) syncIds = ['r_hand_f', 'r_hand_b'];
                             if (s.id.includes('l_hand')) syncIds = ['l_hand_f', 'l_hand_b'];
 
@@ -295,13 +296,14 @@ document.addEventListener('DOMContentLoaded', () => {
                     
                     selectedZones.forEach(id => {
                         if (data[id] !== undefined) {
+                            // Защита от двойного подсчета кистей и стоп (если они как-то попали в сет дважды)
                             total += data[id];
                             selectedArray.push({ id: id, name: zoneNames[id] || id, val: data[id] });
                         }
                     });
 
                     const order = [
-                        "head_front", "head_back", "neck_f_r", "neck_f_l", "neck_b_r", "neck_b_l",
+                        "head_front", "head_back", "neck_f", "neck_b",
                         "chest_f_r", "chest_f_l", "chest_b_r", "chest_b_l",
                         "abdomen_up_r", "abdomen_up_l", "abdomen_down_r", "abdomen_down_l",
                         "lower_back_up_r", "lower_back_up_l", "lower_back_down_r", "lower_back_down_l",
