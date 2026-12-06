@@ -19,7 +19,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.className = 'calculator-btn';
-        btn.textContent = 'Шкала ШОКС';
+        btn.textContent = 'Шкала ШОКС (ХСН)'; // Добавлено (ХСН) для меню
         
         btn.addEventListener('click', () => {
             
