@@ -23,9 +23,78 @@ document.addEventListener('DOMContentLoaded', () => {
         
         btn.addEventListener('click', () => {
             
-            // 1. Формируем HTML-каркас (используя классы вашего style.css)
+            // Компактный HTML-каркас с кастомными стилями
             const contentHtml = `
-                <div class="calc-container">
+                <style>
+                    /* Стили для компактного отображения конкретно этого калькулятора */
+                    .shox-compact {
+                        display: flex;
+                        flex-direction: column;
+                        justify-content: flex-start;
+                        height: 100%;
+                        gap: 4px;
+                        padding-bottom: 5px;
+                    }
+                    .shox-compact .calc-title {
+                        font-size: 16px;
+                        margin-bottom: 4px;
+                        margin-top: 0;
+                        line-height: 1.1;
+                    }
+                    .shox-compact .calc-rows-wrapper {
+                        gap: 4px;
+                        display: flex;
+                        flex-direction: column;
+                    }
+                    .shox-compact .calc-row-item {
+                        grid-template-columns: 1fr auto auto;
+                        padding: 5px 8px;
+                        gap: 6px;
+                        border-radius: 6px;
+                        min-height: 38px; /* Фиксируем минимальную высоту */
+                    }
+                    .shox-compact .calc-label {
+                        font-size: 13px;
+                        font-weight: 500;
+                        line-height: 1.1;
+                    }
+                    .shox-compact .calc-select-wrapper {
+                        width: 120px;
+                    }
+                    .shox-compact .calc-select {
+                        padding: 4px 20px 4px 6px; /* Меньше отступы внутри */
+                        font-size: 12px;
+                        background-size: 7px;
+                        height: 28px;
+                        border-radius: 4px;
+                        text-overflow: ellipsis;
+                        white-space: nowrap;
+                        overflow: hidden;
+                    }
+                    .shox-compact .calc-score {
+                        font-size: 16px;
+                        width: 16px;
+                    }
+                    .shox-compact .calc-total-box {
+                        padding: 8px 12px;
+                        font-size: 16px;
+                        margin-top: 2px;
+                        border-radius: 6px;
+                        flex-shrink: 0;
+                    }
+                    .shox-compact .calc-total-value {
+                        font-size: 18px;
+                    }
+                    .shox-compact .calc-result-box {
+                        padding: 8px;
+                        font-size: 16px;
+                        margin-top: 2px;
+                        border-radius: 6px;
+                        flex-shrink: 0;
+                    }
+                </style>
+
+                <div class="calc-container shox-compact">
                     <div class="calc-title">Шкала оценки клинического состояния (ШОКС)</div>
                     <div class="calc-rows-wrapper" id="shox-rows-container"></div>
                     
@@ -33,13 +102,12 @@ document.addEventListener('DOMContentLoaded', () => {
                         Сумма баллов: <span class="calc-total-value" id="shox-total-val">0</span>
                     </div>
                     
-                    <div class="calc-result-box" id="shox-result-box" style="display: none; text-align: center; font-weight: bold; font-size: 19px;">
+                    <div class="calc-result-box" id="shox-result-box" style="display: none; text-align: center; font-weight: bold;">
                         <!-- Результат -->
                     </div>
                 </div>
             `;
 
-            // 2. Логика инициализации
             const initCalculator = () => {
                 const container = document.getElementById('shox-rows-container');
                 const totalEl = document.getElementById('shox-total-val');
@@ -62,9 +130,14 @@ document.addEventListener('DOMContentLoaded', () => {
                     select.className = 'calc-select';
                     select.id = `shox-select-${index}`;
                     
-                    // Добавляем пустую опцию для удобства
+                    // Сокращаем длинные ответы для лучшего влезания в строку
                     select.innerHTML = `<option value="0">Выберите...</option>` +
-                        item.options.map(o => `<option value="${o.value}">${o.text}</option>`).join("");
+                        item.options.map(o => {
+                            let text = o.text;
+                            if (text.includes("просыпается")) text = "2+ подушки + удушье";
+                            if (text.includes("приподнятым")) text = "2+ подушки";
+                            return `<option value="${o.value}">${text}</option>`;
+                        }).join("");
 
                     const score = document.createElement('span');
                     score.className = 'calc-score';
@@ -72,13 +145,15 @@ document.addEventListener('DOMContentLoaded', () => {
                     score.textContent = "0";
 
                     selectWrapper.appendChild(select);
+                    row.appendChild(label);
+                    row.appendChild(selectWrapper);
+                    row.appendChild(score);
+                    container.appendChild(row);
 
-                    // Логика пересчета
                     select.addEventListener('change', () => {
                         const currentVal = parseInt(select.value) || 0;
                         score.textContent = currentVal;
                         
-                        // Считаем сумму
                         let total = 0;
                         shoxData.forEach((_, i) => {
                             const s = document.getElementById(`shox-select-${i}`);
@@ -87,28 +162,21 @@ document.addEventListener('DOMContentLoaded', () => {
                         
                         totalEl.textContent = total;
 
-                        // Выводим интерпретацию
                         resultBox.style.display = 'block';
                         let info = "";
                         let color = "";
                         
-                        if (total <= 3) { info = "I ФК по NYHA"; color = "#4CAF50"; } // Зеленый
-                        else if (total <= 6) { info = "II ФК по NYHA"; color = "#FF9800"; } // Оранжевый
-                        else if (total <= 9) { info = "III ФК по NYHA"; color = "#F44336"; } // Красный
-                        else { info = "IV ФК по NYHA"; color = "#B71C1C"; } // Темно-красный
+                        if (total <= 3) { info = "I ФК по NYHA"; color = "#4CAF50"; }
+                        else if (total <= 6) { info = "II ФК по NYHA"; color = "#FF9800"; }
+                        else if (total <= 9) { info = "III ФК по NYHA"; color = "#F44336"; }
+                        else { info = "IV ФК по NYHA"; color = "#B71C1C"; }
                         
                         resultBox.textContent = info;
                         resultBox.style.color = color;
                     });
-
-                    row.appendChild(label);
-                    row.appendChild(selectWrapper);
-                    row.appendChild(score);
-                    container.appendChild(row);
                 });
             };
 
-            // 3. Открываем страницу калькулятора
             window.openCalculatorPage('Шкала ШОКС', contentHtml, initCalculator);
         });
 
