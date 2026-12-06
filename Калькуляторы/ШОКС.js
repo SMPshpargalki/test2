@@ -1,16 +1,17 @@
 document.addEventListener('DOMContentLoaded', () => {
     const calculatorsList = document.getElementById('calculators-list');
 
+    // Оригинальные данные без сокращений
     const shoxData = [
-        {label:"Одышка", options:[{text:"Нет", value:0},{text:"При нагрузке", value:1},{text:"В покое", value:2}]},
-        {label:"Изменился ли за неделю вес", options:[{text:"Нет", value:0},{text:"Увеличился", value:1}]},
-        {label:"Перебои в работе сердца", options:[{text:"Нет", value:0},{text:"Есть", value:1}]},
-        {label:"Положение в постели", options:[{text:"Горизонтальное", value:0},{text:"2+ подушки", value:1},{text:"2+ подушки + удушье", value:2},{text:"Сидя", value:3}]},
-        {label:"Набухшие шейные вены", options:[{text:"Нет", value:0},{text:"Лежа", value:1},{text:"Стоя", value:2}]},
-        {label:"Хрипы в легких", options:[{text:"Нет", value:0},{text:"До 1/3", value:1},{text:"До 2/3", value:2},{text:"Везде", value:3}]},
-        {label:"Ритм галопа", options:[{text:"Нет", value:0},{text:"Есть", value:1}]},
-        {label:"Печень", options:[{text:"Не увеличена", value:0},{text:"До 5 см", value:1},{text:"Более 5 см", value:2}]},
-        {label:"Отеки", options:[{text:"Нет", value:0},{text:"Пастозность", value:1},{text:"Отеки", value:2},{text:"Анасарка", value:3}]},
+        {label:"Одышка", options:[{text:"нет", value:0},{text:"при нагрузке", value:1},{text:"в покое", value:2}]},
+        {label:"Изменился ли за последнюю неделю вес", options:[{text:"нет", value:0},{text:"увеличился", value:1}]},
+        {label:"Жалобы на перебои в работе сердца", options:[{text:"нет", value:0},{text:"есть", value:1}]},
+        {label:"В каком положении находится в постели", options:[{text:"горизонтальном", value:0},{text:"с приподнятым головным концом (2+ подушки)", value:1},{text:"с приподнятым головным концом (2+ подушки) плюс просыпается от удушья", value:2},{text:"сидя", value:3}]},
+        {label:"Набухшие шейные вены", options:[{text:"нет", value:0},{text:"лежа", value:1},{text:"стоя", value:2}]},
+        {label:"Хрипы в легких", options:[{text:"Нет", value:0},{text:"нижние отделы (до 1/3)", value:1},{text:"до лопаток (до 2/3)", value:2},{text:"над всей поверхностью легких", value:3}]},
+        {label:"Наличие ритма галопа", options:[{text:"нет", value:0},{text:"есть", value:1}]},
+        {label:"Печень", options:[{text:"не увеличена", value:0},{text:"увеличена до 5 см", value:1},{text:"увеличена более 5 см", value:2}]},
+        {label:"Отеки", options:[{text:"нет", value:0},{text:"пастозность", value:1},{text:"отеки", value:2},{text:"анасарка", value:3}]},
         {label:"Уровень САД", options:[{text:">120", value:0},{text:"100–120", value:1},{text:"<100", value:2}]}
     ];
 
@@ -24,53 +25,49 @@ document.addEventListener('DOMContentLoaded', () => {
             
             const contentHtml = `
                 <style>
-                    /* Жесткие стили для вписывания в экран без скролла */
-                    .shox-container {
+                    /* Точечные стили: уменьшаем шрифты и отступы, не ломая длинный текст */
+                    .shox-compact-container {
                         display: flex;
                         flex-direction: column;
-                        height: calc(100vh - 120px); /* Вычитаем высоту шапки и отступов */
-                        padding: 5px 10px !important;
-                        box-sizing: border-box;
-                        justify-content: space-between;
-                        overflow: hidden;
-                    }
-                    .shox-title {
-                        font-size: 15px !important;
-                        margin: 0 0 5px 0 !important;
-                        text-align: center;
-                        font-weight: 700;
-                    }
-                    .shox-rows {
-                        display: flex;
-                        flex-direction: column;
+                        height: 100%;
                         gap: 4px !important;
-                        flex-grow: 1;
-                        justify-content: space-evenly;
                     }
-                    .shox-row {
+                    .shox-compact-title {
+                        font-size: 16px !important;
+                        margin: 0 0 8px 0 !important;
+                        text-align: center;
+                        line-height: 1.2;
+                    }
+                    .shox-compact-list {
+                        display: flex;
+                        flex-direction: column;
+                        gap: 4px !important; /* Маленькое расстояние между строками */
+                    }
+                    .shox-compact-row {
                         display: grid !important;
-                        grid-template-columns: 1fr 135px 20px !important;
+                        grid-template-columns: 1fr auto auto !important;
                         align-items: center;
-                        padding: 4px 8px !important;
-                        gap: 5px !important;
                         background: var(--panel-sub-bg);
                         border: 1px solid var(--panel-border);
                         border-radius: 6px;
+                        padding: 6px 10px !important; /* Уменьшенные внутренние отступы */
+                        gap: 8px !important;
                     }
-                    .shox-label {
+                    .shox-compact-label {
                         font-size: 13px !important;
                         line-height: 1.1 !important;
-                        font-weight: 500;
+                        font-weight: 400 !important;
                     }
-                    .shox-select {
+                    .shox-compact-select-wrap {
+                        width: 140px !important; /* Чуть шире для длинных ответов */
+                        flex-shrink: 0;
+                    }
+                    .shox-compact-select {
                         width: 100% !important;
                         padding: 4px 20px 4px 6px !important;
-                        font-size: 12px !important;
-                        height: 26px !important;
-                        border-radius: 4px !important;
-                        text-overflow: ellipsis;
-                        white-space: nowrap;
-                        overflow: hidden;
+                        font-size: 12px !important; /* Мелкий шрифт в списке */
+                        height: 28px !important;
+                        border-radius: 4px;
                         border: 1px solid var(--panel-border);
                         background-color: var(--panel-bg);
                         color: var(--text-color);
@@ -80,49 +77,39 @@ document.addEventListener('DOMContentLoaded', () => {
                         background-repeat: no-repeat;
                         background-position: right 6px center;
                         background-size: 7px;
+                        text-overflow: ellipsis;
+                        white-space: nowrap;
+                        overflow: hidden;
                     }
-                    .shox-score {
-                        font-size: 15px !important;
+                    .shox-compact-score {
+                        font-size: 16px !important;
                         font-weight: 800;
+                        width: 18px;
                         text-align: right;
                     }
-                    .shox-total {
-                        display: flex !important;
-                        justify-content: space-between;
-                        padding: 8px 12px !important;
-                        font-size: 15px !important;
-                        margin-top: 5px !important;
-                        flex-shrink: 0;
-                    }
-                    .shox-total-val {
-                        font-size: 18px !important;
-                    }
-                    .shox-result {
-                        padding: 8px !important;
+                    .shox-compact-total {
+                        padding: 10px 12px !important;
                         font-size: 16px !important;
                         margin-top: 4px !important;
-                        flex-shrink: 0;
-                        text-align: center;
-                        font-weight: bold;
+                    }
+                    .shox-compact-result {
+                        padding: 10px !important;
+                        font-size: 16px !important;
+                        margin-top: 4px !important;
                         border-radius: 6px;
-                        border: 1px solid var(--panel-border);
-                        background: var(--panel-sub-bg);
                     }
                 </style>
 
-                <div class="shox-container">
-                    <div class="shox-title">Шкала оценки клинического состояния (ШОКС)</div>
+                <div class="shox-compact-container">
+                    <div class="shox-compact-title">Шкала оценки клинического состояния (ШОКС)</div>
                     
-                    <div class="shox-rows" id="shox-rows-container"></div>
+                    <div class="shox-compact-list" id="shox-rows-container"></div>
                     
-                    <div>
-                        <div class="calc-total-box shox-total">
-                            Сумма баллов: <span class="calc-total-value shox-total-val" id="shox-total-val">0</span>
-                        </div>
-                        
-                        <div class="shox-result" id="shox-result-box" style="display: none;">
-                            <!-- Результат -->
-                        </div>
+                    <div class="calc-total-box shox-compact-total">
+                        Сумма баллов: <span class="calc-total-value" id="shox-total-val">0</span>
+                    </div>
+                    
+                    <div class="calc-result-box shox-compact-result" id="shox-result-box" style="display: none; text-align: center; font-weight: bold;">
                     </div>
                 </div>
             `;
@@ -136,27 +123,30 @@ document.addEventListener('DOMContentLoaded', () => {
 
                 shoxData.forEach((item, index) => {
                     const row = document.createElement('div');
-                    row.className = 'shox-row';
+                    row.className = 'shox-compact-row';
 
                     const label = document.createElement('span');
-                    label.className = 'shox-label';
+                    label.className = 'shox-compact-label';
                     label.textContent = item.label;
 
+                    const selectWrap = document.createElement('div');
+                    selectWrap.className = 'shox-compact-select-wrap';
+
                     const select = document.createElement('select');
-                    select.className = 'shox-select';
+                    select.className = 'shox-compact-select';
                     select.id = `shox-select-${index}`;
                     
-                    // Вставляем option
                     select.innerHTML = `<option value="0">Выберите...</option>` +
                         item.options.map(o => `<option value="${o.value}">${o.text}</option>`).join("");
 
                     const score = document.createElement('span');
-                    score.className = 'shox-score';
+                    score.className = 'shox-compact-score';
                     score.id = `shox-score-${index}`;
                     score.textContent = "0";
 
+                    selectWrap.appendChild(select);
                     row.appendChild(label);
-                    row.appendChild(select);
+                    row.appendChild(selectWrap);
                     row.appendChild(score);
                     container.appendChild(row);
 
