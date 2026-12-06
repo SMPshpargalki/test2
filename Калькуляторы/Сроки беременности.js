@@ -35,7 +35,6 @@ document.addEventListener('DOMContentLoaded', () => {
         
         btn.addEventListener('click', () => {
             
-            // HTML-каркас со стилями
             const contentHtml = `
                 <style>
                     .preg-container {
@@ -138,7 +137,6 @@ document.addEventListener('DOMContentLoaded', () => {
                 </div>
             `;
 
-            // Логика инициализации
             const initCalculator = () => {
                 const btnCalc = document.getElementById('calc-preg-btn');
                 const inputLmp = document.getElementById('lmp-date-input');
@@ -170,7 +168,6 @@ document.addEventListener('DOMContentLoaded', () => {
                     const weeks = Math.floor(diffDays / 7);
                     const days = diffDays % 7;
 
-                    // ПДР = LMP + 280 дней
                     const due = new Date(lmp);
                     due.setDate(due.getDate() + 280);
 
@@ -181,10 +178,8 @@ document.addEventListener('DOMContentLoaded', () => {
                         return dd + "." + mm + "." + yyyy;
                     }
 
-                    // ВДМ
                     const vdm = getVDM(weeks);
 
-                    // Вывод
                     resWeeks.innerText = weeks + " недель" + (days > 0 ? " " + days + " дней" : "");
                     resDue.innerText = formatDate(due);
                     resVdm.innerText = vdm;
@@ -193,8 +188,8 @@ document.addEventListener('DOMContentLoaded', () => {
                 });
             };
 
-            // Открываем страницу калькулятора
-            window.openCalculatorPage('Срок беременности', contentHtml, initCalculator);
+            // Изменен заголовок в шапке на "Срок, ПДР, ВДМ"
+            window.openCalculatorPage('Срок, ПДР, ВДМ', contentHtml, initCalculator);
         });
 
         calculatorsList.appendChild(btn);
