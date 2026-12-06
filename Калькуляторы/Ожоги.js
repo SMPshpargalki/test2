@@ -1,7 +1,6 @@
 document.addEventListener('DOMContentLoaded', () => {
     const calculatorsList = document.getElementById('calculators-list');
 
-    // Данные площади ожогов (в %)
     const burnData = {
         "0-1": { head_front: 9.5, head_back: 9.5, neck_front: 1, neck_back: 1, chest_front: 8, chest_back: 8, abdomen: 7, back: 4, r_shoulder_front: 1.5, r_shoulder_back: 1.5, l_shoulder_front: 1.5, l_shoulder_back: 1.5, r_forearm_front: 2, r_forearm_back: 2, l_forearm_front: 2, l_forearm_back: 2, r_hand_front: 1.25, r_hand_back: 1.25, l_hand_front: 1.25, l_hand_back: 1.25, r_thigh_front: 2.25, r_thigh_back: 2.25, l_thigh_front: 2.25, l_thigh_back: 2.25, r_calf_front: 3.5, r_calf_back: 3.5, l_calf_front: 3.5, l_calf_back: 3.5, r_foot: 2.5, l_foot: 2.5, right_butt: 2, left_butt: 2, perineum: 1 },
         "1-4": { head_front: 8.5, head_back: 8.5, neck_front: 1, neck_back: 1, chest_front: 8, chest_back: 8, abdomen: 7, back: 4, r_shoulder_front: 1.5, r_shoulder_back: 1.5, l_shoulder_front: 1.5, l_shoulder_back: 1.5, r_forearm_front: 2, r_forearm_back: 2, l_forearm_front: 2, l_forearm_back: 2, r_hand_front: 1.25, r_hand_back: 1.25, l_hand_front: 1.25, l_hand_back: 1.25, r_thigh_front: 3.25, r_thigh_back: 3.25, l_thigh_front: 3.25, l_thigh_back: 3.25, r_calf_front: 3.25, r_calf_back: 3.25, l_calf_front: 3.25, l_calf_back: 3.25, r_foot: 2, l_foot: 2, right_butt: 2, left_butt: 2, perineum: 1 },
@@ -10,7 +9,6 @@ document.addEventListener('DOMContentLoaded', () => {
         "adult": { head_front: 3.5, head_back: 3.5, neck_front: 1, neck_back: 1, chest_front: 9, chest_back: 9, abdomen: 9, back: 5, r_shoulder_front: 1.5, r_shoulder_back: 1.5, l_shoulder_front: 1.5, l_shoulder_back: 1.5, r_forearm_front: 2, r_forearm_back: 2, l_forearm_front: 2, l_forearm_back: 2, r_hand_front: 1, r_hand_back: 1, l_hand_front: 1, l_hand_back: 1, r_thigh_front: 4, r_thigh_back: 4, l_thigh_front: 4, l_thigh_back: 4, r_calf_front: 3.5, r_calf_back: 3.5, l_calf_front: 3.5, l_calf_back: 3.5, r_foot: 3, l_foot: 3, right_butt: 2, left_butt: 2, perineum: 1 }
     };
 
-    // Названия зон
     const zoneNames = {
         head_front: "Голова спереди", head_back: "Голова сзади",
         neck_front: "Шея спереди", neck_back: "Шея сзади",
@@ -91,7 +89,6 @@ document.addEventListener('DOMContentLoaded', () => {
                 let currentView = 'front';
                 let selectedZones = new Set();
 
-                // Функция отрисовки SVG
                 function renderSVG() {
                     const ageKey = ageSelect.value;
                     const data = burnData[ageKey];
@@ -103,60 +100,75 @@ document.addEventListener('DOMContentLoaded', () => {
                     const svg = document.createElementNS(svgNS, "svg");
                     svg.setAttribute("viewBox", "0 0 300 450");
 
-                    // Базовый контур для наглядности (серый)
+                    // Фоновый круг
                     const bg = document.createElementNS(svgNS, "ellipse");
                     bg.setAttribute("cx", "150");
                     bg.setAttribute("cy", "225");
-                    bg.setAttribute("rx", "140");
-                    bg.setAttribute("ry", "220");
+                    bg.setAttribute("rx", "130");
+                    bg.setAttribute("ry", "210");
                     bg.setAttribute("fill", "transparent");
                     bg.setAttribute("stroke", "var(--panel-border)");
                     bg.setAttribute("stroke-width", "2");
                     bg.setAttribute("stroke-dasharray", "5,5");
                     svg.appendChild(bg);
 
-                    // Определяем фигуры в зависимости от вида
                     let shapes = [];
+                    
+                    // НОВЫЕ, БОЛЕЕ АККУРАТНЫЕ ПРОПОРЦИИ
                     if (currentView === 'front') {
                         shapes = [
-                            { id: "head_front", type: "ellipse", cx: 150, cy: 50, rx: 35, ry: 45 },
-                            { id: "neck_front", type: "rect", x: 135, y: 95, w: 30, h: 20, rx: 5, ry: 5 },
-                            { id: "chest_front", type: "rect", x: 100, y: 115, w: 100, h: 80, rx: 15, ry: 15 },
-                            { id: "abdomen", type: "rect", x: 110, y: 195, w: 80, h: 70, rx: 10, ry: 10 },
-                            { id: "r_shoulder_front", type: "ellipse", cx: 215, cy: 120, rx: 20, ry: 25 },
-                            { id: "l_shoulder_front", type: "ellipse", cx: 85, cy: 120, rx: 20, ry: 25 },
-                            { id: "r_forearm_front", type: "rect", x: 205, y: 145, w: 25, h: 90, rx: 10, ry: 10 },
-                            { id: "l_forearm_front", type: "rect", x: 70, y: 145, w: 25, h: 90, rx: 10, ry: 10 },
-                            { id: "r_hand_front", type: "ellipse", cx: 217, cy: 250, rx: 15, ry: 20 },
-                            { id: "l_hand_front", type: "ellipse", cx: 83, cy: 250, rx: 15, ry: 20 },
-                            { id: "r_thigh_front", type: "rect", x: 110, y: 265, w: 35, h: 90, rx: 15, ry: 15 },
-                            { id: "l_thigh_front", type: "rect", x: 155, y: 265, w: 35, h: 90, rx: 15, ry: 15 },
-                            { id: "r_calf_front", type: "rect", x: 110, y: 355, w: 35, h: 70, rx: 15, ry: 15 },
-                            { id: "l_calf_front", type: "rect", x: 155, y: 355, w: 35, h: 70, rx: 15, ry: 15 },
-                            { id: "r_foot", type: "ellipse", cx: 127, cy: 435, rx: 15, ry: 10 },
-                            { id: "l_foot", type: "ellipse", cx: 173, cy: 435, rx: 15, ry: 10 }
+                            { id: "head_front", type: "ellipse", cx: 150, cy: 50, rx: 28, ry: 35 }, // Голова
+                            { id: "neck_front", type: "rect", x: 138, y: 80, w: 24, h: 15, rx: 5, ry: 5 }, // Шея
+                            { id: "chest_front", type: "rect", x: 105, y: 95, w: 90, h: 80, rx: 15, ry: 15 }, // Грудная
+                            { id: "abdomen", type: "rect", x: 115, y: 175, w: 70, h: 65, rx: 10, ry: 10 }, // Живот
+                            
+                            // Руки
+                            { id: "l_shoulder_front", type: "ellipse", cx: 90, cy: 105, rx: 18, ry: 20 }, // Плечо лев
+                            { id: "l_forearm_front", type: "rect", x: 78, y: 125, w: 24, h: 80, rx: 10, ry: 10 }, // Предплечье лев
+                            { id: "l_hand_front", type: "ellipse", cx: 90, cy: 215, rx: 12, ry: 15 }, // Кисть лев
+                            
+                            { id: "r_shoulder_front", type: "ellipse", cx: 210, cy: 105, rx: 18, ry: 20 }, // Плечо прав
+                            { id: "r_forearm_front", type: "rect", x: 198, y: 125, w: 24, h: 80, rx: 10, ry: 10 }, // Предплечье прав
+                            { id: "r_hand_front", type: "ellipse", cx: 210, cy: 215, rx: 12, ry: 15 }, // Кисть прав
+                            
+                            // Ноги
+                            { id: "l_thigh_front", type: "rect", x: 115, y: 240, w: 30, h: 80, rx: 10, ry: 10 }, // Бедро лев
+                            { id: "l_calf_front", type: "rect", x: 115, y: 320, w: 30, h: 70, rx: 10, ry: 10 }, // Голень лев
+                            { id: "l_foot", type: "ellipse", cx: 130, cy: 400, rx: 12, ry: 10 }, // Стопа лев
+                            
+                            { id: "r_thigh_front", type: "rect", x: 155, y: 240, w: 30, h: 80, rx: 10, ry: 10 }, // Бедро прав
+                            { id: "r_calf_front", type: "rect", x: 155, y: 320, w: 30, h: 70, rx: 10, ry: 10 }, // Голень прав
+                            { id: "r_foot", type: "ellipse", cx: 170, cy: 400, rx: 12, ry: 10 } // Стопа прав
                         ];
                     } else {
                         shapes = [
-                            { id: "head_back", type: "ellipse", cx: 150, cy: 50, rx: 35, ry: 45 },
-                            { id: "neck_back", type: "rect", x: 135, y: 95, w: 30, h: 20, rx: 5, ry: 5 },
-                            { id: "chest_back", type: "rect", x: 100, y: 115, w: 100, h: 80, rx: 15, ry: 15 },
-                            { id: "back", type: "rect", x: 110, y: 195, w: 80, h: 70, rx: 10, ry: 10 },
-                            { id: "r_shoulder_back", type: "ellipse", cx: 215, cy: 120, rx: 20, ry: 25 },
-                            { id: "l_shoulder_back", type: "ellipse", cx: 85, cy: 120, rx: 20, ry: 25 },
-                            { id: "r_forearm_back", type: "rect", x: 205, y: 145, w: 25, h: 90, rx: 10, ry: 10 },
-                            { id: "l_forearm_back", type: "rect", x: 70, y: 145, w: 25, h: 90, rx: 10, ry: 10 },
-                            { id: "r_hand_back", type: "ellipse", cx: 217, cy: 250, rx: 15, ry: 20 },
-                            { id: "l_hand_back", type: "ellipse", cx: 83, cy: 250, rx: 15, ry: 20 },
-                            { id: "r_thigh_back", type: "rect", x: 110, y: 265, w: 35, h: 90, rx: 15, ry: 15 },
-                            { id: "l_thigh_back", type: "rect", x: 155, y: 265, w: 35, h: 90, rx: 15, ry: 15 },
-                            { id: "r_calf_back", type: "rect", x: 110, y: 355, w: 35, h: 70, rx: 15, ry: 15 },
-                            { id: "l_calf_back", type: "rect", x: 155, y: 355, w: 35, h: 70, rx: 15, ry: 15 },
-                            { id: "right_butt", type: "ellipse", cx: 135, cy: 265, rx: 20, ry: 20 },
-                            { id: "left_butt", type: "ellipse", cx: 165, cy: 265, rx: 20, ry: 20 },
-                            { id: "perineum", type: "ellipse", cx: 150, cy: 290, rx: 10, ry: 10 },
-                            { id: "r_foot", type: "ellipse", cx: 127, cy: 435, rx: 15, ry: 10 },
-                            { id: "l_foot", type: "ellipse", cx: 173, cy: 435, rx: 15, ry: 10 }
+                            { id: "head_back", type: "ellipse", cx: 150, cy: 50, rx: 28, ry: 35 }, // Голова
+                            { id: "neck_back", type: "rect", x: 138, y: 80, w: 24, h: 15, rx: 5, ry: 5 }, // Шея
+                            { id: "chest_back", type: "rect", x: 105, y: 95, w: 90, h: 80, rx: 15, ry: 15 }, // Спина (верх)
+                            { id: "back", type: "rect", x: 115, y: 175, w: 70, h: 65, rx: 10, ry: 10 }, // Поясница
+                            
+                            // Руки
+                            { id: "l_shoulder_back", type: "ellipse", cx: 90, cy: 105, rx: 18, ry: 20 }, // Плечо лев
+                            { id: "l_forearm_back", type: "rect", x: 78, y: 125, w: 24, h: 80, rx: 10, ry: 10 }, // Предплечье лев
+                            { id: "l_hand_back", type: "ellipse", cx: 90, cy: 215, rx: 12, ry: 15 }, // Кисть лев
+                            
+                            { id: "r_shoulder_back", type: "ellipse", cx: 210, cy: 105, rx: 18, ry: 20 }, // Плечо прав
+                            { id: "r_forearm_back", type: "rect", x: 198, y: 125, w: 24, h: 80, rx: 10, ry: 10 }, // Предплечье прав
+                            { id: "r_hand_back", type: "ellipse", cx: 210, cy: 215, rx: 12, ry: 15 }, // Кисть прав
+                            
+                            // Ноги
+                            { id: "l_thigh_back", type: "rect", x: 115, y: 240, w: 30, h: 80, rx: 10, ry: 10 }, // Бедро лев
+                            { id: "l_calf_back", type: "rect", x: 115, y: 320, w: 30, h: 70, rx: 10, ry: 10 }, // Голень лев
+                            { id: "l_foot", type: "ellipse", cx: 130, cy: 400, rx: 12, ry: 10 }, // Стопа лев
+                            
+                            { id: "r_thigh_back", type: "rect", x: 155, y: 240, w: 30, h: 80, rx: 10, ry: 10 }, // Бедро прав
+                            { id: "r_calf_back", type: "rect", x: 155, y: 320, w: 30, h: 70, rx: 10, ry: 10 }, // Голень прав
+                            { id: "r_foot", type: "ellipse", cx: 170, cy: 400, rx: 12, ry: 10 }, // Стопа прав
+                            
+                            // Ягодицы и промежность (сзади)
+                            { id: "right_butt", type: "ellipse", cx: 135, cy: 245, rx: 18, ry: 20 },
+                            { id: "left_butt", type: "ellipse", cx: 165, cy: 245, rx: 18, ry: 20 },
+                            { id: "perineum", type: "ellipse", cx: 150, cy: 265, rx: 8, ry: 10 }
                         ];
                     }
 
@@ -180,7 +192,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
                         el.setAttribute("stroke", "#888");
                         el.setAttribute("stroke-width", "1");
-                        el.setAttribute("fill", selectedZones.has(s.id) ? "#e63946" : "#ccc");
+                        el.setAttribute("fill", selectedZones.has(s.id) ? "#e63946" : "#d4d4d4");
                         el.style.cursor = "pointer";
                         el.style.transition = "fill 0.2s";
 
@@ -190,7 +202,7 @@ document.addEventListener('DOMContentLoaded', () => {
                             } else {
                                 selectedZones.add(s.id);
                             }
-                            renderSVG(); // Перерисовываем для обновления цвета
+                            renderSVG();
                             updateTotal();
                         });
 
@@ -217,7 +229,6 @@ document.addEventListener('DOMContentLoaded', () => {
                     listEl.textContent = selectedNames.length > 0 ? selectedNames.join("\n") : "Зоны не выбраны";
                 }
 
-                // Слушатели
                 ageSelect.addEventListener('change', () => {
                     selectedZones.clear();
                     renderSVG();
@@ -238,7 +249,6 @@ document.addEventListener('DOMContentLoaded', () => {
                     renderSVG();
                 });
 
-                // Первичная отрисовка
                 renderSVG();
                 updateTotal();
             };
