@@ -55,7 +55,7 @@ document.addEventListener('DOMContentLoaded', () => {
                         color: var(--text-color);
                     }
                     .gcs-select-wrap {
-                        width: 160px !important; /* Чуть шире, так как текст длинный */
+                        width: 160px !important; /* Шире, так как текст длинный */
                         flex-shrink: 0;
                     }
                     .gcs-select {
@@ -171,7 +171,7 @@ document.addEventListener('DOMContentLoaded', () => {
                         totalEl.textContent = total;
 
                         // Интерпретация
-                        if (total > 0) { // Показываем результат только если хотя бы что-то выбрано
+                        if (total > 0) { 
                             resultBox.style.display = 'block';
                             let info = "";
                             let color = "";
