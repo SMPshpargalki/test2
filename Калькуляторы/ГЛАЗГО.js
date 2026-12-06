@@ -12,11 +12,10 @@ document.addEventListener('DOMContentLoaded', () => {
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.className = 'calculator-btn';
-        btn.textContent = 'Шкала комы Глазго'; // Убрали (GCS)
+        btn.textContent = 'Шкала комы Глазго';
         
         btn.addEventListener('click', () => {
             
-            // HTML-каркас с компактными стилями
             const contentHtml = `
                 <style>
                     .gcs-container {
@@ -55,7 +54,7 @@ document.addEventListener('DOMContentLoaded', () => {
                         color: var(--text-color);
                     }
                     .gcs-select-wrap {
-                        width: 160px !important; /* Шире, так как текст длинный */
+                        width: 160px !important;
                         flex-shrink: 0;
                     }
                     .gcs-select {
@@ -118,7 +117,6 @@ document.addEventListener('DOMContentLoaded', () => {
                 </div>
             `;
 
-            // Логика инициализации
             const initCalculator = () => {
                 const container = document.getElementById('gcs-rows-container');
                 const totalEl = document.getElementById('gcs-total-val');
@@ -141,7 +139,6 @@ document.addEventListener('DOMContentLoaded', () => {
                     select.className = 'gcs-select';
                     select.id = `gcs-select-${index}`;
                     
-                    // Добавляем пустой пункт
                     select.innerHTML = `<option value="0">—</option>` +
                         item.options.map(o => `<option value="${o.score}">${o.text}</option>`).join("");
 
@@ -156,12 +153,10 @@ document.addEventListener('DOMContentLoaded', () => {
                     row.appendChild(score);
                     container.appendChild(row);
 
-                    // Обработчик изменения
                     select.addEventListener('change', () => {
                         const currentVal = parseInt(select.value) || 0;
                         score.textContent = currentVal;
                         
-                        // Считаем сумму
                         let total = 0;
                         gcsData.forEach((_, i) => {
                             const s = document.getElementById(`gcs-select-${i}`);
@@ -170,7 +165,6 @@ document.addEventListener('DOMContentLoaded', () => {
                         
                         totalEl.textContent = total;
 
-                        // Интерпретация
                         if (total > 0) { 
                             resultBox.style.display = 'block';
                             let info = "";
@@ -190,8 +184,8 @@ document.addEventListener('DOMContentLoaded', () => {
                 });
             };
 
-            // Открываем страницу калькулятора
-            window.openCalculatorPage('Шкала комы Глазго', contentHtml, initCalculator);
+            // Изменен заголовок в шапке на "ГЛАЗГО"
+            window.openCalculatorPage('ГЛАЗГО', contentHtml, initCalculator);
         });
 
         calculatorsList.appendChild(btn);
