@@ -25,7 +25,7 @@ document.addEventListener('DOMContentLoaded', () => {
             
             const contentHtml = `
                 <style>
-                    /* Точечные стили: уменьшаем шрифты и отступы, не ломая длинный текст */
+                    /* Точечные стили: уменьшаем шрифты и отступы, сохраняя текст */
                     .shox-compact-container {
                         display: flex;
                         flex-direction: column;
@@ -34,9 +34,11 @@ document.addEventListener('DOMContentLoaded', () => {
                     }
                     .shox-compact-title {
                         font-size: 16px !important;
-                        margin: 0 0 8px 0 !important;
+                        font-weight: 800 !important; /* Жирный шрифт */
+                        margin: 0 0 5px 0 !important; /* Уменьшенный отступ */
                         text-align: center;
                         line-height: 1.2;
+                        color: var(--text-color);
                     }
                     .shox-compact-list {
                         display: flex;
@@ -50,22 +52,23 @@ document.addEventListener('DOMContentLoaded', () => {
                         background: var(--panel-sub-bg);
                         border: 1px solid var(--panel-border);
                         border-radius: 6px;
-                        padding: 6px 10px !important; /* Уменьшенные внутренние отступы */
+                        padding: 6px 10px !important;
                         gap: 8px !important;
                     }
                     .shox-compact-label {
                         font-size: 13px !important;
                         line-height: 1.1 !important;
                         font-weight: 400 !important;
+                        color: var(--text-color);
                     }
                     .shox-compact-select-wrap {
-                        width: 140px !important; /* Чуть шире для длинных ответов */
+                        width: 140px !important;
                         flex-shrink: 0;
                     }
                     .shox-compact-select {
                         width: 100% !important;
                         padding: 4px 20px 4px 6px !important;
-                        font-size: 12px !important; /* Мелкий шрифт в списке */
+                        font-size: 12px !important;
                         height: 28px !important;
                         border-radius: 4px;
                         border: 1px solid var(--panel-border);
@@ -86,6 +89,7 @@ document.addEventListener('DOMContentLoaded', () => {
                         font-weight: 800;
                         width: 18px;
                         text-align: right;
+                        color: var(--text-color);
                     }
                     .shox-compact-total {
                         padding: 10px 12px !important;
