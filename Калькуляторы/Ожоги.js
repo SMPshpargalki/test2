@@ -1,7 +1,7 @@
 document.addEventListener('DOMContentLoaded', () => {
     const calculatorsList = document.getElementById('calculators-list');
 
-    // МОИ ПЕРВОНАЧАЛЬНЫЕ РАСЧЕТЫ (зоны разделены равномерно)
+    // ВАШИ ТОЧНЫЕ ДАННЫЕ (без дробления на правую/левую половины, кроме тех, что вы указали отдельно)
     const burnData = {
         "0-1": {
             head_front: 9.5, head_back: 9.5, neck_f_r: 0.5, neck_f_l: 0.5, neck_b_r: 0.5, neck_b_l: 0.5,
@@ -51,22 +51,22 @@ document.addEventListener('DOMContentLoaded', () => {
     };
 
     const zoneNames = {
-        head_front: "Голова (лоб/лицо)", head_back: "Голова (затылок/темечко)",
+        head_front: "Голова спереди", head_back: "Голова сзади",
         neck_f_r: "Шея спереди справа", neck_f_l: "Шея спереди слева", neck_b_r: "Шея сзади справа", neck_b_l: "Шея сзади слева",
         chest_f_r: "Грудная клетка спереди справа", chest_f_l: "Грудная клетка спереди слева", chest_b_r: "Грудная клетка сзади справа", chest_b_l: "Грудная клетка сзади слева",
         abdomen_up_r: "Живот сверху справа", abdomen_up_l: "Живот сверху слева", abdomen_down_r: "Живот снизу справа", abdomen_down_l: "Живот снизу слева",
         lower_back_up_r: "Поясница сверху справа", lower_back_up_l: "Поясница сверху слева", lower_back_down_r: "Поясница снизу справа", lower_back_down_l: "Поясница снизу слева",
         perineum: "Промежность",
-        r_sh_up_f: "Правое плечо спереди сверху", r_sh_down_f: "Правое плечо спереди снизу", l_sh_up_f: "Левое плечо спереди сверху", l_sh_down_f: "Левое плечо спереди снизу",
-        r_fa_up_f: "Правое предплечье спереди сверху", r_fa_down_f: "Правое предплечье спереди снизу", l_fa_up_f: "Левое предплечье спереди сверху", l_fa_down_f: "Левое предплечье спереди снизу",
+        r_sh_up_f: "Правое плечо спереди (верх)", r_sh_down_f: "Правое плечо спереди (низ)", l_sh_up_f: "Левое плечо спереди (верх)", l_sh_down_f: "Левое плечо спереди (низ)",
+        r_fa_up_f: "Правое предплечье спереди (верх)", r_fa_down_f: "Правое предплечье спереди (низ)", l_fa_up_f: "Левое предплечье спереди (верх)", l_fa_down_f: "Левое предплечье спереди (низ)",
         r_hand_f: "Правая кисть (ладонь)", l_hand_f: "Левая кисть (ладонь)",
-        r_sh_up_b: "Правое плечо сзади сверху", r_sh_down_b: "Правое плечо сзади снизу", l_sh_up_b: "Левое плечо сзади сверху", l_sh_down_b: "Левое плечо сзади снизу",
-        r_fa_up_b: "Правое предплечье сзади сверху", r_fa_down_b: "Правое предплечье сзади снизу", l_fa_up_b: "Левое предплечье сзади сверху", l_fa_down_b: "Левое предплечье сзади снизу",
+        r_sh_up_b: "Правое плечо сзади (верх)", r_sh_down_b: "Правое плечо сзади (низ)", l_sh_up_b: "Левое плечо сзади (верх)", l_sh_down_b: "Левое плечо сзади (низ)",
+        r_fa_up_b: "Правое предплечье сзади (верх)", r_fa_down_b: "Правое предплечье сзади (низ)", l_fa_up_b: "Левое предплечье сзади (верх)", l_fa_down_b: "Левое предплечье сзади (низ)",
         r_hand_b: "Правая кисть (тыл)", l_hand_b: "Левая кисть (тыл)",
-        r_th_up_f: "Правое бедро спереди сверху", r_th_down_f: "Правое бедро спереди снизу", l_th_up_f: "Левое бедро спереди сверху", l_th_down_f: "Левое бедро спереди снизу",
-        r_ca_up_f: "Правая голень спереди сверху", r_ca_down_f: "Правая голень спереди снизу", l_ca_up_f: "Левая голень спереди сверху", l_ca_down_f: "Левая голень спереди снизу",
-        r_th_up_b: "Правое бедро сзади сверху", r_th_down_b: "Правое бедро сзади снизу", l_th_up_b: "Левое бедро сзади сверху", l_th_down_b: "Левое бедро сзади снизу",
-        r_ca_up_b: "Правая голень сзади сверху", r_ca_down_b: "Правая голень сзади снизу", l_ca_up_b: "Левая голень сзади сверху", l_ca_down_b: "Левая голень сзади снизу",
+        r_th_up_f: "Правое бедро спереди (верх)", r_th_down_f: "Правое бедро спереди (низ)", l_th_up_f: "Левое бедро спереди (верх)", l_th_down_f: "Левое бедро спереди (низ)",
+        r_ca_up_f: "Правая голень спереди (верх)", r_ca_down_f: "Правая голень спереди (низ)", l_ca_up_f: "Левая голень спереди (верх)", l_ca_down_f: "Левая голень спереди (низ)",
+        r_th_up_b: "Правое бедро сзади (верх)", r_th_down_b: "Правое бедро сзади (низ)", l_th_up_b: "Левое бедро сзади (верх)", l_th_down_b: "Левое бедро сзади (низ)",
+        r_ca_up_b: "Правая голень сзади (верх)", r_ca_down_b: "Правая голень сзади (низ)", l_ca_up_b: "Левая голень сзади (верх)", l_ca_down_b: "Левая голень сзади (низ)",
         r_butt: "Правая ягодица", l_butt: "Левая ягодица",
         r_foot: "Правая стопа", l_foot: "Левая стопа"
     };
@@ -84,18 +84,15 @@ document.addEventListener('DOMContentLoaded', () => {
                     .burn-container { display: flex; flex-direction: column; gap: 5px; height: 100%; overflow-y: auto; }
                     .burn-age-select { width: 100%; padding: 10px; border-radius: 8px; border: 1px solid var(--panel-border); background: var(--panel-bg); color: var(--text-color); font-size: 15px; font-weight: 500; outline: none; flex-shrink: 0; }
                     
-                    /* Блок с общей площадью теперь сверху */
                     .burn-total-box { display: flex; justify-content: space-between; padding: 12px 15px; background: var(--panel-sub-bg); border-radius: 8px; border: 1px solid var(--panel-border); font-size: 18px; font-weight: bold; color: var(--text-color); margin-top: 5px; flex-shrink: 0; }
                     
                     .burn-view-toggle { display: flex; gap: 10px; margin-top: 5px; flex-shrink: 0; }
                     .burn-view-toggle button { flex: 1; padding: 10px; border: none; border-radius: 8px; font-size: 15px; font-weight: bold; background: var(--panel-sub-bg); color: var(--text-color); cursor: pointer; transition: 0.2s; }
                     .burn-view-toggle button.active { background: var(--btn-main); color: #fff; }
                     
-                    /* Контейнер для эскиза */
                     .burn-svg-wrapper { flex: 1; display: flex; justify-content: center; align-items: stretch; background: var(--panel-sub-bg); border-radius: 12px; padding: 5px; margin-top: 5px; border: 1px solid var(--panel-border); min-height: 200px; }
                     .burn-svg-wrapper svg { height: 100%; width: 100%; max-width: 250px; object-fit: contain; } 
                     
-                    /* Список зон теперь снизу */
                     .burn-selected-text { font-size: 13px; color: var(--text-color); line-height: 1.4; white-space: pre-wrap; margin-top: 5px; flex-shrink: 0; padding-bottom: 20px; }
                 </style>
 
@@ -109,7 +106,6 @@ document.addEventListener('DOMContentLoaded', () => {
                         <option value="adult">15 лет и взрослые</option>
                     </select>
 
-                    <!-- Блок с общей площадью перемещен сюда, наверх -->
                     <div class="burn-total-box" id="burn-total-box" style="display: none;">
                         Общая площадь: <span id="burn-total-val">0</span> %
                     </div>
@@ -121,7 +117,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
                     <div class="burn-svg-wrapper" id="burn-svg-container" style="display: none;"></div>
                     
-                    <!-- Список зон теперь под человечком -->
                     <div class="burn-selected-text" id="burn-selected-list" style="display: none;"></div>
                 </div>
             `;
@@ -263,6 +258,7 @@ document.addEventListener('DOMContentLoaded', () => {
                         el.style.transition = "fill 0.2s";
 
                         el.addEventListener('click', () => {
+                            // Синхронизация стоп и кистей
                             let syncIds = [s.id];
                             if (s.id === 'r_foot') syncIds = ['r_foot'];
                             if (s.id === 'l_foot') syncIds = ['l_foot'];
