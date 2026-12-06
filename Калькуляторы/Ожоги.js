@@ -81,15 +81,22 @@ document.addEventListener('DOMContentLoaded', () => {
             
             const contentHtml = `
                 <style>
-                    .burn-container { display: flex; flex-direction: column; gap: 5px; height: 100%; }
-                    .burn-age-select { width: 100%; padding: 10px; border-radius: 8px; border: 1px solid var(--panel-border); background: var(--panel-bg); color: var(--text-color); font-size: 15px; font-weight: 500; outline: none; }
-                    .burn-view-toggle { display: flex; gap: 10px; margin-top: 5px; }
+                    .burn-container { display: flex; flex-direction: column; gap: 5px; height: 100%; overflow-y: auto; }
+                    .burn-age-select { width: 100%; padding: 10px; border-radius: 8px; border: 1px solid var(--panel-border); background: var(--panel-bg); color: var(--text-color); font-size: 15px; font-weight: 500; outline: none; flex-shrink: 0; }
+                    
+                    /* Блок с общей площадью теперь сверху */
+                    .burn-total-box { display: flex; justify-content: space-between; padding: 12px 15px; background: var(--panel-sub-bg); border-radius: 8px; border: 1px solid var(--panel-border); font-size: 18px; font-weight: bold; color: var(--text-color); margin-top: 5px; flex-shrink: 0; }
+                    
+                    .burn-view-toggle { display: flex; gap: 10px; margin-top: 5px; flex-shrink: 0; }
                     .burn-view-toggle button { flex: 1; padding: 10px; border: none; border-radius: 8px; font-size: 15px; font-weight: bold; background: var(--panel-sub-bg); color: var(--text-color); cursor: pointer; transition: 0.2s; }
                     .burn-view-toggle button.active { background: var(--btn-main); color: #fff; }
-                    .burn-svg-wrapper { flex: 1; display: flex; justify-content: center; align-items: stretch; background: var(--panel-sub-bg); border-radius: 12px; padding: 5px; margin-top: 5px; border: 1px solid var(--panel-border); min-height: 0; max-height: 50vh; /* Ограничение высоты */ }
-                    .burn-svg-wrapper svg { height: 100%; width: 100%; max-width: 250px; } 
-                    .burn-total-box { display: flex; justify-content: space-between; padding: 12px 15px; background: var(--panel-sub-bg); border-radius: 8px; border: 1px solid var(--panel-border); font-size: 18px; font-weight: bold; color: var(--text-color); margin-top: 5px; flex-shrink: 0; }
-                    .burn-selected-text { font-size: 13px; color: var(--text-color); line-height: 1.4; white-space: pre-wrap; margin-top: 5px; }
+                    
+                    /* Контейнер для эскиза */
+                    .burn-svg-wrapper { flex: 1; display: flex; justify-content: center; align-items: stretch; background: var(--panel-sub-bg); border-radius: 12px; padding: 5px; margin-top: 5px; border: 1px solid var(--panel-border); min-height: 200px; }
+                    .burn-svg-wrapper svg { height: 100%; width: 100%; max-width: 250px; object-fit: contain; } 
+                    
+                    /* Список зон теперь снизу */
+                    .burn-selected-text { font-size: 13px; color: var(--text-color); line-height: 1.4; white-space: pre-wrap; margin-top: 5px; flex-shrink: 0; padding-bottom: 20px; }
                 </style>
 
                 <div class="burn-container">
@@ -102,17 +109,19 @@ document.addEventListener('DOMContentLoaded', () => {
                         <option value="adult">15 лет и взрослые</option>
                     </select>
 
+                    <!-- Блок с общей площадью перемещен сюда, наверх -->
+                    <div class="burn-total-box" id="burn-total-box" style="display: none;">
+                        Общая площадь: <span id="burn-total-val">0</span> %
+                    </div>
+
                     <div class="burn-view-toggle" style="display: none;" id="burn-controls">
                         <button type="button" id="btn-front" class="active">Спереди</button>
                         <button type="button" id="btn-back">Сзади</button>
                     </div>
 
                     <div class="burn-svg-wrapper" id="burn-svg-container" style="display: none;"></div>
-
-                    <div class="burn-total-box" id="burn-total-box" style="display: none;">
-                        Общая площадь: <span id="burn-total-val">0</span> %
-                    </div>
                     
+                    <!-- Список зон теперь под человечком -->
                     <div class="burn-selected-text" id="burn-selected-list" style="display: none;"></div>
                 </div>
             `;
@@ -138,7 +147,6 @@ document.addEventListener('DOMContentLoaded', () => {
                     container.innerHTML = '';
                     const svgNS = "http://www.w3.org/2000/svg";
                     const svg = document.createElementNS(svgNS, "svg");
-                    // viewBox увеличен, чтобы человечек казался меньше и были отступы
                     svg.setAttribute("viewBox", "0 0 250 550");
                     
                     const bg = document.createElementNS(svgNS, "ellipse");
@@ -149,7 +157,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     svg.appendChild(bg);
 
                     let shapes = [];
-                    // Пропорции сделаны компактнее
+
                     if (currentView === 'front') {
                         shapes = [
                             { id: "head_front", type: "ellipse", cx: 125, cy: 50, rx: 25, ry: 30 },
@@ -167,7 +175,6 @@ document.addEventListener('DOMContentLoaded', () => {
                             
                             { id: "perineum", type: "ellipse", cx: 125, cy: 240, rx: 10, ry: 12 },
                             
-                            // Руки (на безопасном расстоянии от торса)
                             { id: "l_sh_up_f", type: "rect", x: 175, y: 100, w: 18, h: 40, rx: 8 },
                             { id: "l_sh_down_f", type: "rect", x: 175, y: 140, w: 18, h: 40, rx: 8 },
                             { id: "l_fa_up_f", type: "rect", x: 177, y: 180, w: 14, h: 45, rx: 6 },
@@ -180,7 +187,6 @@ document.addEventListener('DOMContentLoaded', () => {
                             { id: "r_fa_down_f", type: "rect", x: 59, y: 225, w: 14, h: 45, rx: 6 },
                             { id: "r_hand_f", type: "ellipse", cx: 66, cy: 285, rx: 10, ry: 15 },
                             
-                            // Ноги (слегка расставлены)
                             { id: "l_th_up_f", type: "rect", x: 128, y: 250, w: 30, h: 55, rx: 10 },
                             { id: "l_th_down_f", type: "rect", x: 130, y: 305, w: 26, h: 50, rx: 10 },
                             { id: "l_ca_up_f", type: "rect", x: 132, y: 355, w: 22, h: 50, rx: 10 },
