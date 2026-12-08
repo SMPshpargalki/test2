@@ -1372,11 +1372,12 @@ body:has(#page-algorithms-child-list[style*="display: block"]) .header-title-mai
    27. КОНТЕЙНЕР НОЗОЛОГИИ НА СТРАНИЦЕ СПИСКА АЛГОРИТМОВ
    Контейнер с зелеными кнопками переносится сюда из хранилища,
    поэтому задаем ему раскладку и отступы вручную
-   (у .template-btn здесь margin: 0 по секции 20.1)
+   (у .template-btn здесь margin: 0 по секции 20.1).
+   !important — страховка на случай инлайн-стилей display от JS
    ========================================= */
 #algorithms-list-content > .accordion-content,
 #algorithms-child-list-content > .accordion-content {
-    display: flex;
+    display: flex !important;
     flex-direction: column;
     gap: 12px;
     width: 100%;
