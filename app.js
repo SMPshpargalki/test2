@@ -10,15 +10,12 @@ document.addEventListener('DOMContentLoaded', () => {
     const shpargalkiSearchInput = document.getElementById('shpargalki-search-input');
     const calculatorsSearchInput = document.getElementById('calculators-search-input');
     const clearCalculatorsSearchBtn = document.getElementById('clear-calculators-search');
-    
-    // Поиск алгоритмов (Взрослые и Детские)
+    const icd10SearchInput = document.getElementById('icd10-search-input');
+    const clearIcd10SearchBtn = document.getElementById('clear-icd10-search');
     const algorithmsSearchInput = document.getElementById('algorithms-search-input');
     const clearAlgorithmsSearchBtn = document.getElementById('clear-algorithms-search');
     const algorithmsChildSearchInput = document.getElementById('algorithms-child-search-input');
     const clearAlgorithmsChildSearchBtn = document.getElementById('clear-algorithms-child-search');
-
-    const icd10SearchInput = document.getElementById('icd10-search-input');
-    const clearIcd10SearchBtn = document.getElementById('clear-icd10-search');
 
     const pageMain = document.getElementById('page-main');
     const pageTemplates = document.getElementById('page-templates');
@@ -26,23 +23,18 @@ document.addEventListener('DOMContentLoaded', () => {
     const pageCalculators = document.getElementById('page-calculators');
     const pageAlgorithms = document.getElementById('page-algorithms');
     const pageAlgorithmsChild = document.getElementById('page-algorithms-child');
-
     const pageAlgorithmsList = document.getElementById('page-algorithms-list');
     const algorithmsListContent = document.getElementById('algorithms-list-content');
     const pageAlgorithmsChildList = document.getElementById('page-algorithms-child-list');
     const algorithmsChildListContent = document.getElementById('algorithms-child-list-content');
-
     const pageTemplatesList = document.getElementById('page-templates-list');
     const templatesListContent = document.getElementById('templates-list-content');
-
     const pageIcd10Sections = document.getElementById('page-icd10-sections');
     const pageIcd10List = document.getElementById('page-icd10-list');
     const icd10ListContent = document.getElementById('icd10-list-content');
     const icd10MenuBtn = document.getElementById('icd10-menu-btn');
-
     const pageSingleCalculator = document.getElementById('page-single-calculator');
     const calcRenderContainer = document.getElementById('calc-render-container');
-
     const pageSingleAlgorithm = document.getElementById('page-single-algorithm');
     const algorithmRenderContainer = document.getElementById('algorithm-render-container');
 
@@ -90,12 +82,6 @@ document.addEventListener('DOMContentLoaded', () => {
     }
     function saveTheme(theme) {
         try { localStorage.setItem('theme', theme); } catch (e) {}
-    }
-
-    function stripHtml(html) {
-        const div = document.createElement('div');
-        div.innerHTML = html;
-        return (div.textContent || '').replace(/\s+/g, ' ');
     }
 
     function matchesQuery(text, query) {
@@ -237,20 +223,11 @@ document.addEventListener('DOMContentLoaded', () => {
     };
 
     window.goToAlgorithms = function () {
-        // При входе очищаем поиск и сбрасываем фильтр
-        if (algorithmsSearchInput) {
-            algorithmsSearchInput.value = '';
-            filterAlgorithms();
-        }
         showAlgorithmsPage();
         history.pushState({ page: 'algorithms' }, '', '#algorithms');
     };
 
     window.goToAlgorithmsChild = function () {
-        if (algorithmsChildSearchInput) {
-            algorithmsChildSearchInput.value = '';
-            filterAlgorithmsChild();
-        }
         showAlgorithmsChildPage();
         history.pushState({ page: 'algorithms-child' }, '', '#algorithms-child');
     };
@@ -260,12 +237,52 @@ document.addEventListener('DOMContentLoaded', () => {
         history.pushState({ page: 'icd10-sections' }, '', '#icd10');
     };
 
-    window.goBack = function () {
-        history.back();
+    // =========================================
+    // 5. ОТКРЫТИЕ СПИСКА АЛГОРИТМОВ (ВЗРОСЛЫЕ)
+    // =========================================
+    window.openAlgorithmsList = function (title, item) {
+        if (pageAlgorithms && pageAlgorithms.style.display === 'block') {
+            scrollPositions['algorithms'] = getScrollTop();
+        }
+
+        const sourceContent = item.querySelector('.accordion-content');
+        if (algorithmsListContent) {
+            algorithmsListContent.innerHTML = '';
+            if (sourceContent) {
+                Array.from(sourceContent.children).forEach(child => {
+                    algorithmsListContent.appendChild(child);
+                });
+            }
+        }
+
+        showAlgorithmsListPage(title);
+        history.pushState({ page: 'algorithms-list', title: title }, '', '#algorithms-list');
     };
 
     // =========================================
-    // 5. ОТКРЫТИЕ СПИСКА ШАБЛОНОВ
+    // 6. ОТКРЫТИЕ СПИСКА АЛГОРИТМОВ (ДЕТСКИЕ)
+    // =========================================
+    window.openAlgorithmsChildList = function (title, item) {
+        if (pageAlgorithmsChild && pageAlgorithmsChild.style.display === 'block') {
+            scrollPositions['algorithms-child'] = getScrollTop();
+        }
+
+        const sourceContent = item.querySelector('.accordion-content');
+        if (algorithmsChildListContent) {
+            algorithmsChildListContent.innerHTML = '';
+            if (sourceContent) {
+                Array.from(sourceContent.children).forEach(child => {
+                    algorithmsChildListContent.appendChild(child);
+                });
+            }
+        }
+
+        showAlgorithmsChildListPage(title);
+        history.pushState({ page: 'algorithms-child-list', title: title }, '', '#algorithms-child-list');
+    };
+
+    // =========================================
+    // 7. ОТКРЫТИЕ СПИСКА ШАБЛОНОВ
     // =========================================
     window.openTemplatesList = function (title, item) {
         if (pageTemplates && pageTemplates.style.display === 'block') {
@@ -296,50 +313,6 @@ document.addEventListener('DOMContentLoaded', () => {
         if (themeToggle) themeToggle.style.display = 'none';
         resetPageScroll();
     }
-
-    // =========================================
-    // 6. ОТКРЫТИЕ СПИСКА АЛГОРИТМОВ (ВЗРОСЛЫЕ)
-    // =========================================
-    window.openAlgorithmsList = function (title, item) {
-        if (pageAlgorithms && pageAlgorithms.style.display === 'block') {
-            scrollPositions['algorithms'] = getScrollTop();
-        }
-
-        const sourceContent = item.querySelector('.accordion-content');
-        if (algorithmsListContent) {
-            algorithmsListContent.innerHTML = '';
-            if (sourceContent) {
-                Array.from(sourceContent.children).forEach(child => {
-                    algorithmsListContent.appendChild(child);
-                });
-            }
-        }
-
-        showAlgorithmsListPage(title);
-        history.pushState({ page: 'algorithms-list', title: title }, '', '#algorithms-list');
-    };
-
-    // =========================================
-    // 7. ОТКРЫТИЕ СПИСКА АЛГОРИТМОВ (ДЕТСКИЕ)
-    // =========================================
-    window.openAlgorithmsChildList = function (title, item) {
-        if (pageAlgorithmsChild && pageAlgorithmsChild.style.display === 'block') {
-            scrollPositions['algorithms-child'] = getScrollTop();
-        }
-
-        const sourceContent = item.querySelector('.accordion-content');
-        if (algorithmsChildListContent) {
-            algorithmsChildListContent.innerHTML = '';
-            if (sourceContent) {
-                Array.from(sourceContent.children).forEach(child => {
-                    algorithmsChildListContent.appendChild(child);
-                });
-            }
-        }
-
-        showAlgorithmsChildListPage(title);
-        history.pushState({ page: 'algorithms-child-list', title: title }, '', '#algorithms-child-list');
-    };
 
     // =========================================
     // 8. ОТКРЫТИЕ КАЛЬКУЛЯТОРА
@@ -489,19 +462,53 @@ document.addEventListener('DOMContentLoaded', () => {
     };
 
     // =========================================
-    // 10. КНОПКИ МЕНЮ
+    // 10. КНОПКИ МЕНЮ (ЯВНО ПРИВЯЗЫВАЕМ)
     // =========================================
-    if (templatesMenuBtn) templatesMenuBtn.addEventListener('click', () => window.goToTemplates());
-    if (shpargalkiMenuBtn) shpargalkiMenuBtn.addEventListener('click', () => window.goToShpargalki());
-    if (calculatorsMenuBtn) calculatorsMenuBtn.addEventListener('click', () => window.goToCalculators());
-    if (algorithmsAdultMenuBtn) algorithmsAdultMenuBtn.addEventListener('click', () => window.goToAlgorithms());
-    if (algorithmsChildMenuBtn) algorithmsChildMenuBtn.addEventListener('click', () => window.goToAlgorithmsChild());
-    if (icd10MenuBtn) icd10MenuBtn.addEventListener('click', () => window.goToIcd10Sections());
-    if (appendicesMenuBtn) appendicesMenuBtn.addEventListener('click', () => {
-        window.openModal("Приложения к алгоритмам", "Раздел в разработке. Содержимое будет добавлено.");
-    });
+    if (templatesMenuBtn) {
+        templatesMenuBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            window.goToTemplates();
+        });
+    }
+    if (shpargalkiMenuBtn) {
+        shpargalkiMenuBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            window.goToShpargalki();
+        });
+    }
+    if (calculatorsMenuBtn) {
+        calculatorsMenuBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            window.goToCalculators();
+        });
+    }
+    if (algorithmsAdultMenuBtn) {
+        algorithmsAdultMenuBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            window.goToAlgorithms();
+        });
+    }
+    if (algorithmsChildMenuBtn) {
+        algorithmsChildMenuBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            window.goToAlgorithmsChild();
+        });
+    }
+    if (icd10MenuBtn) {
+        icd10MenuBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            window.goToIcd10Sections();
+        });
+    }
+    if (appendicesMenuBtn) {
+        appendicesMenuBtn.addEventListener('click', () => {
+            window.openModal("Приложения к алгоритмам", "Раздел в разработке. Содержимое будет добавлено.");
+        });
+    }
 
-    if (backBtn) backBtn.addEventListener('click', () => window.goBack());
+    if (backBtn) {
+        backBtn.addEventListener('click', () => history.back());
+    }
 
     // =========================================
     // 11. ТЕМА
