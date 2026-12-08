@@ -255,9 +255,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (themeToggle) themeToggle.style.display = 'none';
         returnAlgorithmsChildren();
         
-        // Восстанавливаем поиск
         if (algorithmsSearchInput) {
-            // Если мы вернулись назад, текст уже сохранен в поле. Просто применяем фильтр.
             filterAlgorithms();
         }
         
@@ -278,7 +276,6 @@ document.addEventListener('DOMContentLoaded', () => {
         if (themeToggle) themeToggle.style.display = 'none';
         returnAlgorithmsChildChildren();
         
-        // Восстанавливаем поиск
         if (algorithmsChildSearchInput) {
             filterAlgorithmsChild();
         }
@@ -363,7 +360,6 @@ document.addEventListener('DOMContentLoaded', () => {
     };
 
     window.goToAlgorithms = function () {
-        // Сбрасываем поиск при входе
         if (algorithmsSearchInput) algorithmsSearchInput.value = '';
         showAlgorithmsPage(false);
         history.pushState({ page: 'algorithms' }, '', '#algorithms');
@@ -1210,19 +1206,32 @@ document.addEventListener('DOMContentLoaded', () => {
     // 16. СИСТЕМНАЯ НАЗАД
     // =========================================
     window.addEventListener('popstate', () => {
-        if (templateModal && templateModal.style.display === 'flex') { closeModalUI(); return; }
-        if (pageSingleCalculator && pageSingleCalculator.style.display === 'block') { showCalculatorsPage(); return; }
-        
+        // Если открыто модальное окно - закрываем его
+        if (templateModal && templateModal.style.display === 'flex') {
+            closeModalUI();
+            return;
+        }
+
+        // Если открыт калькулятор - возвращаемся к списку калькуляторов
+        if (pageSingleCalculator && pageSingleCalculator.style.display === 'block') {
+            showCalculatorsPage();
+            return;
+        }
+
+        // Если открыта таблица алгоритма - возвращаемся к списку алгоритмов (зеленые кнопки)
         if (pageSingleAlgorithm && pageSingleAlgorithm.style.display === 'block') {
+            // Проверяем, детский это алгоритм или взрослый, по состоянию истории
             if (history.state && history.state.page === 'single-algorithm-child') {
-                showAlgorithmsChildListPage(headerTitle.textContent); 
+                showAlgorithmsChildListPage(headerTitle.textContent);
             } else {
                 showAlgorithmsListPage(headerTitle.textContent);
             }
             return;
         }
 
+        // Если открыт список алгоритмов (зеленые кнопки) - возвращаемся к синим кнопкам категорий
         if (pageAlgorithmsList && pageAlgorithmsList.style.display === 'block') {
+            // НЕ ДЕЛАЕМ pushState. Просто показываем страницу синих кнопок с восстановлением состояния.
             showAlgorithmsPage(true);
             return;
         }
@@ -1231,11 +1240,13 @@ document.addEventListener('DOMContentLoaded', () => {
             return;
         }
 
+        // Если открыт список шаблонов - возвращаемся к нозологиям
         if (pageTemplatesList && pageTemplatesList.style.display === 'block') {
             showTemplatesPage(true);
             return;
         }
 
+        // Если открыт список МКБ-10 - возвращаемся к разделам
         if (pageIcd10List && pageIcd10List.style.display === 'block') {
             if (history.state && history.state.page === 'icd10-sublist' && history.state.sub) {
                 showIcd10SubListFromHistory(history.state.sub);
@@ -1245,21 +1256,25 @@ document.addEventListener('DOMContentLoaded', () => {
             return;
         }
 
+        // Если открыты разделы МКБ-10 - возвращаемся на главную
         if (pageIcd10Sections && pageIcd10Sections.style.display === 'block') {
             showMainPage();
             return;
         }
 
+        // Если открыты шаблоны (нозологии) - возвращаемся на главную
         if (pageTemplates && pageTemplates.style.display === 'block') {
             showMainPage();
             return;
         }
 
+        // Если открыты детские алгоритмы (синие кнопки) - возвращаемся на главную
         if (pageAlgorithmsChild && pageAlgorithmsChild.style.display === 'block') {
             showMainPage();
             return;
         }
 
+        // Если открыты шпаргалки, калькуляторы, взрослые алгоритмы (синие кнопки) - возвращаемся на главную
         if ((pageShpargalki && pageShpargalki.style.display === 'block') ||
             (pageCalculators && pageCalculators.style.display === 'block') ||
             (pageAlgorithms && pageAlgorithms.style.display === 'block')) {
