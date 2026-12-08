@@ -82,7 +82,7 @@ html, body {
 .cross { background-color: #000000; color: red; font-size: 28px; font-weight: bold; border-radius: 50%; width: 40px; height: 40px; display: flex; justify-content: center; align-items: center; line-height: 1; }
 body.dark-theme .cross { background-color: #ffffff; }
 
-/* Заголовок забирает всё свободное место */
+/* Заголовок забирает всё свободное место, текст переносится, если не влезает */
 .header-title-main { 
     font-size: 26px; 
     font-weight: 800; 
@@ -91,9 +91,17 @@ body.dark-theme .cross { background-color: #ffffff; }
     flex: 1 1 auto; 
     padding: 0 5px; 
     min-width: 0; 
-    white-space: nowrap; 
-    overflow: hidden; 
-    text-overflow: ellipsis; 
+    
+    /* Разрешаем перенос строк */
+    white-space: normal; 
+    word-break: break-word;
+    
+    /* Ограничиваем максимум двумя строками */
+    display: -webkit-box;
+    -webkit-line-clamp: 2; 
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    line-height: 1.2;
 }
 
 .header-subtitle { font-size: 22px; font-weight: 800; color: var(--text-color); white-space: nowrap; }
@@ -1242,7 +1250,7 @@ body.dark-theme .algorithm-table th {
 /* Левая колонка (Диагнозы) - ровно 35% */
 .algorithm-table .sticky-col {
     width: 35%; 
-    background-color: var(--panel-sub-bg);
+    background-color: var(--panel-bg); /* Изменено: теперь цвет как у таблицы */
     position: sticky;
     left: 0;
     z-index: 5;
