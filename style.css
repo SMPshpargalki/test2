@@ -205,6 +205,20 @@ body.dark-theme .cross { background-color: #ffffff; }
     display: none !important;
 }
 
+/* Раскрытые совпадения поиска на странице нозологий шаблонов:
+   геометрия кнопок как на странице списка (полная ширина, шаг 8px) */
+.template-search-matches {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding-bottom: 4px;
+}
+
+.template-search-matches .template-btn {
+    width: 100%;
+    margin: 0;
+}
+
 /* =========================================
    7.1. СТРАНИЦА СПИСКА ШАБЛОНОВ НОЗОЛОГИИ (ЗЕЛЕНЫЕ КНОПКИ, БЕЗ ПОИСКА)
    ========================================= */
