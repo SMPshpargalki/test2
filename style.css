@@ -1012,11 +1012,6 @@ body.dark-theme .calc-search-btn {
     opacity: 0.9;
 }
 
-#algorithms-list .accordion-item,
-#algorithms-child-list .accordion-item {
-    display: none; 
-}
-
 /* =========================================
    20.1. СТРАНИЦЫ СПИСКОВ АЛГОРИТМОВ
    ========================================= */
