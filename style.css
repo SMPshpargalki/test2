@@ -1399,3 +1399,18 @@ body:has(#page-algorithms-child-list[style*="display: block"]) .header-title-mai
     padding: 0 2px; 
     text-align: center;
 }
+
+/* =========================================
+   26. ПОИСК ПО ДЕТСКИМ АЛГОРИТМАМ
+   ========================================= */
+.algorithm-search-matches {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 0 0 4px 0;
+}
+
+.algorithm-search-matches .template-btn {
+    width: 100%;
+    margin: 0;
+}
