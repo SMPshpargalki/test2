@@ -172,7 +172,6 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
-    // Перенос кнопок для алгоритмов
     let algorithmsCurrentSource = null;
 
     function returnAlgorithmsChildren() {
@@ -184,7 +183,6 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
-    // Перенос кнопок для детских алгоритмов
     let algorithmsChildCurrentSource = null;
 
     function returnAlgorithmsChildChildren() {
@@ -259,15 +257,14 @@ document.addEventListener('DOMContentLoaded', () => {
         if (backBtn) backBtn.style.display = 'block';
         if (headerLogo) headerLogo.style.display = 'none';
         if (themeToggle) themeToggle.style.display = 'none';
-        returnAlgorithmsChildren(); // Возвращаем кнопки на место при входе
+        returnAlgorithmsChildren();
         
-        // Сбрасываем поиск при входе
+        // Восстанавливаем поиск
         if (algorithmsSearchInput) {
-            algorithmsSearchInput.value = '';
+            // Если мы вернулись назад, текст уже сохранен в поле. Просто применяем фильтр.
             filterAlgorithms();
         }
         
-        // ВОССТАНАВЛИВАЕМ СКРОЛЛ, ЕСЛИ НУЖНО
         if (restoreScroll && typeof scrollPositions['algorithms'] === 'number') {
             setScrollTop(scrollPositions['algorithms']);
         } else {
@@ -283,14 +280,13 @@ document.addEventListener('DOMContentLoaded', () => {
         if (backBtn) backBtn.style.display = 'block';
         if (headerLogo) headerLogo.style.display = 'none';
         if (themeToggle) themeToggle.style.display = 'none';
-        returnAlgorithmsChildChildren(); // Возвращаем кнопки на место при входе
+        returnAlgorithmsChildChildren();
         
+        // Восстанавливаем поиск
         if (algorithmsChildSearchInput) {
-            algorithmsChildSearchInput.value = '';
             filterAlgorithmsChild();
         }
         
-        // ВОССТАНАВЛИВАЕМ СКРОЛЛ, ЕСЛИ НУЖНО
         if (restoreScroll && typeof scrollPositions['algorithms-child'] === 'number') {
             setScrollTop(scrollPositions['algorithms-child']);
         } else {
@@ -723,6 +719,14 @@ document.addEventListener('DOMContentLoaded', () => {
     // 6.1. ОТКРЫТИЕ АЛГОРИТМА (ТАБЛИЦА)
     // =========================================
     window.openAlgorithmPage = function (title, rows, nosology, pageType) {
+        // СОХРАНЯЕМ ПОИСК ПЕРЕД ПЕРЕХОДОМ В ТАБЛИЦУ
+        if (pageType === 'child') {
+            // Поиск для детских алгоритмов уже сохранен в поле ввода (мы никуда его не очищаем)
+            // Ничего дополнительно сохранять не нужно, так как текст остается в DOM-элементе.
+        } else {
+            // Для взрослых аналогично.
+        }
+
         hideAllPages();
         if (pageSingleAlgorithm) pageSingleAlgorithm.style.display = 'block';
 
@@ -1021,7 +1025,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
             const titleMatch = matchesQuery(titleLower, searchValue);
 
-            // Находим скрытый контейнер по ID
             const targetId = title.replace(/\s+/g, '_') + '_Алгоритмы';
             const hiddenContainer = document.getElementById(targetId);
             
@@ -1083,7 +1086,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
             const titleMatch = matchesQuery(titleLower, searchValue);
 
-            // Находим ID контейнера для детских алгоритмов
             let targetId = 'Детская_' + title.replace(/\s+/g, '_') + '_Алгоритмы';
             if (title === "Инфекционные заболевания") targetId = 'Детские_Инфекционные_заболевания_Алгоритмы';
             if (title === "Общая педиатрия") targetId = 'Общая_педиатрия_Алгоритмы';
@@ -1238,10 +1240,12 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         if (pageAlgorithmsList && pageAlgorithmsList.style.display === 'block') {
+            // Возвращаемся на список категорий Взрослых алгоритмов с восстановлением скролла и поиска
             showAlgorithmsPage(true);
             return;
         }
         if (pageAlgorithmsChildList && pageAlgorithmsChildList.style.display === 'block') {
+            // Возвращаемся на список категорий Детских алгоритмов с восстановлением скролла и поиска
             showAlgorithmsChildPage(true);
             return;
         }
