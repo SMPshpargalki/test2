@@ -132,7 +132,7 @@ body.dark-theme .cross { background-color: #ffffff; }
     box-shadow: 0 2px 5px rgba(0,0,0,0.05);
 }
 
-#search-input, #template-search-input, #shpargalki-search-input, #calculators-search-input, #icd10-search-input {
+#search-input, #template-search-input, #shpargalki-search-input, #calculators-search-input, #icd10-search-input, #algorithms-search-input, #algorithms-child-search-input {
     display: block;
     width: 100%;
     padding: 14px 16px;
@@ -147,7 +147,7 @@ body.dark-theme .cross { background-color: #ffffff; }
     -webkit-appearance: none;
 }
 
-#search-input:focus, #template-search-input:focus, #shpargalki-search-input:focus, #calculators-search-input:focus, #icd10-search-input:focus {
+#search-input:focus, #template-search-input:focus, #shpargalki-search-input:focus, #calculators-search-input:focus, #icd10-search-input:focus, #algorithms-search-input:focus, #algorithms-child-search-input:focus {
     border-color: var(--btn-main);
 }
 
@@ -405,7 +405,7 @@ body.dark-theme .cross { background-color: #ffffff; }
     width: 100%;
 }
 
-#template-search-input, #calculators-search-input, #icd10-search-input {
+#template-search-input, #calculators-search-input, #icd10-search-input, #algorithms-search-input, #algorithms-child-search-input {
     padding-right: 40px; 
 }
 
@@ -970,11 +970,11 @@ body.dark-theme .calc-search-btn {
 }
 
 /* =========================================
-   20. СТИЛИ ДЛЯ СТРАНИЦ АЛГОРИТМОВ (БЕЗ ПОИСКА)
+   20. СТИЛИ ДЛЯ СТРАНИЦ АЛГОРИТМОВ
    ========================================= */
 #page-algorithms,
 #page-algorithms-child {
-    padding-top: 10px; /* Отступ сверху, так как поиска больше нет */
+    padding-top: var(--search-height);
     min-height: 100%;
 }
 
@@ -1012,14 +1012,13 @@ body.dark-theme .calc-search-btn {
     opacity: 0.9;
 }
 
-/* Убираем стили вложенности у контейнеров алгоритмов */
 #algorithms-list .accordion-item,
 #algorithms-child-list .accordion-item {
-    display: none; /* Скрытые контейнеры с зелеными кнопками */
+    display: none; 
 }
 
 /* =========================================
-   20.1. СТРАНИЦЫ СПИСКОВ АЛГОРИТМОВ (ЗЕЛЕНЫЕ КНОПКИ)
+   20.1. СТРАНИЦЫ СПИСКОВ АЛГОРИТМОВ
    ========================================= */
 #page-algorithms-list,
 #page-algorithms-child-list {
@@ -1056,7 +1055,6 @@ body.dark-theme .calc-search-btn {
     overflow: hidden;
 }
 
-/* Заголовок над таблицей */
 .algorithm-page-title {
     font-size: 18px;
     font-weight: 700;
@@ -1066,7 +1064,6 @@ body.dark-theme .calc-search-btn {
     flex-shrink: 0;
 }
 
-/* Обертка для таблицы */
 .algorithm-scroll-wrapper {
     flex: 1;
     min-height: 0;
@@ -1078,14 +1075,12 @@ body.dark-theme .calc-search-btn {
     -webkit-overflow-scrolling: touch;
 }
 
-/* Таблица */
 .algorithm-table {
     width: 100%;
     table-layout: fixed; 
     border-collapse: collapse;
 }
 
-/* Заголовки */
 .algorithm-table th {
     background-color: #e2e8f0;
     color: #1a202c;
@@ -1105,7 +1100,6 @@ body.dark-theme .algorithm-table th {
     color: #e2e8f0;
 }
 
-/* Ячейки */
 .algorithm-table td {
     padding: 10px 8px;
     border-bottom: 1px solid var(--panel-border);
@@ -1117,7 +1111,6 @@ body.dark-theme .algorithm-table th {
     word-wrap: break-word; 
 }
 
-/* Левая колонка (Диагнозы) - ровно 35% */
 .algorithm-table .sticky-col {
     width: 35%; 
     background-color: var(--panel-sub-bg); 
@@ -1129,7 +1122,6 @@ body.dark-theme .algorithm-table th {
     overflow-wrap: break-word;
 }
 
-/* Заголовок левой колонки */
 .algorithm-table th.sticky-col {
     z-index: 15; 
     background-color: #e2e8f0; 
@@ -1141,13 +1133,11 @@ body.dark-theme .algorithm-table th.sticky-col {
     color: #e2e8f0;
 }
 
-/* Правая колонка (Помощь/Тактика) - ровно 65% */
 .algorithm-table .slidable-head,
 .algorithm-table .slidable-cell {
     width: 65%;
 }
 
-/* --- Слайды внутри правой колонки --- */
 .swipe-container {
     display: grid;          
     width: 100%;
@@ -1169,7 +1159,6 @@ body.dark-theme .algorithm-table th.sticky-col {
     pointer-events: auto;
 }
 
-/* Индикатор свайпа */
 .swipe-indicator-container {
     display: flex;
     justify-content: center;
@@ -1192,7 +1181,6 @@ body.dark-theme .algorithm-table th.sticky-col {
     background-color: var(--btn-main);
 }
 
-/* Списки */
 .algorithm-table ul {
     padding-left: 18px;
     margin: 0;
@@ -1314,7 +1302,7 @@ body.dark-theme .algorithm-table th.sticky-col {
 }
 
 /* =========================================
-   24. АККОРДЕОН XIX НА СТРАНИЦЕ РАЗДЕЛОВ МКБ-10
+   24. АККОРДЕОН XIX
    ========================================= */
 .icd10-sections-grid .accordion-item {
     border-radius: 12px;
@@ -1368,4 +1356,19 @@ body:has(#page-algorithms-child-list[style*="display: block"]) .header-title-mai
     overflow: hidden;
     padding: 0 2px; 
     text-align: center;
+}
+
+/* =========================================
+   26. ПОИСК ПО АЛГОРИТМАМ (СТИЛИ СОВПАДЕНИЙ)
+   ========================================= */
+.algorithm-search-matches {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 0 0 4px 0;
+}
+
+.algorithm-search-matches .template-btn {
+    width: 100%;
+    margin: 0;
 }
