@@ -15,7 +15,6 @@ document.addEventListener('DOMContentLoaded', () => {
     const algorithmsChildSearchInput = document.getElementById('algorithms-child-search-input');
     const clearAlgorithmsChildSearchBtn = document.getElementById('clear-algorithms-child-search');
 
-    // МКБ-10: поиск на странице разделов
     const icd10SearchInput = document.getElementById('icd10-search-input');
     const clearIcd10SearchBtn = document.getElementById('clear-icd10-search');
 
@@ -26,17 +25,14 @@ document.addEventListener('DOMContentLoaded', () => {
     const pageAlgorithms = document.getElementById('page-algorithms');
     const pageAlgorithmsChild = document.getElementById('page-algorithms-child');
 
-    // СТРАНИЦЫ ДЛЯ СПИСКОВ АЛГОРИТМОВ (ЗЕЛЕНЫЕ КНОПКИ)
     const pageAlgorithmsList = document.getElementById('page-algorithms-list');
     const algorithmsListContent = document.getElementById('algorithms-list-content');
     const pageAlgorithmsChildList = document.getElementById('page-algorithms-child-list');
     const algorithmsChildListContent = document.getElementById('algorithms-child-list-content');
 
-    // Страница списка шаблонов выбранной нозологии
     const pageTemplatesList = document.getElementById('page-templates-list');
     const templatesListContent = document.getElementById('templates-list-content');
 
-    // МКБ-10
     const pageIcd10Sections = document.getElementById('page-icd10-sections');
     const pageIcd10List = document.getElementById('page-icd10-list');
     const icd10ListContent = document.getElementById('icd10-list-content');
@@ -294,7 +290,6 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
-    // Показ страницы списка алгоритмов (Взрослые)
     function showAlgorithmsListPage(title) {
         hideAllPages();
         if (pageAlgorithmsList) pageAlgorithmsList.style.display = 'block';
@@ -306,7 +301,6 @@ document.addEventListener('DOMContentLoaded', () => {
         resetPageScroll();
     }
 
-    // Показ страницы списка алгоритмов (Детские)
     function showAlgorithmsChildListPage(title) {
         hideAllPages();
         if (pageAlgorithmsChildList) pageAlgorithmsChildList.style.display = 'block';
@@ -369,11 +363,14 @@ document.addEventListener('DOMContentLoaded', () => {
     };
 
     window.goToAlgorithms = function () {
+        // Сбрасываем поиск при входе
+        if (algorithmsSearchInput) algorithmsSearchInput.value = '';
         showAlgorithmsPage(false);
         history.pushState({ page: 'algorithms' }, '', '#algorithms');
     };
 
     window.goToAlgorithmsChild = function () {
+        if (algorithmsChildSearchInput) algorithmsChildSearchInput.value = '';
         showAlgorithmsChildPage(false);
         history.pushState({ page: 'algorithms-child' }, '', '#algorithms-child');
     };
@@ -719,14 +716,6 @@ document.addEventListener('DOMContentLoaded', () => {
     // 6.1. ОТКРЫТИЕ АЛГОРИТМА (ТАБЛИЦА)
     // =========================================
     window.openAlgorithmPage = function (title, rows, nosology, pageType) {
-        // СОХРАНЯЕМ ПОИСК ПЕРЕД ПЕРЕХОДОМ В ТАБЛИЦУ
-        if (pageType === 'child') {
-            // Поиск для детских алгоритмов уже сохранен в поле ввода (мы никуда его не очищаем)
-            // Ничего дополнительно сохранять не нужно, так как текст остается в DOM-элементе.
-        } else {
-            // Для взрослых аналогично.
-        }
-
         hideAllPages();
         if (pageSingleAlgorithm) pageSingleAlgorithm.style.display = 'block';
 
@@ -1001,9 +990,6 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // =========================================
-    // ПОИСК ПО ВЗРОСЛЫМ АЛГОРИТМАМ
-    // =========================================
     function filterAlgorithms() {
         if (!algorithmsSearchInput) return;
         const searchValue = algorithmsSearchInput.value.trim().toLowerCase();
@@ -1062,9 +1048,6 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // =========================================
-    // ПОИСК ПО ДЕТСКИМ АЛГОРИТМАМ
-    // =========================================
     function filterAlgorithmsChild() {
         if (!algorithmsChildSearchInput) return;
         const searchValue = algorithmsChildSearchInput.value.trim().toLowerCase();
@@ -1240,12 +1223,10 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         if (pageAlgorithmsList && pageAlgorithmsList.style.display === 'block') {
-            // Возвращаемся на список категорий Взрослых алгоритмов с восстановлением скролла и поиска
             showAlgorithmsPage(true);
             return;
         }
         if (pageAlgorithmsChildList && pageAlgorithmsChildList.style.display === 'block') {
-            // Возвращаемся на список категорий Детских алгоритмов с восстановлением скролла и поиска
             showAlgorithmsChildPage(true);
             return;
         }
