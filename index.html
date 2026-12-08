@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, interactive-widget=resizes-content">
     <title>СМП Шпаргалки</title>
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css?v=3">
     <link rel="manifest" href="manifest.json">
     <meta name="theme-color" content="#dc3545">
     <meta name="apple-mobile-web-app-capable" content="yes">
@@ -183,7 +183,20 @@
             <!-- Хранилище контента нозологий: зеленые кнопки живут здесь,
                  а на время просмотра переносятся на страницу списка -->
             <div id="algorithms-stores" style="display:none;">
+                <div class="accordion-content" id="Анестезиология_и_реаниматология_Алгоритмы"></div>
                 <div class="accordion-content" id="Терапия_Алгоритмы"></div>
+                <div class="accordion-content" id="Кардиология_Алгоритмы"></div>
+                <div class="accordion-content" id="Неврология_Алгоритмы"></div>
+                <div class="accordion-content" id="Инфекционные_заболевания_Алгоритмы"></div>
+                <div class="accordion-content" id="Травматология_Алгоритмы"></div>
+                <div class="accordion-content" id="Хирургия_Алгоритмы"></div>
+                <div class="accordion-content" id="Урология_Алгоритмы"></div>
+                <div class="accordion-content" id="Акушерство_и_гинекология_Алгоритмы"></div>
+                <div class="accordion-content" id="Офтальмология_Алгоритмы"></div>
+                <div class="accordion-content" id="Оториноларингология_Алгоритмы"></div>
+                <div class="accordion-content" id="Стоматология_Алгоритмы"></div>
+                <div class="accordion-content" id="Токсикология_Алгоритмы"></div>
+                <div class="accordion-content" id="Психиатрия_и_наркология_Алгоритмы"></div>
             </div>
         </div>
 
@@ -212,7 +225,25 @@
                 <button class="accordion-header" type="button" data-alg-nosology="Токсикология">Токсикология</button>
                 <button class="accordion-header" type="button" data-alg-nosology="Психиатрия и наркология">Психиатрия и наркология</button>
             </main>
-            <div id="algorithms-stores-child" style="display:none;"></div>
+            <!-- Хранилище контента детских нозологий (id должны совпадать
+                 с getElementById в скриптах Дет*.js) -->
+            <div id="algorithms-stores-child" style="display:none;">
+                <div class="accordion-content" id="Детская_Анестезиология_и_реаниматология_Алгоритмы"></div>
+                <div class="accordion-content" id="Детская_Педиатрия_Алгоритмы"></div>
+                <div class="accordion-content" id="Детская_Неонатология_Алгоритмы"></div>
+                <div class="accordion-content" id="Детская_Кардиология_Алгоритмы"></div>
+                <div class="accordion-content" id="Детская_Неврология_Алгоритмы"></div>
+                <div class="accordion-content" id="Детская_Инфекция_Алгоритмы"></div>
+                <div class="accordion-content" id="Детская_Травматология_Алгоритмы"></div>
+                <div class="accordion-content" id="Детская_Хирургия_Алгоритмы"></div>
+                <div class="accordion-content" id="Детская_Урология_Алгоритмы"></div>
+                <div class="accordion-content" id="Детская_Гинекология_Алгоритмы"></div>
+                <div class="accordion-content" id="Детская_Офтальмология_Алгоритмы"></div>
+                <div class="accordion-content" id="Детская_Оториноларингология_Алгоритмы"></div>
+                <div class="accordion-content" id="Детская_Стоматология_Алгоритмы"></div>
+                <div class="accordion-content" id="Детская_Токсикология_Алгоритмы"></div>
+                <div class="accordion-content" id="Детская_Психиатрия_Алгоритмы"></div>
+            </div>
         </div>
 
         <!-- СТРАНИЦА 6.2: СПИСОК АЛГОРИТМОВ НОЗОЛОГИИ (ВЗРОСЛЫЕ) -->
@@ -333,8 +364,38 @@
     <script src="Калькуляторы/ТЭЛА.js"></script>
     <script src="Калькуляторы/Ожоги.js"></script>
 
-    <!-- СКРИПТЫ АЛГОРИТМОВ -->
+    <!-- СКРИПТЫ АЛГОРИТМОВ (ВЗРОСЛЫЕ) -->
+    <script src="Алгоритмы/АлгАкушерство.js"></script>
+    <script src="Алгоритмы/АлгАнестезиология.js"></script>
+    <script src="Алгоритмы/АлгИнфекция.js"></script>
+    <script src="Алгоритмы/АлгКардиология.js"></script>
+    <script src="Алгоритмы/АлгНеврология.js"></script>
+    <script src="Алгоритмы/АлгОториноларингология.js"></script>
+    <script src="Алгоритмы/АлгОфтальмология.js"></script>
+    <script src="Алгоритмы/АлгПсихиатрия.js"></script>
+    <script src="Алгоритмы/АлгСтоматология.js"></script>
     <script src="Алгоритмы/АлгТерапия.js"></script>
+    <script src="Алгоритмы/АлгТоксикология.js"></script>
+    <script src="Алгоритмы/АлгТравматология.js"></script>
+    <script src="Алгоритмы/АлгУрология.js"></script>
+    <script src="Алгоритмы/АлгХирургия.js"></script>
+
+    <!-- СКРИПТЫ АЛГОРИТМОВ (ДЕТСКИЕ) -->
+    <script src="Алгоритмы/ДетАнестезиология.js"></script>
+    <script src="Алгоритмы/ДетГинекология.js"></script>
+    <script src="Алгоритмы/ДетИнфекция.js"></script>
+    <script src="Алгоритмы/ДетКардиология.js"></script>
+    <script src="Алгоритмы/ДетНеврология.js"></script>
+    <script src="Алгоритмы/ДетНеонатология.js"></script>
+    <script src="Алгоритмы/ДетОториноларингология.js"></script>
+    <script src="Алгоритмы/ДетОфтальмология.js"></script>
+    <script src="Алгоритмы/ДетПедиатрия.js"></script>
+    <script src="Алгоритмы/ДетПсихиатрия.js"></script>
+    <script src="Алгоритмы/ДетСтоматология.js"></script>
+    <script src="Алгоритмы/ДетТоксикология.js"></script>
+    <script src="Алгоритмы/ДетТравматология.js"></script>
+    <script src="Алгоритмы/ДетУрология.js"></script>
+    <script src="Алгоритмы/ДетХирургия.js"></script>
 
     <script src="app.js"></script>
 </body>
