@@ -199,6 +199,9 @@ document.addEventListener('DOMContentLoaded', () => {
         if (backBtn) backBtn.style.display = 'none';
         if (headerLogo) headerLogo.style.display = '';
         if (themeToggle) themeToggle.style.display = '';
+        // Поиск шаблонов сбрасывается ТОЛЬКО при попадании в главное меню
+        if (templateSearchInput) { templateSearchInput.value = ''; filterTemplates(); }
+        if (clearTemplateSearchBtn) clearTemplateSearchBtn.style.display = 'none';
         resetPageScroll();
     }
 
@@ -212,6 +215,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (themeToggle) themeToggle.style.display = 'none';
         // Возвращаем зеленые кнопки в их скрытые контейнеры (если были открыты)
         returnTemplatesChildren();
+        // Поиск и совпадения НЕ сбрасываем: состояние сохраняется между заходами
         if (restoreScroll && typeof scrollPositions['templates'] === 'number') {
             setScrollTop(scrollPositions['templates']);
         } else {
@@ -328,8 +332,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     window.goToTemplates = function () {
         showTemplatesPage(false);
-        if (templateSearchInput) { templateSearchInput.value = ''; filterTemplates(); }
-        if (clearTemplateSearchBtn) clearTemplateSearchBtn.style.display = 'none';
+        // Поиск шаблонов НЕ сбрасываем: сохраняется между заходами
         history.pushState({ page: 'templates' }, '', '#templates');
     };
 
@@ -369,10 +372,9 @@ document.addEventListener('DOMContentLoaded', () => {
         history.pushState({ page: 'icd10-sections' }, '', '#icd10');
     };
 
+    // goBack: главное меню само сбрасывает поиск шаблонов (см. showMainPage)
     window.goBack = function () {
         showMainPage();
-        if (templateSearchInput) { templateSearchInput.value = ''; filterTemplates(); }
-        if (clearTemplateSearchBtn) clearTemplateSearchBtn.style.display = 'none';
         if (shpargalkiSearchInput) { shpargalkiSearchInput.value = ''; filterShpargalki(); }
         if (searchInput) { searchInput.value = ''; searchInput.dispatchEvent(new Event('input')); }
     };
@@ -1098,20 +1100,12 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // Шаблоны: клик по нозологии — переход на страницу ее зеленых кнопок.
-    // Работает и во время поиска: перед переходом поиск сбрасывается,
-    // блок совпадений убирается, открывается полная нозология.
+    // Работает и во время поиска: поиск и блок совпадений СОХРАНЯЮТСЯ
+    // и будут видны при возврате на страницу нозологий.
     document.querySelectorAll('#page-templates .accordion-header').forEach(header => {
         header.addEventListener('click', () => {
             const item = header.closest('.accordion-item');
             if (!item) return;
-
-            // Сбрасываем поиск и раскрывшиеся совпадения
-            if (templateSearchInput) {
-                templateSearchInput.value = '';
-                filterTemplates();
-            }
-            if (clearTemplateSearchBtn) clearTemplateSearchBtn.style.display = 'none';
-
             window.openTemplatesList(header.textContent.trim(), item);
         });
     });
