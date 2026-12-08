@@ -68,7 +68,6 @@ html, body {
     box-shadow: 0 1px 5px rgba(0, 0, 0, 0.05);
 }
 
-/* Боковые блоки занимают ровно столько места, сколько нужно для кнопок */
 .header-left, .header-right { 
     display: flex; 
     align-items: center; 
@@ -82,7 +81,6 @@ html, body {
 .cross { background-color: #000000; color: red; font-size: 28px; font-weight: bold; border-radius: 50%; width: 40px; height: 40px; display: flex; justify-content: center; align-items: center; line-height: 1; }
 body.dark-theme .cross { background-color: #ffffff; }
 
-/* Заголовок забирает всё свободное место, текст переносится, если не влезает */
 .header-title-main { 
     font-size: 26px; 
     font-weight: 800; 
@@ -91,12 +89,8 @@ body.dark-theme .cross { background-color: #ffffff; }
     flex: 1 1 auto; 
     padding: 0 5px; 
     min-width: 0; 
-    
-    /* Разрешаем перенос строк */
     white-space: normal; 
     word-break: break-word;
-    
-    /* Ограничиваем максимум двумя строками */
     display: -webkit-box;
     -webkit-line-clamp: 2; 
     -webkit-box-orient: vertical;
@@ -228,14 +222,10 @@ body.dark-theme .cross { background-color: #ffffff; }
     display: none !important;
 }
 
-/* Аккордеон в шаблонах убран: клик по нозологии ведет на отдельную
-   страницу списка шаблонов, содержимое всегда скрыто */
 #page-templates .accordion-content {
     display: none !important;
 }
 
-/* Раскрытые совпадения поиска на странице нозологий шаблонов:
-   геометрия кнопок как на странице списка (полная ширина, шаг 8px) */
 .template-search-matches {
     display: flex;
     flex-direction: column;
@@ -251,14 +241,11 @@ body.dark-theme .cross { background-color: #ffffff; }
 /* =========================================
    7.1. СТРАНИЦА СПИСКА ШАБЛОНОВ НОЗОЛОГИИ (ЗЕЛЕНЫЕ КНОПКИ, БЕЗ ПОИСКА)
    ========================================= */
-/* Поиска на странице нет — отступ как у списка МКБ-10 */
 #page-templates-list {
     padding-top: 20px;
     min-height: 100%;
 }
 
-/* Геометрия кнопок как в списке кодов МКБ-10:
-   полная ширина контейнера и шаг 8px между кнопками */
 #page-templates-list .template-btn {
     width: 100%;
     margin: 0;
