@@ -214,10 +214,15 @@ body.dark-theme .cross { background-color: #ffffff; }
     min-height: 100%;
 }
 
-/* Убираем gap контейнера: расстояние между кнопками задают
-   только их собственные отступы (10px), как в аккордеонах */
+/* Геометрия кнопок как в списке кодов МКБ-10:
+   полная ширина контейнера и шаг 8px между кнопками */
+#page-templates-list .template-btn {
+    width: 100%;
+    margin: 0;
+}
+
 #page-templates-list .list-container {
-    gap: 0;
+    gap: 8px;
 }
 
 #page-templates-list .template-btn.search-hidden {
