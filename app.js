@@ -1087,7 +1087,15 @@ document.addEventListener('DOMContentLoaded', () => {
     document.querySelectorAll('#algorithms-child-list > .algo-child-category-btn').forEach(header => {
         header.addEventListener('click', () => {
             const title = header.getAttribute('data-title') || header.textContent.trim();
-            const targetId = title.replace(/\s+/g, '_') + '_Детские_Алгоритмы';
+            
+            // ИЗМЕНЕНИЕ ЗДЕСЬ: Ищем ID с префиксом "Детская_"
+            let targetId = 'Детская_' + title.replace(/\s+/g, '_') + '_Алгоритмы';
+            
+            // Исключение для категорий, где мы прописали ID немного иначе
+            if (title === "Инфекционные заболевания") targetId = 'Детские_Инфекционные_заболевания_Алгоритмы';
+            if (title === "Общая педиатрия") targetId = 'Общая_педиатрия_Алгоритмы';
+            if (title === "Неонатология") targetId = 'Неонатология_Алгоритмы';
+            
             const item = document.getElementById(targetId)?.closest('.accordion-item');
             window.openAlgorithmsChildList(title, item || { querySelector: () => null });
         });
