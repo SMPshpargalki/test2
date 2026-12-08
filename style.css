@@ -132,7 +132,7 @@ body.dark-theme .cross { background-color: #ffffff; }
     box-shadow: 0 2px 5px rgba(0,0,0,0.05);
 }
 
-#search-input, #template-search-input, #shpargalki-search-input, #calculators-search-input, #algorithms-search-input, #algorithms-child-search-input, #icd10-search-input {
+#search-input, #template-search-input, #shpargalki-search-input, #calculators-search-input, #icd10-search-input {
     display: block;
     width: 100%;
     padding: 14px 16px;
@@ -147,7 +147,7 @@ body.dark-theme .cross { background-color: #ffffff; }
     -webkit-appearance: none;
 }
 
-#search-input:focus, #template-search-input:focus, #shpargalki-search-input:focus, #calculators-search-input:focus, #algorithms-search-input:focus, #algorithms-child-search-input:focus, #icd10-search-input:focus {
+#search-input:focus, #template-search-input:focus, #shpargalki-search-input:focus, #calculators-search-input:focus, #icd10-search-input:focus {
     border-color: var(--btn-main);
 }
 
@@ -239,7 +239,7 @@ body.dark-theme .cross { background-color: #ffffff; }
 }
 
 /* =========================================
-   7.1. СТРАНИЦА СПИСКА ШАБЛОНОВ НОЗОЛОГИИ (ЗЕЛЕНЫЕ КНОПКИ, БЕЗ ПОИСКА)
+   7.1. СТРАНИЦА СПИСКА ШАБЛОНОВ НОЗОЛОГИИ
    ========================================= */
 #page-templates-list {
     padding-top: 20px;
@@ -253,10 +253,6 @@ body.dark-theme .cross { background-color: #ffffff; }
 
 #page-templates-list .list-container {
     gap: 8px;
-}
-
-#page-templates-list .template-btn.search-hidden {
-    display: none !important;
 }
 
 /* =========================================
@@ -409,7 +405,7 @@ body.dark-theme .cross { background-color: #ffffff; }
     width: 100%;
 }
 
-#template-search-input, #calculators-search-input, #algorithms-search-input, #algorithms-child-search-input, #icd10-search-input {
+#template-search-input, #calculators-search-input, #icd10-search-input {
     padding-right: 40px; 
 }
 
@@ -438,7 +434,7 @@ body.dark-theme .cross { background-color: #ffffff; }
 }
 
 /* =========================================
-   12. СТРАНИЦА КАЛЬКУЛЯТОРОВ (СЕТКА 2 В РЯД)
+   12. СТРАНИЦА КАЛЬКУЛЯТОРОВ
    ========================================= */
 #page-calculators {
     padding-top: var(--search-height);
@@ -484,7 +480,7 @@ body.dark-theme .cross { background-color: #ffffff; }
 }
 
 /* =========================================
-   13. СТАРЫЕ СТИЛИ ДЛЯ КАЛЬКУЛЯТОРОВ (ОСТАВЛЕНЫ ДЛЯ СОВМЕСТИМОСТИ)
+   13. СТАРЫЕ СТИЛИ ДЛЯ КАЛЬКУЛЯТОРОВ
    ========================================= */
 .calc-container {
     display: flex;
@@ -567,7 +563,7 @@ body.dark-theme .cross { background-color: #ffffff; }
 }
 
 /* =========================================
-   14. СТРАНИЦА ОТДЕЛЬНОГО КАЛЬКУЛЯТОРА (ФИНАЛЬНАЯ ВЕРСИЯ)
+   14. СТРАНИЦА ОТДЕЛЬНОГО КАЛЬКУЛЯТОРА
    ========================================= */
 #page-single-calculator {
     padding-top: 10px; 
@@ -688,7 +684,7 @@ body.dark-theme .cross { background-color: #ffffff; }
 }
 
 /* =========================================
-   15. СТИЛИ ДЛЯ РЕЗУЛЬТАТОВ (ДЕТСКИЕ НОРМЫ)
+   15. СТИЛИ ДЛЯ РЕЗУЛЬТАТОВ
    ========================================= */
 #page-single-calculator .calc-result-box {
     background: var(--panel-bg);
@@ -851,7 +847,7 @@ body.dark-theme .calc-search-btn {
 }
 
 /* =========================================
-   17. СТИЛИ ДЛЯ ВЫБОРА ПОЛА (ДЕТСКИЕ НОРМЫ)
+   17. СТИЛИ ДЛЯ ВЫБОРА ПОЛА
    ========================================= */
 .gender-buttons {
     display: flex;
@@ -974,11 +970,11 @@ body.dark-theme .calc-search-btn {
 }
 
 /* =========================================
-   20. СТИЛИ ДЛЯ СТРАНИЦ АЛГОРИТМОВ (ВЗРОСЛЫЕ И ДЕТСКИЕ)
+   20. СТИЛИ ДЛЯ СТРАНИЦ АЛГОРИТМОВ (БЕЗ ПОИСКА)
    ========================================= */
 #page-algorithms,
 #page-algorithms-child {
-    padding-top: var(--search-height);
+    padding-top: 10px; /* Отступ сверху, так как поиска больше нет */
     min-height: 100%;
 }
 
@@ -1027,20 +1023,183 @@ body.dark-theme .calc-search-btn {
    ========================================= */
 #page-algorithms-list,
 #page-algorithms-child-list {
-    padding-top: 20px; /* Отступ как у списка МКБ-10 (поиска нет) */
+    padding-top: 10px;
     min-height: 100%;
 }
 
 #page-algorithms-list .list-container,
 #page-algorithms-child-list .list-container {
-    gap: 8px; /* Такой же шаг между кнопками, как в МКБ-10 */
+    gap: 8px;
 }
 
-/* Убеждаемся, что зеленые кнопки занимают всю ширину и не имеют отступов */
 #page-algorithms-list .template-btn,
 #page-algorithms-child-list .template-btn {
     width: 100%;
     margin: 0;
+}
+
+/* =========================================
+   21. СТРАНИЦА ОТДЕЛЬНОГО АЛГОРИТМА (ТАБЛИЦА)
+   ========================================= */
+#page-single-algorithm {
+    padding-top: 10px; 
+    height: calc(100vh - var(--header-height)); 
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.algorithm-page-container {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+/* Заголовок над таблицей */
+.algorithm-page-title {
+    font-size: 18px;
+    font-weight: 700;
+    text-align: center;
+    color: var(--text-color);
+    margin: 10px 0;
+    flex-shrink: 0;
+}
+
+/* Обертка для таблицы */
+.algorithm-scroll-wrapper {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto; 
+    overflow-x: hidden; 
+    border-top: 1px solid var(--panel-border);
+    border-bottom: 1px solid var(--panel-border);
+    background-color: var(--panel-bg);
+    -webkit-overflow-scrolling: touch;
+}
+
+/* Таблица */
+.algorithm-table {
+    width: 100%;
+    table-layout: fixed; 
+    border-collapse: collapse;
+}
+
+/* Заголовки */
+.algorithm-table th {
+    background-color: #e2e8f0;
+    color: #1a202c;
+    font-weight: 700;
+    font-size: 13px;
+    padding: 10px 8px;
+    text-align: left;
+    border-bottom: 2px solid var(--panel-border);
+    border-right: 1px solid var(--panel-border);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+body.dark-theme .algorithm-table th {
+    background-color: #2d3748;
+    color: #e2e8f0;
+}
+
+/* Ячейки */
+.algorithm-table td {
+    padding: 10px 8px;
+    border-bottom: 1px solid var(--panel-border);
+    border-right: 1px solid var(--panel-border);
+    font-size: 12px;
+    line-height: 1.35;
+    color: var(--text-color);
+    vertical-align: top;
+    word-wrap: break-word; 
+}
+
+/* Левая колонка (Диагнозы) - ровно 35% */
+.algorithm-table .sticky-col {
+    width: 35%; 
+    background-color: var(--panel-sub-bg); 
+    position: sticky;
+    left: 0;
+    z-index: 5;
+    border-right: 2px solid var(--btn-main);
+    word-break: normal;
+    overflow-wrap: break-word;
+}
+
+/* Заголовок левой колонки */
+.algorithm-table th.sticky-col {
+    z-index: 15; 
+    background-color: #e2e8f0; 
+    color: #1a202c;            
+}
+
+body.dark-theme .algorithm-table th.sticky-col {
+    background-color: #2d3748; 
+    color: #e2e8f0;
+}
+
+/* Правая колонка (Помощь/Тактика) - ровно 65% */
+.algorithm-table .slidable-head,
+.algorithm-table .slidable-cell {
+    width: 65%;
+}
+
+/* --- Слайды внутри правой колонки --- */
+.swipe-container {
+    display: grid;          
+    width: 100%;
+}
+
+.slide-content {
+    grid-area: 1 / 1;       
+    width: 100%;
+    transition: opacity 0.2s;
+
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.slide-content.active-slide {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+
+/* Индикатор свайпа */
+.swipe-indicator-container {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px 0;
+    background-color: var(--panel-bg);
+    flex-shrink: 0;
+}
+
+.swipe-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background-color: var(--panel-border);
+    transition: background-color 0.2s;
+    cursor: pointer;
+}
+
+.swipe-dot.active {
+    background-color: var(--btn-main);
+}
+
+/* Списки */
+.algorithm-table ul {
+    padding-left: 18px;
+    margin: 0;
+}
+.algorithm-table li {
+    margin-bottom: 6px;
+    font-size: 12px;   
 }
 
 /* =========================================
@@ -1080,7 +1239,6 @@ body.dark-theme .calc-search-btn {
     opacity: 0.9;
 }
 
-/* Раскрытые совпадения поиска внутри разделов МКБ-10 */
 .icd10-search-matches {
     display: flex;
     flex-direction: column;
@@ -1089,7 +1247,7 @@ body.dark-theme .calc-search-btn {
 }
 
 /* =========================================
-   23. СТРАНИЦА СПИСКА КОДОВ МКБ-10 (ЗЕЛЕНЫЕ КНОПКИ)
+   23. СТРАНИЦА СПИСКА КОДОВ МКБ-10
    ========================================= */
 #page-icd10-list {
     padding-top: 20px;
@@ -1156,172 +1314,6 @@ body.dark-theme .calc-search-btn {
 }
 
 /* =========================================
-   21. СТРАНИЦА ОТДЕЛЬНОГО АЛГОРИТМА (ТАБЛИЦА)
-   ========================================= */
-#page-single-algorithm {
-    padding-top: 10px; 
-    height: calc(100vh - var(--header-height)); 
-    display: flex;
-    flex-direction: column;
-    overflow: hidden;
-}
-
-.algorithm-page-container {
-    height: 100%;
-    display: flex;
-    flex-direction: column;
-    overflow: hidden;
-}
-
-/* Заголовок над таблицей */
-.algorithm-page-title {
-    font-size: 18px;
-    font-weight: 700;
-    text-align: center;
-    color: var(--text-color);
-    margin: 10px 0;
-    flex-shrink: 0;
-}
-
-/* Обертка для таблицы */
-.algorithm-scroll-wrapper {
-    flex: 1;
-    min-height: 0;
-    overflow-y: auto; /* Вертикальный скролл */
-    overflow-x: hidden; /* Горизонтальный скролл выключен */
-    border-top: 1px solid var(--panel-border);
-    border-bottom: 1px solid var(--panel-border);
-    background-color: var(--panel-bg);
-    -webkit-overflow-scrolling: touch;
-}
-
-/* Таблица */
-.algorithm-table {
-    width: 100%;
-    table-layout: fixed; /* Фиксированная ширина колонок */
-    border-collapse: collapse;
-}
-
-/* Заголовки */
-.algorithm-table th {
-    background-color: #e2e8f0;
-    color: #1a202c;
-    font-weight: 700;
-    font-size: 13px;
-    padding: 10px 8px;
-    text-align: left;
-    border-bottom: 2px solid var(--panel-border);
-    border-right: 1px solid var(--panel-border);
-    position: sticky;
-    top: 0;
-    z-index: 10;
-}
-
-body.dark-theme .algorithm-table th {
-    background-color: #2d3748;
-    color: #e2e8f0;
-}
-
-/* Ячейки */
-.algorithm-table td {
-    padding: 10px 8px;
-    border-bottom: 1px solid var(--panel-border);
-    border-right: 1px solid var(--panel-border);
-    font-size: 12px;
-    line-height: 1.35;
-    color: var(--text-color);
-    vertical-align: top;
-    word-wrap: break-word; /* Перенос длинных слов */
-}
-
-/* Левая колонка (Диагнозы) - ровно 35% */
-.algorithm-table .sticky-col {
-    width: 35%; 
-    background-color: var(--panel-sub-bg); /* Серый фон для ячеек */
-    position: sticky;
-    left: 0;
-    z-index: 5;
-    border-right: 2px solid var(--btn-main);
-    /* Принудительный перенос по словам, а не по буквам */
-    word-break: normal;
-    overflow-wrap: break-word;
-}
-
-/* Заголовок левой колонки */
-.algorithm-table th.sticky-col {
-    z-index: 15; 
-    background-color: #e2e8f0; /* Цвет как у остальных заголовков */
-    color: #1a202c;            /* Цвет текста как у остальных заголовков */
-}
-
-body.dark-theme .algorithm-table th.sticky-col {
-    background-color: #2d3748; /* Цвет для темной темы */
-    color: #e2e8f0;
-}
-
-/* Правая колонка (Помощь/Тактика) - ровно 65% */
-.algorithm-table .slidable-head,
-.algorithm-table .slidable-cell {
-    width: 65%;
-}
-
-/* --- Слайды внутри правой колонки --- */
-.swipe-container {
-    display: grid;          /* оба слайда лежат в одной ячейке грида */
-    width: 100%;
-}
-
-.slide-content {
-    grid-area: 1 / 1;       /* занимают одно и то же место,
-                               высота строки = max(help, taktika) */
-    width: 100%;
-    transition: opacity 0.2s;
-
-    opacity: 0;
-    visibility: hidden;
-    pointer-events: none;
-}
-
-.slide-content.active-slide {
-    opacity: 1;
-    visibility: visible;
-    pointer-events: auto;
-}
-
-/* Индикатор свайпа */
-.swipe-indicator-container {
-    display: flex;
-    justify-content: center;
-    gap: 8px;
-    padding: 10px 0;
-    background-color: var(--panel-bg);
-    flex-shrink: 0;
-}
-
-.swipe-dot {
-    width: 10px;
-    height: 10px;
-    border-radius: 50%;
-    background-color: var(--panel-border);
-    transition: background-color 0.2s;
-    cursor: pointer;
-}
-
-.swipe-dot.active {
-    background-color: var(--btn-main);
-}
-
-/* Списки */
-.algorithm-table ul {
-    padding-left: 18px;
-    margin: 0;
-}
-.algorithm-table li {
-    margin-bottom: 6px;
-    font-size: 12px;   /* чтобы пункты списков не откатывались к унаследованному размеру */
-}
-
-/* =========================================
    24. АККОРДЕОН XIX НА СТРАНИЦЕ РАЗДЕЛОВ МКБ-10
    ========================================= */
 .icd10-sections-grid .accordion-item {
@@ -1344,7 +1336,6 @@ body.dark-theme .algorithm-table th.sticky-col {
     background-color: var(--bg-color);
 }
 
-/* Вложенные кнопки подраздела XIX — темнее, чтобы выделялись */
 .icd10-sub-btn {
     margin: 8px 0;
     background-color: #2f6b9a;
@@ -1354,7 +1345,6 @@ body.dark-theme .icd10-sub-btn {
     background-color: #4a78ab;
 }
 
-/* Аккордеон XIX всегда раскрыт */
 .icd10-accordion-item .accordion-content {
     display: block !important;
 }
@@ -1378,19 +1368,4 @@ body:has(#page-algorithms-child-list[style*="display: block"]) .header-title-mai
     overflow: hidden;
     padding: 0 2px; 
     text-align: center;
-}
-
-/* =========================================
-   26. ПОИСК ПО ДЕТСКИМ АЛГОРИТМАМ
-   ========================================= */
-.algorithm-search-matches {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    padding: 0 0 4px 0;
-}
-
-.algorithm-search-matches .template-btn {
-    width: 100%;
-    margin: 0;
 }
