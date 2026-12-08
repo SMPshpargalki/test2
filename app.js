@@ -26,7 +26,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const pageAlgorithms = document.getElementById('page-algorithms');
     const pageAlgorithmsChild = document.getElementById('page-algorithms-child');
 
-    // НОВОЕ: страницы списков алгоритмов нозологии (по образцу МКБ-10)
+    // Страницы списков алгоритмов нозологии (по образцу МКБ-10)
     const pageAlgorithmsList = document.getElementById('page-algorithms-list');
     const pageAlgorithmsChildList = document.getElementById('page-algorithms-child-list');
     const algorithmsListContent = document.getElementById('algorithms-list-content');
@@ -230,7 +230,6 @@ document.addEventListener('DOMContentLoaded', () => {
         if (backBtn) backBtn.style.display = 'block';
         if (headerLogo) headerLogo.style.display = 'none';
         if (themeToggle) themeToggle.style.display = 'none';
-        // ИЗМЕНЕНО: восстановление раскрытых аккордеонов удалено — аккордеона больше нет
         if (algorithmsSearchInput) filterAlgorithms();
         resetPageScroll();
     }
@@ -243,7 +242,6 @@ document.addEventListener('DOMContentLoaded', () => {
         if (backBtn) backBtn.style.display = 'block';
         if (headerLogo) headerLogo.style.display = 'none';
         if (themeToggle) themeToggle.style.display = 'none';
-        // ИЗМЕНЕНО: восстановление раскрытых аккордеонов удалено — аккордеона больше нет
         if (algorithmsChildSearchInput) filterAlgorithmsChild();
         resetPageScroll();
     }
@@ -276,7 +274,6 @@ document.addEventListener('DOMContentLoaded', () => {
         if (pageCalculators) pageCalculators.style.display = 'none';
         if (pageAlgorithms) pageAlgorithms.style.display = 'none';
         if (pageAlgorithmsChild) pageAlgorithmsChild.style.display = 'none';
-        // НОВОЕ: скрываем страницы списков алгоритмов
         if (pageAlgorithmsList) pageAlgorithmsList.style.display = 'none';
         if (pageAlgorithmsChildList) pageAlgorithmsChildList.style.display = 'none';
         if (pageIcd10Sections) pageIcd10Sections.style.display = 'none';
@@ -338,7 +335,7 @@ document.addEventListener('DOMContentLoaded', () => {
     };
 
     // =========================================
-    // 4.1. НОВОЕ: СПИСОК АЛГОРИТМОВ НОЗОЛОГИИ (по образцу МКБ-10)
+    // 4.1. СПИСОК АЛГОРИТМОВ НОЗОЛОГИИ (по образцу МКБ-10)
     // Синяя кнопка нозологии открывает отдельную страницу с зелеными
     // кнопками алгоритмов. Контент переносится из хранилища на странице
     // алгоритмов, а при уходе возвращается обратно — так сохраняются
@@ -381,7 +378,9 @@ document.addEventListener('DOMContentLoaded', () => {
         if (source && source.children.length > 0) {
             source._homeStore = isChild ? algorithmsChildStore : algorithmsStore;
             listContent.appendChild(source);
-            source.style.display = 'block';
+            // display не задаем инлайном: CSS управляет раскладкой
+            // (flex + gap из секции 27), иначе кнопки слипаются
+            source.style.display = '';
         } else {
             listContent.innerHTML = '<div style="text-align:center; padding:20px;">Алгоритмы не найдены</div>';
         }
@@ -684,7 +683,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // pageType — необязательный четвертый аргумент: "child" означает,
     // что после закрытия алгоритма нужно вернуться на детские алгоритмы.
     window.openAlgorithmPage = function (title, rows, nosology, pageType) {
-        // ИЗМЕНЕНО: если открыт список алгоритмов нозологии — сохраняем его позицию скролла
+        // Если открыт список алгоритмов нозологии — сохраняем его позицию скролла
         if (history.state && (history.state.page === 'algorithms-list' || history.state.page === 'algorithms-child-list')) {
             scrollPositions['algorithms-list-' + history.state.type + '-' + history.state.nosology] = getScrollTop();
         }
@@ -842,7 +841,7 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
-    // НОВОЕ: синие кнопки алгоритмов — переход на страницу списка нозологии
+    // Синие кнопки алгоритмов — переход на страницу списка нозологии
     // (как МКБ-10). Аккордеон алгоритмов удален.
     document.querySelectorAll('#page-algorithms [data-alg-nosology]').forEach(btn => {
         btn.addEventListener('click', () => window.openAlgorithmsList('adult', btn.getAttribute('data-alg-nosology')));
@@ -959,7 +958,7 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // ИЗМЕНЕНО: поиск по алгоритмам — только по названиям синих кнопок нозологий
+    // Поиск по алгоритмам — по названиям синих кнопок нозологий
     function filterAlgorithms() {
         if (!algorithmsSearchInput) return;
         const searchValue = algorithmsSearchInput.value.trim().toLowerCase();
@@ -981,7 +980,7 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // ИЗМЕНЕНО: поиск по детским алгоритмам — только по названиям синих кнопок нозологий
+    // Поиск по детским алгоритмам — по названиям синих кнопок нозологий
     function filterAlgorithmsChild() {
         if (!algorithmsChildSearchInput) return;
         const searchValue = algorithmsChildSearchInput.value.trim().toLowerCase();
@@ -1039,8 +1038,8 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
-    // ИЗМЕНЕНО: аккордеонные обработчики алгоритмов удалены —
-    // синие кнопки теперь открывают страницу списка (см. раздел 7).
+    // Аккордеонные обработчики алгоритмов удалены —
+    // синие кнопки открывают страницу списка (см. раздел 7).
 
     // =========================================
     // 13-14. МОДАЛЬНОЕ ОКНО
@@ -1097,7 +1096,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (templateModal && templateModal.style.display === 'flex') { closeModalUI(); return; }
         if (pageSingleCalculator && pageSingleCalculator.style.display === 'block') { showCalculatorsPage(); return; }
 
-        // ИЗМЕНЕНО: возврат из алгоритма — в список его нозологии
+        // Возврат из алгоритма — в список его нозологии
         if (pageSingleAlgorithm && pageSingleAlgorithm.style.display === 'block') {
             const st = history.state || {};
             if (st.page === 'algorithms-list' || st.page === 'algorithms-child-list') {
@@ -1110,7 +1109,7 @@ document.addEventListener('DOMContentLoaded', () => {
             return;
         }
 
-        // НОВОЕ: возврат из списка нозологии — на страницу синих кнопок
+        // Возврат из списка нозологии — на страницу синих кнопок
         if ((pageAlgorithmsList && pageAlgorithmsList.style.display === 'block') ||
             (pageAlgorithmsChildList && pageAlgorithmsChildList.style.display === 'block')) {
             returnAlgorithmContainers();
