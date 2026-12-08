@@ -1362,18 +1362,25 @@ body.dark-theme .icd10-sub-btn {
 }
 
 /* =========================================
-   25. КОРРЕКТИРОВКА ШАПКИ НА СТРАНИЦАХ СПИСКОВ АЛГОРИТМОВ
+   25. ПЕРЕНОС ТЕКСТА В ШАПКЕ НА СТРАНИЦАХ СПИСКОВ АЛГОРИТМОВ
    ========================================= */
 body:has(#page-algorithms-list[style*="display: block"]) .header-title-main,
 body:has(#page-algorithms-child-list[style*="display: block"]) .header-title-main {
-    font-size: 20px !important; /* Увеличили шрифт */
+    /* Оставляем стандартный размер шрифта как на синих кнопках (20px на мобильных) */
+    font-size: 20px !important; 
     line-height: 1.2;
-    white-space: normal !important; /* Разрешаем перенос на 2 строки */
+    
+    /* Разрешаем перенос строк */
+    white-space: normal !important; 
     text-overflow: clip;
+    
+    /* Ограничиваем максимум двумя строками, чтобы высота шапки не "прыгала" */
     display: -webkit-box;
-    -webkit-line-clamp: 2; /* Максимум 2 строки */
+    -webkit-line-clamp: 2; 
     -webkit-box-orient: vertical;
     overflow: hidden;
-    padding: 0 2px; /* Текст уходит почти в самые края */
+    
+    /* Убираем лишние отступы, чтобы текст занимал максимум места */
+    padding: 0 2px; 
     text-align: center;
 }
