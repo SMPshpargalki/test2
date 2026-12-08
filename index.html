@@ -164,7 +164,9 @@
             </div>
         </div>
 
-        <!-- СТРАНИЦА 6: ВЗРОСЛЫЕ АЛГОРИТМЫ -->
+        <!-- ==================================================== -->
+        <!-- СТРАНИЦА 6: ВЗРОСЛЫЕ АЛГОРИТМЫ (ТОЛЬКО СИНИЕ КНОПКИ) -->
+        <!-- ==================================================== -->
         <div id="page-algorithms" style="display: none;">
             <div class="search-container algorithms-search-container">
                 <div class="search-wrapper">
@@ -173,27 +175,43 @@
                 </div>
             </div>
             <main class="accordion-container" id="algorithms-list">
-                <button class="accordion-header" type="button">Анестезиология и реаниматология</button>
-                <div class="accordion-item">
-                    <button class="accordion-header" type="button">Терапия</button>
-                    <div class="accordion-content" id="Терапия_Алгоритмы"></div>
+                <!-- Синие кнопки-категории -->
+                <button class="accordion-header algo-category-btn" type="button" data-title="Анестезиология и реаниматология">Анестезиология и реаниматология</button>
+                <button class="accordion-header algo-category-btn" type="button" data-title="Терапия">Терапия</button>
+                <button class="accordion-header algo-category-btn" type="button" data-title="Кардиология">Кардиология</button>
+                <button class="accordion-header algo-category-btn" type="button" data-title="Неврология">Неврология</button>
+                <button class="accordion-header algo-category-btn" type="button" data-title="Инфекционные заболевания">Инфекционные заболевания</button>
+                <button class="accordion-header algo-category-btn" type="button" data-title="Травматология">Травматология</button>
+                <button class="accordion-header algo-category-btn" type="button" data-title="Хирургия">Хирургия</button>
+                <button class="accordion-header algo-category-btn" type="button" data-title="Урология">Урология</button>
+                <button class="accordion-header algo-category-btn" type="button" data-title="Акушерство и гинекология">Акушерство и гинекология</button>
+                <button class="accordion-header algo-category-btn" type="button" data-title="Офтальмология">Офтальмология</button>
+                <button class="accordion-header algo-category-btn" type="button" data-title="Оториноларингология">Оториноларингология</button>
+                <button class="accordion-header algo-category-btn" type="button" data-title="Стоматология">Стоматология</button>
+                <button class="accordion-header algo-category-btn" type="button" data-title="Токсикология">Токсикология</button>
+                <button class="accordion-header algo-category-btn" type="button" data-title="Психиатрия и наркология">Психиатрия и наркология</button>
+                
+                <!-- СКРЫТЫЕ КОНТЕЙНЕРЫ ДЛЯ ЗЕЛЕНЫХ КНОПОК. 
+                     Скрипт возьмет их отсюда и перенесет на страницу списка. 
+                     ВАЖНО: ID контейнера должен совпадать с названием категории (пробелы на _) + _Алгоритмы -->
+                <div class="accordion-item" style="display:none;">
+                    <div class="accordion-content" id="Терапия_Алгоритмы">
+                        <!-- Сюда ваш скрипт "АлгТерапия.js" должен генерировать зеленые кнопки -->
+                    </div>
                 </div>
-                <button class="accordion-header" type="button">Кардиология</button>
-                <button class="accordion-header" type="button">Неврология</button>
-                <button class="accordion-header" type="button">Инфекционные заболевания</button>
-                <button class="accordion-header" type="button">Травматология</button>
-                <button class="accordion-header" type="button">Хирургия</button>
-                <button class="accordion-header" type="button">Урология</button>
-                <button class="accordion-header" type="button">Акушерство и гинекология</button>
-                <button class="accordion-header" type="button">Офтальмология</button>
-                <button class="accordion-header" type="button">Оториноларингология</button>
-                <button class="accordion-header" type="button">Стоматология</button>
-                <button class="accordion-header" type="button">Токсикология</button>
-                <button class="accordion-header" type="button">Психиатрия и наркология</button>
             </main>
         </div>
 
-        <!-- СТРАНИЦА 6.1: ДЕТСКИЕ АЛГОРИТМЫ -->
+        <!-- СТРАНИЦА 6.1: СПИСОК АЛГОРИТМОВ ВЫБРАННОЙ КАТЕГОРИИ (ЗЕЛЕНЫЕ КНОПКИ) -->
+        <div id="page-algorithms-list" style="display: none;">
+            <main class="list-container" id="algorithms-list-content">
+                <!-- Сюда переносятся зеленые кнопки алгоритмов -->
+            </main>
+        </div>
+
+        <!-- ==================================================== -->
+        <!-- СТРАНИЦА 6.2: ДЕТСКИЕ АЛГОРИТМЫ (ТОЛЬКО СИНИЕ КНОПКИ) -->
+        <!-- ==================================================== -->
         <div id="page-algorithms-child" style="display: none;">
             <div class="search-container algorithms-child-search-container">
                 <div class="search-wrapper">
@@ -202,21 +220,35 @@
                 </div>
             </div>
             <main class="accordion-container" id="algorithms-child-list">
-                <button class="accordion-header" type="button">Анестезиология и реаниматология</button>
-                <button class="accordion-header" type="button">Общая педиатрия</button>
-                <button class="accordion-header" type="button">Неонатология</button>
-                <button class="accordion-header" type="button">Кардиология</button>
-                <button class="accordion-header" type="button">Неврология</button>
-                <button class="accordion-header" type="button">Инфекционные заболевания</button>
-                <button class="accordion-header" type="button">Травматология</button>
-                <button class="accordion-header" type="button">Хирургия</button>
-                <button class="accordion-header" type="button">Урология</button>
-                <button class="accordion-header" type="button">Гинекология</button>
-                <button class="accordion-header" type="button">Офтальмология</button>
-                <button class="accordion-header" type="button">Оториноларингология</button>
-                <button class="accordion-header" type="button">Стоматология</button>
-                <button class="accordion-header" type="button">Токсикология</button>
-                <button class="accordion-header" type="button">Психиатрия и наркология</button>
+                <button class="accordion-header algo-child-category-btn" type="button" data-title="Анестезиология и реаниматология">Анестезиология и реаниматология</button>
+                <button class="accordion-header algo-child-category-btn" type="button" data-title="Общая педиатрия">Общая педиатрия</button>
+                <button class="accordion-header algo-child-category-btn" type="button" data-title="Неонатология">Неонатология</button>
+                <button class="accordion-header algo-child-category-btn" type="button" data-title="Кардиология">Кардиология</button>
+                <button class="accordion-header algo-child-category-btn" type="button" data-title="Неврология">Неврология</button>
+                <button class="accordion-header algo-child-category-btn" type="button" data-title="Инфекционные заболевания">Инфекционные заболевания</button>
+                <button class="accordion-header algo-child-category-btn" type="button" data-title="Травматология">Травматология</button>
+                <button class="accordion-header algo-child-category-btn" type="button" data-title="Хирургия">Хирургия</button>
+                <button class="accordion-header algo-child-category-btn" type="button" data-title="Урология">Урология</button>
+                <button class="accordion-header algo-child-category-btn" type="button" data-title="Гинекология">Гинекология</button>
+                <button class="accordion-header algo-child-category-btn" type="button" data-title="Офтальмология">Офтальмология</button>
+                <button class="accordion-header algo-child-category-btn" type="button" data-title="Оториноларингология">Оториноларингология</button>
+                <button class="accordion-header algo-child-category-btn" type="button" data-title="Стоматология">Стоматология</button>
+                <button class="accordion-header algo-child-category-btn" type="button" data-title="Токсикология">Токсикология</button>
+                <button class="accordion-header algo-child-category-btn" type="button" data-title="Психиатрия и наркология">Психиатрия и наркология</button>
+
+                <!-- Скрытые контейнеры для детских алгоритмов (если они у вас есть) -->
+                <!-- Пример:
+                <div class="accordion-item" style="display:none;">
+                    <div class="accordion-content" id="Общая_педиатрия_Детские_Алгоритмы"></div>
+                </div>
+                -->
+            </main>
+        </div>
+
+        <!-- СТРАНИЦА 6.3: СПИСОК ДЕТСКИХ АЛГОРИТМОВ (ЗЕЛЕНЫЕ КНОПКИ) -->
+        <div id="page-algorithms-child-list" style="display: none;">
+            <main class="list-container" id="algorithms-child-list-content">
+                <!-- Сюда переносятся зеленые кнопки детских алгоритмов -->
             </main>
         </div>
 
@@ -322,11 +354,11 @@
     <script src="Калькуляторы/Сроки беременности.js"></script>
     <script src="Калькуляторы/LAMS.js"></script>
     <script src="Калькуляторы/ТЭЛА.js"></script>
-    <!-- ДОБАВЛЕН СКРИПТ ОЖОГИ -->
     <script src="Калькуляторы/Ожоги.js"></script>
 
     <!-- СКРИПТЫ АЛГОРИТМОВ -->
     <script src="Алгоритмы/АлгТерапия.js"></script>
+    <!-- Добавляйте сюда скрипты для других категорий (Кардиология, Неврология и т.д.) -->
 
     <script src="app.js"></script>
 </body>
