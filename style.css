@@ -1368,21 +1368,14 @@ body.dark-theme .icd10-sub-btn {
    ========================================= */
 body:has(#page-algorithms-list[style*="display: block"]) .header-title-main,
 body:has(#page-algorithms-child-list[style*="display: block"]) .header-title-main {
-    /* Оставляем стандартный размер шрифта как на синих кнопках (20px на мобильных) */
     font-size: 20px !important; 
     line-height: 1.2;
-    
-    /* Разрешаем перенос строк */
     white-space: normal !important; 
     text-overflow: clip;
-    
-    /* Ограничиваем максимум двумя строками, чтобы высота шапки не "прыгала" */
     display: -webkit-box;
     -webkit-line-clamp: 2; 
     -webkit-box-orient: vertical;
     overflow: hidden;
-    
-    /* Убираем лишние отступы, чтобы текст занимал максимум места */
     padding: 0 2px; 
     text-align: center;
 }
