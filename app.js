@@ -7,6 +7,13 @@ document.addEventListener('DOMContentLoaded', () => {
     const searchInput = document.getElementById('search-input');
     const templateSearchInput = document.getElementById('template-search-input');
     const clearTemplateSearchBtn = document.getElementById('clear-template-search');
+
+    // Страница списка шаблонов выбранной нозологии
+    const pageTemplatesList = document.getElementById('page-templates-list');
+    const templatesListContent = document.getElementById('templates-list-content');
+    const templatesListSearchInput = document.getElementById('templates-list-search-input');
+    const clearTemplatesListSearchBtn = document.getElementById('clear-templates-list-search');
+
     const shpargalkiSearchInput = document.getElementById('shpargalki-search-input');
     const calculatorsSearchInput = document.getElementById('calculators-search-input');
     const clearCalculatorsSearchBtn = document.getElementById('clear-calculators-search');
@@ -43,6 +50,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const calculatorsMenuBtn = document.getElementById('calculators-menu-btn');
     const algorithmsAdultMenuBtn = document.getElementById('algorithms-adult-menu-btn');
     const algorithmsChildMenuBtn = document.getElementById('algorithms-child-menu-btn');
+    const appendicesMenuBtn = document.getElementById('appendices-menu-btn');
 
     const backBtn = document.getElementById('back-btn');
     const headerLogo = document.getElementById('header-logo');
@@ -117,7 +125,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
 
     // Хранилище позиций скролла для возврата назад
-    // Ключи: 'icd10-sections', 'icd10-sublist-<subId>' и т.п.
+    // Ключи: 'icd10-sections', 'icd10-sublist-<subId>', 'templates' и т.п.
     const scrollPositions = {};
 
     // Текущая позиция скролла: скроллится контейнер .app-content
@@ -167,6 +175,23 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // =========================================
+    // 3.3. ШАБЛОНЫ: ПЕРЕНОС КНОПОК НА СТРАНИЦУ НОЗОЛОГИИ
+    // Содержимое нозологии (зеленые кнопки) физически переносится
+    // на страницу списка, а при возврате — обратно в скрытый
+    // контейнер. Перенос (а не копирование) сохраняет все обработчики.
+    // =========================================
+    let templatesCurrentSource = null;
+
+    function returnTemplatesChildren() {
+        if (templatesCurrentSource && templatesListContent) {
+            while (templatesListContent.firstChild) {
+                templatesCurrentSource.appendChild(templatesListContent.firstChild);
+            }
+            templatesCurrentSource = null;
+        }
+    }
+
+    // =========================================
     // 4. ПЕРЕХОД НА СТРАНИЦЫ
     // =========================================
     function showMainPage() {
@@ -180,7 +205,7 @@ document.addEventListener('DOMContentLoaded', () => {
         resetPageScroll();
     }
 
-    function showTemplatesPage() {
+    function showTemplatesPage(restoreScroll) {
         hideAllPages();
         if (pageTemplates) pageTemplates.style.display = 'block';
         if (headerTitle) headerTitle.textContent = 'Шаблоны';
@@ -188,7 +213,15 @@ document.addEventListener('DOMContentLoaded', () => {
         if (backBtn) backBtn.style.display = 'block';
         if (headerLogo) headerLogo.style.display = 'none';
         if (themeToggle) themeToggle.style.display = 'none';
-        resetPageScroll();
+        // Возвращаем зеленые кнопки в их скрытые контейнеры (если были открыты)
+        returnTemplatesChildren();
+        if (templatesListSearchInput) { templatesListSearchInput.value = ''; filterTemplatesList(); }
+        if (clearTemplatesListSearchBtn) clearTemplatesListSearchBtn.style.display = 'none';
+        if (restoreScroll && typeof scrollPositions['templates'] === 'number') {
+            setScrollTop(scrollPositions['templates']);
+        } else {
+            resetPageScroll();
+        }
     }
 
     function showShpargalkiPage() {
@@ -286,6 +319,7 @@ document.addEventListener('DOMContentLoaded', () => {
     function hideAllPages() {
         if (pageMain) pageMain.style.display = 'none';
         if (pageTemplates) pageTemplates.style.display = 'none';
+        if (pageTemplatesList) pageTemplatesList.style.display = 'none';
         if (pageShpargalki) pageShpargalki.style.display = 'none';
         if (pageCalculators) pageCalculators.style.display = 'none';
         if (pageAlgorithms) pageAlgorithms.style.display = 'none';
@@ -298,7 +332,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     window.goToTemplates = function () {
-        showTemplatesPage();
+        showTemplatesPage(false);
         if (templateSearchInput) { templateSearchInput.value = ''; filterTemplates(); }
         if (clearTemplateSearchBtn) clearTemplateSearchBtn.style.display = 'none';
         history.pushState({ page: 'templates' }, '', '#templates');
@@ -610,6 +644,56 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // =========================================
+    // 5.4. ШАБЛОНЫ: ОТКРЫТИЕ СПИСКА НОЗОЛОГИИ
+    // =========================================
+    window.openTemplatesList = function (title, item) {
+        // Сохраняем позицию скролла страницы нозологий
+        if (pageTemplates && pageTemplates.style.display === 'block') {
+            scrollPositions['templates'] = getScrollTop();
+        }
+
+        // Возвращаем кнопки предыдущей нозологии в ее контейнер
+        returnTemplatesChildren();
+
+        // Переносим зеленые кнопки выбранной нозологии на страницу списка
+        const sourceContent = item.querySelector('.accordion-content');
+        if (templatesListContent) {
+            templatesListContent.innerHTML = '';
+            if (sourceContent) {
+                Array.from(sourceContent.children).forEach(child => {
+                    templatesListContent.appendChild(child);
+                });
+                templatesCurrentSource = sourceContent;
+            }
+        }
+
+        hideAllPages();
+        if (pageTemplatesList) pageTemplatesList.style.display = 'block';
+        if (headerTitle) headerTitle.textContent = 'Шаблоны';
+        if (headerSubtitle) headerSubtitle.style.display = 'none';
+        if (backBtn) backBtn.style.display = 'block';
+        if (headerLogo) headerLogo.style.display = 'none';
+        if (themeToggle) themeToggle.style.display = 'none';
+
+        resetPageScroll();
+        history.pushState({ page: 'templates-list', title: title }, '', '#templates-list');
+    };
+
+    // Поиск на странице списка шаблонов: фильтруем зеленые кнопки
+    function filterTemplatesList() {
+        if (!templatesListSearchInput) return;
+        const searchValue = templatesListSearchInput.value.trim().toLowerCase();
+        if (clearTemplatesListSearchBtn) {
+            clearTemplatesListSearchBtn.style.display = searchValue.length > 0 ? 'flex' : 'none';
+        }
+        document.querySelectorAll('#templates-list-content .template-btn').forEach(button => {
+            const isMatch = matchesQuery(button.textContent.toLowerCase(), searchValue);
+            button.style.display = isMatch ? '' : 'none';
+        });
+    }
+    window.filterTemplatesList = filterTemplatesList;
+
+    // =========================================
     // 6. ОТКРЫТИЕ КАЛЬКУЛЯТОРА
     // =========================================
     window.openCalculatorPage = function (title, contentHtml, initFunc) {
@@ -772,6 +856,9 @@ document.addEventListener('DOMContentLoaded', () => {
     if (algorithmsAdultMenuBtn) algorithmsAdultMenuBtn.addEventListener('click', () => window.goToAlgorithms());
     if (algorithmsChildMenuBtn) algorithmsChildMenuBtn.addEventListener('click', () => window.goToAlgorithmsChild());
     if (icd10MenuBtn) icd10MenuBtn.addEventListener('click', () => window.goToIcd10Sections());
+    if (appendicesMenuBtn) appendicesMenuBtn.addEventListener('click', () => {
+        window.openModal("Приложения к алгоритмам", "Раздел в разработке. Содержимое будет добавлено.");
+    });
 
     document.querySelectorAll('.icd10-section-btn').forEach(btn => {
         btn.addEventListener('click', () => {
@@ -822,6 +909,8 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
+    // Поиск на странице нозологий шаблонов: фильтруем только синие кнопки
+    // (аккордеон убран — зеленые кнопки живут на отдельной странице)
     function filterTemplates() {
         if (!templateSearchInput) return;
         const searchValue = templateSearchInput.value.trim().toLowerCase();
@@ -829,28 +918,10 @@ document.addEventListener('DOMContentLoaded', () => {
             clearTemplateSearchBtn.style.display = searchValue.length > 0 ? 'flex' : 'none';
         }
         document.querySelectorAll('#page-templates .accordion-item').forEach(item => {
-            const buttons = item.querySelectorAll('.template-btn');
-            const content = item.querySelector('.accordion-content');
-            let hasMatches = false;
-            buttons.forEach(button => {
-                const isMatch = matchesQuery(button.textContent.toLowerCase(), searchValue);
-                button.style.display = isMatch ? '' : 'none';
-                if (isMatch) hasMatches = true;
-            });
-            if (searchValue === '') {
-                item.classList.remove('search-hidden', 'active');
-                if (content) content.style.display = 'none';
-            } else {
-                if (hasMatches) {
-                    item.classList.remove('search-hidden');
-                    item.classList.add('active');
-                    if (content) content.style.display = 'block';
-                } else {
-                    item.classList.add('search-hidden');
-                    item.classList.remove('active');
-                    if (content) content.style.display = 'none';
-                }
-            }
+            const header = item.querySelector('.accordion-header');
+            const title = header ? header.textContent.trim().toLowerCase() : '';
+            const isMatch = matchesQuery(title, searchValue);
+            item.classList.toggle('search-hidden', searchValue !== '' && !isMatch);
         });
     }
     window.filterTemplates = filterTemplates;
@@ -860,6 +931,16 @@ document.addEventListener('DOMContentLoaded', () => {
             templateSearchInput.value = '';
             filterTemplates();
             templateSearchInput.focus();
+        });
+    }
+
+    // Поиск на странице списка шаблонов нозологии: фильтруем зеленые кнопки
+    if (templatesListSearchInput) templatesListSearchInput.addEventListener('input', filterTemplatesList);
+    if (clearTemplatesListSearchBtn) {
+        clearTemplatesListSearchBtn.addEventListener('click', () => {
+            templatesListSearchInput.value = '';
+            filterTemplatesList();
+            templatesListSearchInput.focus();
         });
     }
 
@@ -1006,28 +1087,18 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // Аккордеон шаблонов — только на странице шаблонов
+    // Шаблоны: клик по нозологии — переход на страницу ее зеленых кнопок
+    // (аккордеон убран; во время поиска клик заблокирован)
     document.querySelectorAll('#page-templates .accordion-header').forEach(header => {
         header.addEventListener('click', () => {
-            const accordionItem = header.closest('.accordion-item');
-            if (!accordionItem) return;
-            const content = accordionItem.querySelector('.accordion-content');
-            if (!content) return;
             if (templateSearchInput && templateSearchInput.value.trim() !== '') return;
-            const isActive = accordionItem.classList.contains('active');
-            document.querySelectorAll('#page-templates .accordion-item').forEach(item => {
-                item.classList.remove('active');
-                const itemContent = item.querySelector('.accordion-content');
-                if (itemContent) itemContent.style.display = 'none';
-            });
-            if (!isActive) {
-                accordionItem.classList.add('active');
-                content.style.display = 'block';
-            }
+            const item = header.closest('.accordion-item');
+            if (!item) return;
+            window.openTemplatesList(header.textContent.trim(), item);
         });
     });
 
-    // Аккордеон алгоритмов (взрослые) — как в шаблонах: открыт один раздел, клик по нему во время поиска заблокирован
+    // Аккордеон алгоритмов (взрослые) — как раньше: открыт один раздел, клик во время поиска заблокирован
     document.querySelectorAll('#page-algorithms .accordion-item > .accordion-header').forEach(header => {
         header.addEventListener('click', () => {
             const accordionItem = header.closest('.accordion-item');
@@ -1130,6 +1201,12 @@ document.addEventListener('DOMContentLoaded', () => {
             return;
         }
 
+        if (pageTemplatesList && pageTemplatesList.style.display === 'block') {
+            // Со списка шаблонов — возврат на страницу нозологий с сохраненной позицией
+            showTemplatesPage(true);
+            return;
+        }
+
         if (pageIcd10List && pageIcd10List.style.display === 'block') {
             // Если до этого был открыт подраздел второго уровня — возвращаемся в него,
             // иначе возвращаемся на разделы МКБ-10 с сохраненной позицией скролла
@@ -1146,13 +1223,17 @@ document.addEventListener('DOMContentLoaded', () => {
             return;
         }
 
+        if (pageTemplates && pageTemplates.style.display === 'block') {
+            showMainPage();
+            return;
+        }
+
         if (pageAlgorithmsChild && pageAlgorithmsChild.style.display === 'block') {
             showMainPage();
             return;
         }
 
-        if ((pageTemplates && pageTemplates.style.display === 'block') ||
-            (pageShpargalki && pageShpargalki.style.display === 'block') ||
+        if ((pageShpargalki && pageShpargalki.style.display === 'block') ||
             (pageCalculators && pageCalculators.style.display === 'block') ||
             (pageAlgorithms && pageAlgorithms.style.display === 'block')) {
             showMainPage();
