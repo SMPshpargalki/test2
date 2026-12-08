@@ -1366,8 +1366,8 @@ body.dark-theme .icd10-sub-btn {
    ========================================= */
 body:has(#page-algorithms-list[style*="display: block"]) .header-title-main,
 body:has(#page-algorithms-child-list[style*="display: block"]) .header-title-main {
-    font-size: 16px !important; 
-    line-height: 1.1;
+    font-size: 20px !important; /* Увеличили шрифт */
+    line-height: 1.2;
     white-space: normal !important; /* Разрешаем перенос на 2 строки */
     text-overflow: clip;
     display: -webkit-box;
