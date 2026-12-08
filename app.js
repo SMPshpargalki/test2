@@ -1033,11 +1033,55 @@ document.addEventListener('DOMContentLoaded', () => {
         if (clearAlgorithmsChildSearchBtn) {
             clearAlgorithmsChildSearchBtn.style.display = searchValue.length > 0 ? 'flex' : 'none';
         }
+
         // Ищем по синим кнопкам категорий
         document.querySelectorAll('#algorithms-child-list .algo-child-category-btn').forEach(header => {
             const title = header.textContent.trim().toLowerCase();
             const isMatch = matchesQuery(title, searchValue);
-            header.style.display = (searchValue === '' || isMatch) ? '' : 'none';
+
+            // Удаляем предыдущие совпадения, если они были
+            const next = header.nextElementSibling;
+            if (next && next.classList.contains('algorithm-search-matches')) next.remove();
+
+            if (searchValue === '') {
+                header.style.display = '';
+                return;
+            }
+
+            // Ищем внутри скрытого контейнера с зелеными кнопками
+            const titleForId = header.getAttribute('data-title') || header.textContent.trim();
+            let targetId = 'Детская_' + titleForId.replace(/\s+/g, '_') + '_Алгоритмы';
+            
+            // Исключения для ID (как в логике клика)
+            if (titleForId === "Инфекционные заболевания") targetId = 'Детские_Инфекционные_заболевания_Алгоритмы';
+            if (titleForId === "Общая педиатрия") targetId = 'Общая_педиатрия_Алгоритмы';
+            if (titleForId === "Неонатология") targetId = 'Неонатология_Алгоритмы';
+
+            const hiddenContainer = document.getElementById(targetId);
+            let matchedButtons = [];
+            
+            if (hiddenContainer) {
+                hiddenContainer.querySelectorAll('.template-btn').forEach(btn => {
+                    if (matchesQuery(btn.textContent.toLowerCase(), searchValue)) {
+                        matchedButtons.push(btn);
+                    }
+                });
+            }
+
+            const isCategoryMatch = isMatch || matchedButtons.length > 0;
+            header.style.display = isCategoryMatch ? '' : 'none';
+
+            // Если внутри категории есть совпадения, показываем их под ней
+            if (matchedButtons.length > 0) {
+                const block = document.createElement('div');
+                block.className = 'algorithm-search-matches'; 
+                matchedButtons.forEach(btn => {
+                    const copy = btn.cloneNode(true);
+                    copy.addEventListener('click', () => btn.click());
+                    block.appendChild(copy);
+                });
+                header.after(block);
+            }
         });
     }
     window.filterAlgorithmsChild = filterAlgorithmsChild;
