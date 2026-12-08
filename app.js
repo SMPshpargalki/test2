@@ -151,7 +151,8 @@ document.addEventListener('DOMContentLoaded', () => {
     if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
 
     // Хранилище позиций скролла для возврата назад
-    // Ключи: 'icd10-sections', 'icd10-sublist-<subId>', 'algorithms-list-<type>-<nosology>' и т.п.
+    // Ключи: 'icd10-sections', 'icd10-sublist-<subId>',
+    // 'algorithms-list-<type>-<nosology>', 'algorithms', 'algorithms-child' и т.п.
     const scrollPositions = {};
 
     // Текущая позиция скролла: скроллится контейнер .app-content
@@ -248,7 +249,10 @@ document.addEventListener('DOMContentLoaded', () => {
         resetPageScroll();
     }
 
-    function showAlgorithmsPage() {
+    // restoreScroll = true — вернуться на сохраненную позицию
+    // (системная "назад"), false или без аргумента — показать с начала.
+    // Память скролла — только внутри цепочки алгоритмов.
+    function showAlgorithmsPage(restoreScroll) {
         hideAllPages();
         if (pageAlgorithms) pageAlgorithms.style.display = 'block';
         if (headerTitle) headerTitle.textContent = 'Взрослые';
@@ -257,10 +261,15 @@ document.addEventListener('DOMContentLoaded', () => {
         if (headerLogo) headerLogo.style.display = 'none';
         if (themeToggle) themeToggle.style.display = 'none';
         if (algorithmsSearchInput) filterAlgorithms();
-        resetPageScroll();
+        // Фильтр пересчитывает высоту, поэтому восстановление — после него
+        if (restoreScroll && typeof scrollPositions['algorithms'] === 'number') {
+            setScrollTop(scrollPositions['algorithms']);
+        } else {
+            resetPageScroll();
+        }
     }
 
-    function showAlgorithmsChildPage() {
+    function showAlgorithmsChildPage(restoreScroll) {
         hideAllPages();
         if (pageAlgorithmsChild) pageAlgorithmsChild.style.display = 'block';
         if (headerTitle) headerTitle.textContent = 'Детские';
@@ -269,7 +278,11 @@ document.addEventListener('DOMContentLoaded', () => {
         if (headerLogo) headerLogo.style.display = 'none';
         if (themeToggle) themeToggle.style.display = 'none';
         if (algorithmsChildSearchInput) filterAlgorithmsChild();
-        resetPageScroll();
+        if (restoreScroll && typeof scrollPositions['algorithms-child'] === 'number') {
+            setScrollTop(scrollPositions['algorithms-child']);
+        } else {
+            resetPageScroll();
+        }
     }
 
     // Показ разделов МКБ-10.
@@ -294,6 +307,16 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     function hideAllPages() {
+        // ПАМЯТЬ СКРОЛЛА ТОЛЬКО ДЛЯ АЛГОРИТМОВ:
+        // перед скрытием запоминаем позицию страниц синих кнопок,
+        // чтобы вернуться на то же место
+        ['algorithms', 'algorithms-child'].forEach(key => {
+            const el = document.getElementById(key === 'algorithms' ? 'page-algorithms' : 'page-algorithms-child');
+            if (el && el.style.display === 'block') {
+                scrollPositions[key] = getScrollTop();
+            }
+        });
+
         if (pageMain) pageMain.style.display = 'none';
         if (pageTemplates) pageTemplates.style.display = 'none';
         if (pageShpargalki) pageShpargalki.style.display = 'none';
@@ -1000,7 +1023,7 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // ИЗМЕНЕНО: поиск по алгоритмам — синие кнопки нозологий + зеленые
+    // Поиск по алгоритмам — синие кнопки нозологий + зеленые
     // кнопки алгоритмов из хранилища. При совпадении под синей кнопкой
     // раскрывается список найденных зеленых кнопок — клик открывает
     // алгоритм (обработчик берется у оригинальной кнопки).
@@ -1069,7 +1092,7 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // ИЗМЕНЕНО: поиск по детским алгоритмам — та же логика,
+    // Поиск по детским алгоритмам — та же логика,
     // контейнеры берутся из таблицы CHILD_CONTAINER_IDS
     function filterAlgorithmsChild() {
         if (!algorithmsChildSearchInput) return;
@@ -1227,25 +1250,27 @@ document.addEventListener('DOMContentLoaded', () => {
         if (pageSingleCalculator && pageSingleCalculator.style.display === 'block') { showCalculatorsPage(); return; }
 
         // Возврат из алгоритма — в список его нозологии
+        // (или на страницу синих кнопок, если алгоритм открыт из поиска)
         if (pageSingleAlgorithm && pageSingleAlgorithm.style.display === 'block') {
             const st = history.state || {};
             if (st.page === 'algorithms-list' || st.page === 'algorithms-child-list') {
                 window.openAlgorithmsList(st.type || 'adult', st.nosology, true);
             } else if (st.page === 'algorithms-child') {
-                showAlgorithmsChildPage();
+                showAlgorithmsChildPage(true);
             } else {
-                showAlgorithmsPage();
+                showAlgorithmsPage(true);
             }
             return;
         }
 
         // Возврат из списка нозологии — на страницу синих кнопок
+        // с восстановленной позицией скролла
         if ((pageAlgorithmsList && pageAlgorithmsList.style.display === 'block') ||
             (pageAlgorithmsChildList && pageAlgorithmsChildList.style.display === 'block')) {
             returnAlgorithmContainers();
             const st = history.state || {};
-            if (st.page === 'algorithms-child') showAlgorithmsChildPage();
-            else showAlgorithmsPage();
+            if (st.page === 'algorithms-child') showAlgorithmsChildPage(true);
+            else showAlgorithmsPage(true);
             return;
         }
 
