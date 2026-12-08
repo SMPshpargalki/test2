@@ -213,6 +213,10 @@ body.dark-theme .cross { background-color: #ffffff; }
 
 /* =========================================
    7. ПОИСК ПО ШАБЛОНАМ
+   Скрытие совпадений поиска — по классам search-hidden.
+   Раскрытие контента аккордеона — по классу active
+   с приоритетом (!important), чтобы правило побеждало
+   и инлайн-стили, и базовое скрытие.
    ========================================= */
 #page-templates .accordion-item.search-hidden {
     display: none !important;
@@ -222,8 +226,8 @@ body.dark-theme .cross { background-color: #ffffff; }
     display: none !important;
 }
 
-#page-templates .accordion-content {
-    display: none !important;
+#page-templates .accordion-item.active .accordion-content {
+    display: block !important;
 }
 
 .template-search-matches {
@@ -563,7 +567,7 @@ body.dark-theme .cross { background-color: #ffffff; }
 }
 
 /* =========================================
-   14. СТРАНИЦА ОТДЕЛЬНОГО КАЛЬКУЛЯТОРА
+   14. СТРАНИЦА ОТДЕЛЬНОГО КАЛЬКУЛЯТОР
    ========================================= */
 #page-single-calculator {
     padding-top: 10px; 
