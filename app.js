@@ -1097,13 +1097,21 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // Шаблоны: клик по нозологии — переход на страницу ее зеленых кнопок
-    // (аккордеон убран; во время поиска клик заблокирован)
+    // Шаблоны: клик по нозологии — переход на страницу ее зеленых кнопок.
+    // Работает и во время поиска: перед переходом поиск сбрасывается,
+    // блок совпадений убирается, открывается полная нозология.
     document.querySelectorAll('#page-templates .accordion-header').forEach(header => {
         header.addEventListener('click', () => {
-            if (templateSearchInput && templateSearchInput.value.trim() !== '') return;
             const item = header.closest('.accordion-item');
             if (!item) return;
+
+            // Сбрасываем поиск и раскрывшиеся совпадения
+            if (templateSearchInput) {
+                templateSearchInput.value = '';
+                filterTemplates();
+            }
+            if (clearTemplateSearchBtn) clearTemplateSearchBtn.style.display = 'none';
+
             window.openTemplatesList(header.textContent.trim(), item);
         });
     });
