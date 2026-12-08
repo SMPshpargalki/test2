@@ -59,6 +59,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // =========================================
     // 1.1. ПОДРАЗДЕЛЫ МКБ-10 ВТОРОГО УРОВНЯ
+    // Кнопка с data-sub открывает страницу со своими синими подразделами,
+    // каждый из которых открывает страницу зеленых кодов (файл КЛАСС id.js).
+    // Файлы подразделов "Травмы" называются с точкой: КЛАСС 19.1.js и т.д.,
+    // поэтому их id — "19.1" ... "19.43". Чтобы добавить вложенность другому
+    // разделу, допишите его сюда и поставьте у кнопки data-sub вместо data-id.
     // =========================================
     const icd10SubSections = {
         "19-1": [
@@ -116,8 +121,11 @@ document.addEventListener('DOMContentLoaded', () => {
     // =========================================
     if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
 
+    // Хранилище позиций скролла для возврата назад
+    // Ключи: 'icd10-sections', 'icd10-sublist-<subId>', 'templates' и т.п.
     const scrollPositions = {};
 
+    // Текущая позиция скролла: скроллится контейнер .app-content
     function getScrollTop() {
         const content = document.querySelector('.app-content');
         return content ? content.scrollTop : (window.scrollY || 0);
@@ -145,6 +153,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // =========================================
     // 3.1. ПОМОЩНИК: ТЕКСТ БЕЗ HTML-ТЕГОВ
+    // (нужен для поиска по содержимому модального окна)
     // =========================================
     function stripHtml(html) {
         const div = document.createElement('div');
@@ -371,6 +380,8 @@ document.addEventListener('DOMContentLoaded', () => {
     // =========================================
     // 5. МКБ-10 (ЗАГРУЗКА ВСЕХ КЛАССОВ ДЛЯ ПОИСКА ПО СОДЕРЖИМОМУ)
     // =========================================
+    // Все классы подгружаются один раз в фоне — это нужно, чтобы поиск
+    // находил текст внутри содержимого кодов (модального окна).
     let icd10ScriptsLoading = false;
     let icd10ScriptsLoadedOnce = false;
 
@@ -380,6 +391,7 @@ document.addEventListener('DOMContentLoaded', () => {
         document.querySelectorAll('.icd10-section-btn').forEach(btn => {
             const id = btn.getAttribute('data-id');
             if (id) ids.add(id);
+            // У кнопок-хабов (data-sub) подгружаем данные их подразделов
             const subId = btn.getAttribute('data-sub');
             if (subId && icd10SubSections[subId]) {
                 icd10SubSections[subId].forEach(item => ids.add(item.id));
@@ -393,6 +405,7 @@ document.addEventListener('DOMContentLoaded', () => {
             if (remaining <= 0) {
                 icd10ScriptsLoading = false;
                 icd10ScriptsLoadedOnce = true;
+                // Данные дошли — пересчитываем поиск
                 filterIcd10Sections();
             }
         }
@@ -414,6 +427,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // =========================================
     // 5.0. СОЗДАНИЕ ЗЕЛЕНОЙ КНОПКИ КОДА МКБ-10
+    // (используется и в списке кодов, и в результатах поиска)
     // =========================================
     function createIcd10CodeButton(item) {
         const btn = document.createElement('button');
@@ -440,6 +454,12 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // =========================================
     // 5.1. ПОИСК НА СТРАНИЦЕ РАЗДЕЛОВ МКБ-10
+    // Совпадение: название раздела, название кода или текст содержимого.
+    // Поиск работает по нескольким словам: найденным считается текст,
+    // содержащий ВСЕ слова запроса в любом порядке.
+    // У кнопок-хабов (data-sub) содержимое собирается из данных
+    // их подразделов. При совпадении по содержимому под разделом
+    // сразу раскрывается список найденных кодов — клик открывает окно.
     // =========================================
     function filterIcd10Sections() {
         if (!icd10SearchInput) return;
@@ -505,6 +525,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // =========================================
     // 5.2. ОТКРЫТИЕ СПИСКА ПОДРАЗДЕЛОВ ВТОРОГО УРОВНЯ
+    // (например, "Травма" внутри XIX: страница с синими кнопками)
     // =========================================
     function renderIcd10SubListItems(subId) {
         if (!icd10ListContent) return;
@@ -526,6 +547,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     window.openIcd10SubList = function (title, subId) {
+        // Уходим со страницы разделов — сохраняем её позицию скролла
         if (pageIcd10Sections && pageIcd10Sections.style.display === 'block') {
             scrollPositions['icd10-sections'] = getScrollTop();
         }
@@ -546,6 +568,7 @@ document.addEventListener('DOMContentLoaded', () => {
         history.pushState({ page: 'icd10-sublist', sub: subId }, '', '#icd10-sub');
     };
 
+    // Показ списка подразделов без записи в историю (для системной "назад")
     function showIcd10SubListFromHistory(subId) {
         hideAllPages();
         if (pageIcd10List) pageIcd10List.style.display = 'block';
@@ -556,6 +579,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (themeToggle) themeToggle.style.display = 'none';
         currentIcd10SubList = subId;
         renderIcd10SubListItems(subId);
+        // Восстанавливаем позицию этого списка подразделов (если была сохранена)
         const saved = scrollPositions['icd10-sublist-' + subId];
         setScrollTop(typeof saved === 'number' ? saved : 0);
     }
@@ -564,6 +588,8 @@ document.addEventListener('DOMContentLoaded', () => {
     // 5.3. ОТКРЫТИЕ СПИСКА КОДОВ МКБ-10
     // =========================================
     window.openIcd10Category = function (categoryTitle, scriptId) {
+        // Уходим с текущей страницы — сохраняем её позицию скролла:
+        // со страницы разделов или со списка подразделов
         if (pageIcd10Sections && pageIcd10Sections.style.display === 'block') {
             scrollPositions['icd10-sections'] = getScrollTop();
         } else if (currentIcd10SubList) {
@@ -669,6 +695,10 @@ document.addEventListener('DOMContentLoaded', () => {
     // =========================================
     // 6.1. ОТКРЫТИЕ АЛГОРИТМА (ТАБЛИЦА С КАРУСЕЛЬЮ)
     // =========================================
+    // nosology — третий необязательный аргумент: нозология (раздел) для шапки,
+    // например "Терапия". Если не передана, в шапке показывается title.
+    // pageType — необязательный четвертый аргумент: "child" означает,
+    // что после закрытия алгоритма нужно вернуться на детские алгоритмы.
     window.openAlgorithmPage = function (title, rows, nosology, pageType) {
         hideAllPages();
         if (pageSingleAlgorithm) pageSingleAlgorithm.style.display = 'block';
@@ -741,6 +771,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 currentSlide = index;
                 headerText.textContent = (index === 0) ? 'Объем медицинской помощи' : 'Тактика';
 
+                // Переключаем классы активного слайда
                 slideContents.forEach(el => {
                     if (parseInt(el.getAttribute('data-slide')) === index) {
                         el.classList.add('active-slide');
@@ -754,6 +785,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 });
             }
 
+            // Логика свайпа с определением направления
             scrollWrapper.addEventListener('touchstart', (e) => {
                 if (e.target.closest('.slidable-cell')) {
                     touchStartX = e.changedTouches[0].screenX;
@@ -814,6 +846,7 @@ document.addEventListener('DOMContentLoaded', () => {
         btn.addEventListener('click', () => {
             const subId = btn.getAttribute('data-sub');
             if (subId) {
+                // Кнопка-хаб: открываем страницу её подразделов
                 window.openIcd10SubList(btn.textContent.trim(), subId);
             } else {
                 const id = btn.getAttribute('data-id');
@@ -858,7 +891,11 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // Поиск на странице нозологий шаблонов: фильтруем только синие кнопки
+    // Поиск на странице нозологий шаблонов: как в МКБ.
+    // Совпадение: название нозологии или заголовки зеленых кнопок
+    // (содержимое модальных окон в поиске не участвует).
+    // Найденные кнопки раскрываются блоком под нозологией — это копии,
+    // клик по копии "нажимает" оригинал, поэтому обработчики сохраняются.
     function filterTemplates() {
         if (!templateSearchInput) return;
         const searchValue = templateSearchInput.value.trim().toLowerCase();
@@ -866,10 +903,45 @@ document.addEventListener('DOMContentLoaded', () => {
             clearTemplateSearchBtn.style.display = searchValue.length > 0 ? 'flex' : 'none';
         }
         document.querySelectorAll('#page-templates .accordion-item').forEach(item => {
+            // Убираем старый блок совпадений, если он был раскрыт
+            const next = item.nextElementSibling;
+            if (next && next.classList.contains('template-search-matches')) next.remove();
+
             const header = item.querySelector('.accordion-header');
             const title = header ? header.textContent.trim().toLowerCase() : '';
-            const isMatch = matchesQuery(title, searchValue);
-            item.classList.toggle('search-hidden', searchValue !== '' && !isMatch);
+
+            if (searchValue === '') {
+                item.classList.remove('search-hidden');
+                return;
+            }
+
+            const titleMatch = matchesQuery(title, searchValue);
+
+            // Ищем по заголовкам зеленых кнопок этой нозологии
+            const content = item.querySelector('.accordion-content');
+            let matchedButtons = [];
+            if (content) {
+                content.querySelectorAll('.template-btn').forEach(btn => {
+                    if (matchesQuery(btn.textContent.toLowerCase(), searchValue)) {
+                        matchedButtons.push(btn);
+                    }
+                });
+            }
+
+            const isMatch = titleMatch || matchedButtons.length > 0;
+            item.classList.toggle('search-hidden', !isMatch);
+
+            // Совпадения по кнопкам раскрываем сразу под нозологией
+            if (matchedButtons.length > 0) {
+                const block = document.createElement('div');
+                block.className = 'template-search-matches';
+                matchedButtons.forEach(btn => {
+                    const copy = btn.cloneNode(true); // копия без обработчиков
+                    copy.addEventListener('click', () => btn.click());
+                    block.appendChild(copy);
+                });
+                item.after(block);
+            }
         });
     }
     window.filterTemplates = filterTemplates;
@@ -1036,7 +1108,7 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
-    // Аккордеон алгоритмов (взрослые) — как раньше
+    // Аккордеон алгоритмов (взрослые) — как раньше: открыт один раздел, клик во время поиска заблокирован
     document.querySelectorAll('#page-algorithms .accordion-item > .accordion-header').forEach(header => {
         header.addEventListener('click', () => {
             const accordionItem = header.closest('.accordion-item');
@@ -1133,6 +1205,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (templateModal && templateModal.style.display === 'flex') { closeModalUI(); return; }
         if (pageSingleCalculator && pageSingleCalculator.style.display === 'block') { showCalculatorsPage(); return; }
         if (pageSingleAlgorithm && pageSingleAlgorithm.style.display === 'block') {
+            // Возврат на ту страницу алгоритмов, с которой открыли
             if (history.state && history.state.page === 'single-algorithm-child') showAlgorithmsChildPage();
             else showAlgorithmsPage();
             return;
@@ -1145,6 +1218,8 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         if (pageIcd10List && pageIcd10List.style.display === 'block') {
+            // Если до этого был открыт подраздел второго уровня — возвращаемся в него,
+            // иначе возвращаемся на разделы МКБ-10 с сохраненной позицией скролла
             if (history.state && history.state.page === 'icd10-sublist' && history.state.sub) {
                 showIcd10SubListFromHistory(history.state.sub);
             } else {
