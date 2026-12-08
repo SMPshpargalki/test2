@@ -260,6 +260,8 @@ document.addEventListener('DOMContentLoaded', () => {
         if (headerLogo) headerLogo.style.display = 'none';
         if (themeToggle) themeToggle.style.display = 'none';
         returnAlgorithmsChildren(); // Возвращаем кнопки на место при входе
+        
+        // Сбрасываем поиск при входе (очищаем кэш совпадений)
         if (algorithmsSearchInput) {
             algorithmsSearchInput.value = '';
             filterAlgorithms();
@@ -282,6 +284,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (headerLogo) headerLogo.style.display = 'none';
         if (themeToggle) themeToggle.style.display = 'none';
         returnAlgorithmsChildChildren(); // Возвращаем кнопки на место при входе
+        
         if (algorithmsChildSearchInput) {
             algorithmsChildSearchInput.value = '';
             filterAlgorithmsChild();
@@ -371,19 +374,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
     window.goToAlgorithms = function () {
         showAlgorithmsPage(false);
-        if (algorithmsSearchInput) {
-            algorithmsSearchInput.value = '';
-            filterAlgorithms();
-        }
         history.pushState({ page: 'algorithms' }, '', '#algorithms');
     };
 
     window.goToAlgorithmsChild = function () {
         showAlgorithmsChildPage(false);
-        if (algorithmsChildSearchInput) {
-            algorithmsChildSearchInput.value = '';
-            filterAlgorithmsChild();
-        }
         history.pushState({ page: 'algorithms-child' }, '', '#algorithms-child');
     };
 
