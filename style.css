@@ -1250,7 +1250,7 @@ body.dark-theme .algorithm-table th {
 /* Левая колонка (Диагнозы) - ровно 35% */
 .algorithm-table .sticky-col {
     width: 35%; 
-    background-color: var(--panel-bg); /* Изменено: теперь цвет как у таблицы */
+    background-color: var(--panel-sub-bg); /* Серый фон для ячеек */
     position: sticky;
     left: 0;
     z-index: 5;
@@ -1260,9 +1260,16 @@ body.dark-theme .algorithm-table th {
     overflow-wrap: break-word;
 }
 
-/* Заголовок левой колонки выше всех */
+/* Заголовок левой колонки */
 .algorithm-table th.sticky-col {
     z-index: 15; 
+    background-color: #e2e8f0; /* Цвет как у остальных заголовков */
+    color: #1a202c;            /* Цвет текста как у остальных заголовков */
+}
+
+body.dark-theme .algorithm-table th.sticky-col {
+    background-color: #2d3748; /* Цвет для темной темы */
+    color: #e2e8f0;
 }
 
 /* Правая колонка (Помощь/Тактика) - ровно 65% */
