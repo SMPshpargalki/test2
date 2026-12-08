@@ -261,7 +261,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (themeToggle) themeToggle.style.display = 'none';
         returnAlgorithmsChildren(); // Возвращаем кнопки на место при входе
         
-        // Сбрасываем поиск при входе (очищаем кэш совпадений)
+        // Сбрасываем поиск при входе
         if (algorithmsSearchInput) {
             algorithmsSearchInput.value = '';
             filterAlgorithms();
@@ -659,7 +659,6 @@ document.addEventListener('DOMContentLoaded', () => {
     // 5.5. АЛГОРИТМЫ: ОТКРЫТИЕ СПИСКА
     // =========================================
     window.openAlgorithmsList = function (title, item) {
-        // СОХРАНЯЕМ ПОЗИЦИЮ СКРОЛЛА
         if (pageAlgorithms && pageAlgorithms.style.display === 'block') {
             scrollPositions['algorithms'] = getScrollTop();
         }
@@ -682,7 +681,6 @@ document.addEventListener('DOMContentLoaded', () => {
     };
 
     window.openAlgorithmsChildList = function (title, item) {
-        // СОХРАНЯЕМ ПОЗИЦИЮ СКРОЛЛА
         if (pageAlgorithmsChild && pageAlgorithmsChild.style.display === 'block') {
             scrollPositions['algorithms-child'] = getScrollTop();
         }
@@ -999,17 +997,56 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
+    // =========================================
+    // ПОИСК ПО ВЗРОСЛЫМ АЛГОРИТМАМ
+    // =========================================
     function filterAlgorithms() {
         if (!algorithmsSearchInput) return;
         const searchValue = algorithmsSearchInput.value.trim().toLowerCase();
         if (clearAlgorithmsSearchBtn) {
             clearAlgorithmsSearchBtn.style.display = searchValue.length > 0 ? 'flex' : 'none';
         }
-        // Ищем по синим кнопкам категорий
-        document.querySelectorAll('#algorithms-list .algo-category-btn').forEach(header => {
-            const title = header.textContent.trim().toLowerCase();
-            const isMatch = matchesQuery(title, searchValue);
-            header.style.display = (searchValue === '' || isMatch) ? '' : 'none';
+        
+        document.querySelectorAll('#algorithms-list > .algo-category-btn').forEach(header => {
+            const next = header.nextElementSibling;
+            if (next && next.classList.contains('algorithm-search-matches')) next.remove();
+
+            const title = (header.getAttribute('data-title') || header.textContent).trim();
+            const titleLower = title.toLowerCase();
+
+            if (searchValue === '') {
+                header.style.display = '';
+                return;
+            }
+
+            const titleMatch = matchesQuery(titleLower, searchValue);
+
+            // Находим скрытый контейнер по ID
+            const targetId = title.replace(/\s+/g, '_') + '_Алгоритмы';
+            const hiddenContainer = document.getElementById(targetId);
+            
+            let matchedButtons = [];
+            if (hiddenContainer) {
+                hiddenContainer.querySelectorAll('.template-btn').forEach(btn => {
+                    if (matchesQuery(btn.textContent.toLowerCase(), searchValue)) {
+                        matchedButtons.push(btn);
+                    }
+                });
+            }
+
+            const isMatch = titleMatch || matchedButtons.length > 0;
+            header.style.display = isMatch ? '' : 'none';
+
+            if (matchedButtons.length > 0) {
+                const block = document.createElement('div');
+                block.className = 'algorithm-search-matches';
+                matchedButtons.forEach(btn => {
+                    const copy = btn.cloneNode(true);
+                    copy.addEventListener('click', () => btn.click());
+                    block.appendChild(copy);
+                });
+                header.after(block);
+            }
         });
     }
     window.filterAlgorithms = filterAlgorithms;
@@ -1022,6 +1059,9 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
+    // =========================================
+    // ПОИСК ПО ДЕТСКИМ АЛГОРИТМАМ
+    // =========================================
     function filterAlgorithmsChild() {
         if (!algorithmsChildSearchInput) return;
         const searchValue = algorithmsChildSearchInput.value.trim().toLowerCase();
@@ -1029,32 +1069,29 @@ document.addEventListener('DOMContentLoaded', () => {
             clearAlgorithmsChildSearchBtn.style.display = searchValue.length > 0 ? 'flex' : 'none';
         }
 
-        // Ищем по синим кнопкам категорий
-        document.querySelectorAll('#algorithms-child-list .algo-child-category-btn').forEach(header => {
-            const title = header.textContent.trim().toLowerCase();
-            const isMatch = matchesQuery(title, searchValue);
-
-            // Удаляем предыдущие совпадения, если они были
+        document.querySelectorAll('#algorithms-child-list > .algo-child-category-btn').forEach(header => {
             const next = header.nextElementSibling;
             if (next && next.classList.contains('algorithm-search-matches')) next.remove();
+
+            const title = (header.getAttribute('data-title') || header.textContent).trim();
+            const titleLower = title.toLowerCase();
 
             if (searchValue === '') {
                 header.style.display = '';
                 return;
             }
 
-            // Ищем внутри скрытого контейнера с зелеными кнопками
-            const titleForId = header.getAttribute('data-title') || header.textContent.trim();
-            let targetId = 'Детская_' + titleForId.replace(/\s+/g, '_') + '_Алгоритмы';
-            
-            // Исключения для ID (как в логике клика)
-            if (titleForId === "Инфекционные заболевания") targetId = 'Детские_Инфекционные_заболевания_Алгоритмы';
-            if (titleForId === "Общая педиатрия") targetId = 'Общая_педиатрия_Алгоритмы';
-            if (titleForId === "Неонатология") targetId = 'Неонатология_Алгоритмы';
+            const titleMatch = matchesQuery(titleLower, searchValue);
+
+            // Находим ID контейнера для детских алгоритмов
+            let targetId = 'Детская_' + title.replace(/\s+/g, '_') + '_Алгоритмы';
+            if (title === "Инфекционные заболевания") targetId = 'Детские_Инфекционные_заболевания_Алгоритмы';
+            if (title === "Общая педиатрия") targetId = 'Общая_педиатрия_Алгоритмы';
+            if (title === "Неонатология") targetId = 'Неонатология_Алгоритмы';
 
             const hiddenContainer = document.getElementById(targetId);
-            let matchedButtons = [];
             
+            let matchedButtons = [];
             if (hiddenContainer) {
                 hiddenContainer.querySelectorAll('.template-btn').forEach(btn => {
                     if (matchesQuery(btn.textContent.toLowerCase(), searchValue)) {
@@ -1063,13 +1100,12 @@ document.addEventListener('DOMContentLoaded', () => {
                 });
             }
 
-            const isCategoryMatch = isMatch || matchedButtons.length > 0;
-            header.style.display = isCategoryMatch ? '' : 'none';
+            const isMatch = titleMatch || matchedButtons.length > 0;
+            header.style.display = isMatch ? '' : 'none';
 
-            // Если внутри категории есть совпадения, показываем их под ней
             if (matchedButtons.length > 0) {
                 const block = document.createElement('div');
-                block.className = 'algorithm-search-matches'; 
+                block.className = 'algorithm-search-matches';
                 matchedButtons.forEach(btn => {
                     const copy = btn.cloneNode(true);
                     copy.addEventListener('click', () => btn.click());
@@ -1127,10 +1163,7 @@ document.addEventListener('DOMContentLoaded', () => {
         header.addEventListener('click', () => {
             const title = header.getAttribute('data-title') || header.textContent.trim();
             
-            // ИЗМЕНЕНИЕ ЗДЕСЬ: Ищем ID с префиксом "Детская_"
             let targetId = 'Детская_' + title.replace(/\s+/g, '_') + '_Алгоритмы';
-            
-            // Исключение для категорий, где мы прописали ID немного иначе
             if (title === "Инфекционные заболевания") targetId = 'Детские_Инфекционные_заболевания_Алгоритмы';
             if (title === "Общая педиатрия") targetId = 'Общая_педиатрия_Алгоритмы';
             if (title === "Неонатология") targetId = 'Неонатология_Алгоритмы';
@@ -1195,7 +1228,6 @@ document.addEventListener('DOMContentLoaded', () => {
         if (templateModal && templateModal.style.display === 'flex') { closeModalUI(); return; }
         if (pageSingleCalculator && pageSingleCalculator.style.display === 'block') { showCalculatorsPage(); return; }
         
-        // Возврат с отдельного алгоритма (таблицы) на список зеленых кнопок
         if (pageSingleAlgorithm && pageSingleAlgorithm.style.display === 'block') {
             if (history.state && history.state.page === 'single-algorithm-child') {
                 showAlgorithmsChildListPage(headerTitle.textContent); 
@@ -1205,13 +1237,12 @@ document.addEventListener('DOMContentLoaded', () => {
             return;
         }
 
-        // ВОЗВРАТ СО СПИСКА АЛГОРИТМОВ (ЗЕЛЕНЫЕ КНОПКИ) НА СТРАНИЦУ КАТЕГОРИЙ (СИНИЕ КНОПКИ)
         if (pageAlgorithmsList && pageAlgorithmsList.style.display === 'block') {
-            showAlgorithmsPage(true); // Передаем true, чтобы восстановить скролл
+            showAlgorithmsPage(true);
             return;
         }
         if (pageAlgorithmsChildList && pageAlgorithmsChildList.style.display === 'block') {
-            showAlgorithmsChildPage(true); // Передаем true, чтобы восстановить скролл
+            showAlgorithmsChildPage(true);
             return;
         }
 
