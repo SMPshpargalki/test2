@@ -974,9 +974,9 @@ body.dark-theme .calc-search-btn {
     padding: 10px 20px 40px;
 }
 
-/* Одиночные разделы-заглушки (без контента) */
-#page-algorithms .accordion-header,
-#page-algorithms-child .accordion-header {
+/* Синие кнопки категорий алгоритмов */
+#algorithms-list .accordion-header,
+#algorithms-child-list .accordion-header {
     width: 100%;
     border-radius: 12px;
     box-shadow: var(--shadow);
@@ -995,53 +995,37 @@ body.dark-theme .calc-search-btn {
     align-items: center;
 }
 
-#page-algorithms .accordion-header:active,
-#page-algorithms-child .accordion-header:active {
+#algorithms-list .accordion-header:active,
+#algorithms-child-list .accordion-header:active {
     opacity: 0.9;
 }
 
-/* Разделы с контентом — аккордеон как в шаблонах */
-#page-algorithms .accordion-item,
-#page-algorithms-child .accordion-item {
+/* Убираем стили вложенности у контейнеров алгоритмов, так как они теперь 
+   работают как обычные кнопки */
+#algorithms-list .accordion-item,
+#algorithms-child-list .accordion-item {
+    display: none; /* Скрытые контейнеры с зелеными кнопками */
+}
+
+/* =========================================
+   20.1. СТРАНИЦЫ СПИСКОВ АЛГОРИТМОВ (ЗЕЛЕНЫЕ КНОПКИ)
+   ========================================= */
+#page-algorithms-list,
+#page-algorithms-child-list {
+    padding-top: 20px; /* Отступ как у списка МКБ-10 (поиска нет) */
+    min-height: 100%;
+}
+
+#page-algorithms-list .list-container,
+#page-algorithms-child-list .list-container {
+    gap: 8px; /* Такой же шаг между кнопками, как в МКБ-10 */
+}
+
+/* Убеждаемся, что зеленые кнопки занимают всю ширину и не имеют отступов */
+#page-algorithms-list .template-btn,
+#page-algorithms-child-list .template-btn {
     width: 100%;
-    border-radius: 12px;
-    overflow: hidden;
-    box-shadow: var(--shadow);
-    background-color: var(--panel-bg);
-}
-
-#page-algorithms .accordion-item .accordion-header,
-#page-algorithms-child .accordion-item .accordion-header {
-    border-radius: 0;
-    box-shadow: none;
-}
-
-#page-algorithms .accordion-content,
-#page-algorithms-child .accordion-content {
-    display: none;
-    width: 100%;
-    background-color: var(--bg-color);
-    padding: 5px 0 15px;
-}
-
-#page-algorithms .accordion-item.active .accordion-content,
-#page-algorithms-child .accordion-item.active .accordion-content {
-    display: block;
-}
-
-#page-algorithms .accordion-header.search-hidden,
-#page-algorithms-child .accordion-header.search-hidden {
-    display: none !important;
-}
-
-#page-algorithms .accordion-item.search-hidden,
-#page-algorithms-child .accordion-item.search-hidden {
-    display: none !important;
-}
-
-#page-algorithms .template-btn.search-hidden,
-#page-algorithms-child .template-btn.search-hidden {
-    display: none !important;
+    margin: 0;
 }
 
 /* =========================================
