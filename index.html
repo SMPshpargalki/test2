@@ -51,7 +51,7 @@
             </main>
         </div>
 
-        <!-- СТРАНИЦА 2: ШАБЛОНЫ -->
+        <!-- СТРАНИЦА 2: ШАБЛОНЫ (НОЗОЛОГИИ) -->
         <div id="page-templates" style="display: none;">
             <div class="search-container template-search-container">
                 <div class="search-wrapper">
@@ -127,6 +127,19 @@
             </main>
         </div>
 
+        <!-- СТРАНИЦА 2.1: СПИСОК ШАБЛОНОВ ВЫБРАННОЙ НОЗОЛОГИИ (ЗЕЛЕНЫЕ КНОПКИ) -->
+        <div id="page-templates-list" style="display: none;">
+            <div class="search-container template-search-container">
+                <div class="search-wrapper">
+                    <input type="text" id="templates-list-search-input" placeholder="Поиск шаблона" autocomplete="off">
+                    <button type="button" id="clear-templates-list-search" class="clear-search-btn" style="display: none;">✕</button>
+                </div>
+            </div>
+            <main class="list-container" id="templates-list-content">
+                <!-- Зеленые кнопки шаблонов переносятся сюда при открытии нозологии -->
+            </main>
+        </div>
+
         <!-- СТРАНИЦА 3: ШПАРГАЛКИ -->
         <div id="page-shpargalki" style="display: none;">
             <div class="search-container shpargalki-search-container">
@@ -168,7 +181,7 @@
             <main class="accordion-container" id="algorithms-list">
                 <button class="accordion-header" type="button">Анестезиология и реаниматология</button>
                 <div class="accordion-item">
-                    <button class="accordion-header" type="button">Терапia</button>
+                    <button class="accordion-header" type="button">Терапия</button>
                     <div class="accordion-content" id="Терапия_Алгоритмы"></div>
                 </div>
                 <button class="accordion-header" type="button">Кардиология</button>
