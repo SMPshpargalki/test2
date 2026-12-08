@@ -165,24 +165,26 @@
                 </div>
             </div>
             <main class="accordion-container" id="algorithms-list">
-                <button class="accordion-header" type="button">Анестезиология и реаниматология</button>
-                <div class="accordion-item">
-                    <button class="accordion-header" type="button">Терапия</button>
-                    <div class="accordion-content" id="Терапия_Алгоритмы"></div>
-                </div>
-                <button class="accordion-header" type="button">Кардиология</button>
-                <button class="accordion-header" type="button">Неврология</button>
-                <button class="accordion-header" type="button">Инфекционные заболевания</button>
-                <button class="accordion-header" type="button">Травматология</button>
-                <button class="accordion-header" type="button">Хирургия</button>
-                <button class="accordion-header" type="button">Урология</button>
-                <button class="accordion-header" type="button">Акушерство и гинекология</button>
-                <button class="accordion-header" type="button">Офтальмология</button>
-                <button class="accordion-header" type="button">Оториноларингология</button>
-                <button class="accordion-header" type="button">Стоматология</button>
-                <button class="accordion-header" type="button">Токсикология</button>
-                <button class="accordion-header" type="button">Психиатрия и наркология</button>
+                <button class="accordion-header" type="button" data-alg-nosology="Анестезиология и реаниматология">Анестезиология и реаниматология</button>
+                <button class="accordion-header" type="button" data-alg-nosology="Терапия">Терапия</button>
+                <button class="accordion-header" type="button" data-alg-nosology="Кардиология">Кардиология</button>
+                <button class="accordion-header" type="button" data-alg-nosology="Неврология">Неврология</button>
+                <button class="accordion-header" type="button" data-alg-nosology="Инфекционные заболевания">Инфекционные заболевания</button>
+                <button class="accordion-header" type="button" data-alg-nosology="Травматология">Травматология</button>
+                <button class="accordion-header" type="button" data-alg-nosology="Хирургия">Хирургия</button>
+                <button class="accordion-header" type="button" data-alg-nosology="Урология">Урология</button>
+                <button class="accordion-header" type="button" data-alg-nosology="Акушерство и гинекология">Акушерство и гинекология</button>
+                <button class="accordion-header" type="button" data-alg-nosology="Офтальмология">Офтальмология</button>
+                <button class="accordion-header" type="button" data-alg-nosology="Оториноларингология">Оториноларингология</button>
+                <button class="accordion-header" type="button" data-alg-nosology="Стоматология">Стоматология</button>
+                <button class="accordion-header" type="button" data-alg-nosology="Токсикология">Токсикология</button>
+                <button class="accordion-header" type="button" data-alg-nosology="Психиатрия и наркология">Психиатрия и наркология</button>
             </main>
+            <!-- Хранилище контента нозологий: зеленые кнопки живут здесь,
+                 а на время просмотра переносятся на страницу списка -->
+            <div id="algorithms-stores" style="display:none;">
+                <div class="accordion-content" id="Терапия_Алгоритмы"></div>
+            </div>
         </div>
 
         <!-- СТРАНИЦА 6.1: ДЕТСКИЕ АЛГОРИТМЫ -->
@@ -194,21 +196,36 @@
                 </div>
             </div>
             <main class="accordion-container" id="algorithms-child-list">
-                <button class="accordion-header" type="button">Анестезиология и реаниматология</button>
-                <button class="accordion-header" type="button">Общая педиатрия</button>
-                <button class="accordion-header" type="button">Неонатология</button>
-                <button class="accordion-header" type="button">Кардиология</button>
-                <button class="accordion-header" type="button">Неврология</button>
-                <button class="accordion-header" type="button">Инфекционные заболевания</button>
-                <button class="accordion-header" type="button">Травматология</button>
-                <button class="accordion-header" type="button">Хирургия</button>
-                <button class="accordion-header" type="button">Урология</button>
-                <button class="accordion-header" type="button">Гинекология</button>
-                <button class="accordion-header" type="button">Офтальмология</button>
-                <button class="accordion-header" type="button">Оториноларингология</button>
-                <button class="accordion-header" type="button">Стоматология</button>
-                <button class="accordion-header" type="button">Токсикология</button>
-                <button class="accordion-header" type="button">Психиатрия и наркология</button>
+                <button class="accordion-header" type="button" data-alg-nosology="Анестезиология и реаниматология">Анестезиология и реаниматология</button>
+                <button class="accordion-header" type="button" data-alg-nosology="Общая педиатрия">Общая педиатрия</button>
+                <button class="accordion-header" type="button" data-alg-nosology="Неонатология">Неонатология</button>
+                <button class="accordion-header" type="button" data-alg-nosology="Кардиология">Кардиология</button>
+                <button class="accordion-header" type="button" data-alg-nosology="Неврология">Неврология</button>
+                <button class="accordion-header" type="button" data-alg-nosology="Инфекционные заболевания">Инфекционные заболевания</button>
+                <button class="accordion-header" type="button" data-alg-nosology="Травматология">Травматология</button>
+                <button class="accordion-header" type="button" data-alg-nosology="Хирургия">Хирургия</button>
+                <button class="accordion-header" type="button" data-alg-nosology="Урология">Урология</button>
+                <button class="accordion-header" type="button" data-alg-nosology="Гинекология">Гинекология</button>
+                <button class="accordion-header" type="button" data-alg-nosology="Офтальмология">Офтальмология</button>
+                <button class="accordion-header" type="button" data-alg-nosology="Оториноларингология">Оториноларингология</button>
+                <button class="accordion-header" type="button" data-alg-nosology="Стоматология">Стоматология</button>
+                <button class="accordion-header" type="button" data-alg-nosology="Токсикология">Токсикология</button>
+                <button class="accordion-header" type="button" data-alg-nosology="Психиатрия и наркология">Психиатрия и наркология</button>
+            </main>
+            <div id="algorithms-stores-child" style="display:none;"></div>
+        </div>
+
+        <!-- СТРАНИЦА 6.2: СПИСОК АЛГОРИТМОВ НОЗОЛОГИИ (ВЗРОСЛЫЕ) -->
+        <div id="page-algorithms-list" style="display: none;">
+            <main class="list-container" id="algorithms-list-content">
+                <!-- Зеленые кнопки переносятся сюда из хранилища -->
+            </main>
+        </div>
+
+        <!-- СТРАНИЦА 6.3: СПИСОК АЛГОРИТМОВ НОЗОЛОГИИ (ДЕТСКИЕ) -->
+        <div id="page-algorithms-child-list" style="display: none;">
+            <main class="list-container" id="algorithms-child-list-content">
+                <!-- Зеленые кнопки переносятся сюда из хранилища -->
             </main>
         </div>
 
@@ -314,7 +331,6 @@
     <script src="Калькуляторы/Сроки беременности.js"></script>
     <script src="Калькуляторы/LAMS.js"></script>
     <script src="Калькуляторы/ТЭЛА.js"></script>
-    <!-- ДОБАВЛЕН СКРИПТ ОЖОГИ -->
     <script src="Калькуляторы/Ожоги.js"></script>
 
     <!-- СКРИПТЫ АЛГОРИТМОВ -->
