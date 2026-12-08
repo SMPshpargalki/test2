@@ -3,13 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, interactive-widget=resizes-content">
-    <title>СМП Шпаргалки 2</title>
+    <title>СМП Шпаргалки</title>
     <link rel="stylesheet" href="style.css">
     <link rel="manifest" href="manifest.json">
     <meta name="theme-color" content="#dc3545">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <meta name="apple-mobile-web-app-title" content="СМП Шпаргалки 2">
+    <meta name="apple-mobile-web-app-title" content="СМП Шпаргалки">
     <link rel="apple-touch-icon" href="media/icon-192.png">
 </head>
 <body>
@@ -39,19 +39,18 @@
             </div>
             <main class="menu" id="menu">
                 <button class="menu-btn" id="templates-menu-btn" type="button" data-title="Шаблоны карт вызовов">Шаблоны карт вызовов</button>
+                <button class="menu-btn" id="shpargalki-menu-btn" type="button" data-title="Шпаргалки">Шпаргалки</button>
+                <button class="menu-btn" id="calculators-menu-btn" type="button" data-title="Калькуляторы">Калькуляторы</button>
                 <button class="menu-btn" id="icd10-menu-btn" type="button" data-title="МКБ-10">МКБ-10</button>
                 <div class="menu-row">
                     <button class="menu-btn menu-btn-half" id="algorithms-adult-menu-btn" type="button" data-title="Взрослые алгоритмы">Взрослые алгоритмы</button>
                     <button class="menu-btn menu-btn-half" id="algorithms-child-menu-btn" type="button" data-title="Детские алгоритмы">Детские алгоритмы</button>
                 </div>
-                <button class="menu-btn" id="appendices-menu-btn" type="button" data-title="Приложения к алгоритмам">Приложения к алгоритмам</button>
-                <button class="menu-btn" id="shpargalki-menu-btn" type="button" data-title="Шпаргалки">Шпаргалки</button>
-                <button class="menu-btn" id="calculators-menu-btn" type="button" data-title="Калькуляторы">Калькуляторы</button>
                 <button class="menu-btn" type="button" data-title="Установка приложения на телефон">Установка приложения на телефон</button>
             </main>
         </div>
 
-        <!-- СТРАНИЦА 2: ШАБЛОНЫ (НОЗОЛОГИИ) -->
+        <!-- СТРАНИЦА 2: ШАБЛОНЫ -->
         <div id="page-templates" style="display: none;">
             <div class="search-container template-search-container">
                 <div class="search-wrapper">
@@ -127,13 +126,6 @@
             </main>
         </div>
 
-        <!-- СТРАНИЦА 2.1: СПИСОК ШАБЛОНОВ ВЫБРАННОЙ НОЗОЛОГИИ (ЗЕЛЕНЫЕ КНОПКИ, БЕЗ ПОИСКА) -->
-        <div id="page-templates-list" style="display: none;">
-            <main class="list-container" id="templates-list-content">
-                <!-- Зеленые кнопки шаблонов переносятся сюда при открытии нозологии -->
-            </main>
-        </div>
-
         <!-- СТРАНИЦА 3: ШПАРГАЛКИ -->
         <div id="page-shpargalki" style="display: none;">
             <div class="search-container shpargalki-search-container">
@@ -164,9 +156,7 @@
             </div>
         </div>
 
-        <!-- ==================================================== -->
-        <!-- СТРАНИЦА 6: ВЗРОСЛЫЕ АЛГОРИТМЫ (ТОЛЬКО СИНИЕ КНОПКИ) -->
-        <!-- ==================================================== -->
+        <!-- СТРАНИЦА 6: ВЗРОСЛЫЕ АЛГОРИТМЫ -->
         <div id="page-algorithms" style="display: none;">
             <div class="search-container algorithms-search-container">
                 <div class="search-wrapper">
@@ -175,107 +165,27 @@
                 </div>
             </div>
             <main class="accordion-container" id="algorithms-list">
-                <!-- Синие кнопки-категории -->
-                <button class="accordion-header algo-category-btn" type="button" data-title="Анестезиология и реаниматология">Анестезиология и реаниматология</button>
-                <button class="accordion-header algo-category-btn" type="button" data-title="Терапия">Терапия</button>
-                <button class="accordion-header algo-category-btn" type="button" data-title="Кардиология">Кардиология</button>
-                <button class="accordion-header algo-category-btn" type="button" data-title="Неврология">Неврология</button>
-                <button class="accordion-header algo-category-btn" type="button" data-title="Инфекционные заболевания">Инфекционные заболевания</button>
-                <button class="accordion-header algo-category-btn" type="button" data-title="Травматология">Травматология</button>
-                <button class="accordion-header algo-category-btn" type="button" data-title="Хирургия">Хирургия</button>
-                <button class="accordion-header algo-category-btn" type="button" data-title="Урология">Урология</button>
-                <button class="accordion-header algo-category-btn" type="button" data-title="Акушерство и гинекология">Акушерство и гинекология</button>
-                <button class="accordion-header algo-category-btn" type="button" data-title="Офтальмология">Офтальмология</button>
-                <button class="accordion-header algo-category-btn" type="button" data-title="Оториноларингология">Оториноларингология</button>
-                <button class="accordion-header algo-category-btn" type="button" data-title="Стоматология">Стоматология</button>
-                <button class="accordion-header algo-category-btn" type="button" data-title="Токсикология">Токсикология</button>
-                <button class="accordion-header algo-category-btn" type="button" data-title="Психиатрия и наркология">Психиатрия и наркология</button>
-                
-                <!-- СКРЫТЫЕ КОНТЕЙНЕРЫ ДЛЯ ВЗРОСЛЫХ АЛГОРИТМОВ -->
-                
-                <!-- Акушерство и гинекология -->
-                <div class="accordion-item" style="display:none;">
-                    <div class="accordion-content" id="Акушерство_и_гинекология_Алгоритмы"></div>
-                </div>
-
-                <!-- Анестезиология и реаниматология -->
-                <div class="accordion-item" style="display:none;">
-                    <div class="accordion-content" id="Анестезиология_и_реаниматология_Алгоритмы"></div>
-                </div>
-
-                <!-- Инфекционные заболевания -->
-                <div class="accordion-item" style="display:none;">
-                    <div class="accordion-content" id="Инфекционные_заболевания_Алгоритмы"></div>
-                </div>
-
-                <!-- Кардиология -->
-                <div class="accordion-item" style="display:none;">
-                    <div class="accordion-content" id="Кардиология_Алгоритмы"></div>
-                </div>
-
-                <!-- Неврология -->
-                <div class="accordion-item" style="display:none;">
-                    <div class="accordion-content" id="Неврология_Алгоритмы"></div>
-                </div>
-
-                <!-- Оториноларингология -->
-                <div class="accordion-item" style="display:none;">
-                    <div class="accordion-content" id="Оториноларингология_Алгоритмы"></div>
-                </div>
-
-                <!-- Офтальмология -->
-                <div class="accordion-item" style="display:none;">
-                    <div class="accordion-content" id="Офтальмология_Алгоритмы"></div>
-                </div>
-
-                <!-- Психиатрия и наркология -->
-                <div class="accordion-item" style="display:none;">
-                    <div class="accordion-content" id="Психиатрия_и_наркология_Алгоритмы"></div>
-                </div>
-
-                <!-- Стоматология -->
-                <div class="accordion-item" style="display:none;">
-                    <div class="accordion-content" id="Стоматология_Алгоритмы"></div>
-                </div>
-
-                <!-- Терапия -->
-                <div class="accordion-item" style="display:none;">
+                <button class="accordion-header" type="button">Анестезиология и реаниматология</button>
+                <div class="accordion-item">
+                    <button class="accordion-header" type="button">Терапия</button>
                     <div class="accordion-content" id="Терапия_Алгоритмы"></div>
                 </div>
-
-                <!-- Токсикология -->
-                <div class="accordion-item" style="display:none;">
-                    <div class="accordion-content" id="Токсикология_Алгоритмы"></div>
-                </div>
-
-                <!-- Травматология -->
-                <div class="accordion-item" style="display:none;">
-                    <div class="accordion-content" id="Травматология_Алгоритмы"></div>
-                </div>
-
-                <!-- Урология -->
-                <div class="accordion-item" style="display:none;">
-                    <div class="accordion-content" id="Урология_Алгоритмы"></div>
-                </div>
-
-                <!-- Хирургия -->
-                <div class="accordion-item" style="display:none;">
-                    <div class="accordion-content" id="Хирургия_Алгоритмы"></div>
-                </div>
-
+                <button class="accordion-header" type="button">Кардиология</button>
+                <button class="accordion-header" type="button">Неврология</button>
+                <button class="accordion-header" type="button">Инфекционные заболевания</button>
+                <button class="accordion-header" type="button">Травматология</button>
+                <button class="accordion-header" type="button">Хирургия</button>
+                <button class="accordion-header" type="button">Урология</button>
+                <button class="accordion-header" type="button">Акушерство и гинекология</button>
+                <button class="accordion-header" type="button">Офтальмология</button>
+                <button class="accordion-header" type="button">Оториноларингология</button>
+                <button class="accordion-header" type="button">Стоматология</button>
+                <button class="accordion-header" type="button">Токсикология</button>
+                <button class="accordion-header" type="button">Психиатрия и наркология</button>
             </main>
         </div>
 
-        <!-- СТРАНИЦА 6.1: СПИСОК АЛГОРИТМОВ ВЫБРАННОЙ КАТЕГОРИИ (ЗЕЛЕНЫЕ КНОПКИ) -->
-        <div id="page-algorithms-list" style="display: none;">
-            <main class="list-container" id="algorithms-list-content">
-                <!-- Сюда переносятся зеленые кнопки алгоритмов -->
-            </main>
-        </div>
-
-        <!-- ==================================================== -->
-        <!-- СТРАНИЦА 6.2: ДЕТСКИЕ АЛГОРИТМЫ (ТОЛЬКО СИНИЕ КНОПКИ) -->
-        <!-- ==================================================== -->
+        <!-- СТРАНИЦА 6.1: ДЕТСКИЕ АЛГОРИТМЫ -->
         <div id="page-algorithms-child" style="display: none;">
             <div class="search-container algorithms-child-search-container">
                 <div class="search-wrapper">
@@ -284,106 +194,21 @@
                 </div>
             </div>
             <main class="accordion-container" id="algorithms-child-list">
-                <button class="accordion-header algo-child-category-btn" type="button" data-title="Анестезиология и реаниматология">Анестезиология и реаниматология</button>
-                <button class="accordion-header algo-child-category-btn" type="button" data-title="Общая педиатрия">Общая педиатрия</button>
-                <button class="accordion-header algo-child-category-btn" type="button" data-title="Неонатология">Неонатология</button>
-                <button class="accordion-header algo-child-category-btn" type="button" data-title="Кардиология">Кардиология</button>
-                <button class="accordion-header algo-child-category-btn" type="button" data-title="Неврология">Неврология</button>
-                <button class="accordion-header algo-child-category-btn" type="button" data-title="Инфекционные заболевания">Инфекционные заболевания</button>
-                <button class="accordion-header algo-child-category-btn" type="button" data-title="Травматология">Травматология</button>
-                <button class="accordion-header algo-child-category-btn" type="button" data-title="Хирургия">Хирургия</button>
-                <button class="accordion-header algo-child-category-btn" type="button" data-title="Урология">Урология</button>
-                <button class="accordion-header algo-child-category-btn" type="button" data-title="Гинекология">Гинекология</button>
-                <button class="accordion-header algo-child-category-btn" type="button" data-title="Офтальмология">Офтальмология</button>
-                <button class="accordion-header algo-child-category-btn" type="button" data-title="Оториноларингология">Оториноларингология</button>
-                <button class="accordion-header algo-child-category-btn" type="button" data-title="Стоматология">Стоматология</button>
-                <button class="accordion-header algo-child-category-btn" type="button" data-title="Токсикология">Токсикология</button>
-                <button class="accordion-header algo-child-category-btn" type="button" data-title="Психиатрия и наркология">Психиатрия и наркология</button>
-
-                <!-- СКРЫТЫЕ КОНТЕЙНЕРЫ ДЛЯ ДЕТСКИХ АЛГОРИТМОВ -->
-                
-                <!-- Анестезиология и реаниматология (Детская) -->
-                <div class="accordion-item" style="display:none;">
-                    <div class="accordion-content" id="Детская_Анестезиология_и_реаниматология_Алгоритмы"></div>
-                </div>
-
-                <!-- Общая педиатрия -->
-                <div class="accordion-item" style="display:none;">
-                    <div class="accordion-content" id="Общая_педиатрия_Алгоритмы"></div>
-                </div>
-
-                <!-- Неонатология -->
-                <div class="accordion-item" style="display:none;">
-                    <div class="accordion-content" id="Неонатология_Алгоритмы"></div>
-                </div>
-
-                <!-- Кардиология (Детская) -->
-                <div class="accordion-item" style="display:none;">
-                    <div class="accordion-content" id="Детская_Кардиология_Алгоритмы"></div>
-                </div>
-
-                <!-- Неврология (Детская) -->
-                <div class="accordion-item" style="display:none;">
-                    <div class="accordion-content" id="Детская_Неврология_Алгоритмы"></div>
-                </div>
-
-                <!-- Инфекционные заболевания (Детские) -->
-                <div class="accordion-item" style="display:none;">
-                    <div class="accordion-content" id="Детские_Инфекционные_заболевания_Алгоритмы"></div>
-                </div>
-
-                <!-- Травматология (Детская) -->
-                <div class="accordion-item" style="display:none;">
-                    <div class="accordion-content" id="Детская_Травматология_Алгоритмы"></div>
-                </div>
-
-                <!-- Хирургия (Детская) -->
-                <div class="accordion-item" style="display:none;">
-                    <div class="accordion-content" id="Детская_Хирургия_Алгоритмы"></div>
-                </div>
-
-                <!-- Урология (Детская) -->
-                <div class="accordion-item" style="display:none;">
-                    <div class="accordion-content" id="Детская_Урология_Алгоритмы"></div>
-                </div>
-
-                <!-- Гинекология (Детская) -->
-                <div class="accordion-item" style="display:none;">
-                    <div class="accordion-content" id="Детская_Гинекология_Алгоритмы"></div>
-                </div>
-
-                <!-- Офтальмология (Детская) -->
-                <div class="accordion-item" style="display:none;">
-                    <div class="accordion-content" id="Детская_Офтальмология_Алгоритмы"></div>
-                </div>
-
-                <!-- Оториноларингология (Детская) -->
-                <div class="accordion-item" style="display:none;">
-                    <div class="accordion-content" id="Детская_Оториноларингология_Алгоритмы"></div>
-                </div>
-
-                <!-- Стоматология (Детская) -->
-                <div class="accordion-item" style="display:none;">
-                    <div class="accordion-content" id="Детская_Стоматология_Алгоритмы"></div>
-                </div>
-
-                <!-- Токсикология (Детская) -->
-                <div class="accordion-item" style="display:none;">
-                    <div class="accordion-content" id="Детская_Токсикология_Алгоритмы"></div>
-                </div>
-
-                <!-- Психиатрия и наркология (Детская) -->
-                <div class="accordion-item" style="display:none;">
-                    <div class="accordion-content" id="Детская_Психиатрия_и_наркология_Алгоритмы"></div>
-                </div>
-
-            </main>
-        </div>
-
-        <!-- СТРАНИЦА 6.3: СПИСОК ДЕТСКИХ АЛГОРИТМОВ (ЗЕЛЕНЫЕ КНОПКИ) -->
-        <div id="page-algorithms-child-list" style="display: none;">
-            <main class="list-container" id="algorithms-child-list-content">
-                <!-- Сюда переносятся зеленые кнопки детских алгоритмов -->
+                <button class="accordion-header" type="button">Анестезиология и реаниматология</button>
+                <button class="accordion-header" type="button">Общая педиатрия</button>
+                <button class="accordion-header" type="button">Неонатология</button>
+                <button class="accordion-header" type="button">Кардиология</button>
+                <button class="accordion-header" type="button">Неврология</button>
+                <button class="accordion-header" type="button">Инфекционные заболевания</button>
+                <button class="accordion-header" type="button">Травматология</button>
+                <button class="accordion-header" type="button">Хирургия</button>
+                <button class="accordion-header" type="button">Урология</button>
+                <button class="accordion-header" type="button">Гинекология</button>
+                <button class="accordion-header" type="button">Офтальмология</button>
+                <button class="accordion-header" type="button">Оториноларингология</button>
+                <button class="accordion-header" type="button">Стоматология</button>
+                <button class="accordion-header" type="button">Токсикология</button>
+                <button class="accordion-header" type="button">Психиатрия и наркология</button>
             </main>
         </div>
 
@@ -489,46 +314,12 @@
     <script src="Калькуляторы/Сроки беременности.js"></script>
     <script src="Калькуляторы/LAMS.js"></script>
     <script src="Калькуляторы/ТЭЛА.js"></script>
+    <!-- ДОБАВЛЕН СКРИПТ ОЖОГИ -->
     <script src="Калькуляторы/Ожоги.js"></script>
 
-    <!-- ========================================== -->
-    <!-- СКРИПТЫ ВЗРОСЛЫХ АЛГОРИТМОВ -->
-    <!-- ========================================== -->
-    <script src="Алгоритмы/АлгАкушерство.js"></script>
-    <script src="Алгоритмы/АлгАнестезиология.js"></script>
-    <script src="Алгоритмы/АлгИнфекция.js"></script>
-    <script src="Алгоритмы/АлгКардиология.js"></script>
-    <script src="Алгоритмы/АлгНеврология.js"></script>
-    <script src="Алгоритмы/АлгОториноларингология.js"></script>
-    <script src="Алгоритмы/АлгОфтальмология.js"></script>
-    <script src="Алгоритмы/АлгПсихиатрия.js"></script>
-    <script src="Алгоритмы/АлгСтоматология.js"></script>
+    <!-- СКРИПТЫ АЛГОРИТМОВ -->
     <script src="Алгоритмы/АлгТерапия.js"></script>
-    <script src="Алгоритмы/АлгТоксикология.js"></script>
-    <script src="Алгоритмы/АлгТравматология.js"></script>
-    <script src="Алгоритмы/АлгУрология.js"></script>
-    <script src="Алгоритмы/АлгХирургия.js"></script>
 
-    <!-- ========================================== -->
-    <!-- СКРИПТЫ ДЕТСКИХ АЛГОРИТМОВ -->
-    <!-- ========================================== -->
-    <script src="Алгоритмы/ДетАнестезиология.js"></script>
-    <script src="Алгоритмы/ДетГинекология.js"></script>
-    <script src="Алгоритмы/ДетИнфекция.js"></script>
-    <script src="Алгоритмы/ДетКардиология.js"></script>
-    <script src="Алгоритмы/ДетНеврология.js"></script>
-    <script src="Алгоритмы/ДетНеонатология.js"></script>
-    <script src="Алгоритмы/ДетОториноларингология.js"></script>
-    <script src="Алгоритмы/ДетОфтальмология.js"></script>
-    <script src="Алгоритмы/ДетПедиатрия.js"></script>
-    <script src="Алгоритмы/ДетПсихиатрия.js"></script>
-    <script src="Алгоритмы/ДетСтоматология.js"></script>
-    <script src="Алгоритмы/ДетТоксикология.js"></script>
-    <script src="Алгоритмы/ДетТравматология.js"></script>
-    <script src="Алгоритмы/ДетУрология.js"></script>
-    <script src="Алгоритмы/ДетХирургия.js"></script>
-
-    <!-- Основной скрипт приложения -->
     <script src="app.js"></script>
 </body>
 </html>
