@@ -109,7 +109,7 @@ body.dark-theme .cross { background-color: #ffffff; }
     box-shadow: 0 2px 5px rgba(0,0,0,0.05);
 }
 
-#search-input, #template-search-input, #templates-list-search-input, #shpargalki-search-input, #calculators-search-input, #algorithms-search-input, #algorithms-child-search-input, #icd10-search-input {
+#search-input, #template-search-input, #shpargalki-search-input, #calculators-search-input, #algorithms-search-input, #algorithms-child-search-input, #icd10-search-input {
     display: block;
     width: 100%;
     padding: 14px 16px;
@@ -124,7 +124,7 @@ body.dark-theme .cross { background-color: #ffffff; }
     -webkit-appearance: none;
 }
 
-#search-input:focus, #template-search-input:focus, #templates-list-search-input:focus, #shpargalki-search-input:focus, #calculators-search-input:focus, #algorithms-search-input:focus, #algorithms-child-search-input:focus, #icd10-search-input:focus {
+#search-input:focus, #template-search-input:focus, #shpargalki-search-input:focus, #calculators-search-input:focus, #algorithms-search-input:focus, #algorithms-child-search-input:focus, #icd10-search-input:focus {
     border-color: var(--btn-main);
 }
 
@@ -206,11 +206,18 @@ body.dark-theme .cross { background-color: #ffffff; }
 }
 
 /* =========================================
-   7.1. СТРАНИЦА СПИСКА ШАБЛОНОВ НОЗОЛОГИИ (ЗЕЛЕНЫЕ КНОПКИ)
+   7.1. СТРАНИЦА СПИСКА ШАБЛОНОВ НОЗОЛОГИИ (ЗЕЛЕНЫЕ КНОПКИ, БЕЗ ПОИСКА)
    ========================================= */
+/* Поиска на странице нет — отступ как у списка МКБ-10 */
 #page-templates-list {
-    padding-top: var(--search-height);
+    padding-top: 20px;
     min-height: 100%;
+}
+
+/* Убираем gap контейнера: расстояние между кнопками задают
+   только их собственные отступы (10px), как в аккордеонах */
+#page-templates-list .list-container {
+    gap: 0;
 }
 
 #page-templates-list .template-btn.search-hidden {
@@ -367,7 +374,7 @@ body.dark-theme .cross { background-color: #ffffff; }
     width: 100%;
 }
 
-#template-search-input, #templates-list-search-input, #calculators-search-input, #algorithms-search-input, #algorithms-child-search-input, #icd10-search-input {
+#template-search-input, #calculators-search-input, #algorithms-search-input, #algorithms-child-search-input, #icd10-search-input {
     padding-right: 40px; 
 }
 
@@ -1328,17 +1335,5 @@ body.dark-theme .icd10-sub-btn {
 }
 
 .icd10-accordion-item.search-hidden {
-    display: none !important;
-}
-
-/* =========================================
-   25. ШАБЛОНЫ: СТРАНИЦА СПИСКА ШАБЛОНОВ НОЗОЛОГИИ
-   ========================================= */
-#page-templates-list {
-    padding-top: var(--search-height);
-    min-height: 100%;
-}
-
-#page-templates-list .template-btn.search-hidden {
     display: none !important;
 }
