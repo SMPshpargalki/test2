@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, interactive-widget=resizes-content">
     <title>СМП Шпаргалки</title>
-    <link rel="stylesheet" href="style.css?v=4">
+    <link rel="stylesheet" href="style.css?v=6">
     <link rel="manifest" href="manifest.json">
     <meta name="theme-color" content="#dc3545">
     <meta name="apple-mobile-web-app-capable" content="yes">
@@ -51,7 +51,7 @@
             </main>
         </div>
 
-        <!-- СТРАНИЦА 2: ШАБЛОНЫ -->
+        <!-- СТРАНИЦА 2: ШАБЛОНЫ (НОЗОЛОГИИ, без аккордеона — как МКБ-10) -->
         <div id="page-templates" style="display: none;">
             <div class="search-container template-search-container">
                 <div class="search-wrapper">
@@ -59,71 +59,51 @@
                     <button type="button" id="clear-template-search" class="clear-search-btn" style="display: none;">✕</button>
                 </div>
             </div>
-            <main class="accordion-container">
-                <div class="accordion-item">
-                    <button class="accordion-header" type="button">Акушерство и гинекология</button>
-                    <div class="accordion-content" id="Акушерство"></div>
-                </div>
-                <div class="accordion-item">
-                    <button class="accordion-header" type="button">Анестезиология и реанимация</button>
-                    <div class="accordion-content" id="Анестезиология"></div>
-                </div>
-                <div class="accordion-item">
-                    <button class="accordion-header" type="button">Инфекционные заболевания</button>
-                    <div class="accordion-content" id="Инфекция"></div>
-                </div>
-                <div class="accordion-item">
-                    <button class="accordion-header" type="button">Кардиология</button>
-                    <div class="accordion-content" id="Кардиология"></div>
-                </div>
-                <div class="accordion-item">
-                    <button class="accordion-header" type="button">Констатация</button>
-                    <div class="accordion-content" id="Констатация"></div>
-                </div>
-                <div class="accordion-item">
-                    <button class="accordion-header" type="button">Неврология</button>
-                    <div class="accordion-content" id="Неврология"></div>
-                </div>
-                <div class="accordion-item">
-                    <button class="accordion-header" type="button">Оториноларингология</button>
-                    <div class="accordion-content" id="Оториноларингология"></div>
-                </div>
-                <div class="accordion-item">
-                    <button class="accordion-header" type="button">Офтальмология</button>
-                    <div class="accordion-content" id="Офтальмология"></div>
-                </div>
-                <div class="accordion-item">
-                    <button class="accordion-header" type="button">Педиатрия</button>
-                    <div class="accordion-content" id="Педиатрия"></div>
-                </div>
-                <div class="accordion-item">
-                    <button class="accordion-header" type="button">Стоматология</button>
-                    <div class="accordion-content" id="Стоматология"></div>
-                </div>
-                <div class="accordion-item">
-                    <button class="accordion-header" type="button">Терапия</button>
-                    <div class="accordion-content" id="Терапия"></div>
-                </div>
-                <div class="accordion-item">
-                    <button class="accordion-header" type="button">Токсикология</button>
-                    <div class="accordion-content" id="Токсикология"></div>
-                </div>
-                <div class="accordion-item">
-                    <button class="accordion-header" type="button">Травматология</button>
-                    <div class="accordion-content" id="Травматология"></div>
-                </div>
-                <div class="accordion-item">
-                    <button class="accordion-header" type="button">Урология</button>
-                    <div class="accordion-content" id="Урология"></div>
-                </div>
-                <div class="accordion-item">
-                    <button class="accordion-header" type="button">Хирургия</button>
-                    <div class="accordion-content" id="Хирургия"></div>
-                </div>
-                <div class="accordion-item">
-                    <button class="accordion-header" type="button">Прочее</button>
-                    <div class="accordion-content" id="Прочее"></div>
-                </div>
+            <main class="accordion-container" id="templates-list">
+                <button class="accordion-header" type="button" data-tpl-nosology="Акушерство и гинекология">Акушерство и гинекология</button>
+                <button class="accordion-header" type="button" data-tpl-nosology="Анестезиология и реанимация">Анестезиология и реанимация</button>
+                <button class="accordion-header" type="button" data-tpl-nosology="Инфекционные заболевания">Инфекционные заболевания</button>
+                <button class="accordion-header" type="button" data-tpl-nosology="Кардиология">Кардиология</button>
+                <button class="accordion-header" type="button" data-tpl-nosology="Констатация">Констатация</button>
+                <button class="accordion-header" type="button" data-tpl-nosology="Неврология">Неврология</button>
+                <button class="accordion-header" type="button" data-tpl-nosology="Оториноларингология">Оториноларингология</button>
+                <button class="accordion-header" type="button" data-tpl-nosology="Офтальмология">Офтальмология</button>
+                <button class="accordion-header" type="button" data-tpl-nosology="Педиатрия">Педиатрия</button>
+                <button class="accordion-header" type="button" data-tpl-nosology="Стоматология">Стоматология</button>
+                <button class="accordion-header" type="button" data-tpl-nosology="Терапия">Терапия</button>
+                <button class="accordion-header" type="button" data-tpl-nosology="Токсикология">Токсикология</button>
+                <button class="accordion-header" type="button" data-tpl-nosology="Травматология">Травматология</button>
+                <button class="accordion-header" type="button" data-tpl-nosology="Урология">Урология</button>
+                <button class="accordion-header" type="button" data-tpl-nosology="Хирургия">Хирургия</button>
+                <button class="accordion-header" type="button" data-tpl-nosology="Прочее">Прочее</button>
+            </main>
+            <!-- Хранилище контента нозологий шаблонов: зеленые кнопки живут здесь,
+                 а на время просмотра переносятся на страницу списка.
+                 id должны совпадать с getElementById в скриптах Шаблоны/*.js -->
+            <div id="templates-stores" style="display:none;">
+                <div class="accordion-content" id="Акушерство"></div>
+                <div class="accordion-content" id="Анестезиология"></div>
+                <div class="accordion-content" id="Инфекция"></div>
+                <div class="accordion-content" id="Кардиология"></div>
+                <div class="accordion-content" id="Констатация"></div>
+                <div class="accordion-content" id="Неврология"></div>
+                <div class="accordion-content" id="Оториноларингология"></div>
+                <div class="accordion-content" id="Офтальмология"></div>
+                <div class="accordion-content" id="Педиатрия"></div>
+                <div class="accordion-content" id="Стоматология"></div>
+                <div class="accordion-content" id="Терапия"></div>
+                <div class="accordion-content" id="Токсикология"></div>
+                <div class="accordion-content" id="Травматология"></div>
+                <div class="accordion-content" id="Урология"></div>
+                <div class="accordion-content" id="Хирургия"></div>
+                <div class="accordion-content" id="Прочее"></div>
+            </div>
+        </div>
+
+        <!-- СТРАНИЦА 2.1: СПИСОК ШАБЛОНОВ НОЗОЛОГИИ (ЗЕЛЕНЫЕ КНОПКИ) -->
+        <div id="page-templates-list" style="display: none;">
+            <main class="list-container" id="templates-list-content">
+                <!-- Зеленые кнопки переносятся сюда из хранилища -->
             </main>
         </div>
 
