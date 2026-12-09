@@ -8,6 +8,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const templateSearchInput = document.getElementById('template-search-input');
     const clearTemplateSearchBtn = document.getElementById('clear-template-search');
     const shpargalkiSearchInput = document.getElementById('shpargalki-search-input');
+    const appsSearchInput = document.getElementById('apps-search-input');
     const calculatorsSearchInput = document.getElementById('calculators-search-input');
     const clearCalculatorsSearchBtn = document.getElementById('clear-calculators-search');
     const algorithmsSearchInput = document.getElementById('algorithms-search-input');
@@ -400,7 +401,7 @@ document.addEventListener('DOMContentLoaded', () => {
         history.pushState({ page: 'shpargalki' }, '', '#shpargalki');
     };
 
-    // Приложения к алгоритмам: страница без поиска,
+    // Приложения к алгоритмам: страница с поиском как у шпаргалок,
     // кнопки создаются в Скрипты/Приложения.js
     window.goToApps = function () {
         hideAllPages();
@@ -410,6 +411,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (backBtn) backBtn.style.display = 'block';
         if (headerLogo) headerLogo.style.display = 'none';
         if (themeToggle) themeToggle.style.display = 'none';
+        if (appsSearchInput) { appsSearchInput.value = ''; filterApps(); }
         resetPageScroll();
         history.pushState({ page: 'apps' }, '', '#apps');
     };
@@ -449,6 +451,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (templateSearchInput) { templateSearchInput.value = ''; filterTemplates(); }
         if (clearTemplateSearchBtn) clearTemplateSearchBtn.style.display = 'none';
         if (shpargalkiSearchInput) { shpargalkiSearchInput.value = ''; filterShpargalki(); }
+        if (appsSearchInput) { appsSearchInput.value = ''; filterApps(); }
         if (searchInput) { searchInput.value = ''; searchInput.dispatchEvent(new Event('input')); }
     };
 
@@ -1155,6 +1158,18 @@ document.addEventListener('DOMContentLoaded', () => {
     }
     window.filterShpargalki = filterShpargalki;
     if (shpargalkiSearchInput) shpargalkiSearchInput.addEventListener('input', filterShpargalki);
+
+    // Поиск по приложениям к алгоритмам — как у шпаргалок
+    function filterApps() {
+        if (!appsSearchInput) return;
+        const searchValue = appsSearchInput.value.trim().toLowerCase();
+        document.querySelectorAll('#apps-list .list-item-btn').forEach(button => {
+            const isMatch = matchesQuery(button.textContent.toLowerCase(), searchValue);
+            button.style.display = isMatch ? '' : 'none';
+        });
+    }
+    window.filterApps = filterApps;
+    if (appsSearchInput) appsSearchInput.addEventListener('input', filterApps);
 
     function filterCalculators() {
         if (!calculatorsSearchInput) return;
