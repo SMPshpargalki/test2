@@ -35,6 +35,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Приложения к алгоритмам (как шпаргалки: кнопки из Скрипты/Приложения.js)
     const pageApps = document.getElementById('page-apps');
+    const appsList = document.getElementById('apps-list');
 
     // Страницы списков алгоритмов нозологии (по образцу МКБ-10)
     const pageAlgorithmsList = document.getElementById('page-algorithms-list');
@@ -253,6 +254,8 @@ document.addEventListener('DOMContentLoaded', () => {
         if (headerLogo) headerLogo.style.display = '';
         if (themeToggle) themeToggle.style.display = '';
         resetPageScroll();
+        // Если в поле поиска остался запрос — пересчитываем результаты
+        if (searchInput && searchInput.value.trim() !== '') runGlobalSearch();
     }
 
     // restoreScroll = true — вернуться на сохраненную позицию
@@ -615,6 +618,8 @@ document.addEventListener('DOMContentLoaded', () => {
                 icd10ScriptsLoadedOnce = true;
                 // Данные дошли — пересчитываем поиск
                 filterIcd10Sections();
+                // Данные МКБ дошли — пересчитываем и глобальный поиск
+                if (searchInput && searchInput.value.trim() !== '') runGlobalSearch();
             }
         }
 
@@ -1067,15 +1072,240 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // =========================================
-    // 9-12. ПОИСКИ
+    // 9. ГЛОБАЛЬНЫЙ ПОИСК НА ГЛАВНОЙ СТРАНИЦЕ
+    // По введенному тексту собираются совпадения из всех разделов.
+    // Результат показывается группами: красная кнопка-заголовок раздела
+    // и под ней зеленые кнопки совпадений (на всю ширину).
+    // Поиск как в МКБ: одно слово, часть слова или несколько слов —
+    // найденным считается элемент, содержащий ВСЕ слова запроса.
     // =========================================
+    const globalSearchResults = document.getElementById('global-search-results');
+    const mainMenu = document.getElementById('menu');
+    let globalSearchTimer = null;
+
+    // Сбор совпадений из всех разделов
+    function collectGlobalResults(searchValue) {
+        const res = {
+            templates: [],
+            icd10: [],
+            algAdult: [],
+            algChild: [],
+            apps: [],
+            shpargalki: [],
+            calc: []
+        };
+
+        // Шаблоны: зеленые кнопки из хранилища
+        if (templatesStore) {
+            templatesStore.querySelectorAll('.accordion-content .template-btn').forEach(btn => {
+                if (matchesQuery(btn.textContent.toLowerCase(), searchValue)) res.templates.push(btn);
+            });
+        }
+
+        // МКБ-10: название кода и текст содержимого модального окна
+        document.querySelectorAll('#icd10-sections-list .icd10-section-btn').forEach(sectionBtn => {
+            const id = sectionBtn.getAttribute('data-id');
+            const subId = sectionBtn.getAttribute('data-sub');
+            let dataArr = [];
+            const data = id ? window[`icd10Data_${id}`] : null;
+            if (data) dataArr = dataArr.concat(data);
+            // У кнопки-хаба "Травма" собираем данные всех её подразделов
+            if (subId && icd10SubSections[subId]) {
+                icd10SubSections[subId].forEach(child => {
+                    const childData = window[`icd10Data_${child.id}`];
+                    if (childData) dataArr = dataArr.concat(childData);
+                });
+            }
+            dataArr.forEach(item => {
+                const text = `${item.name || ''} ${stripHtml(item.content || '')}`.toLowerCase();
+                if (matchesQuery(text, searchValue) && !res.icd10.includes(item)) {
+                    res.icd10.push(item);
+                }
+            });
+        });
+
+        // Алгоритмы: взрослые и детские
+        if (algorithmsStore) {
+            algorithmsStore.querySelectorAll('.accordion-content .template-btn').forEach(btn => {
+                if (matchesQuery(btn.textContent.toLowerCase(), searchValue)) res.algAdult.push(btn);
+            });
+        }
+        if (algorithmsChildStore) {
+            algorithmsChildStore.querySelectorAll('.accordion-content .template-btn').forEach(btn => {
+                if (matchesQuery(btn.textContent.toLowerCase(), searchValue)) res.algChild.push(btn);
+            });
+        }
+
+        // Приложения к алгоритмам
+        if (appsList) {
+            appsList.querySelectorAll('.list-item-btn').forEach(btn => {
+                if (matchesQuery(btn.textContent.toLowerCase(), searchValue)) res.apps.push(btn);
+            });
+        }
+
+        // Шпаргалки
+        document.querySelectorAll('#shpargalki-list .list-item-btn').forEach(btn => {
+            if (matchesQuery(btn.textContent.toLowerCase(), searchValue)) res.shpargalki.push(btn);
+        });
+
+        // Калькуляторы (синие кнопки сетки)
+        document.querySelectorAll('#calculators-list .calculator-btn').forEach(btn => {
+            if (matchesQuery(btn.textContent.toLowerCase(), searchValue)) res.calc.push(btn);
+        });
+
+        return res;
+    }
+
+    // Сборка блока совпадений: копии кнопок на всю ширину,
+    // клик передается оригиналу — обработчики скриптов сохраняются
+    function buildGlobalMatches(nodes, cls) {
+        const wrap = document.createElement('div');
+        wrap.className = 'global-matches';
+        nodes.forEach(orig => {
+            const clone = orig.cloneNode(true);
+            clone.type = 'button';
+            clone.className = cls;
+            clone.onclick = () => orig.click();
+            wrap.appendChild(clone);
+        });
+        return wrap;
+    }
+
+    // Переход из поиска: запрос сбрасывается, меню возвращается
+    function clearMainSearch() {
+        if (searchInput) searchInput.value = '';
+        if (mainMenu) mainMenu.style.display = '';
+        if (globalSearchResults) {
+            globalSearchResults.style.display = 'none';
+            globalSearchResults.innerHTML = '';
+        }
+    }
+
+    function renderGlobalResults(res) {
+        if (!globalSearchResults) return;
+        globalSearchResults.innerHTML = '';
+
+        const hasAny = res.templates.length || res.icd10.length ||
+            res.algAdult.length || res.algChild.length ||
+            res.apps.length || res.shpargalki.length || res.calc.length;
+
+        if (!hasAny) {
+            globalSearchResults.innerHTML = '<div class="global-search-empty">Ничего не найдено</div>';
+            return;
+        }
+
+        function addGroupHeader(text, clickHandler) {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'menu-btn search-group-btn';
+            btn.textContent = text;
+            btn.onclick = clickHandler;
+            globalSearchResults.appendChild(btn);
+        }
+
+        // ШАБЛОНЫ КАРТ ВЫЗОВОВ
+        if (res.templates.length) {
+            addGroupHeader('Шаблоны карт вызовов', () => { clearMainSearch(); window.goToTemplates(); });
+            globalSearchResults.appendChild(buildGlobalMatches(res.templates, 'template-btn'));
+        }
+
+        // МКБ-10: зеленые кнопки кодов, клик открывает модальное окно
+        if (res.icd10.length) {
+            addGroupHeader('МКБ-10', () => { clearMainSearch(); window.goToIcd10Sections(); });
+            const wrap = document.createElement('div');
+            wrap.className = 'global-matches';
+            res.icd10.forEach(item => wrap.appendChild(createIcd10CodeButton(item)));
+            globalSearchResults.appendChild(wrap);
+        }
+
+        // АЛГОРИТМЫ: если совпадения с обеих сторон — двойная красная
+        // кнопка с переключателем и подсветкой активной стороны
+        const algTotal = res.algAdult.length + res.algChild.length;
+        if (algTotal) {
+            if (res.algAdult.length && res.algChild.length) {
+                const groupBtn = document.createElement('button');
+                groupBtn.type = 'button';
+                groupBtn.className = 'menu-btn search-group-btn alg-toggle-btn';
+                groupBtn.innerHTML = `
+                    <span class="alg-toggle">
+                        <span class="alg-toggle-part active" data-side="adult">Взрослые алгоритмы</span>
+                        <span class="alg-toggle-part" data-side="child">Детские алгоритмы</span>
+                    </span>`;
+                globalSearchResults.appendChild(groupBtn);
+
+                const adultWrap = buildGlobalMatches(res.algAdult, 'template-btn');
+                const childWrap = buildGlobalMatches(res.algChild, 'template-btn');
+                childWrap.style.display = 'none';
+                globalSearchResults.appendChild(adultWrap);
+                globalSearchResults.appendChild(childWrap);
+
+                groupBtn.querySelectorAll('.alg-toggle-part').forEach(part => {
+                    part.addEventListener('click', (e) => {
+                        e.stopPropagation();
+                        const side = part.getAttribute('data-side');
+                        groupBtn.querySelectorAll('.alg-toggle-part').forEach(p => {
+                            p.classList.toggle('active', p === part);
+                        });
+                        adultWrap.style.display = side === 'adult' ? 'flex' : 'none';
+                        childWrap.style.display = side === 'child' ? 'flex' : 'none';
+                    });
+                });
+            } else {
+                const isAdult = res.algAdult.length > 0;
+                addGroupHeader(
+                    isAdult ? 'Взрослые алгоритмы' : 'Детские алгоритмы',
+                    () => {
+                        clearMainSearch();
+                        if (isAdult) window.goToAlgorithms(); else window.goToAlgorithmsChild();
+                    }
+                );
+                globalSearchResults.appendChild(
+                    buildGlobalMatches(isAdult ? res.algAdult : res.algChild, 'template-btn')
+                );
+            }
+        }
+
+        // ПРИЛОЖЕНИЯ К АЛГОРИТМАМ
+        if (res.apps.length) {
+            addGroupHeader('Приложения к алгоритмам', () => { clearMainSearch(); window.goToApps(); });
+            globalSearchResults.appendChild(buildGlobalMatches(res.apps, 'list-item-btn'));
+        }
+
+        // ШПАРГАЛКИ
+        if (res.shpargalki.length) {
+            addGroupHeader('Шпаргалки', () => { clearMainSearch(); window.goToShpargalki(); });
+            globalSearchResults.appendChild(buildGlobalMatches(res.shpargalki, 'list-item-btn'));
+        }
+
+        // КАЛЬКУЛЯТОРЫ
+        if (res.calc.length) {
+            addGroupHeader('Калькуляторы', () => { clearMainSearch(); window.goToCalculators(); });
+            globalSearchResults.appendChild(buildGlobalMatches(res.calc, 'calculator-btn'));
+        }
+    }
+
+    function runGlobalSearch() {
+        if (!searchInput || !mainMenu || !globalSearchResults) return;
+        const searchValue = searchInput.value.trim().toLowerCase();
+        if (searchValue === '') {
+            mainMenu.style.display = '';
+            globalSearchResults.style.display = 'none';
+            return;
+        }
+        const res = collectGlobalResults(searchValue);
+        renderGlobalResults(res);
+        mainMenu.style.display = 'none';
+        globalSearchResults.style.display = 'flex';
+    }
+
     if (searchInput) {
         searchInput.addEventListener('input', () => {
-            const searchValue = searchInput.value.trim().toLowerCase();
-            document.querySelectorAll('.menu-btn').forEach(button => {
-                const title = (button.dataset.title || button.textContent).trim().toLowerCase();
-                button.style.display = matchesQuery(title, searchValue) ? '' : 'none';
-            });
+            // Задержка, чтобы не пересобирать все кнопки на каждый символ
+            clearTimeout(globalSearchTimer);
+            globalSearchTimer = setTimeout(runGlobalSearch, 150);
+            // МКБ-10: если классы еще не загружены, подгружаем в фоне —
+            // после загрузки результаты пересчитаются автоматически
+            ensureIcd10ScriptsLoaded();
         });
     }
 
@@ -1397,16 +1627,21 @@ document.addEventListener('DOMContentLoaded', () => {
         if (templateModal && templateModal.style.display === 'flex') { closeModalUI(); return; }
         if (pageSingleCalculator && pageSingleCalculator.style.display === 'block') { showCalculatorsPage(); return; }
 
-        // Возврат из алгоритма — в список его нозологии
-        // (или на страницу синих кнопок, если алгоритм открыт из поиска)
+        // Возврат из алгоритма — в список его нозологии,
+        // на страницу синих кнопок или в меню с результатами поиска
+        // (если алгоритм был открыт прямо из глобального поиска)
         if (pageSingleAlgorithm && pageSingleAlgorithm.style.display === 'block') {
             const st = history.state || {};
             if (st.page === 'algorithms-list' || st.page === 'algorithms-child-list') {
                 window.openAlgorithmsList(st.type || 'adult', st.nosology, true);
             } else if (st.page === 'algorithms-child') {
                 showAlgorithmsChildPage(true);
-            } else {
+            } else if (st.page === 'algorithms') {
                 showAlgorithmsPage(true);
+            } else {
+                // Алгоритм открыт из глобального поиска — возвращаемся в меню
+                // (запрос и результаты восстановятся в showMainPage)
+                showMainPage();
             }
             return;
         }
