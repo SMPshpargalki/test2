@@ -21,6 +21,12 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const pageMain = document.getElementById('page-main');
     const pageTemplates = document.getElementById('page-templates');
+
+    // Страница списка шаблонов нозологии (зеленые кнопки, как МКБ-10)
+    const pageTemplatesList = document.getElementById('page-templates-list');
+    const templatesListContent = document.getElementById('templates-list-content');
+    const templatesStore = document.getElementById('templates-stores');
+
     const pageShpargalki = document.getElementById('page-shpargalki');
     const pageCalculators = document.getElementById('page-calculators');
     const pageAlgorithms = document.getElementById('page-algorithms');
@@ -146,6 +152,34 @@ document.addEventListener('DOMContentLoaded', () => {
     };
 
     // =========================================
+    // 1.3. СООТВЕТСТВИЕ НОЗОЛОГИЙ ШАБЛОНОВ И КОНТЕЙНЕРОВ
+    // Названия синих кнопок не совпадают с id контейнеров,
+    // которые ищут скрипты Шаблоны/*.js (например,
+    // "Акушерство и гинекология" → контейнер "Акушерство",
+    // "Инфекционные заболевания" → "Инфекция").
+    // Если раздел показывает "Шаблоны не найдены" —
+    // сверьте id здесь с getElementById в его скрипте.
+    // =========================================
+    const TPL_CONTAINER_IDS = {
+        'Акушерство и гинекология': 'Акушерство',
+        'Анестезиология и реанимация': 'Анестезиология',
+        'Инфекционные заболевания': 'Инфекция',
+        'Кардиология': 'Кардиология',
+        'Констатация': 'Констатация',
+        'Неврология': 'Неврология',
+        'Оториноларингология': 'Оториноларингология',
+        'Офтальмология': 'Офтальмология',
+        'Педиатрия': 'Педиатрия',
+        'Стоматология': 'Стоматология',
+        'Терапия': 'Терапия',
+        'Токсикология': 'Токсикология',
+        'Травматология': 'Травматология',
+        'Урология': 'Урология',
+        'Хирургия': 'Хирургия',
+        'Прочее': 'Прочее'
+    };
+
+    // =========================================
     // 2. УПРАВЛЕНИЕ ПРОКРУТКОЙ
     // =========================================
     if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
@@ -223,6 +257,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (backBtn) backBtn.style.display = 'block';
         if (headerLogo) headerLogo.style.display = 'none';
         if (themeToggle) themeToggle.style.display = 'none';
+        if (templateSearchInput) filterTemplates();
         resetPageScroll();
     }
 
@@ -319,6 +354,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         if (pageMain) pageMain.style.display = 'none';
         if (pageTemplates) pageTemplates.style.display = 'none';
+        if (pageTemplatesList) pageTemplatesList.style.display = 'none';
         if (pageShpargalki) pageShpargalki.style.display = 'none';
         if (pageCalculators) pageCalculators.style.display = 'none';
         if (pageAlgorithms) pageAlgorithms.style.display = 'none';
@@ -459,6 +495,54 @@ document.addEventListener('DOMContentLoaded', () => {
         } else {
             const saved = scrollPositions['algorithms-list-' + type + '-' + nosology];
             setScrollTop(typeof saved === 'number' ? saved : 0);
+        }
+    };
+
+    // =========================================
+    // 4.2. СПИСОК ШАБЛОНОВ НОЗОЛОГИИ (по образцу МКБ-10)
+    // Синяя кнопка нозологии открывает отдельную страницу с зелеными
+    // кнопками шаблонов. Контент переносится из хранилища и возвращается
+    // обратно — обработчики кликов скриптов Шаблоны/*.js сохраняются.
+    // =========================================
+
+    function returnTemplateContainers() {
+        if (!templatesListContent) return;
+        Array.from(templatesListContent.children).forEach(node => {
+            if (templatesStore) templatesStore.appendChild(node);
+        });
+        templatesListContent.innerHTML = '';
+    }
+
+    window.openTemplatesList = function (nosology, fromHistory) {
+        if (!pageTemplatesList || !templatesListContent) return;
+
+        returnTemplateContainers();
+        hideAllPages();
+        pageTemplatesList.style.display = 'block';
+
+        if (headerTitle) headerTitle.textContent = nosology;
+        if (headerSubtitle) headerSubtitle.style.display = 'none';
+        if (backBtn) backBtn.style.display = 'block';
+        if (headerLogo) headerLogo.style.display = 'none';
+        if (themeToggle) themeToggle.style.display = 'none';
+
+        const baseId = TPL_CONTAINER_IDS[nosology] || (nosology || '').replace(/\s+/g, '_');
+        const source = templatesStore
+            ? templatesStore.querySelector('.accordion-content[id="' + baseId + '"]')
+            : null;
+
+        templatesListContent.innerHTML = '';
+        if (source && source.children.length > 0) {
+            templatesListContent.appendChild(source);
+            // display не задаем инлайном: раскладку задает CSS секции 27
+            source.style.display = '';
+        } else {
+            templatesListContent.innerHTML = '<div style="text-align:center; padding:20px;">Шаблоны не найдены</div>';
+        }
+
+        if (!fromHistory) {
+            resetPageScroll();
+            history.pushState({ page: 'templates-list', nosology: nosology }, '', '#templates-list');
         }
     };
 
@@ -906,6 +990,11 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
+    // Синие кнопки шаблонов — переход на страницу списка нозологии
+    document.querySelectorAll('#templates-list [data-tpl-nosology]').forEach(btn => {
+        btn.addEventListener('click', () => window.openTemplatesList(btn.getAttribute('data-tpl-nosology')));
+    });
+
     // Синие кнопки алгоритмов — переход на страницу списка нозологии
     // (как МКБ-10). Аккордеон алгоритмов удален.
     document.querySelectorAll('#page-algorithms [data-alg-nosology]').forEach(btn => {
@@ -938,7 +1027,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // =========================================
-    // 9-12. ПОИСКИ И АККОРДЕОН
+    // 9-12. ПОИСКИ
     // =========================================
     if (searchInput) {
         searchInput.addEventListener('input', () => {
@@ -950,34 +1039,62 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
+    // Поиск по шаблонам — синие кнопки нозологий + зеленые кнопки
+    // шаблонов из хранилища. При совпадении под синей кнопкой
+    // раскрывается список найденных зеленых кнопок — клик открывает
+    // шаблон (обработчик берется у оригинальной кнопки).
     function filterTemplates() {
         if (!templateSearchInput) return;
         const searchValue = templateSearchInput.value.trim().toLowerCase();
         if (clearTemplateSearchBtn) {
             clearTemplateSearchBtn.style.display = searchValue.length > 0 ? 'flex' : 'none';
         }
-        document.querySelectorAll('#page-templates .accordion-item').forEach(item => {
-            const buttons = item.querySelectorAll('.template-btn');
-            const content = item.querySelector('.accordion-content');
-            let hasMatches = false;
-            buttons.forEach(button => {
-                const isMatch = matchesQuery(button.textContent.toLowerCase(), searchValue);
-                button.style.display = isMatch ? '' : 'none';
-                if (isMatch) hasMatches = true;
-            });
+        document.querySelectorAll('#templates-list .accordion-header').forEach(button => {
+            const nosology = button.getAttribute('data-tpl-nosology');
+            const title = button.textContent.trim().toLowerCase();
+
+            // Убираем старый блок совпадений, если он был
+            const next = button.nextElementSibling;
+            if (next && next.classList.contains('template-search-matches')) next.remove();
+
             if (searchValue === '') {
-                item.classList.remove('search-hidden', 'active');
-                if (content) content.style.display = 'none';
-            } else {
-                if (hasMatches) {
-                    item.classList.remove('search-hidden');
-                    item.classList.add('active');
-                    if (content) content.style.display = 'block';
-                } else {
-                    item.classList.add('search-hidden');
-                    item.classList.remove('active');
-                    if (content) content.style.display = 'none';
-                }
+                button.style.display = '';
+                return;
+            }
+
+            const titleMatch = matchesQuery(title, searchValue);
+
+            // Зеленые кнопки этой нозологии в хранилище
+            let matched = [];
+            const baseId = TPL_CONTAINER_IDS[nosology] || (nosology || '').replace(/\s+/g, '_');
+            const container = templatesStore
+                ? templatesStore.querySelector('.accordion-content[id="' + baseId + '"]')
+                : null;
+            if (container) {
+                Array.from(container.children).forEach(btn => {
+                    if (btn.classList.contains('template-btn') &&
+                        matchesQuery(btn.textContent.toLowerCase(), searchValue)) {
+                        matched.push(btn);
+                    }
+                });
+            }
+
+            const isMatch = titleMatch || matched.length > 0;
+            button.style.display = isMatch ? '' : 'none';
+
+            // Совпадения раскрываем сразу под синей кнопкой.
+            // Копируем кнопку, а клик вешаем на оригинал — так сохраняется
+            // обработчик, который навесил скрипт шаблона.
+            if (matched.length > 0) {
+                const block = document.createElement('div');
+                block.className = 'template-search-matches';
+                matched.forEach(orig => {
+                    const clone = orig.cloneNode(true);
+                    clone.type = 'button';
+                    clone.onclick = () => orig.click();
+                    block.appendChild(clone);
+                });
+                button.after(block);
             }
         });
     }
@@ -1170,29 +1287,8 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // Аккордеон шаблонов — только на странице шаблонов
-    document.querySelectorAll('#page-templates .accordion-header').forEach(header => {
-        header.addEventListener('click', () => {
-            const accordionItem = header.closest('.accordion-item');
-            if (!accordionItem) return;
-            const content = accordionItem.querySelector('.accordion-content');
-            if (!content) return;
-            if (templateSearchInput && templateSearchInput.value.trim() !== '') return;
-            const isActive = accordionItem.classList.contains('active');
-            document.querySelectorAll('#page-templates .accordion-item').forEach(item => {
-                item.classList.remove('active');
-                const itemContent = item.querySelector('.accordion-content');
-                if (itemContent) itemContent.style.display = 'none';
-            });
-            if (!isActive) {
-                accordionItem.classList.add('active');
-                content.style.display = 'block';
-            }
-        });
-    });
-
-    // Аккордеонные обработчики алгоритмов удалены —
-    // синие кнопки открывают страницу списка (см. раздел 7).
+    // Аккордеон шаблонов удален — синие кнопки открывают
+    // страницу списка нозологии (см. раздел 4.2 и обработчики в разделе 7).
 
     // =========================================
     // 13-14. МОДАЛЬНОЕ ОКНО
@@ -1260,6 +1356,13 @@ document.addEventListener('DOMContentLoaded', () => {
             } else {
                 showAlgorithmsPage(true);
             }
+            return;
+        }
+
+        // Возврат из списка шаблонов нозологии — на страницу синих кнопок
+        if (pageTemplatesList && pageTemplatesList.style.display === 'block') {
+            returnTemplateContainers();
+            showTemplatesPage();
             return;
         }
 
