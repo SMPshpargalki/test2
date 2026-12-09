@@ -32,6 +32,9 @@ document.addEventListener('DOMContentLoaded', () => {
     const pageAlgorithms = document.getElementById('page-algorithms');
     const pageAlgorithmsChild = document.getElementById('page-algorithms-child');
 
+    // Приложения к алгоритмам (как шпаргалки: кнопки из Скрипты/Приложения.js)
+    const pageApps = document.getElementById('page-apps');
+
     // Страницы списков алгоритмов нозологии (по образцу МКБ-10)
     const pageAlgorithmsList = document.getElementById('page-algorithms-list');
     const pageAlgorithmsChildList = document.getElementById('page-algorithms-child-list');
@@ -54,6 +57,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const templatesMenuBtn = document.getElementById('templates-menu-btn');
     const shpargalkiMenuBtn = document.getElementById('shpargalki-menu-btn');
+    const appsMenuBtn = document.getElementById('apps-menu-btn');
     const calculatorsMenuBtn = document.getElementById('calculators-menu-btn');
     const algorithmsAdultMenuBtn = document.getElementById('algorithms-adult-menu-btn');
     const algorithmsChildMenuBtn = document.getElementById('algorithms-child-menu-btn');
@@ -370,6 +374,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (pageTemplates) pageTemplates.style.display = 'none';
         if (pageTemplatesList) pageTemplatesList.style.display = 'none';
         if (pageShpargalki) pageShpargalki.style.display = 'none';
+        if (pageApps) pageApps.style.display = 'none';
         if (pageCalculators) pageCalculators.style.display = 'none';
         if (pageAlgorithms) pageAlgorithms.style.display = 'none';
         if (pageAlgorithmsChild) pageAlgorithmsChild.style.display = 'none';
@@ -393,6 +398,20 @@ document.addEventListener('DOMContentLoaded', () => {
         showShpargalkiPage();
         if (shpargalkiSearchInput) { shpargalkiSearchInput.value = ''; filterShpargalki(); }
         history.pushState({ page: 'shpargalki' }, '', '#shpargalki');
+    };
+
+    // Приложения к алгоритмам: страница без поиска,
+    // кнопки создаются в Скрипты/Приложения.js
+    window.goToApps = function () {
+        hideAllPages();
+        if (pageApps) pageApps.style.display = 'block';
+        if (headerTitle) headerTitle.textContent = 'Приложения к алгоритмам';
+        if (headerSubtitle) headerSubtitle.style.display = 'none';
+        if (backBtn) backBtn.style.display = 'block';
+        if (headerLogo) headerLogo.style.display = 'none';
+        if (themeToggle) themeToggle.style.display = 'none';
+        resetPageScroll();
+        history.pushState({ page: 'apps' }, '', '#apps');
     };
 
     window.goToCalculators = function () {
@@ -988,6 +1007,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // =========================================
     if (templatesMenuBtn) templatesMenuBtn.addEventListener('click', () => window.goToTemplates());
     if (shpargalkiMenuBtn) shpargalkiMenuBtn.addEventListener('click', () => window.goToShpargalki());
+    if (appsMenuBtn) appsMenuBtn.addEventListener('click', () => window.goToApps());
     if (calculatorsMenuBtn) calculatorsMenuBtn.addEventListener('click', () => window.goToCalculators());
     if (algorithmsAdultMenuBtn) algorithmsAdultMenuBtn.addEventListener('click', () => window.goToAlgorithms());
     if (algorithmsChildMenuBtn) algorithmsChildMenuBtn.addEventListener('click', () => window.goToAlgorithmsChild());
@@ -1418,6 +1438,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         if ((pageTemplates && pageTemplates.style.display === 'block') ||
             (pageShpargalki && pageShpargalki.style.display === 'block') ||
+            (pageApps && pageApps.style.display === 'block') ||
             (pageCalculators && pageCalculators.style.display === 'block') ||
             (pageAlgorithms && pageAlgorithms.style.display === 'block')) {
             showMainPage();
