@@ -186,7 +186,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Хранилище позиций скролла для возврата назад
     // Ключи: 'icd10-sections', 'icd10-sublist-<subId>',
-    // 'algorithms-list-<type>-<nosology>', 'algorithms', 'algorithms-child' и т.п.
+    // 'algorithms-list-<type>-<nosology>', 'algorithms', 'algorithms-child',
+    // 'templates', 'templates-list' и т.п.
     const scrollPositions = {};
 
     // Текущая позиция скролла: скроллится контейнер .app-content
@@ -249,7 +250,10 @@ document.addEventListener('DOMContentLoaded', () => {
         resetPageScroll();
     }
 
-    function showTemplatesPage() {
+    // restoreScroll = true — вернуться на сохраненную позицию
+    // (системная "назад"), false или без аргумента — показать с начала.
+    // Память скролла — внутри цепочки шаблонов, как у алгоритмов и МКБ-10.
+    function showTemplatesPage(restoreScroll) {
         hideAllPages();
         if (pageTemplates) pageTemplates.style.display = 'block';
         if (headerTitle) headerTitle.textContent = 'Шаблоны';
@@ -258,7 +262,12 @@ document.addEventListener('DOMContentLoaded', () => {
         if (headerLogo) headerLogo.style.display = 'none';
         if (themeToggle) themeToggle.style.display = 'none';
         if (templateSearchInput) filterTemplates();
-        resetPageScroll();
+        // Фильтр пересчитывает высоту, поэтому восстановление — после него
+        if (restoreScroll && typeof scrollPositions['templates'] === 'number') {
+            setScrollTop(scrollPositions['templates']);
+        } else {
+            resetPageScroll();
+        }
     }
 
     function showShpargalkiPage() {
@@ -342,11 +351,16 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     function hideAllPages() {
-        // ПАМЯТЬ СКРОЛЛА ТОЛЬКО ДЛЯ АЛГОРИТМОВ:
-        // перед скрытием запоминаем позицию страниц синих кнопок,
-        // чтобы вернуться на то же место
-        ['algorithms', 'algorithms-child'].forEach(key => {
-            const el = document.getElementById(key === 'algorithms' ? 'page-algorithms' : 'page-algorithms-child');
+        // ПАМЯТЬ СКРОЛЛА: перед скрытием запоминаем позицию страниц
+        // алгоритмов и шаблонов, чтобы вернуться на то же место
+        const scrollKeys = {
+            'algorithms': 'page-algorithms',
+            'algorithms-child': 'page-algorithms-child',
+            'templates': 'page-templates',
+            'templates-list': 'page-templates-list'
+        };
+        Object.keys(scrollKeys).forEach(key => {
+            const el = document.getElementById(scrollKeys[key]);
             if (el && el.style.display === 'block') {
                 scrollPositions[key] = getScrollTop();
             }
@@ -543,6 +557,9 @@ document.addEventListener('DOMContentLoaded', () => {
         if (!fromHistory) {
             resetPageScroll();
             history.pushState({ page: 'templates-list', nosology: nosology }, '', '#templates-list');
+        } else {
+            const saved = scrollPositions['templates-list'];
+            setScrollTop(typeof saved === 'number' ? saved : 0);
         }
     };
 
@@ -1360,9 +1377,10 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         // Возврат из списка шаблонов нозологии — на страницу синих кнопок
+        // с восстановленной позицией скролла
         if (pageTemplatesList && pageTemplatesList.style.display === 'block') {
             returnTemplateContainers();
-            showTemplatesPage();
+            showTemplatesPage(true);
             return;
         }
 
