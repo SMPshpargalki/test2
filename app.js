@@ -5,6 +5,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // =========================================
     const themeToggle = document.getElementById('theme-toggle');
     const searchInput = document.getElementById('search-input');
+    const clearMainSearchBtn = document.getElementById('clear-main-search');
     const templateSearchInput = document.getElementById('template-search-input');
     const clearTemplateSearchBtn = document.getElementById('clear-template-search');
     const shpargalkiSearchInput = document.getElementById('shpargalki-search-input');
@@ -1174,6 +1175,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // Переход из поиска: запрос сбрасывается, меню возвращается
     function clearMainSearch() {
         if (searchInput) searchInput.value = '';
+        if (clearMainSearchBtn) clearMainSearchBtn.style.display = 'none';
         if (mainMenu) mainMenu.style.display = '';
         if (globalSearchResults) {
             globalSearchResults.style.display = 'none';
@@ -1287,6 +1289,10 @@ document.addEventListener('DOMContentLoaded', () => {
     function runGlobalSearch() {
         if (!searchInput || !mainMenu || !globalSearchResults) return;
         const searchValue = searchInput.value.trim().toLowerCase();
+        // Крестик виден, когда в поле есть текст
+        if (clearMainSearchBtn) {
+            clearMainSearchBtn.style.display = searchValue.length > 0 ? 'flex' : 'none';
+        }
         if (searchValue === '') {
             mainMenu.style.display = '';
             globalSearchResults.style.display = 'none';
@@ -1306,6 +1312,15 @@ document.addEventListener('DOMContentLoaded', () => {
             // МКБ-10: если классы еще не загружены, подгружаем в фоне —
             // после загрузки результаты пересчитаются автоматически
             ensureIcd10ScriptsLoaded();
+        });
+    }
+
+    // Крестик сброса главного поиска: очистка, возврат меню, фокус в поле
+    if (clearMainSearchBtn) {
+        clearMainSearchBtn.addEventListener('click', () => {
+            searchInput.value = '';
+            runGlobalSearch();
+            searchInput.focus();
         });
     }
 
