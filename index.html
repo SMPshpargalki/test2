@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, interactive-widget=resizes-content">
     <title>СМП Шпаргалки</title>
-    <link rel="stylesheet" href="style.css?v=6">
+    <link rel="stylesheet" href="style.css?v=7">
     <link rel="manifest" href="manifest.json">
     <meta name="theme-color" content="#dc3545">
     <meta name="apple-mobile-web-app-capable" content="yes">
@@ -35,7 +35,10 @@
         <!-- СТРАНИЦА 1: ГЛАВНОЕ МЕНЮ -->
         <div id="page-main">
             <div class="search-container">
-                <input type="text" id="search-input" placeholder="Поиск" autocomplete="off">
+                <div class="search-wrapper">
+                    <input type="text" id="search-input" placeholder="Поиск" autocomplete="off">
+                    <button type="button" id="clear-main-search" class="clear-search-btn" style="display: none;">✕</button>
+                </div>
             </div>
             <main class="menu" id="menu">
                 <button class="menu-btn" id="templates-menu-btn" type="button" data-title="Шаблоны карт вызовов">Шаблоны карт вызовов</button>
