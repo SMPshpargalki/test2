@@ -187,7 +187,7 @@ body.dark-theme .cross { background-color: #ffffff; }
 }
 
 /* =========================================
-   6. СТРАНИЦА ШАБЛОНОВ (НОЗОЛОГИИ)
+   6. ОБЩИЕ СТИЛИ КОНТЕЙНЕРОВ СПИСКОВ
    ========================================= */
 #page-templates {
     padding-top: var(--search-height);
@@ -212,22 +212,28 @@ body.dark-theme .cross { background-color: #ffffff; }
 .template-btn:active { opacity: 0.9; transform: scale(0.98); }
 
 /* =========================================
-   7. ПОИСК ПО ШАБЛОНАМ
-   Скрытие совпадений поиска — по классам search-hidden.
-   Раскрытие контента аккордеона — по классу active
-   с приоритетом (!important), чтобы правило побеждало
-   и инлайн-стили, и базовое скрытие.
+   7. ШАБЛОНЫ: СТРАНИЦА НОЗОЛОГИЙ И ПОИСК
+   Аккордеон удален: синие кнопки открывают
+   отдельную страницу списка шаблонов (как МКБ-10)
    ========================================= */
-#page-templates .accordion-item.search-hidden {
-    display: none !important;
+#templates-list .accordion-header {
+    width: 100%;
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+    border: none;
+    margin: 0;
+    padding: 20px;
+    background-color: var(--btn-sub);
+    color: var(--btn-text);
+    font-size: 19px;
+    font-weight: 500;
+    text-align: left;
+    cursor: pointer;
+    transition: background-color 0.2s;
 }
 
-#page-templates .template-btn.search-hidden {
-    display: none !important;
-}
-
-#page-templates .accordion-item.active .accordion-content {
-    display: block !important;
+#templates-list .accordion-header:active {
+    opacity: 0.9;
 }
 
 .template-search-matches {
@@ -246,7 +252,7 @@ body.dark-theme .cross { background-color: #ffffff; }
    7.1. СТРАНИЦА СПИСКА ШАБЛОНОВ НОЗОЛОГИИ
    ========================================= */
 #page-templates-list {
-    padding-top: 20px;
+    padding-top: 10px;
     min-height: 100%;
 }
 
@@ -567,7 +573,7 @@ body.dark-theme .cross { background-color: #ffffff; }
 }
 
 /* =========================================
-   14. СТРАНИЦА ОТДЕЛЬНОГО КАЛЬКУЛЯТОР
+   14. СТРАНИЦА ОТДЕЛЬНОГО КАЛЬКУЛЯТОРА
    ========================================= */
 #page-single-calculator {
     padding-top: 10px; 
@@ -1373,14 +1379,16 @@ body:has(#page-algorithms-child-list[style*="display: block"]) .header-title-mai
 }
 
 /* =========================================
-   27. КОНТЕЙНЕР НОЗОЛОГИИ НА СТРАНИЦЕ СПИСКА АЛГОРИТМОВ
-   Контейнер с зелеными кнопками переносится сюда из хранилища,
-   поэтому задаем ему раскладку и отступы вручную
-   (у .template-btn здесь margin: 0 по секции 20.1).
+   27. КОНТЕЙНЕР НОЗОЛОГИИ НА СТРАНИЦАХ СПИСКОВ
+   Контейнеры с зелеными кнопками переносятся сюда
+   из хранилищ (алгоритмы и шаблоны), поэтому задаем
+   им раскладку и отступы вручную
+   (у .template-btn здесь margin: 0 по секциям 7.1 и 20.1).
    !important — страховка на случай инлайн-стилей display от JS
    ========================================= */
 #algorithms-list-content > .accordion-content,
-#algorithms-child-list-content > .accordion-content {
+#algorithms-child-list-content > .accordion-content,
+#templates-list-content > .accordion-content {
     display: flex !important;
     flex-direction: column;
     gap: 12px;
