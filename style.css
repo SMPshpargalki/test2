@@ -425,7 +425,7 @@ body.dark-theme .cross { background-color: #ffffff; }
     width: 100%;
 }
 
-#template-search-input, #calculators-search-input, #icd10-search-input, #algorithms-search-input, #algorithms-child-search-input {
+#search-input, #apps-search-input, #template-search-input, #calculators-search-input, #icd10-search-input, #algorithms-search-input, #algorithms-child-search-input {
     padding-right: 40px; 
 }
 
