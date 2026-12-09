@@ -132,7 +132,7 @@ body.dark-theme .cross { background-color: #ffffff; }
     box-shadow: 0 2px 5px rgba(0,0,0,0.05);
 }
 
-#search-input, #template-search-input, #shpargalki-search-input, #calculators-search-input, #icd10-search-input, #algorithms-search-input, #algorithms-child-search-input {
+#search-input, #template-search-input, #shpargalki-search-input, #apps-search-input, #calculators-search-input, #icd10-search-input, #algorithms-search-input, #algorithms-child-search-input {
     display: block;
     width: 100%;
     padding: 14px 16px;
@@ -147,7 +147,7 @@ body.dark-theme .cross { background-color: #ffffff; }
     -webkit-appearance: none;
 }
 
-#search-input:focus, #template-search-input:focus, #shpargalki-search-input:focus, #calculators-search-input:focus, #icd10-search-input:focus, #algorithms-search-input:focus, #algorithms-child-search-input:focus {
+#search-input:focus, #template-search-input:focus, #shpargalki-search-input:focus, #apps-search-input:focus, #calculators-search-input:focus, #icd10-search-input:focus, #algorithms-search-input:focus, #algorithms-child-search-input:focus {
     border-color: var(--btn-main);
 }
 
@@ -405,6 +405,16 @@ body.dark-theme .cross { background-color: #ffffff; }
 
 #page-shpargalki .list-item-btn.search-hidden {
     display: none !important;
+}
+
+/* =========================================
+   10.1. СТРАНИЦА ПРИЛОЖЕНИЙ К АЛГОРИТМАМ
+   Поиск как у шпаргалок: фиксированное поле,
+   отступ под него — как у шпаргалок
+   ========================================= */
+#page-apps {
+    padding-top: var(--search-height);
+    min-height: 100%;
 }
 
 /* =========================================
