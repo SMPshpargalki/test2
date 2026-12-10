@@ -3,18 +3,19 @@
  * Файл: Скрипты/Приложения.js
  * Зависимости: app.js (заголовок/кнопка назад/логотип/тема; страница #page-apps)
  *
- * Приложения с table открываются на отдельной странице #page-app-doc
- * (создается этим скриптом внутри .app-content), с системной кнопкой "назад".
+ * Приложения с table открываются на отдельной странице #page-app-doc.
+ * Таблица изначально уменьшается так, чтобы целиком поместиться
+ * по ширине экрана (как в оригинальном документе), пинч и кнопки
+ * "+/-" увеличивают до 4х. Текст векторный — резкий при любом масштабе.
  * Приложения без table открываются картинкой в модальном окне, как раньше.
  */
 
 // ==========================================
 // 1. ДАННЫЕ ПРИЛОЖЕНИЙ
 // table — HTML-таблица: приложение открывается как
-// документ на отдельной странице (заголовок, таблица
-// с черными рамками, примечание). Таблица масштабируется
-// пинчем, текст остается резким при любом увеличении.
+// документ на отдельной странице.
 // docTitle — заголовок над таблицей (необязательно).
+// note — примечание под таблицей (необязательно).
 // ==========================================
 const AppsData = [
     {
@@ -118,8 +119,8 @@ const AppsData = [
             border: 1px solid var(--panel-border);
             border-radius: 10px;
             background: var(--panel-bg);
-            max-height: calc(100vh - 200px);
-            touch-action: none; /* касания обрабатывает скрипт */
+            /* Высоту задает скрипт (по масштабу таблицы) */
+            touch-action: pan-y; /* вертикальную прокрутку страницы не трогаем */
         }
         .zoom-table-inner {
             transform-origin: 0 0;
@@ -129,7 +130,10 @@ const AppsData = [
         .zoom-table-inner table {
             border-collapse: collapse;
             margin: 0;
-            width: 100%;
+            /* Естественная ширина по содержимому:
+               таблица целиком видна после уменьшения */
+            width: max-content;
+            min-width: 100%;
         }
         /* Документ-стиль: черные рамки, белый фон, как в оригинале */
         .zoom-table-inner.doc-style th,
@@ -137,7 +141,7 @@ const AppsData = [
             border: 1px solid #000;
             background: #fff;
             color: #000;
-            font-size: 13px;
+            font-size: 14px;
             padding: 8px;
             text-align: left;
             vertical-align: top;
@@ -204,13 +208,14 @@ const AppsData = [
 
 // ==========================================
 // 3. ЗУМ ТАБЛИЦЫ
-// Два пальца — масштаб, один палец — прокрутка
-// (работает и при 1:1, если таблица выше окна),
-// кнопки +/- и двойной тап — сброс к 1:1.
-// Собственный пинч работает независимо от запрета
-// масштаба страницы (user-scalable=no).
+// При открытии таблица уменьшается так, чтобы целиком
+// поместиться по ширине контейнера (fitScale).
+// Два пальца — увеличение до 4х, один палец —
+// горизонтальная прокрутка увеличенной таблицы,
+// вертикально страницу листает сама система.
+// Кнопки +/- и двойной тап — возврат к исходному обзору.
+// Текст векторный — резкий при любом масштабе.
 // ==========================================
-const APP_ZOOM_MIN = 1;
 const APP_ZOOM_MAX = 4;
 const APP_ZOOM_STEP = 0.4;
 
@@ -219,49 +224,58 @@ function initAppTableZoom(wrap) {
     wrap.dataset.zoomInit = '1';
 
     const inner = wrap.querySelector('.zoom-table-inner');
-    if (!inner) return;
+    const table = inner ? inner.querySelector('table') : null;
+    if (!inner || !table) return;
 
-    let scale = 1;
+    let scale = 1;      // текущий масштаб
+    let fitScale = 1;   // масштаб "вся таблица видна по ширине"
+    let naturalW = 0;   // естественная ширина таблицы (без трансформации)
+    let naturalH = 0;   // естественная высота inner (с отступами)
     let offsetX = 0;
-    let offsetY = 0;
     let pinchStartDist = 0;
     let pinchStartScale = 1;
     let panStartX = 0;
-    let panStartY = 0;
     let touchMode = null; // 'pinch' | 'pan'
 
-    function maxOffsets() {
-        const wr = wrap.getBoundingClientRect();
-        const ir = inner.getBoundingClientRect();
-        return {
-            x: Math.max(0, ir.width - wr.width),
-            y: Math.max(0, ir.height - wr.height)
-        };
+    function measure() {
+        // Снимаем трансформацию и меряем естественные размеры
+        inner.style.transform = 'none';
+        naturalW = table.offsetWidth;
+        naturalH = inner.offsetHeight;
+        fitScale = Math.min(1, wrap.clientWidth / naturalW);
+        scale = fitScale;
+        offsetX = 0;
+    }
+
+    function maxOffsetX() {
+        return Math.max(0, naturalW * scale - wrap.clientWidth);
     }
 
     function apply() {
-        const m = maxOffsets();
-        offsetX = Math.min(Math.max(offsetX, -m.x), 0);
-        offsetY = Math.min(Math.max(offsetY, -m.y), 0);
-        inner.style.transform = `translate(${offsetX}px, ${offsetY}px) scale(${scale})`;
+        offsetX = Math.min(Math.max(offsetX, -maxOffsetX()), 0);
+        inner.style.transform = `translateX(${offsetX}px) scale(${scale})`;
+        // Высота контейнера = видимая высота таблицы при текущем масштабе.
+        // Вертикально страница листается сама, как обычный документ.
+        wrap.style.height = (naturalH * scale) + 'px';
     }
 
-    function setScale(newScale, cx, cy) {
-        // Масштабируем вокруг точки между пальцами (или центра при кнопках)
+    function setScale(newScale, cx) {
         const wr = wrap.getBoundingClientRect();
         const anchorX = (cx !== undefined) ? (cx - wr.left) : wr.width / 2;
-        const anchorY = (cy !== undefined) ? (cy - wr.top) : wr.height / 2;
         const k = newScale / scale;
         offsetX = anchorX - (anchorX - offsetX) * k;
-        offsetY = anchorY - (anchorY - offsetY) * k;
-        scale = Math.min(Math.max(newScale, APP_ZOOM_MIN), APP_ZOOM_MAX);
+        scale = Math.min(Math.max(newScale, fitScale), APP_ZOOM_MAX);
         apply();
     }
 
     function reset() {
-        scale = 1; offsetX = 0; offsetY = 0;
+        scale = fitScale;
+        offsetX = 0;
         apply();
     }
+
+    // Сначала меряем, потом строим управление
+    measure();
 
     // Кнопки +/−
     const controls = document.createElement('div');
@@ -292,30 +306,28 @@ function initAppTableZoom(wrap) {
             const dy = e.touches[0].clientY - e.touches[1].clientY;
             pinchStartDist = Math.hypot(dx, dy);
             pinchStartScale = scale;
-        } else if (e.touches.length === 1) {
+        } else if (e.touches.length === 1 && scale > fitScale) {
             touchMode = 'pan';
             panStartX = e.touches[0].clientX - offsetX;
-            panStartY = e.touches[0].clientY - offsetY;
         }
     }, { passive: true });
 
     wrap.addEventListener('touchmove', (e) => {
         if (touchMode === 'pinch' && e.touches.length === 2) {
-            e.preventDefault();
+            e.preventDefault(); // страницу не листаем, пока зумим
             const dx = e.touches[0].clientX - e.touches[1].clientX;
             const dy = e.touches[0].clientY - e.touches[1].clientY;
             const dist = Math.hypot(dx, dy);
             if (pinchStartDist > 0) {
                 setScale(
                     pinchStartScale * (dist / pinchStartDist),
-                    (e.touches[0].clientX + e.touches[1].clientX) / 2,
-                    (e.touches[0].clientY + e.touches[1].clientY) / 2
+                    (e.touches[0].clientX + e.touches[1].clientX) / 2
                 );
             }
         } else if (touchMode === 'pan' && e.touches.length === 1) {
+            // Только горизонталь: вертикаль отдаем странице
             e.preventDefault();
             offsetX = e.touches[0].clientX - panStartX;
-            offsetY = e.touches[0].clientY - panStartY;
             apply();
         }
     }, { passive: false });
@@ -324,7 +336,7 @@ function initAppTableZoom(wrap) {
         if (e.touches.length === 0) touchMode = null;
     });
 
-    // Двойной тап — сброс к 1:1
+    // Двойной тап — возврат к обзору всей таблицы
     let lastTap = 0;
     wrap.addEventListener('click', () => {
         const now = Date.now();
@@ -332,13 +344,16 @@ function initAppTableZoom(wrap) {
         lastTap = now;
     });
 
-    // Кнопка полного сброса под таблицей (дублирует двойной тап)
+    // Кнопка сброса под таблицей (дублирует двойной тап)
     const resetBtn = document.createElement('button');
     resetBtn.type = 'button';
     resetBtn.className = 'zoom-table-reset';
     resetBtn.textContent = 'Сбросить масштаб';
     resetBtn.addEventListener('click', reset);
     wrap.after(resetBtn);
+
+    // Первый кадр: применяем масштаб "вся таблица видна"
+    requestAnimationFrame(apply);
 }
 
 // ==========================================
