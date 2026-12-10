@@ -509,6 +509,38 @@ const AppsData = [
                 </tbody>
             </table>
         `
+    },
+    {
+        text: "15. Шкала оценки вероятности ТЭЛА (Revised Geneva Score)",
+        docTitle: "Шкала оценки вероятности ТЭЛА (Revised Geneva Score)<br>(Приложение 15)",
+        table: `
+            <table>
+                <thead>
+                    <tr>
+                        <th>Признак</th>
+                        <th>Баллы</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>Возраст старше 65 лет</td><td>+1</td></tr>
+                    <tr><td>Тромбоз глубоких вен или ТЭЛА в анамнезе</td><td>+3</td></tr>
+                    <tr><td>Хирургическое вмешательство или травма в течение 1 месяца</td><td>+2</td></tr>
+                    <tr><td>Активная злокачественная опухоль</td><td>+2</td></tr>
+                    <tr><td>Боль в одной ноге</td><td>+3</td></tr>
+                    <tr><td>Кровохарканье</td><td>+2</td></tr>
+                    <tr><td>ЧСС = 75–94 в минуту</td><td>+3</td></tr>
+                    <tr><td>ЧСС более 95 в минуту</td><td>+5</td></tr>
+                    <tr><td>Боль при пальпации или отек одной из нижних конечностей</td><td>+4</td></tr>
+                    <tr>
+                        <td style="text-align:center; font-weight:bold;">Клиническая вероятность</td>
+                        <td style="text-align:center; font-weight:bold;">Сумма баллов</td>
+                    </tr>
+                    <tr><td>Низкая</td><td>0–3</td></tr>
+                    <tr><td>Средняя</td><td>4–10</td></tr>
+                    <tr><td>Высокая</td><td>11 баллов и более</td></tr>
+                </tbody>
+            </table>
+        `
     }
 
 ];
