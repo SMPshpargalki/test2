@@ -1,19 +1,19 @@
 /**
  * Скрипт: Приложения к алгоритмам
  * Файл: Скрипты/Приложения.js
- * Зависимости: app.js (функция openModal; элементы #modal-body, .modal)
+ * Зависимости: app.js (заголовок/кнопка назад/логотип/тема; страница #page-apps)
  *
- * Логика и стили таблиц с зумом полностью содержатся в этом файле.
- * Навигацию (goToApps и страницы) ведет app.js — здесь ее не дублируем.
+ * Приложения с table открываются на отдельной странице #page-app-doc
+ * (создается этим скриптом внутри .app-content), с системной кнопкой "назад".
+ * Приложения без table открываются картинкой в модальном окне, как раньше.
  */
 
 // ==========================================
 // 1. ДАННЫЕ ПРИЛОЖЕНИЙ
-// table — HTML-таблица. Если table есть, приложение
-// открывается как документ: заголовок, таблица с черными
-// рамками, примечание под ней. Таблица масштабируется
+// table — HTML-таблица: приложение открывается как
+// документ на отдельной странице (заголовок, таблица
+// с черными рамками, примечание). Таблица масштабируется
 // пинчем, текст остается резким при любом увеличении.
-// Если table нет — открывается картинка (image), как раньше.
 // docTitle — заголовок над таблицей (необязательно).
 // ==========================================
 const AppsData = [
@@ -89,21 +89,24 @@ const AppsData = [
     const style = document.createElement('style');
     style.id = 'apps-extra-styles';
     style.textContent = `
-        /* --- Вид документа (как в оригинале) --- */
+        /* --- Страница документа приложения --- */
+        .app-doc-container {
+            padding: 10px 20px 40px;
+        }
         .doc-title {
             text-align: center;
             font-weight: 700;
             text-decoration: underline;
-            font-size: 16px;
+            font-size: 17px;
             line-height: 1.35;
             color: #000;
-            margin-bottom: 12px;
+            margin-bottom: 14px;
             font-family: Georgia, "Times New Roman", serif;
         }
         .doc-note {
             font-size: 13px;
             line-height: 1.45;
-            margin-top: 12px;
+            margin-top: 14px;
             color: #000;
             font-family: Georgia, "Times New Roman", serif;
         }
@@ -115,7 +118,7 @@ const AppsData = [
             border: 1px solid var(--panel-border);
             border-radius: 10px;
             background: var(--panel-bg);
-            max-height: 60vh;
+            max-height: calc(100vh - 200px);
             touch-action: none; /* касания обрабатывает скрипт */
         }
         .zoom-table-inner {
@@ -128,21 +131,6 @@ const AppsData = [
             margin: 0;
             width: 100%;
         }
-        /* Обычная таблица (синяя шапка) — для будущих приложений */
-        .zoom-table-inner th,
-        .zoom-table-inner td {
-            border: 1px solid var(--panel-border);
-            padding: 8px 10px;
-            font-size: 15px;
-            text-align: left;
-            vertical-align: top;
-            color: var(--text-color);
-        }
-        .zoom-table-inner th {
-            background-color: var(--btn-sub);
-            color: #fff;
-            font-weight: 700;
-        }
         /* Документ-стиль: черные рамки, белый фон, как в оригинале */
         .zoom-table-inner.doc-style th,
         .zoom-table-inner.doc-style td {
@@ -151,6 +139,8 @@ const AppsData = [
             color: #000;
             font-size: 13px;
             padding: 8px;
+            text-align: left;
+            vertical-align: top;
             font-family: Georgia, "Times New Roman", serif;
         }
         .zoom-table-inner.doc-style th {
@@ -352,32 +342,85 @@ function initAppTableZoom(wrap) {
 }
 
 // ==========================================
-// 4. СБОРКА КОНТЕНТА И ОТКРЫТИЕ МОДАЛЬНОГО ОКНА
-// Если у приложения есть table — показываем документ
-// (заголовок, таблица, примечание) без вкладок и картинки.
-// Если только image — картинку, как раньше.
+// 4. СТРАНИЦА ДОКУМЕНТА (СОЗДАЕТСЯ ДИНАМИЧЕСКИ)
 // ==========================================
-function buildAppContent(item) {
-    if (item.table) {
-        return `
+function ensureAppDocPage() {
+    let page = document.getElementById('page-app-doc');
+    if (page) return page;
+    const content = document.querySelector('.app-content');
+    if (!content) return null;
+    page = document.createElement('div');
+    page.id = 'page-app-doc';
+    page.style.display = 'none';
+    content.appendChild(page);
+    return page;
+}
+
+// Показ заголовка и шапки как на страницах app.js
+function setDocHeader(title) {
+    const headerTitle = document.getElementById('header-title');
+    const backBtn = document.getElementById('back-btn');
+    const headerLogo = document.getElementById('header-logo');
+    const themeToggle = document.getElementById('theme-toggle');
+    if (headerTitle) headerTitle.textContent = title;
+    if (backBtn) backBtn.style.display = 'block';
+    if (headerLogo) headerLogo.style.display = 'none';
+    if (themeToggle) themeToggle.style.display = 'none';
+}
+
+window.openAppDocPage = function (item) {
+    const page = ensureAppDocPage();
+    if (!page) return;
+
+    // Скрываем страницу приложений, показываем документ
+    const pageApps = document.getElementById('page-apps');
+    if (pageApps) pageApps.style.display = 'none';
+
+    page.innerHTML = `
+        <div class="app-doc-container">
             ${item.docTitle ? `<div class="doc-title">${item.docTitle}</div>` : ''}
             <div class="zoom-table-wrap">
                 <div class="zoom-table-inner doc-style">${item.table}</div>
             </div>
             ${item.note ? `<div class="doc-note">${item.note}</div>` : ''}
-        `;
-    }
-    return `<img class="app-view-img" src="${item.image}" alt="${item.text}">`;
-}
+        </div>
+    `;
 
-function activateAppContent(item) {
-    const modalBody = document.getElementById('modal-body');
-    if (!modalBody) return;
+    setDocHeader(item.text);
 
-    // Инициализация зума у таблицы
-    const wrap = modalBody.querySelector('.zoom-table-wrap');
+    // Сброс прокрутки (скроллится .app-content)
+    const content = document.querySelector('.app-content');
+    if (content) content.scrollTop = 0;
+    window.scrollTo(0, 0);
+
+    page.style.display = 'block';
+
+    // Зум: пересоздаем состояние при каждом открытии
+    const wrap = page.querySelector('.zoom-table-wrap');
     if (wrap) initAppTableZoom(wrap);
-}
+
+    if (typeof history !== 'undefined') {
+        history.pushState({ page: 'app-doc' }, '', '#app-doc');
+    }
+};
+
+// Системная "назад" со страницы документа — возврат
+// к списку приложений. Своих страниц у app.js в этот момент
+// не видно, поэтому его обработчик ничего не делает и не мешает.
+window.addEventListener('popstate', () => {
+    const page = document.getElementById('page-app-doc');
+    if (!page || page.style.display !== 'block') return;
+
+    page.style.display = 'none';
+    const pageApps = document.getElementById('page-apps');
+    if (pageApps) pageApps.style.display = 'block';
+
+    setDocHeader('Приложения к алгоритмам');
+
+    const content = document.querySelector('.app-content');
+    if (content) content.scrollTop = 0;
+    window.scrollTo(0, 0);
+});
 
 // ==========================================
 // 5. ИНИЦИАЛИЗАЦИЯ КНОПОК
@@ -400,14 +443,17 @@ document.addEventListener('DOMContentLoaded', () => {
         btn.type = 'button';
 
         btn.onclick = () => {
+            if (item.table) {
+                // Таблица — открываем на отдельной странице
+                window.openAppDocPage(item);
+                return;
+            }
+            // Картинка — модальное окно, как раньше
             if (typeof openModal !== 'function') {
                 console.error('[Приложения.js] Функция openModal не найдена. Проверьте подключение app.js.');
                 return;
             }
-            openModal(item.text, buildAppContent(item));
-            // openModal вставила контент в модальное окно —
-            // инициализируем зум уже по факту
-            activateAppContent(item);
+            openModal(item.text, `<img class="app-view-img" src="${item.image}" alt="${item.text}">`);
         };
 
         container.appendChild(btn);
