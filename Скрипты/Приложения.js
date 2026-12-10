@@ -4,9 +4,9 @@
  * Зависимости: app.js (заголовок/кнопка назад/логотип/тема; страница #page-apps)
  *
  * Приложения с table открываются на отдельной странице #page-app-doc.
- * Таблица изначально уменьшается так, чтобы целиком поместиться
- * по ширине экрана (как в оригинальном документе), пинч и кнопки
- * "+/-" увеличивают до 4х. Текст векторный — резкий при любом масштабе.
+ * Таблица рендерится с фиксированной шириной документа (как на листе,
+ * со словами переносятся как в оригинале) и при открытии целиком
+ * уменьшается до ширины экрана. Пинч и кнопки "+/-" увеличивают до 4х.
  * Приложения без table открываются картинкой в модальном окне, как раньше.
  */
 
@@ -126,14 +126,16 @@ const AppsData = [
             transform-origin: 0 0;
             will-change: transform;
             padding: 6px;
+            /* Фиксированная ширина "листа": внутри нее слова
+               переносятся как в оригинальном документе,
+               а вся страница масштабируется до ширины экрана */
+            width: 900px;
         }
         .zoom-table-inner table {
             border-collapse: collapse;
             margin: 0;
-            /* Естественная ширина по содержимому:
-               таблица целиком видна после уменьшения */
-            width: max-content;
-            min-width: 100%;
+            width: 100%;
+            table-layout: fixed; /* равные столбцы, как в оригинале, переносы внутри ячеек */
         }
         /* Документ-стиль: черные рамки, белый фон, как в оригинале */
         .zoom-table-inner.doc-style th,
@@ -146,6 +148,7 @@ const AppsData = [
             text-align: left;
             vertical-align: top;
             font-family: Georgia, "Times New Roman", serif;
+            overflow-wrap: break-word; /* перенос длинных слов, если не влезает */
         }
         .zoom-table-inner.doc-style th {
             background: #fff;
@@ -208,13 +211,12 @@ const AppsData = [
 
 // ==========================================
 // 3. ЗУМ ТАБЛИЦЫ
-// При открытии таблица уменьшается так, чтобы целиком
-// поместиться по ширине контейнера (fitScale).
+// При открытии "лист" (900px с переносами слов, как в
+// оригинале) целиком уменьшается до ширины контейнера.
 // Два пальца — увеличение до 4х, один палец —
-// горизонтальная прокрутка увеличенной таблицы,
+// горизонтальная прокрутка увеличенного листа,
 // вертикально страницу листает сама система.
-// Кнопки +/- и двойной тап — возврат к исходному обзору.
-// Текст векторный — резкий при любом масштабе.
+// Кнопки +/- и двойной тап — возврат к обзору.
 // ==========================================
 const APP_ZOOM_MAX = 4;
 const APP_ZOOM_STEP = 0.4;
@@ -228,9 +230,9 @@ function initAppTableZoom(wrap) {
     if (!inner || !table) return;
 
     let scale = 1;      // текущий масштаб
-    let fitScale = 1;   // масштаб "вся таблица видна по ширине"
-    let naturalW = 0;   // естественная ширина таблицы (без трансформации)
-    let naturalH = 0;   // естественная высота inner (с отступами)
+    let fitScale = 1;   // масштаб "весь лист виден по ширине"
+    let naturalW = 0;   // естественная ширина листа (900px)
+    let naturalH = 0;   // естественная высота листа (с отступами)
     let offsetX = 0;
     let pinchStartDist = 0;
     let pinchStartScale = 1;
@@ -240,7 +242,7 @@ function initAppTableZoom(wrap) {
     function measure() {
         // Снимаем трансформацию и меряем естественные размеры
         inner.style.transform = 'none';
-        naturalW = table.offsetWidth;
+        naturalW = inner.offsetWidth;
         naturalH = inner.offsetHeight;
         fitScale = Math.min(1, wrap.clientWidth / naturalW);
         scale = fitScale;
@@ -254,7 +256,7 @@ function initAppTableZoom(wrap) {
     function apply() {
         offsetX = Math.min(Math.max(offsetX, -maxOffsetX()), 0);
         inner.style.transform = `translateX(${offsetX}px) scale(${scale})`;
-        // Высота контейнера = видимая высота таблицы при текущем масштабе.
+        // Высота контейнера = видимая высота листа при текущем масштабе.
         // Вертикально страница листается сама, как обычный документ.
         wrap.style.height = (naturalH * scale) + 'px';
     }
@@ -336,7 +338,7 @@ function initAppTableZoom(wrap) {
         if (e.touches.length === 0) touchMode = null;
     });
 
-    // Двойной тап — возврат к обзору всей таблицы
+    // Двойной тап — возврат к обзору всего листа
     let lastTap = 0;
     wrap.addEventListener('click', () => {
         const now = Date.now();
@@ -352,7 +354,7 @@ function initAppTableZoom(wrap) {
     resetBtn.addEventListener('click', reset);
     wrap.after(resetBtn);
 
-    // Первый кадр: применяем масштаб "вся таблица видна"
+    // Первый кадр: применяем масштаб "весь лист виден"
     requestAnimationFrame(apply);
 }
 
