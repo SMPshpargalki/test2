@@ -4,8 +4,8 @@
  * Зависимости: app.js (заголовок/кнопка назад/логотип/тема; страница #page-apps)
  *
  * Приложения с table открываются на отдельной странице #page-app-doc.
- * Таблица рендерится с фиксированной шириной документа (900px, переносы
- * слов как в оригинале) и при открытии целиком уменьшается до ширины экрана.
+ * Таблицы рендерятся с фиксированной шириной документа (900px, переносы
+ * слов как в оригинале) и при открытии целиком уменьшаются до ширины экрана.
  * Пинч двумя пальцами увеличивает до 4х. Вертикально страница листается
  * системой, горизонтально увеличенный лист листается пальцем.
  * Приложения без table открываются картинкой в модальном окне, как раньше.
@@ -13,10 +13,12 @@
 
 // ==========================================
 // 1. ДАННЫЕ ПРИЛОЖЕНИЙ
-// table — HTML-таблица: приложение открывается как
-// документ на отдельной странице.
-// docTitle — заголовок над таблицей (необязательно).
-// note — примечание под таблицей (необязательно).
+// table, table2 — HTML-таблицы (второй блок необязателен),
+// table2Title — подзаголовок перед второй таблицей,
+// docTitle — заголовок документа (необязательно),
+// note — примечание под таблицами (необязательно).
+// Приложение с table открывается документом на отдельной
+// странице; с только image — картинкой в модальном окне.
 // ==========================================
 const AppsData = [
     {
@@ -66,13 +68,67 @@ const AppsData = [
     },
     {
         text: "2. Размеры эндотрахеальных, ларингеальных трубок и катетеров для аспирации",
-        image: "media/Приложение02.jpg"
-        // table: `...вставьте HTML таблицы по аналогии с приложением 1...`
+        docTitle: "Размеры эндотрахеальных трубок и катетеров для аспирации<br>(Приложение 2)",
+        table: `
+            <table>
+                <thead>
+                    <tr>
+                        <th rowspan="2">Возраст</th>
+                        <th rowspan="2">Вес (кг)</th>
+                        <th colspan="2">Эндотрахеальная трубка</th>
+                        <th rowspan="2">Катетер для аспирации<br>Размерная группа – FG</th>
+                    </tr>
+                    <tr>
+                        <th>Внутренний диаметр (мм), маркировка трубки</th>
+                        <th>Глубина введения (см)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td><b>Новорожденные</b></td><td>&lt;0.7</td><td>2.0</td><td>5.0</td><td>5</td></tr>
+                    <tr><td><b>Новорожденные</b></td><td>&lt;1</td><td>2.5</td><td>5.5</td><td>5</td></tr>
+                    <tr><td><b>Новорожденные</b></td><td>2.0</td><td>3.0</td><td>6</td><td>6</td></tr>
+                    <tr><td><b>Новорожденные</b></td><td>3.0</td><td>3.0</td><td>8.5</td><td>7</td></tr>
+                    <tr><td><b>Новорожденные</b></td><td>3.5</td><td>3.5</td><td>9</td><td>8</td></tr>
+                    <tr><td><b>6 мес.</b></td><td>6.0</td><td>3.5</td><td>10</td><td>8</td></tr>
+                    <tr><td><b>1 год</b></td><td>10</td><td>4.0</td><td>11</td><td>8</td></tr>
+                    <tr><td><b>2 года</b></td><td>12</td><td>4.5</td><td>12</td><td>8</td></tr>
+                    <tr><td><b>3 года</b></td><td>14</td><td>4.5</td><td>13</td><td>8</td></tr>
+                    <tr><td><b>4 года</b></td><td>16</td><td>5.0</td><td>14</td><td>10</td></tr>
+                    <tr><td><b>6 лет</b></td><td>20</td><td>5.5</td><td>15</td><td>10</td></tr>
+                    <tr><td><b>8 лет</b></td><td>24</td><td>6.0</td><td>16</td><td>10</td></tr>
+                    <tr><td><b>10 лет</b></td><td>30</td><td>6.5</td><td>17</td><td>12</td></tr>
+                    <tr><td><b>12 лет</b></td><td>38</td><td>7.0</td><td>18</td><td>12</td></tr>
+                    <tr><td><b>13–14 лет</b></td><td>50</td><td>7.5</td><td>19</td><td>12</td></tr>
+                    <tr><td><b>Старше 15 лет</b></td><td>&gt;50</td><td>7,5–9</td><td>20–22</td><td>12</td></tr>
+                </tbody>
+            </table>
+        `,
+        table2Title: "Соответствие размера ларингеальной трубки параметрам пациента",
+        table2: `
+            <table>
+                <thead>
+                    <tr>
+                        <th>Параметры пациента</th>
+                        <th>Размер трубки</th>
+                        <th>Цвет коннектора трубки</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>Новорожденные, весом менее 5 кг</td><td>0</td><td>Прозрачный</td></tr>
+                    <tr><td>Дети, весом от 5 до 12 кг</td><td>1</td><td>Белый</td></tr>
+                    <tr><td>Дети, весом от 12 до 25 кг</td><td>2</td><td>Зеленый</td></tr>
+                    <tr><td>Дети, ростом от 125 до 150 см</td><td>2.5</td><td>Оранжевый</td></tr>
+                    <tr><td>Взрослые, ростом менее 150 см</td><td>3</td><td>Желтый</td></tr>
+                    <tr><td>Взрослые, ростом от 155 до 180 см</td><td>4</td><td>Красный</td></tr>
+                    <tr><td>Взрослые, ростом более 180 см</td><td>5</td><td>Фиолетовый</td></tr>
+                </tbody>
+            </table>
+        `
     },
     {
         text: "3. Тактика обеспечения проходимости дыхательных путей у детей",
         image: "media/Приложение03.jpg"
-        // table: `...`
+        // table: `...вставьте HTML таблицы по аналогии...`
     },
     {
         text: "4. Тактика обеспечения проходимости дыхательных путей у взрослых",
@@ -103,6 +159,15 @@ const AppsData = [
             line-height: 1.35;
             color: #000;
             margin-bottom: 14px;
+            font-family: Georgia, "Times New Roman", serif;
+        }
+        .doc-subtitle {
+            text-align: center;
+            font-weight: 700;
+            font-size: 15px;
+            line-height: 1.35;
+            color: #000;
+            margin: 18px 0 10px;
             font-family: Georgia, "Times New Roman", serif;
         }
         .doc-note {
@@ -136,7 +201,7 @@ const AppsData = [
             border-collapse: collapse;
             margin: 0;
             width: 100%;
-            table-layout: fixed; /* равные столбцы, переносы внутри ячеек */
+            table-layout: fixed; /* переносы внутри ячеек, как в оригинале */
         }
         /* Документ-стиль: черные рамки, белый фон, как в оригинале */
         .zoom-table-inner.doc-style th,
@@ -354,6 +419,15 @@ function ensureAppDocPage() {
     return page;
 }
 
+// Оборачивает таблицу в контейнер с зумом
+function wrapTableBlock(tableHtml) {
+    return `
+        <div class="zoom-table-wrap">
+            <div class="zoom-table-inner doc-style">${tableHtml}</div>
+        </div>
+    `;
+}
+
 // Показ заголовка и шапки как на страницах app.js
 function setDocHeader(title) {
     const headerTitle = document.getElementById('header-title');
@@ -374,15 +448,17 @@ window.openAppDocPage = function (item) {
     const pageApps = document.getElementById('page-apps');
     if (pageApps) pageApps.style.display = 'none';
 
-    page.innerHTML = `
-        <div class="app-doc-container">
-            ${item.docTitle ? `<div class="doc-title">${item.docTitle}</div>` : ''}
-            <div class="zoom-table-wrap">
-                <div class="zoom-table-inner doc-style">${item.table}</div>
-            </div>
-            ${item.note ? `<div class="doc-note">${item.note}</div>` : ''}
-        </div>
-    `;
+    let html = '<div class="app-doc-container">';
+    if (item.docTitle) html += `<div class="doc-title">${item.docTitle}</div>`;
+    if (item.table) html += wrapTableBlock(item.table);
+    if (item.table2) {
+        if (item.table2Title) html += `<div class="doc-subtitle">${item.table2Title}</div>`;
+        html += wrapTableBlock(item.table2);
+    }
+    if (item.note) html += `<div class="doc-note">${item.note}</div>`;
+    html += '</div>';
+
+    page.innerHTML = html;
 
     setDocHeader(item.text);
 
@@ -393,9 +469,8 @@ window.openAppDocPage = function (item) {
 
     page.style.display = 'block';
 
-    // Зум: пересоздаем состояние при каждом открытии
-    const wrap = page.querySelector('.zoom-table-wrap');
-    if (wrap) initAppTableZoom(wrap);
+    // Зум: инициализируем каждую таблицу документа
+    page.querySelectorAll('.zoom-table-wrap').forEach(initAppTableZoom);
 
     if (typeof history !== 'undefined') {
         history.pushState({ page: 'app-doc' }, '', '#app-doc');
