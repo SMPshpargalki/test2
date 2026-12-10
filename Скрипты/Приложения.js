@@ -6,8 +6,9 @@
  * Приложения с table открываются на отдельной странице #page-app-doc.
  * Таблицы рендерятся с фиксированной шириной документа (900px, переносы
  * слов как в оригинале) и при открытии целиком уменьшаются до ширины экрана.
- * Пинч двумя пальцами увеличивает до 4х. Вертикально страница листается
- * системой, горизонтально увеличенный лист листается пальцем.
+ * Пинч двумя пальцами увеличивает до 4х, двойной тап возвращает к обзору.
+ * Вертикально страница листается системой, горизонтально увеличенный
+ * лист листается пальцем.
  * Приложения без table открываются картинкой в модальном окне, как раньше.
  */
 
@@ -226,31 +227,6 @@ const AppsData = [
         .zoom-table-inner.doc-style th:first-child {
             text-align: center;
         }
-        .zoom-table-hint {
-            position: absolute;
-            bottom: 8px;
-            left: 8px;
-            font-size: 12px;
-            color: var(--text-color);
-            opacity: 0.7;
-            background: var(--panel-sub-bg);
-            border: 1px solid var(--panel-border);
-            border-radius: 8px;
-            padding: 4px 8px;
-            pointer-events: none;
-            z-index: 4;
-        }
-        .zoom-table-reset {
-            margin-top: 8px;
-            width: 100%;
-            padding: 10px;
-            border: none;
-            border-radius: 10px;
-            background: var(--panel-sub-bg);
-            color: var(--text-color);
-            font-size: 15px;
-            cursor: pointer;
-        }
     `;
     document.head.appendChild(style);
 })();
@@ -326,14 +302,7 @@ function initAppTableZoom(wrap) {
     // Сначала меряем, потом строим управление
     measure();
 
-    // Подсказка — исчезает после первого касания
-    const hint = document.createElement('div');
-    hint.className = 'zoom-table-hint';
-    hint.textContent = 'Два пальца — увеличить';
-    wrap.appendChild(hint);
-
     wrap.addEventListener('touchstart', (e) => {
-        if (hint.parentNode) hint.remove();
         if (e.touches.length === 2) {
             touchMode = 'pinch';
             const dx = e.touches[0].clientX - e.touches[1].clientX;
@@ -391,14 +360,6 @@ function initAppTableZoom(wrap) {
         if (now - lastTap < 300) reset();
         lastTap = now;
     });
-
-    // Кнопка сброса под таблицей (дублирует двойной тап)
-    const resetBtn = document.createElement('button');
-    resetBtn.type = 'button';
-    resetBtn.className = 'zoom-table-reset';
-    resetBtn.textContent = 'Сбросить масштаб';
-    resetBtn.addEventListener('click', reset);
-    wrap.after(resetBtn);
 
     // Первый кадр: применяем масштаб "весь лист виден"
     requestAnimationFrame(apply);
