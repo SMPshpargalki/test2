@@ -246,6 +246,47 @@ const AppsData = [
             <b>I : E</b> — соотношение вдоха к выдоху<br>
             <b>Flow</b> — поток. Расчет – (2л) x (масса тела ребенка в кг)
         `
+    },
+
+    {
+        text: "10. Физиологические возрастные нормы у детей (в покое)",
+        docTitle: "Физиологические возрастные нормы у детей (в покое)<br>(Приложение 10)",
+        table: `
+            <table>
+                <thead>
+                    <tr>
+                        <th>Возраст</th>
+                        <th>Масса тела, кг</th>
+                        <th>ЧДД</th>
+                        <th>ЧСС</th>
+                        <th>АД</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td><b>Новорожденные</b></td><td>3,5</td><td>40–60</td><td>130–140</td><td>70/40</td></tr>
+                    <tr><td><b>3 мес.</b></td><td>5</td><td>35–40</td><td>120–130</td><td>85/40</td></tr>
+                    <tr><td><b>6 мес.</b></td><td>7</td><td>33–35</td><td>120–125</td><td>90/55</td></tr>
+                    <tr><td><b>1 год</b></td><td>10</td><td>30–32</td><td>120</td><td>92/56</td></tr>
+                    <tr><td><b>2 года</b></td><td>12</td><td>26–30</td><td>110–115</td><td>94/56</td></tr>
+                    <tr><td><b>4 года</b></td><td>16</td><td>25–26</td><td>100–105</td><td>98/56</td></tr>
+                    <tr><td><b>5 лет</b></td><td>19</td><td>25–26</td><td>100</td><td>100/58</td></tr>
+                    <tr><td><b>6 лет</b></td><td>20</td><td>25</td><td>90–95</td><td>100/60</td></tr>
+                    <tr><td><b>8 лет</b></td><td>25</td><td>22–24</td><td>80–85</td><td>100/65</td></tr>
+                    <tr><td><b>10 лет</b></td><td>30</td><td>20–22</td><td>78–80</td><td>105/70</td></tr>
+                    <tr><td><b>12 лет</b></td><td>33–35</td><td>18–20</td><td>75–82</td><td>110/70</td></tr>
+                    <tr><td><b>14 лет</b></td><td>до 45</td><td>16–18</td><td>72–78</td><td>120/70</td></tr>
+                </tbody>
+            </table>
+        `,
+        note: `
+            <b>Среднее возрастное АД для детей в возрасте от 1 года до 10 лет:</b><br>
+            <span style="display:inline-block; margin-left:40px;">Систолическое 90 + (возраст в годах) × 2</span><br>
+            <span style="display:inline-block; margin-left:40px;">Диастолическое 60 + (возраст в годах)</span><br><br>
+            <b>Верхнее пограничное:</b> Систолическое 105 + (возраст в годах) × 2<br>
+            <span style="display:inline-block; margin-left:120px;">Диастолическое 75 + (возраст в годах)</span><br><br>
+            <b>Нижнее пограничное:</b> Систолическое 75 + (возраст в годах) × 2<br>
+            <span style="display:inline-block; margin-left:120px;">Дистолическое 45 + (ввозраст в годах)</span>
+        `
     }
 
 ];
