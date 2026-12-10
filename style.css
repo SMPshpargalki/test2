@@ -1480,3 +1480,97 @@ body:has(#page-algorithms-child-list[style*="display: block"]) .header-title-mai
     opacity: 1;
     background: rgba(0, 0, 0, 0.18);
 }
+
+/* =========================================
+   29. ПРИЛОЖЕНИЯ К АЛГОРИТМАМ: СТРАНИЦА ДОКУМЕНТА
+   Таблицы приложений открываются на #page-app-doc.
+   Лист фиксированной ширины 900px (переносы слов как
+   в оригинале) при открытии уменьшается до ширины экрана,
+   пинч увеличивает до 4х, двойной тап возвращает к обзору.
+   Высоту .zoom-table-wrap задает скрипт по масштабу листа.
+   ========================================= */
+.app-doc-container {
+    padding: 10px 20px 40px;
+}
+
+.doc-title {
+    text-align: center;
+    font-weight: 700;
+    text-decoration: underline;
+    font-size: 17px;
+    line-height: 1.35;
+    color: #000;
+    margin-bottom: 14px;
+    font-family: Georgia, "Times New Roman", serif;
+}
+
+.doc-subtitle {
+    text-align: center;
+    font-weight: 700;
+    font-size: 15px;
+    line-height: 1.35;
+    color: #000;
+    margin: 18px 0 10px;
+    font-family: Georgia, "Times New Roman", serif;
+}
+
+.doc-note {
+    font-size: 13px;
+    line-height: 1.45;
+    margin-top: 14px;
+    color: #000;
+    font-family: Georgia, "Times New Roman", serif;
+}
+
+.zoom-table-wrap {
+    position: relative;
+    overflow: hidden;
+    border: 1px solid var(--panel-border);
+    border-radius: 10px;
+    background: var(--panel-bg);
+    touch-action: pan-y; /* вертикальный скролл отдаем системе */
+}
+
+.zoom-table-inner {
+    transform-origin: 0 0;
+    will-change: transform;
+    padding: 6px;
+    /* Фиксированная ширина "листа": внутри нее слова
+       переносятся как в оригинальном документе,
+       а вся страница масштабируется до ширины экрана */
+    width: 900px;
+}
+
+.zoom-table-inner table {
+    border-collapse: collapse;
+    margin: 0;
+    width: 100%;
+    table-layout: fixed; /* переносы внутри ячеек, как в оригинале */
+}
+
+/* Документ-стиль: черные рамки, белый фон, как в оригинале.
+   Лист остается белым в обеих темах, меняется только обводка */
+.zoom-table-inner.doc-style th,
+.zoom-table-inner.doc-style td {
+    border: 1px solid #000;
+    background: #fff;
+    color: #000;
+    font-size: 14px;
+    padding: 8px;
+    text-align: left;
+    vertical-align: top;
+    font-family: Georgia, "Times New Roman", serif;
+    overflow-wrap: break-word;
+}
+
+.zoom-table-inner.doc-style th {
+    background: #fff;
+    color: #000;
+    font-weight: 700;
+    text-align: center;
+}
+
+.zoom-table-inner.doc-style td:first-child,
+.zoom-table-inner.doc-style th:first-child {
+    text-align: center;
+}
