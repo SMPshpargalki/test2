@@ -1031,14 +1031,14 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // =========================================
     // 6.2. ПРИЛОЖЕНИЯ К АЛГОРИТМАМ: СТРАНИЦА ДОКУМЕНТА
-    // Таблицы и схемы открываются на #page-app-doc. "Лист" (таблица 900px
-    // или картинка натуральной ширины) при открытии вписывается в экран
-    // по ширине, пинч увеличивает до 4х, двойной тап возвращает к обзору.
-    // Вертикально листает система, горизонтально увеличенный лист — палец.
-    // Стили — в styles.css (.app-doc-container, .zoom-table-*).
+    // Таблицы и схемы открываются на #page-app-doc. При открытии
+    // содержимое вписано в экран по ширине целиком, пинч увеличивает
+    // до 4х, двойной тап возвращает к обзору. Вертикально листает
+    // система, горизонтально увеличенный лист — палец.
     // Картинка в вписанном состоянии рендерится обычным потоком без
-    // transform — она гарантированно видна сразу, transform включается
-    // только при зуме.
+    // transform с инлайновыми размерами — она гарантированно видна
+    // целиком сразу после открытия, transform включается только при зуме.
+    // Стили — в styles.css (.app-doc-container, .zoom-table-*).
     // =========================================
     const APP_ZOOM_MAX = 4;
 
@@ -1057,17 +1057,15 @@ document.addEventListener('DOMContentLoaded', () => {
         let touchMode = null; // 'pinch' | 'pending' | 'pan-h' | 'page'
 
         function measure() {
-            inner.style.transform = 'none';
             if (isImage) {
-                inner.style.width = '';
-                // Натуральный размер — реальное разрешение файла;
-                // пока картинка не загрузилась — текущая ширина контейнера
+                // Натуральный размер — реальное разрешение файла.
+                // Пока картинка не загрузилась — работаем по ширине контейнера
                 if (img.naturalWidth > 0) {
                     naturalW = img.naturalWidth;
                     naturalH = img.naturalHeight;
                 } else {
-                    naturalW = inner.offsetWidth || wrap.clientWidth || 1;
-                    naturalH = inner.offsetHeight;
+                    naturalW = wrap.clientWidth || 1;
+                    naturalH = 1;
                 }
             } else {
                 inner.style.width = '900px';
@@ -1084,18 +1082,31 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         function apply() {
-            // Картинка в вписанном состоянии рендерится обычным потоком,
-            // без transform — она гарантированно видна, даже если метрики
-            // измерились неидеально. transform включается только при зуме.
             if (isImage && scale <= fitScale * 1.001) {
+                // ВПИСАННОЕ СОСТОЯНИЕ: обычный поток, без transform.
+                // Инлайновые стили сильнее любых правил CSS — картинка
+                // гарантированно видна целиком на всю ширину экрана
+                inner.style.width = wrap.clientWidth + 'px';
+                img.style.width = '100%';
+                img.style.height = 'auto';
                 inner.style.transform = 'none';
-                inner.style.width = '';
+                inner.style.transformOrigin = 'top left';
                 wrap.style.height = '';
                 return;
             }
+            // ЗУМ: лист натуральной ширины + transform.
+            // Визуальная ширина = naturalW * scale — при scale = fitScale
+            // она совпадает с шириной вписанного состояния, без прыжка
             offsetX = Math.min(Math.max(offsetX, -maxOffsetX()), 0);
-            if (isImage) inner.style.width = naturalW + 'px';
+            inner.style.transformOrigin = 'top left';
+            if (isImage) {
+                inner.style.width = naturalW + 'px';
+                img.style.width = naturalW + 'px';
+                img.style.height = 'auto';
+            }
             inner.style.transform = `translateX(${offsetX}px) scale(${scale})`;
+            // Высота контейнера = видимая высота листа при текущем масштабе.
+            // Вертикально страницу листает система, как обычный документ
             wrap.style.height = (naturalH * scale) + 'px';
         }
 
