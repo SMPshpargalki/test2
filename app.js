@@ -1303,8 +1303,9 @@ document.addEventListener('DOMContentLoaded', () => {
                 btn.type = 'button';
 
                 btn.onclick = () => {
-                    // Таблица или схема с отдельной страницей — открываем документ
-                    if (item.table || (item.image && item.docTitle)) {
+                    // Любой пункт с docTitle (таблица, схема или текст)
+                    // открывается отдельной страницей документа
+                    if (item.docTitle) {
                         window.openAppDocPage(item);
                         return;
                     }
