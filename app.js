@@ -1030,23 +1030,22 @@ document.addEventListener('DOMContentLoaded', () => {
     };
 
     // =========================================
-    // 6.2. ПРИЛОЖЕНИЯ К АЛГОРИТМАМ: СТРАНИЦА ДОКУМЕНТА С ТАБЛИЦЕЙ
-    // Приложение с table открывается на отдельной странице #page-app-doc.
-    // Лист фиксированной ширины 900px (переносы слов как в оригинале)
-    // при открытии уменьшается до ширины экрана. Пинч двумя пальцами
-    // увеличивает до 4х, двойной тап возвращает к обзору. Вертикально
-    // листает система, горизонтально увеличенный лист — палец.
+    // 6.2. ПРИЛОЖЕНИЯ К АЛГОРИТМАМ: СТРАНИЦА ДОКУМЕНТА
+    // Таблицы и схемы открываются на #page-app-doc. "Лист" (таблица 900px
+    // или картинка натуральной ширины) при открытии вписывается в экран
+    // по ширине, пинч увеличивает до 4х, двойной тап возвращает к обзору.
+    // Вертикально листает система, горизонтально увеличенный лист — палец.
     // Стили — в styles.css (.app-doc-container, .zoom-table-*).
     // =========================================
     const APP_ZOOM_MAX = 4;
 
-    function initAppTableZoom(wrap) {
+    function initAppZoom(wrap) {
         if (wrap.dataset.zoomInit === '1') return;
         wrap.dataset.zoomInit = '1';
 
-        const inner = wrap.querySelector('.zoom-table-inner');
-        const table = inner ? inner.querySelector('table') : null;
-        if (!inner || !table) return;
+        const inner = wrap.querySelector('.zoom-table-inner') || wrap.querySelector('.zoom-img-inner');
+        if (!inner) return;
+        const img = inner.querySelector('img');
 
         let scale = 1, fitScale = 1, naturalW = 0, naturalH = 0, offsetX = 0;
         let pinchStartDist = 0, pinchStartScale = 1;
@@ -1090,8 +1089,24 @@ document.addEventListener('DOMContentLoaded', () => {
             apply();
         }
 
-        // Сначала меряем, потом строим управление
-        measure();
+        function boot() {
+            // У картинки задаем листу натуральную ширину —
+            // тогда при пинче схема не мылится
+            if (img && img.naturalWidth) inner.style.width = img.naturalWidth + 'px';
+            measure();
+            requestAnimationFrame(apply);
+        }
+
+        // Схема могла не догрузиться к моменту инициализации —
+        // тогда меряем после загрузки, до этого работаем по текущим размерам
+        if (img && !img.complete) {
+            img.addEventListener('load', boot, { once: true });
+            img.addEventListener('error', boot, { once: true });
+            measure();
+            requestAnimationFrame(apply);
+        } else {
+            boot();
+        }
 
         wrap.addEventListener('touchstart', (e) => {
             if (e.touches.length === 2) {
@@ -1151,9 +1166,6 @@ document.addEventListener('DOMContentLoaded', () => {
             if (now - lastTap < 300) reset();
             lastTap = now;
         });
-
-        // Первый кадр: применяем масштаб "весь лист виден"
-        requestAnimationFrame(apply);
     }
 
     function ensureAppDocPage() {
@@ -1189,7 +1201,17 @@ document.addEventListener('DOMContentLoaded', () => {
 
         let html = '<div class="app-doc-container">';
         if (item.docTitle) html += `<div class="doc-title">${item.docTitle}</div>`;
-        if (item.table) html += wrapTableBlock(item.table);
+        if (item.table) {
+            html += wrapTableBlock(item.table);
+        } else if (item.image) {
+            // Схема: лист = картинка натуральной ширины,
+            // ширину и масштаб задает initAppZoom после загрузки
+            html += `
+                <div class="zoom-table-wrap">
+                    <div class="zoom-img-inner"><img src="${item.image}" alt="${item.text}"></div>
+                </div>
+            `;
+        }
         if (item.table2) {
             if (item.table2Title) html += `<div class="doc-subtitle">${item.table2Title}</div>`;
             html += wrapTableBlock(item.table2);
@@ -1209,9 +1231,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
         page.style.display = 'block';
 
-        // Зум: инициализируем каждую таблицу документа
+        // Зум: инициализируем каждый лист документа
         // (после показа страницы, иначе ширина контейнера нулевая)
-        page.querySelectorAll('.zoom-table-wrap').forEach(initAppTableZoom);
+        page.querySelectorAll('.zoom-table-wrap').forEach(initAppZoom);
 
         history.pushState({ page: 'app-doc' }, '', '#app-doc');
     };
@@ -1241,12 +1263,12 @@ document.addEventListener('DOMContentLoaded', () => {
                 btn.type = 'button';
 
                 btn.onclick = () => {
-                    if (item.table) {
-                        // Таблица — открываем на отдельной странице
+                    // Таблица или схема с отдельной страницей — открываем документ
+                    if (item.table || (item.image && item.docTitle)) {
                         window.openAppDocPage(item);
                         return;
                     }
-                    // Картинка — модальное окно, как раньше
+                    // Картинка без отдельной страницы — модальное окно
                     if (typeof window.openModal !== 'function') return;
                     window.openModal(item.text, `<img class="app-view-img" src="${item.image}" alt="${item.text}">`);
                 };
