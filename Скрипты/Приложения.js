@@ -1,7 +1,8 @@
 /**
  * Скрипт: Приложения к алгоритмам
  * Файл: Скрипты/Приложения.js
- * Зависимости: app.js (заголовок/кнопка назад/логотип/тема; страница #page-apps)
+ * Зависимости: app.js (заголовок/кнопка назад/логотип/тема; страница #page-apps;
+ *              функция goToApps — используется для корректного возврата)
  *
  * Приложения с table открываются на отдельной странице #page-app-doc.
  * Таблицы рендерятся с фиксированной шириной документа (900px, переносы
@@ -438,22 +439,32 @@ window.openAppDocPage = function (item) {
     }
 };
 
-// Системная "назад" со страницы документа — возврат
-// к списку приложений. Своих страниц у app.js в этот момент
-// не видно, поэтому его обработчик ничего не делает и не мешает.
+// Системная "назад" со страницы документа. Обработчик app.js
+// срабатывает первым и может показать главное меню — поэтому
+// возврат к списку приложений выполняем после него, через
+// setTimeout(0), штатной goToApps() из app.js (или вручную,
+// если ее нет).
 window.addEventListener('popstate', () => {
     const page = document.getElementById('page-app-doc');
-    if (!page || page.style.display !== 'block') return;
+    if (!page) return;
+    if (page.style.display !== 'block') return; // не наш случай — работает логика app.js
 
+    // Скрываем документ, затем после обработчика app.js
+    // принудительно показываем список приложений
     page.style.display = 'none';
-    const pageApps = document.getElementById('page-apps');
-    if (pageApps) pageApps.style.display = 'block';
 
-    setDocHeader('Приложения к алгоритмам');
-
-    const content = document.querySelector('.app-content');
-    if (content) content.scrollTop = 0;
-    window.scrollTo(0, 0);
+    setTimeout(() => {
+        if (typeof window.goToApps === 'function') {
+            window.goToApps();
+        } else {
+            const pageApps = document.getElementById('page-apps');
+            if (pageApps) pageApps.style.display = 'block';
+            setDocHeader('Приложения к алгоритмам');
+            const content = document.querySelector('.app-content');
+            if (content) content.scrollTop = 0;
+            window.scrollTo(0, 0);
+        }
+    }, 0);
 });
 
 // ==========================================
