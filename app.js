@@ -1036,6 +1036,9 @@ document.addEventListener('DOMContentLoaded', () => {
     // по ширине, пинч увеличивает до 4х, двойной тап возвращает к обзору.
     // Вертикально листает система, горизонтально увеличенный лист — палец.
     // Стили — в styles.css (.app-doc-container, .zoom-table-*).
+    // Картинка в вписанном состоянии рендерится обычным потоком без
+    // transform — она гарантированно видна сразу, transform включается
+    // только при зуме.
     // =========================================
     const APP_ZOOM_MAX = 4;
 
@@ -1046,6 +1049,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const inner = wrap.querySelector('.zoom-table-inner') || wrap.querySelector('.zoom-img-inner');
         if (!inner) return;
         const img = inner.querySelector('img');
+        const isImage = !!img;
 
         let scale = 1, fitScale = 1, naturalW = 0, naturalH = 0, offsetX = 0;
         let pinchStartDist = 0, pinchStartScale = 1;
@@ -1053,11 +1057,24 @@ document.addEventListener('DOMContentLoaded', () => {
         let touchMode = null; // 'pinch' | 'pending' | 'pan-h' | 'page'
 
         function measure() {
-            // Снимаем трансформацию и меряем естественные размеры
             inner.style.transform = 'none';
-            naturalW = inner.offsetWidth;
-            naturalH = inner.offsetHeight;
-            fitScale = Math.min(1, wrap.clientWidth / naturalW);
+            if (isImage) {
+                inner.style.width = '';
+                // Натуральный размер — реальное разрешение файла;
+                // пока картинка не загрузилась — текущая ширина контейнера
+                if (img.naturalWidth > 0) {
+                    naturalW = img.naturalWidth;
+                    naturalH = img.naturalHeight;
+                } else {
+                    naturalW = inner.offsetWidth || wrap.clientWidth || 1;
+                    naturalH = inner.offsetHeight;
+                }
+            } else {
+                inner.style.width = '900px';
+                naturalW = inner.offsetWidth;
+                naturalH = inner.offsetHeight;
+            }
+            fitScale = Math.min(1, (wrap.clientWidth || 1) / naturalW);
             scale = fitScale;
             offsetX = 0;
         }
@@ -1067,10 +1084,18 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         function apply() {
+            // Картинка в вписанном состоянии рендерится обычным потоком,
+            // без transform — она гарантированно видна, даже если метрики
+            // измерились неидеально. transform включается только при зуме.
+            if (isImage && scale <= fitScale * 1.001) {
+                inner.style.transform = 'none';
+                inner.style.width = '';
+                wrap.style.height = '';
+                return;
+            }
             offsetX = Math.min(Math.max(offsetX, -maxOffsetX()), 0);
+            if (isImage) inner.style.width = naturalW + 'px';
             inner.style.transform = `translateX(${offsetX}px) scale(${scale})`;
-            // Высота контейнера = видимая высота листа при текущем масштабе.
-            // Вертикально страница листается системой, как обычный документ.
             wrap.style.height = (naturalH * scale) + 'px';
         }
 
@@ -1090,16 +1115,13 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         function boot() {
-            // У картинки задаем листу натуральную ширину —
-            // тогда при пинче схема не мылится
-            if (img && img.naturalWidth) inner.style.width = img.naturalWidth + 'px';
             measure();
             requestAnimationFrame(apply);
         }
 
         // Схема могла не догрузиться к моменту инициализации —
-        // тогда меряем после загрузки, до этого работаем по текущим размерам
-        if (img && !img.complete) {
+        // тогда меряем повторно после загрузки
+        if (isImage && !img.complete) {
             img.addEventListener('load', boot, { once: true });
             img.addEventListener('error', boot, { once: true });
             measure();
@@ -1107,6 +1129,13 @@ document.addEventListener('DOMContentLoaded', () => {
         } else {
             boot();
         }
+
+        // Смена ориентации: пересчитываем вписанное состояние
+        window.addEventListener('resize', () => {
+            if (!wrap.isConnected) return;
+            measure();
+            apply();
+        });
 
         wrap.addEventListener('touchstart', (e) => {
             if (e.touches.length === 2) {
@@ -1204,8 +1233,8 @@ document.addEventListener('DOMContentLoaded', () => {
         if (item.table) {
             html += wrapTableBlock(item.table);
         } else if (item.image) {
-            // Схема: лист = картинка натуральной ширины,
-            // ширину и масштаб задает initAppZoom после загрузки
+            // Схема: вписанное состояние — обычный поток на всю ширину,
+            // метрики пересчитывает initAppZoom после загрузки
             html += `
                 <div class="zoom-table-wrap">
                     <div class="zoom-img-inner"><img src="${item.image}" alt="${item.text}"></div>
