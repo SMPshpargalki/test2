@@ -1239,8 +1239,13 @@ document.addEventListener('DOMContentLoaded', () => {
         }
         if (pageApps) pageApps.style.display = 'none';
 
+        // Порядок сборки документа:
+        // заголовок → noteBefore (текст до таблиц) → таблица или схема →
+        // noteAfter (сноска сразу после таблицы) → imageMid (картинка
+        // между таблицами) → вторая таблица → note (текст в конце)
         let html = '<div class="app-doc-container">';
         if (item.docTitle) html += `<div class="doc-title">${item.docTitle}</div>`;
+        if (item.noteBefore) html += `<div class="doc-note">${item.noteBefore}</div>`;
         if (item.table) {
             html += wrapTableBlock(item.table);
         } else if (item.image) {
@@ -1249,6 +1254,15 @@ document.addEventListener('DOMContentLoaded', () => {
             html += `
                 <div class="zoom-table-wrap">
                     <div class="zoom-img-inner"><img src="${item.image}" alt="${item.text}"></div>
+                </div>
+            `;
+        }
+        if (item.noteAfter) html += `<div class="doc-note">${item.noteAfter}</div>`;
+        if (item.imageMid) {
+            if (item.imageMidTitle) html += `<div class="doc-subtitle">${item.imageMidTitle}</div>`;
+            html += `
+                <div class="zoom-table-wrap">
+                    <div class="zoom-img-inner"><img src="${item.imageMid}" alt=""></div>
                 </div>
             `;
         }
