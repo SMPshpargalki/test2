@@ -1240,13 +1240,23 @@ document.addEventListener('DOMContentLoaded', () => {
         if (pageApps) pageApps.style.display = 'none';
 
         // Порядок сборки документа:
-        // заголовок → noteBefore (текст до таблиц) → таблица или схема →
-        // noteAfter (сноска сразу после таблицы) → imageMid (картинка
-        // между таблицами) → вторая таблица → note (текст в конце)
+        // заголовок → noteBefore (текст до таблиц) → imageBefore (картинка
+        // до таблиц) → tableTitle + таблица или схема → noteAfter (сноска
+        // сразу после таблицы) → imageMid (картинка между таблицами) →
+        // table2Title + вторая таблица → note (текст в конце)
         let html = '<div class="app-doc-container">';
         if (item.docTitle) html += `<div class="doc-title">${item.docTitle}</div>`;
         if (item.noteBefore) html += `<div class="doc-note">${item.noteBefore}</div>`;
+        if (item.imageBefore) {
+            if (item.imageBeforeTitle) html += `<div class="doc-subtitle">${item.imageBeforeTitle}</div>`;
+            html += `
+                <div class="zoom-table-wrap">
+                    <div class="zoom-img-inner"><img src="${item.imageBefore}" alt=""></div>
+                </div>
+            `;
+        }
         if (item.table) {
+            if (item.tableTitle) html += `<div class="doc-subtitle">${item.tableTitle}</div>`;
             html += wrapTableBlock(item.table);
         } else if (item.image) {
             // Схема: вписанное состояние — обычный поток на всю ширину,
