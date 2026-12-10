@@ -10,6 +10,8 @@
  * Пинч двумя пальцами увеличивает до 4х, двойной тап возвращает к обзору.
  * Вертикально страница листается системой, горизонтально увеличенный
  * лист листается пальцем.
+ * Системная "назад" на Android: с документа — к списку приложений,
+ * приложение не закрывается (в истории держится якорная запись).
  * Приложения без table открываются картинкой в модальном окне, как раньше.
  */
 
@@ -402,6 +404,21 @@ function setDocHeader(title) {
     if (themeToggle) themeToggle.style.display = 'none';
 }
 
+// Показ списка приложений: штатной goToApps() из app.js
+// или запасным вариантом, если ее нет
+function showAppsList() {
+    if (typeof window.goToApps === 'function') {
+        window.goToApps();
+        return;
+    }
+    const pageApps = document.getElementById('page-apps');
+    if (pageApps) pageApps.style.display = 'block';
+    setDocHeader('Приложения к алгоритмам');
+    const content = document.querySelector('.app-content');
+    if (content) content.scrollTop = 0;
+    window.scrollTo(0, 0);
+}
+
 window.openAppDocPage = function (item) {
     const page = ensureAppDocPage();
     if (!page) return;
@@ -439,32 +456,26 @@ window.openAppDocPage = function (item) {
     }
 };
 
-// Системная "назад" со страницы документа. Обработчик app.js
-// срабатывает первым и может показать главное меню — поэтому
-// возврат к списку приложений выполняем после него, через
-// setTimeout(0), штатной goToApps() из app.js (или вручную,
-// если ее нет).
+// Системная "назад" со страницы документа.
+// Обработчик app.js срабатывает первым (он зарегистрирован раньше)
+// и может показать главное меню. Наш обработчик затем:
+// 1) показывает список приложений штатной goToApps();
+// 2) возвращает якорную запись в историю — иначе следующий
+//    "назад" в PWA закроет приложение, а не уведет в меню.
 window.addEventListener('popstate', () => {
     const page = document.getElementById('page-app-doc');
     if (!page) return;
     if (page.style.display !== 'block') return; // не наш случай — работает логика app.js
 
-    // Скрываем документ, затем после обработчика app.js
-    // принудительно показываем список приложений
+    // Скрываем документ и показываем список приложений
     page.style.display = 'none';
+    showAppsList();
 
-    setTimeout(() => {
-        if (typeof window.goToApps === 'function') {
-            window.goToApps();
-        } else {
-            const pageApps = document.getElementById('page-apps');
-            if (pageApps) pageApps.style.display = 'block';
-            setDocHeader('Приложения к алгоритмам');
-            const content = document.querySelector('.app-content');
-            if (content) content.scrollTop = 0;
-            window.scrollTo(0, 0);
-        }
-    }, 0);
+    // Якорь в истории: пока мы на наших страницах, "назад"
+    // не должен опустошать историю и закрывать приложение
+    if (typeof history !== 'undefined') {
+        history.pushState({ page: 'app-doc-guard' }, '', '#app-doc');
+    }
 });
 
 // ==========================================
