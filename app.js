@@ -34,7 +34,8 @@ document.addEventListener('DOMContentLoaded', () => {
     const pageAlgorithms = document.getElementById('page-algorithms');
     const pageAlgorithmsChild = document.getElementById('page-algorithms-child');
 
-    // Приложения к алгоритмам (как шпаргалки: кнопки из Скрипты/Приложения.js)
+    // Приложения к алгоритмам (кнопки строятся из AppsData,
+    // Скрипты/Приложения.js — файл только с данными)
     const pageApps = document.getElementById('page-apps');
     const appsList = document.getElementById('apps-list');
 
@@ -194,7 +195,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // Хранилище позиций скролла для возврата назад
     // Ключи: 'icd10-sections', 'icd10-sublist-<subId>',
     // 'algorithms-list-<type>-<nosology>', 'algorithms', 'algorithms-child',
-    // 'templates', 'templates-list' и т.п.
+    // 'templates', 'templates-list', 'apps' и т.п.
     const scrollPositions = {};
 
     // Текущая позиция скролла: скроллится контейнер .app-content
@@ -361,12 +362,13 @@ document.addEventListener('DOMContentLoaded', () => {
 
     function hideAllPages() {
         // ПАМЯТЬ СКРОЛЛА: перед скрытием запоминаем позицию страниц
-        // алгоритмов и шаблонов, чтобы вернуться на то же место
+        // алгоритмов, шаблонов и приложений, чтобы вернуться на то же место
         const scrollKeys = {
             'algorithms': 'page-algorithms',
             'algorithms-child': 'page-algorithms-child',
             'templates': 'page-templates',
-            'templates-list': 'page-templates-list'
+            'templates-list': 'page-templates-list',
+            'apps': 'page-apps'
         };
         Object.keys(scrollKeys).forEach(key => {
             const el = document.getElementById(scrollKeys[key]);
@@ -389,6 +391,12 @@ document.addEventListener('DOMContentLoaded', () => {
         if (pageIcd10List) pageIcd10List.style.display = 'none';
         if (pageSingleCalculator) pageSingleCalculator.style.display = 'none';
         if (pageSingleAlgorithm) pageSingleAlgorithm.style.display = 'none';
+
+        // Страница документа приложения создается динамически —
+        // скрываем при любом переходе, если открыта
+        const pageAppDocEl = document.getElementById('page-app-doc');
+        if (pageAppDocEl) pageAppDocEl.style.display = 'none';
+
         document.documentElement.classList.remove('main-menu-no-scroll');
     }
 
@@ -406,8 +414,10 @@ document.addEventListener('DOMContentLoaded', () => {
     };
 
     // Приложения к алгоритмам: страница с поиском как у шпаргалок,
-    // кнопки создаются в Скрипты/Приложения.js
-    window.goToApps = function () {
+    // кнопки строятся из AppsData (Скрипты/Приложения.js).
+    // showAppsPage — показ без записи в историю (системная "назад"),
+    // goToApps — вход из главного меню или из поиска.
+    function showAppsPage(restoreScroll) {
         hideAllPages();
         if (pageApps) pageApps.style.display = 'block';
         if (headerTitle) headerTitle.textContent = 'Приложения к алгоритмам';
@@ -416,7 +426,15 @@ document.addEventListener('DOMContentLoaded', () => {
         if (headerLogo) headerLogo.style.display = 'none';
         if (themeToggle) themeToggle.style.display = 'none';
         if (appsSearchInput) { appsSearchInput.value = ''; filterApps(); }
-        resetPageScroll();
+        if (restoreScroll && typeof scrollPositions['apps'] === 'number') {
+            setScrollTop(scrollPositions['apps']);
+        } else {
+            resetPageScroll();
+        }
+    }
+
+    window.goToApps = function () {
+        showAppsPage(false);
         history.pushState({ page: 'apps' }, '', '#apps');
     };
 
@@ -1012,6 +1030,193 @@ document.addEventListener('DOMContentLoaded', () => {
     };
 
     // =========================================
+    // 6.2. ПРИЛОЖЕНИЯ К АЛГОРИТМАМ: СТРАНИЦА ДОКУМЕНТА С ТАБЛИЦЕЙ
+    // Приложение с table открывается на отдельной странице #page-app-doc.
+    // Лист фиксированной ширины 900px (переносы слов как в оригинале)
+    // при открытии уменьшается до ширины экрана. Пинч двумя пальцами
+    // увеличивает до 4х, двойной тап возвращает к обзору. Вертикально
+    // листает система, горизонтально увеличенный лист — палец.
+    // Стили — в styles.css (.app-doc-container, .zoom-table-*).
+    // =========================================
+    const APP_ZOOM_MAX = 4;
+
+    function initAppTableZoom(wrap) {
+        if (wrap.dataset.zoomInit === '1') return;
+        wrap.dataset.zoomInit = '1';
+
+        const inner = wrap.querySelector('.zoom-table-inner');
+        const table = inner ? inner.querySelector('table') : null;
+        if (!inner || !table) return;
+
+        let scale = 1, fitScale = 1, naturalW = 0, naturalH = 0, offsetX = 0;
+        let pinchStartDist = 0, pinchStartScale = 1;
+        let panStartX = 0, panStartY = 0, panBaseOffset = 0;
+        let touchMode = null; // 'pinch' | 'pending' | 'pan-h' | 'page'
+
+        function measure() {
+            // Снимаем трансформацию и меряем естественные размеры
+            inner.style.transform = 'none';
+            naturalW = inner.offsetWidth;
+            naturalH = inner.offsetHeight;
+            fitScale = Math.min(1, wrap.clientWidth / naturalW);
+            scale = fitScale;
+            offsetX = 0;
+        }
+
+        function maxOffsetX() {
+            return Math.max(0, naturalW * scale - wrap.clientWidth);
+        }
+
+        function apply() {
+            offsetX = Math.min(Math.max(offsetX, -maxOffsetX()), 0);
+            inner.style.transform = `translateX(${offsetX}px) scale(${scale})`;
+            // Высота контейнера = видимая высота листа при текущем масштабе.
+            // Вертикально страница листается системой, как обычный документ.
+            wrap.style.height = (naturalH * scale) + 'px';
+        }
+
+        function setScale(newScale, cx) {
+            const wr = wrap.getBoundingClientRect();
+            const anchorX = (cx !== undefined) ? (cx - wr.left) : wr.width / 2;
+            const k = newScale / scale;
+            offsetX = anchorX - (anchorX - offsetX) * k;
+            scale = Math.min(Math.max(newScale, fitScale), APP_ZOOM_MAX);
+            apply();
+        }
+
+        function reset() {
+            scale = fitScale;
+            offsetX = 0;
+            apply();
+        }
+
+        // Сначала меряем, потом строим управление
+        measure();
+
+        wrap.addEventListener('touchstart', (e) => {
+            if (e.touches.length === 2) {
+                touchMode = 'pinch';
+                const dx = e.touches[0].clientX - e.touches[1].clientX;
+                const dy = e.touches[0].clientY - e.touches[1].clientY;
+                pinchStartDist = Math.hypot(dx, dy);
+                pinchStartScale = scale;
+            } else if (e.touches.length === 1) {
+                // Жест не определен: ждем, куда пойдет палец
+                touchMode = 'pending';
+                panStartX = e.touches[0].clientX;
+                panStartY = e.touches[0].clientY;
+                panBaseOffset = offsetX;
+            }
+        }, { passive: true });
+
+        wrap.addEventListener('touchmove', (e) => {
+            if (touchMode === 'pinch' && e.touches.length === 2) {
+                e.preventDefault(); // страницу не листаем, пока зумим
+                const dx = e.touches[0].clientX - e.touches[1].clientX;
+                const dy = e.touches[0].clientY - e.touches[1].clientY;
+                const dist = Math.hypot(dx, dy);
+                if (pinchStartDist > 0) {
+                    setScale(
+                        pinchStartScale * (dist / pinchStartDist),
+                        (e.touches[0].clientX + e.touches[1].clientX) / 2
+                    );
+                }
+            } else if (touchMode === 'pending' && e.touches.length === 1) {
+                // Определяем направление первого движения
+                const dx = e.touches[0].clientX - panStartX;
+                const dy = e.touches[0].clientY - panStartY;
+                if (Math.abs(dx) > Math.abs(dy) && Math.abs(dx) > 8 && maxOffsetX() > 0) {
+                    touchMode = 'pan-h'; // горизонталь: листаем лист
+                } else if (Math.abs(dy) > Math.abs(dx) && Math.abs(dy) > 8) {
+                    touchMode = 'page';  // вертикаль: отпускаем в системный скролл
+                }
+            } else if (touchMode === 'pan-h' && e.touches.length === 1) {
+                // Направление уже выбрано — листаем лист вбок
+                e.preventDefault();
+                offsetX = panBaseOffset + (e.touches[0].clientX - panStartX);
+                apply();
+            }
+            // touchMode === 'page': ничего не делаем и не preventDefault —
+            // страницу листает система
+        }, { passive: false });
+
+        wrap.addEventListener('touchend', (e) => {
+            if (e.touches.length === 0) touchMode = null;
+        });
+
+        // Двойной тап — возврат к обзору всего листа
+        let lastTap = 0;
+        wrap.addEventListener('click', () => {
+            const now = Date.now();
+            if (now - lastTap < 300) reset();
+            lastTap = now;
+        });
+
+        // Первый кадр: применяем масштаб "весь лист виден"
+        requestAnimationFrame(apply);
+    }
+
+    function ensureAppDocPage() {
+        let page = document.getElementById('page-app-doc');
+        if (page) return page;
+        const content = document.querySelector('.app-content');
+        if (!content) return null;
+        page = document.createElement('div');
+        page.id = 'page-app-doc';
+        page.style.display = 'none';
+        content.appendChild(page);
+        return page;
+    }
+
+    // Оборачивает таблицу в контейнер с зумом
+    function wrapTableBlock(tableHtml) {
+        return `
+            <div class="zoom-table-wrap">
+                <div class="zoom-table-inner doc-style">${tableHtml}</div>
+            </div>
+        `;
+    }
+
+    window.openAppDocPage = function (item) {
+        const page = ensureAppDocPage();
+        if (!page) return;
+
+        // Уходим со списка приложений — сохраняем его позицию скролла
+        if (pageApps && pageApps.style.display === 'block') {
+            scrollPositions['apps'] = getScrollTop();
+        }
+        if (pageApps) pageApps.style.display = 'none';
+
+        let html = '<div class="app-doc-container">';
+        if (item.docTitle) html += `<div class="doc-title">${item.docTitle}</div>`;
+        if (item.table) html += wrapTableBlock(item.table);
+        if (item.table2) {
+            if (item.table2Title) html += `<div class="doc-subtitle">${item.table2Title}</div>`;
+            html += wrapTableBlock(item.table2);
+        }
+        if (item.note) html += `<div class="doc-note">${item.note}</div>`;
+        html += '</div>';
+
+        page.innerHTML = html;
+
+        if (headerTitle) headerTitle.textContent = item.text;
+        if (headerSubtitle) headerSubtitle.style.display = 'none';
+        if (backBtn) backBtn.style.display = 'block';
+        if (headerLogo) headerLogo.style.display = 'none';
+        if (themeToggle) themeToggle.style.display = 'none';
+
+        resetPageScroll();
+
+        page.style.display = 'block';
+
+        // Зум: инициализируем каждую таблицу документа
+        // (после показа страницы, иначе ширина контейнера нулевая)
+        page.querySelectorAll('.zoom-table-wrap').forEach(initAppTableZoom);
+
+        history.pushState({ page: 'app-doc' }, '', '#app-doc');
+    };
+
+    // =========================================
     // 7. КНОПКИ МЕНЮ
     // =========================================
     if (templatesMenuBtn) templatesMenuBtn.addEventListener('click', () => window.goToTemplates());
@@ -1021,6 +1226,35 @@ document.addEventListener('DOMContentLoaded', () => {
     if (algorithmsAdultMenuBtn) algorithmsAdultMenuBtn.addEventListener('click', () => window.goToAlgorithms());
     if (algorithmsChildMenuBtn) algorithmsChildMenuBtn.addEventListener('click', () => window.goToAlgorithmsChild());
     if (icd10MenuBtn) icd10MenuBtn.addEventListener('click', () => window.goToIcd10Sections());
+
+    // Кнопки приложений к алгоритмам: строятся из AppsData
+    // (Скрипты/Приложения.js подключается ДО app.js)
+    if (appsList) {
+        if (typeof AppsData === 'undefined') {
+            console.error('[Приложения] AppsData не найден. Подключите Скрипты/Приложения.js ДО app.js.');
+        } else {
+            appsList.innerHTML = '';
+            AppsData.forEach(item => {
+                const btn = document.createElement('button');
+                btn.className = 'list-item-btn';
+                btn.textContent = item.text;
+                btn.type = 'button';
+
+                btn.onclick = () => {
+                    if (item.table) {
+                        // Таблица — открываем на отдельной странице
+                        window.openAppDocPage(item);
+                        return;
+                    }
+                    // Картинка — модальное окно, как раньше
+                    if (typeof window.openModal !== 'function') return;
+                    window.openModal(item.text, `<img class="app-view-img" src="${item.image}" alt="${item.text}">`);
+                };
+
+                appsList.appendChild(btn);
+            });
+        }
+    }
 
     document.querySelectorAll('.icd10-section-btn').forEach(btn => {
         btn.addEventListener('click', () => {
@@ -1635,6 +1869,14 @@ document.addEventListener('DOMContentLoaded', () => {
     showMainPage();
     if (templateModal) templateModal.style.display = 'none';
 
+    // Корневая запись истории: пока приложение открыто, в истории всегда
+    // есть запись — системная "назад" не опустошает ее и не закрывает PWA
+    // из разделов. Закрытие остается только из главного меню (следующий
+    // "назад" после корневой записи) и системными средствами.
+    if (!history.state) {
+        history.replaceState({ page: 'root' }, '', location.href);
+    }
+
     // =========================================
     // 16. СИСТЕМНАЯ НАЗАД
     // =========================================
@@ -1666,6 +1908,14 @@ document.addEventListener('DOMContentLoaded', () => {
         if (pageTemplatesList && pageTemplatesList.style.display === 'block') {
             returnTemplateContainers();
             showTemplatesPage(true);
+            return;
+        }
+
+        // Возврат из документа приложения — к списку приложений
+        // с восстановленной позицией скролла
+        const pageAppDoc = document.getElementById('page-app-doc');
+        if (pageAppDoc && pageAppDoc.style.display === 'block') {
+            showAppsPage(true);
             return;
         }
 
