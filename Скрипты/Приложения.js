@@ -413,7 +413,7 @@ const AppsData = [
             </table>
         `,
         noteAfter: `* Предпочтительным путем введения препаратов является внутривенный`,
-        imageMid: "media/Приложение13WongBaker.jpg",
+        imageMid: "media/Приложение13.jpg",
         imageMidTitle: "Оценка боли по шкале гримас Вонга-Бейкера (Wong-Baker Faces Pain Rating Scale) — для оценки боли у детей с 3 лет и взрослых",
         table2Title: "Поведенческая шкала FLACC (Clinical validation of FLACC face, legs, activity, cry, consolability) — для оценки боли у детей с 2 месяцев до 3 лет",
         table2: `
