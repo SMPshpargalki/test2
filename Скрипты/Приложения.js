@@ -6,7 +6,7 @@
  * Приложения с table открываются на отдельной странице #page-app-doc.
  * Таблица рендерится с фиксированной шириной документа (900px, переносы
  * слов как в оригинале) и при открытии целиком уменьшается до ширины экрана.
- * Пинч и кнопки "+/-" увеличивают до 4х. Вертикально страница листается
+ * Пинч двумя пальцами увеличивает до 4х. Вертикально страница листается
  * системой, горизонтально увеличенный лист листается пальцем.
  * Приложения без table открываются картинкой в модальном окне, как раньше.
  */
@@ -45,7 +45,7 @@ const AppsData = [
                         <td>Непрямой массаж сердца (частота компрессий 100 – 110 в минуту вне зависимости от возраста) с перерывами только на дефибрилляцию<br><br>ИВЛ дыхательным мешком или аппаратная ИВЛ независимо от непрямого массажа сердца ДО = 6 мл/кг, ЧД:<br>
                         у новорожденных – 30 в минуту,<br>
                         у детей с 1 до 3 мес. – 30 - 28 в минуту,<br>
-                        с 3 до 6 мес. – 28 - 26 в минутu,<br>
+                        с 3 до 6 мес. – 28 - 26 в минуту,<br>
                         с 6 до 9 мес. – 26 - 23 в минуту,<br>
                         с 9 до 12 мес. – 23 - 20 в минуту,<br>
                         с 1 года до 3 лет – 20 - 18 в минуту,<br>
@@ -161,26 +161,6 @@ const AppsData = [
         .zoom-table-inner.doc-style th:first-child {
             text-align: center;
         }
-        .zoom-table-controls {
-            position: absolute;
-            top: 8px;
-            right: 8px;
-            display: flex;
-            gap: 6px;
-            z-index: 5;
-        }
-        .zoom-table-controls button {
-            width: 38px;
-            height: 38px;
-            border: none;
-            border-radius: 10px;
-            background-color: var(--btn-sub);
-            color: #fff;
-            font-size: 20px;
-            font-weight: 700;
-            cursor: pointer;
-            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
-        }
         .zoom-table-hint {
             position: absolute;
             bottom: 8px;
@@ -217,10 +197,9 @@ const AppsData = [
 // до 4х. Один палец: жест сначала распознает направление —
 // горизонтальное движение листает увеличенный лист,
 // вертикальное уходит в обычную прокрутку страницы.
-// Кнопки +/- и двойной тап — возврат к обзору.
+// Двойной тап — возврат к обзору всего листа.
 // ==========================================
 const APP_ZOOM_MAX = 4;
-const APP_ZOOM_STEP = 0.4;
 
 function initAppTableZoom(wrap) {
     if (wrap.dataset.zoomInit === '1') return;
@@ -282,21 +261,6 @@ function initAppTableZoom(wrap) {
     // Сначала меряем, потом строим управление
     measure();
 
-    // Кнопки +/−
-    const controls = document.createElement('div');
-    controls.className = 'zoom-table-controls';
-    const btnMinus = document.createElement('button');
-    btnMinus.type = 'button';
-    btnMinus.textContent = '−';
-    const btnPlus = document.createElement('button');
-    btnPlus.type = 'button';
-    btnPlus.textContent = '+';
-    btnPlus.addEventListener('click', () => setScale(scale + APP_ZOOM_STEP));
-    btnMinus.addEventListener('click', () => setScale(scale - APP_ZOOM_STEP));
-    controls.appendChild(btnMinus);
-    controls.appendChild(btnPlus);
-    wrap.appendChild(controls);
-
     // Подсказка — исчезает после первого касания
     const hint = document.createElement('div');
     hint.className = 'zoom-table-hint';
@@ -342,8 +306,7 @@ function initAppTableZoom(wrap) {
                 touchMode = 'page';  // вертикаль: отпускаем в системный скролл
             }
         } else if (touchMode === 'pan-h' && e.touches.length === 1) {
-            // Только горизонталь, вертикаль не блокируем здесь не нужна:
-            // направление уже выбрано
+            // Направление уже выбрано — листаем лист вбок
             e.preventDefault();
             offsetX = panBaseOffset + (e.touches[0].clientX - panStartX);
             apply();
