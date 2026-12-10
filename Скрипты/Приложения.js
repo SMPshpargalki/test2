@@ -4,9 +4,10 @@
  * Зависимости: app.js (заголовок/кнопка назад/логотип/тема; страница #page-apps)
  *
  * Приложения с table открываются на отдельной странице #page-app-doc.
- * Таблица рендерится с фиксированной шириной документа (как на листе,
- * со словами переносятся как в оригинале) и при открытии целиком
- * уменьшается до ширины экрана. Пинч и кнопки "+/-" увеличивают до 4х.
+ * Таблица рендерится с фиксированной шириной документа (900px, переносы
+ * слов как в оригинале) и при открытии целиком уменьшается до ширины экрана.
+ * Пинч и кнопки "+/-" увеличивают до 4х. Вертикально страница листается
+ * системой, горизонтально увеличенный лист листается пальцем.
  * Приложения без table открываются картинкой в модальном окне, как раньше.
  */
 
@@ -44,7 +45,7 @@ const AppsData = [
                         <td>Непрямой массаж сердца (частота компрессий 100 – 110 в минуту вне зависимости от возраста) с перерывами только на дефибрилляцию<br><br>ИВЛ дыхательным мешком или аппаратная ИВЛ независимо от непрямого массажа сердца ДО = 6 мл/кг, ЧД:<br>
                         у новорожденных – 30 в минуту,<br>
                         у детей с 1 до 3 мес. – 30 - 28 в минуту,<br>
-                        с 3 до 6 мес. – 28 - 26 в минуту,<br>
+                        с 3 до 6 мес. – 28 - 26 в минутu,<br>
                         с 6 до 9 мес. – 26 - 23 в минуту,<br>
                         с 9 до 12 мес. – 23 - 20 в минуту,<br>
                         с 1 года до 3 лет – 20 - 18 в минуту,<br>
@@ -119,8 +120,8 @@ const AppsData = [
             border: 1px solid var(--panel-border);
             border-radius: 10px;
             background: var(--panel-bg);
-            /* Высоту задает скрипт (по масштабу таблицы) */
-            touch-action: pan-y; /* вертикальную прокрутку страницы не трогаем */
+            /* Высоту задает скрипт (по масштабу листа) */
+            touch-action: pan-y; /* вертикальный скролл отдаем системе */
         }
         .zoom-table-inner {
             transform-origin: 0 0;
@@ -135,7 +136,7 @@ const AppsData = [
             border-collapse: collapse;
             margin: 0;
             width: 100%;
-            table-layout: fixed; /* равные столбцы, как в оригинале, переносы внутри ячеек */
+            table-layout: fixed; /* равные столбцы, переносы внутри ячеек */
         }
         /* Документ-стиль: черные рамки, белый фон, как в оригинале */
         .zoom-table-inner.doc-style th,
@@ -148,7 +149,7 @@ const AppsData = [
             text-align: left;
             vertical-align: top;
             font-family: Georgia, "Times New Roman", serif;
-            overflow-wrap: break-word; /* перенос длинных слов, если не влезает */
+            overflow-wrap: break-word;
         }
         .zoom-table-inner.doc-style th {
             background: #fff;
@@ -211,11 +212,11 @@ const AppsData = [
 
 // ==========================================
 // 3. ЗУМ ТАБЛИЦЫ
-// При открытии "лист" (900px с переносами слов, как в
-// оригинале) целиком уменьшается до ширины контейнера.
-// Два пальца — увеличение до 4х, один палец —
-// горизонтальная прокрутка увеличенного листа,
-// вертикально страницу листает сама система.
+// При открытии "лист" (900px с переносами слов) целиком
+// уменьшается до ширины контейнера. Два пальца — увеличение
+// до 4х. Один палец: жест сначала распознает направление —
+// горизонтальное движение листает увеличенный лист,
+// вертикальное уходит в обычную прокрутку страницы.
 // Кнопки +/- и двойной тап — возврат к обзору.
 // ==========================================
 const APP_ZOOM_MAX = 4;
@@ -237,7 +238,9 @@ function initAppTableZoom(wrap) {
     let pinchStartDist = 0;
     let pinchStartScale = 1;
     let panStartX = 0;
-    let touchMode = null; // 'pinch' | 'pan'
+    let panStartY = 0;
+    let panBaseOffset = 0;
+    let touchMode = null; // 'pinch' | 'pending' | 'pan-h' | 'page'
 
     function measure() {
         // Снимаем трансформацию и меряем естественные размеры
@@ -257,7 +260,7 @@ function initAppTableZoom(wrap) {
         offsetX = Math.min(Math.max(offsetX, -maxOffsetX()), 0);
         inner.style.transform = `translateX(${offsetX}px) scale(${scale})`;
         // Высота контейнера = видимая высота листа при текущем масштабе.
-        // Вертикально страница листается сама, как обычный документ.
+        // Вертикально страница листается системой, как обычный документ.
         wrap.style.height = (naturalH * scale) + 'px';
     }
 
@@ -308,9 +311,12 @@ function initAppTableZoom(wrap) {
             const dy = e.touches[0].clientY - e.touches[1].clientY;
             pinchStartDist = Math.hypot(dx, dy);
             pinchStartScale = scale;
-        } else if (e.touches.length === 1 && scale > fitScale) {
-            touchMode = 'pan';
-            panStartX = e.touches[0].clientX - offsetX;
+        } else if (e.touches.length === 1) {
+            // Жест не определен: ждем, куда пойдет палец
+            touchMode = 'pending';
+            panStartX = e.touches[0].clientX;
+            panStartY = e.touches[0].clientY;
+            panBaseOffset = offsetX;
         }
     }, { passive: true });
 
@@ -326,12 +332,24 @@ function initAppTableZoom(wrap) {
                     (e.touches[0].clientX + e.touches[1].clientX) / 2
                 );
             }
-        } else if (touchMode === 'pan' && e.touches.length === 1) {
-            // Только горизонталь: вертикаль отдаем странице
+        } else if (touchMode === 'pending' && e.touches.length === 1) {
+            // Определяем направление первого движения
+            const dx = e.touches[0].clientX - panStartX;
+            const dy = e.touches[0].clientY - panStartY;
+            if (Math.abs(dx) > Math.abs(dy) && Math.abs(dx) > 8 && maxOffsetX() > 0) {
+                touchMode = 'pan-h'; // горизонталь: листаем лист
+            } else if (Math.abs(dy) > Math.abs(dx) && Math.abs(dy) > 8) {
+                touchMode = 'page';  // вертикаль: отпускаем в системный скролл
+            }
+        } else if (touchMode === 'pan-h' && e.touches.length === 1) {
+            // Только горизонталь, вертикаль не блокируем здесь не нужна:
+            // направление уже выбрано
             e.preventDefault();
-            offsetX = e.touches[0].clientX - panStartX;
+            offsetX = panBaseOffset + (e.touches[0].clientX - panStartX);
             apply();
         }
+        // touchMode === 'page': ничего не делаем и не preventDefault —
+        // страницу листает система
     }, { passive: false });
 
     wrap.addEventListener('touchend', (e) => {
