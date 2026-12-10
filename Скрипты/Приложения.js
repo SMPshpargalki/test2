@@ -9,21 +9,22 @@
 
 // ==========================================
 // 1. ДАННЫЕ ПРИЛОЖЕНИЙ
-// image — картинка, table — HTML-таблица (необязательно),
-// note — примечание под таблицей (необязательно).
-// Если table есть, в модальном окне появляются вкладки
-// "Картинка / Таблица". Таблица масштабируется пинчем,
-// текст остается резким при любом увеличении.
+// table — HTML-таблица. Если table есть, приложение
+// открывается как документ: заголовок, таблица с черными
+// рамками, примечание под ней. Таблица масштабируется
+// пинчем, текст остается резким при любом увеличении.
+// Если table нет — открывается картинка (image), как раньше.
+// docTitle — заголовок над таблицей (необязательно).
 // ==========================================
 const AppsData = [
     {
         text: "1. Параметры проведения СЛР",
-        image: "media/Приложение01.jpg",
+        docTitle: "Параметры проведения сердечно-легочной реанимации*<br>(Приложение 1)",
         table: `
             <table>
                 <thead>
                     <tr>
-                        <th style="width:18%;">этап</th>
+                        <th>этап</th>
                         <th>У взрослых и детей старше 14 лет</th>
                         <th>У детей</th>
                         <th>У новорожденных при рождении</th>
@@ -32,51 +33,34 @@ const AppsData = [
                 <tbody>
                     <tr>
                         <td><b>До применения ларингеальной трубки или интубации трахеи</b></td>
-                        <td>
-                            Непрямой массаж сердца (частота компрессий 100 в минуту)<br><br>
-                            ИВЛ дыхательным мешком в соотношении 30:2
-                        </td>
-                        <td>
-                            Выполнить ИВЛ 5 вдохов дыхательным мешком, затем ИВЛ дыхательным мешком в соотношении 15:2 вне зависимости от количества реанимирующих<br><br>
-                            Непрямой массаж сердца (частота компрессий 100&nbsp;–&nbsp;110 в минуту вне зависимости от возраста)
-                        </td>
-                        <td>
-                            ИВЛ дыхательным мешком в соотношении 3:1<br><br>
-                            Непрямой массаж сердца (частота компрессий 120 в минуту)
-                        </td>
+                        <td>Непрямой массаж сердца (частота компрессий 100 в минуту)<br><br>ИВЛ дыхательным мешком в соотношении 30:2</td>
+                        <td>Выполнить ИВЛ 5 вдохов дыхательным мешком, затем ИВЛ дыхательным мешком в соотношении 15:2 вне зависимости от количества реанимирующих<br><br>Непрямой массаж сердца (частота компрессий 100 – 110 в минуту вне зависимости от возраста)</td>
+                        <td>ИВЛ дыхательным мешком в соотношении 3:1<br><br>Непрямой массаж сердца (частота компрессий 120 в минуту)</td>
                     </tr>
                     <tr>
                         <td><b>После применения ларингеальной трубки или интубации трахеи</b></td>
-                        <td>
-                            Непрямой массаж сердца (частота компрессий 100 в минуту) с перерывами только на дефибрилляцию<br><br>
-                            ИВЛ дыхательным мешком или аппаратная ИВЛ независимо от непрямого массажа сердца ДО = 6 мл/кг, ЧД = 10 в минуту, 100% кислород, с перерывами только на дефибрилляцию
-                        </td>
-                        <td>
-                            Непрямой массаж сердца (частота компрессий 100&nbsp;–&nbsp;110 в минуту вне зависимости от возраста) с перерывами только на дефибрилляцию<br><br>
-                            ИВЛ дыхательным мешком или аппаратная ИВЛ независимо от непрямого массажа сердца ДО = 6 мл/кг, ЧД:<br>
-                            у новорожденных&nbsp;– 30 в минуту,<br>
-                            у детей с 1 до 3 мес.&nbsp;– 30&nbsp;-&nbsp;28 в минуту,<br>
-                            с 3 до 6 мес.&nbsp;– 28&nbsp;-&nbsp;26 в минуту,<br>
-                            с 6 до 9 мес.&nbsp;– 26&nbsp;-&nbsp;23 в минуту,<br>
-                            с 9 до 12 мес.&nbsp;– 23&nbsp;-&nbsp;20 в минуту,<br>
-                            с 1 года до 3 лет&nbsp;– 20&nbsp;-&nbsp;18 в минуту,<br>
-                            с 3 до 5 лет&nbsp;– 18&nbsp;-&nbsp;15 в минуту,<br>
-                            с 5 до 8 лет&nbsp;– 15&nbsp;-&nbsp;12 в минуту,<br>
-                            от 8 лет и более&nbsp;– 12 в минуту,<br>
-                            100% кислород, с перерывами только на дефибрилляцию
-                        </td>
-                        <td>
-                            Непрямой массаж сердца (частота компрессий 120 в минуту) непрерывно<br><br>
-                            ИВЛ дыхательным мешком с подключением 30&nbsp;-&nbsp;50% кислорода, ЧД = 30 в минуту, вне зависимости от непрямого массажа сердца
-                        </td>
+                        <td>Непрямой массаж сердца (частота компрессий 100 в минуту) с перерывами только на дефибрилляцию<br><br>ИВЛ дыхательным мешком или аппаратная ИВЛ независимо от непрямого массажа сердца ДО = 6 мл/кг, ЧД = 10 в минуту, 100% кислород, с перерывами только на дефибрилляцию</td>
+                        <td>Непрямой массаж сердца (частота компрессий 100 – 110 в минуту вне зависимости от возраста) с перерывами только на дефибрилляцию<br><br>ИВЛ дыхательным мешком или аппаратная ИВЛ независимо от непрямого массажа сердца ДО = 6 мл/кг, ЧД:<br>
+                        у новорожденных – 30 в минуту,<br>
+                        у детей с 1 до 3 мес. – 30 - 28 в минуту,<br>
+                        с 3 до 6 мес. – 28 - 26 в минуту,<br>
+                        с 6 до 9 мес. – 26 - 23 в минуту,<br>
+                        с 9 до 12 мес. – 23 - 20 в минуту,<br>
+                        с 1 года до 3 лет – 20 - 18 в минуту,<br>
+                        с 3 до 5 лет – 18 - 15 в минуту,<br>
+                        с 5 до 8 лет – 15 - 12 в минуту,<br>
+                        от 8 лет и более – 12 в минуту,<br>
+                        100% кислород, с перерывами только на дефибрилляцию</td>
+                        <td>Непрямой массаж сердца (частота компрессий 120 в минуту) непрерывно<br><br>ИВЛ дыхательным мешком с подключением 30 - 50% кислорода, ЧД = 30 в минуту, вне зависимости от непрямого массажа сердца</td>
                     </tr>
                 </tbody>
             </table>
         `,
-        note: `<b>Примечание.</b> Реанимационные мероприятия прекращаются:<br>
-            — при неэффективности реанимационных мероприятий, направленных на восстановление жизненно важных функций, в течение 30 минут;<br>
-            — при отсутствии у новорожденного при рождении сердцебиения по истечении 10 минут от начала проведения реанимационных мероприятий в полном объеме (искусственной вентиляции легких, массажа сердца, введения лекарственных препаратов).<br>
-            Реанимационные мероприятия проводятся в течение 30 минут от последнего зарегистрированного эпизода электрической активности сердца.`
+        note: `<b>*Примечание.</b><br>
+            1. Реанимационные мероприятия прекращаются:<br>
+            - при неэффективности реанимационных мероприятий, направленных на восстановление жизненно важных функций, в течение 30 минут;<br>
+            - при отсутствии у новорожденного при рождении сердцебиения по истечении 10 минут от начала проведения реанимационных мероприятий в полном объеме (искусственной вентиляции легких, массажа сердца, введения лекарственных препаратов).<br>
+            2. Реанимационные мероприятия проводятся в течение 30 минут от последнего зарегистрированного эпизода электрической активности сердца`
     },
     {
         text: "2. Размеры эндотрахеальных, ларингеальных трубок и катетеров для аспирации",
@@ -94,7 +78,7 @@ const AppsData = [
         // table: `...`
     }
     // Добавляйте новые приложения по аналогии:
-    // { text: "5. Название", image: "media/Приложение05.jpg", table: `<table>...</table>` }
+    // { text: "5. Название", docTitle: "Заголовок документа", table: `<table>...</table>`, note: "..." }
 ];
 
 // ==========================================
@@ -105,30 +89,24 @@ const AppsData = [
     const style = document.createElement('style');
     style.id = 'apps-extra-styles';
     style.textContent = `
-        /* --- Переключатель вида: Картинка / Таблица --- */
-        .app-view-toggle {
-            display: flex;
-            margin-bottom: 12px;
-            border-radius: 10px;
-            overflow: hidden;
-            border: 1px solid var(--panel-border);
-        }
-        .app-view-toggle button {
-            flex: 1;
-            padding: 12px 8px;
-            border: none;
-            background: var(--panel-sub-bg);
-            color: var(--text-color);
+        /* --- Вид документа (как в оригинале) --- */
+        .doc-title {
+            text-align: center;
+            font-weight: 700;
+            text-decoration: underline;
             font-size: 16px;
-            font-weight: 600;
-            cursor: pointer;
-            transition: background 0.2s, color 0.2s;
+            line-height: 1.35;
+            color: #000;
+            margin-bottom: 12px;
+            font-family: Georgia, "Times New Roman", serif;
         }
-        .app-view-toggle button.active {
-            background: var(--btn-sub);
-            color: #fff;
+        .doc-note {
+            font-size: 13px;
+            line-height: 1.45;
+            margin-top: 12px;
+            color: #000;
+            font-family: Georgia, "Times New Roman", serif;
         }
-        .app-view-img { display: block; width: 100%; border-radius: 10px; }
 
         /* --- Контейнер таблицы с зумом --- */
         .zoom-table-wrap {
@@ -143,12 +121,14 @@ const AppsData = [
         .zoom-table-inner {
             transform-origin: 0 0;
             will-change: transform;
+            padding: 6px;
         }
         .zoom-table-inner table {
             border-collapse: collapse;
             margin: 0;
             width: 100%;
         }
+        /* Обычная таблица (синяя шапка) — для будущих приложений */
         .zoom-table-inner th,
         .zoom-table-inner td {
             border: 1px solid var(--panel-border);
@@ -162,6 +142,26 @@ const AppsData = [
             background-color: var(--btn-sub);
             color: #fff;
             font-weight: 700;
+        }
+        /* Документ-стиль: черные рамки, белый фон, как в оригинале */
+        .zoom-table-inner.doc-style th,
+        .zoom-table-inner.doc-style td {
+            border: 1px solid #000;
+            background: #fff;
+            color: #000;
+            font-size: 13px;
+            padding: 8px;
+            font-family: Georgia, "Times New Roman", serif;
+        }
+        .zoom-table-inner.doc-style th {
+            background: #fff;
+            color: #000;
+            font-weight: 700;
+            text-align: center;
+        }
+        .zoom-table-inner.doc-style td:first-child,
+        .zoom-table-inner.doc-style th:first-child {
+            text-align: center;
         }
         .zoom-table-controls {
             position: absolute;
@@ -214,8 +214,9 @@ const AppsData = [
 
 // ==========================================
 // 3. ЗУМ ТАБЛИЦЫ
-// Два пальца — масштаб, один палец при увеличении —
-// прокрутка, кнопки +/- и двойной тап — сброс к 1:1.
+// Два пальца — масштаб, один палец — прокрутка
+// (работает и при 1:1, если таблица выше окна),
+// кнопки +/- и двойной тап — сброс к 1:1.
 // Собственный пинч работает независимо от запрета
 // масштаба страницы (user-scalable=no).
 // ==========================================
@@ -252,7 +253,6 @@ function initAppTableZoom(wrap) {
         const m = maxOffsets();
         offsetX = Math.min(Math.max(offsetX, -m.x), 0);
         offsetY = Math.min(Math.max(offsetY, -m.y), 0);
-        if (scale <= 1) { offsetX = 0; offsetY = 0; }
         inner.style.transform = `translate(${offsetX}px, ${offsetY}px) scale(${scale})`;
     }
 
@@ -302,7 +302,7 @@ function initAppTableZoom(wrap) {
             const dy = e.touches[0].clientY - e.touches[1].clientY;
             pinchStartDist = Math.hypot(dx, dy);
             pinchStartScale = scale;
-        } else if (e.touches.length === 1 && scale > 1) {
+        } else if (e.touches.length === 1) {
             touchMode = 'pan';
             panStartX = e.touches[0].clientX - offsetX;
             panStartY = e.touches[0].clientY - offsetY;
@@ -353,50 +353,26 @@ function initAppTableZoom(wrap) {
 
 // ==========================================
 // 4. СБОРКА КОНТЕНТА И ОТКРЫТИЕ МОДАЛЬНОГО ОКНА
+// Если у приложения есть table — показываем документ
+// (заголовок, таблица, примечание) без вкладок и картинки.
+// Если только image — картинку, как раньше.
 // ==========================================
 function buildAppContent(item) {
-    let html = '';
-
     if (item.table) {
-        html += `
-            <div class="app-view-toggle">
-                <button type="button" class="active" data-view="image">Картинка</button>
-                <button type="button" data-view="table">Таблица</button>
+        return `
+            ${item.docTitle ? `<div class="doc-title">${item.docTitle}</div>` : ''}
+            <div class="zoom-table-wrap">
+                <div class="zoom-table-inner doc-style">${item.table}</div>
             </div>
-            <div class="app-view-pane" data-pane="image">
-                <img class="app-view-img" src="${item.image}" alt="${item.text}">
-            </div>
-            <div class="app-view-pane" data-pane="table" style="display:none;">
-                <div class="zoom-table-wrap">
-                    <div class="zoom-table-inner">${item.table}</div>
-                </div>
-                ${item.note ? `<div style="font-size:14px; line-height:1.45; margin-top:10px; color:var(--text-color);">${item.note}</div>` : ''}
-            </div>
+            ${item.note ? `<div class="doc-note">${item.note}</div>` : ''}
         `;
-    } else {
-        html += `<img class="app-view-img" src="${item.image}" alt="${item.text}">`;
     }
-
-    return html;
+    return `<img class="app-view-img" src="${item.image}" alt="${item.text}">`;
 }
 
 function activateAppContent(item) {
     const modalBody = document.getElementById('modal-body');
     if (!modalBody) return;
-
-    // Переключение вкладок
-    const toggle = modalBody.querySelector('.app-view-toggle');
-    if (toggle) {
-        toggle.querySelectorAll('button').forEach(btn => {
-            btn.addEventListener('click', () => {
-                const view = btn.getAttribute('data-view');
-                toggle.querySelectorAll('button').forEach(b => b.classList.toggle('active', b === btn));
-                modalBody.querySelectorAll('.app-view-pane').forEach(pane => {
-                    pane.style.display = pane.getAttribute('data-pane') === view ? 'block' : 'none';
-                });
-            });
-        });
-    }
 
     // Инициализация зума у таблицы
     const wrap = modalBody.querySelector('.zoom-table-wrap');
@@ -430,7 +406,7 @@ document.addEventListener('DOMContentLoaded', () => {
             }
             openModal(item.text, buildAppContent(item));
             // openModal вставила контент в модальное окно —
-            // навешиваем вкладки и зум уже по факту
+            // инициализируем зум уже по факту
             activateAppContent(item);
         };
 
