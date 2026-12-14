@@ -466,7 +466,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const btn = document.createElement("button");
     btn.className = "calculator-btn";
-    btn.textContent = "Дозировки препаратов в педиатрии";
+    btn.textContent = "Дозировки в педиатрии";
 
     btn.onclick = () => {
         window.openCalculatorPage("Детские дозы", pediatricDosesHtml, initPediatricDosesCalc);
