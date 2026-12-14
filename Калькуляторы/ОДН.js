@@ -64,7 +64,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.className = 'calculator-btn';
-        btn.textContent = 'ОДН';
+        btn.textContent = 'Острая дыхательная недостаточность';
 
         btn.addEventListener('click', () => {
 
