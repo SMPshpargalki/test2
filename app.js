@@ -74,6 +74,11 @@ document.addEventListener('DOMContentLoaded', () => {
     const modalTitle = document.getElementById('modal-title');
     const modalBody = document.getElementById('modal-body');
 
+    // Таймер дебаунса главного поиска объявлен заранее: showMainPage
+    // вызывает runGlobalSearch, а весь блок DOMContentLoaded к моменту
+    // вызовов из обработчиков уже выполнен, так что обращения безопасны
+    let globalSearchTimer = null;
+
     // =========================================
     // 1.1. ПОДРАЗДЕЛЫ МКБ-10 ВТОРОГО УРОВНЯ
     // Кнопка с data-sub открывает страницу со своими синими подразделами,
@@ -193,7 +198,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
 
     // Хранилище позиций скролла для возврата назад
-    // Ключи: 'icd10-sections', 'icd10-sublist-<subId>',
+    // Ключи: 'main', 'icd10-sections', 'icd10-sublist-<subId>',
     // 'algorithms-list-<type>-<nosology>', 'algorithms', 'algorithms-child',
     // 'templates', 'templates-list', 'apps', 'shpargalki' и т.п.
     const scrollPositions = {};
@@ -247,7 +252,9 @@ document.addEventListener('DOMContentLoaded', () => {
     // =========================================
     // 4. ПЕРЕХОД НА СТРАНИЦЫ
     // =========================================
-    function showMainPage() {
+    // restoreScroll = true — вернуться на сохраненную позицию результатов
+    // поиска (системная "назад"), false или без аргумента — показать с начала
+    function showMainPage(restoreScroll) {
         hideAllPages();
         if (pageMain) pageMain.style.display = 'block';
         if (headerTitle) headerTitle.textContent = 'СМП Шпаргалки';
@@ -255,9 +262,22 @@ document.addEventListener('DOMContentLoaded', () => {
         if (backBtn) backBtn.style.display = 'none';
         if (headerLogo) headerLogo.style.display = '';
         if (themeToggle) themeToggle.style.display = '';
-        resetPageScroll();
-        // Если в поле поиска остался запрос — пересчитываем результаты
-        if (searchInput && searchInput.value.trim() !== '') runGlobalSearch();
+
+        // Если в поле поиска остался запрос — пересобираем результаты.
+        // Таймер дебаунса сбрасываем: рендер нужен синхронно,
+        // до восстановления скролла
+        const hadQuery = searchInput && searchInput.value.trim() !== '';
+        if (hadQuery) {
+            if (globalSearchTimer) clearTimeout(globalSearchTimer);
+            runGlobalSearch();
+        }
+
+        // Восстановление — после пересборки, иначе высота результатов нулевая
+        if (restoreScroll && hadQuery && typeof scrollPositions['main'] === 'number') {
+            setScrollTop(scrollPositions['main']);
+        } else {
+            resetPageScroll();
+        }
     }
 
     // restoreScroll = true — вернуться на сохраненную позицию
@@ -368,6 +388,13 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     function hideAllPages() {
+        // ПАМЯТЬ СКРОЛЛА ГЛАВНОГО МЕНЮ: если открыт глобальный поиск,
+        // запоминаем позицию результатов, чтобы вернуться на то же место
+        if (pageMain && pageMain.style.display === 'block' &&
+            searchInput && searchInput.value.trim() !== '') {
+            scrollPositions['main'] = getScrollTop();
+        }
+
         // ПАМЯТЬ СКРОЛЛА: перед скрытием запоминаем позицию страниц
         // алгоритмов, шаблонов, приложений и шпаргалок, чтобы вернуться
         // на то же место
@@ -1466,7 +1493,6 @@ document.addEventListener('DOMContentLoaded', () => {
     // =========================================
     const globalSearchResults = document.getElementById('global-search-results');
     const mainMenu = document.getElementById('menu');
-    let globalSearchTimer = null;
 
     // Сбор совпадений из всех разделов
     function collectGlobalResults(searchValue) {
@@ -1565,6 +1591,8 @@ document.addEventListener('DOMContentLoaded', () => {
             globalSearchResults.style.display = 'none';
             globalSearchResults.innerHTML = '';
         }
+        // Меню показываем с начала, а не на прокрученной позиции
+        resetPageScroll();
     }
 
     function renderGlobalResults(res) {
@@ -1680,12 +1708,18 @@ document.addEventListener('DOMContentLoaded', () => {
         if (searchValue === '') {
             mainMenu.style.display = '';
             globalSearchResults.style.display = 'none';
+            resetPageScroll();
             return;
         }
         const res = collectGlobalResults(searchValue);
         renderGlobalResults(res);
         mainMenu.style.display = 'none';
         globalSearchResults.style.display = 'flex';
+        // Результаты всегда показываем с начала: иначе остается позиция
+        // прокрутки меню и верх результатов прячется под полем поиска.
+        // Конфликта с восстановлением из showMainPage(true) нет:
+        // сброс срабатывает первым, затем setScrollTop ставит сохраненную позицию
+        resetPageScroll();
     }
 
     if (searchInput) {
@@ -2047,8 +2081,8 @@ document.addEventListener('DOMContentLoaded', () => {
                 showAlgorithmsPage(true);
             } else {
                 // Алгоритм открыт из глобального поиска — возвращаемся в меню
-                // (запрос и результаты восстановятся в showMainPage)
-                showMainPage();
+                // (запрос, результаты и позиция восстановятся в showMainPage)
+                showMainPage(true);
             }
             return;
         }
@@ -2076,8 +2110,8 @@ document.addEventListener('DOMContentLoaded', () => {
                 showAppsPage(true);
             } else {
                 // Документ открыт из глобального поиска — возвращаемся в меню,
-                // запрос и результаты восстановятся в showMainPage
-                showMainPage();
+                // запрос, результаты и позиция восстановятся в showMainPage
+                showMainPage(true);
             }
             return;
         }
