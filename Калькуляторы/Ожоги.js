@@ -75,29 +75,26 @@ document.addEventListener('DOMContentLoaded', () => {
 
             const contentHtml = `
                 <style>
-                    .burn-container { display: flex; flex-direction: column; }
-                    /* Верхний блок закреплен: селект + зоны всегда на виду */
-                    .burn-top { position: sticky; top: 0; z-index: 10; background: var(--panel-bg); padding-bottom: 6px; }
+                    .burn-container { display: flex; flex-direction: column; height: 100%; overflow: hidden; }
+                    .burn-top { flex-shrink: 0; padding-bottom: 4px; }
                     .burn-age-select { width: 100%; padding: 10px; border-radius: 8px; border: 1px solid var(--panel-border); background: var(--panel-bg); color: var(--text-color); font-size: 15px; font-weight: 500; outline: none; margin-bottom: 6px; }
                     .burn-zones-col { display: flex; flex-direction: column; gap: 6px; }
                     .burn-region { display: flex; justify-content: space-between; align-items: center; background: var(--panel-sub-bg); border: 1px solid var(--panel-border); border-radius: 8px; padding: 9px 10px; gap: 6px; }
                     .burn-region-name { font-size: 14px; font-weight: bold; color: var(--text-color); }
                     .burn-region-sum { font-size: 12px; color: var(--text-color); opacity: 0.7; margin-left: 4px; font-weight: normal; }
                     .burn-select-btn { background: var(--btn-main); color: #fff; border: none; border-radius: 6px; padding: 8px 12px; font-size: 13px; font-weight: bold; white-space: nowrap; cursor: pointer; flex-shrink: 0; }
-                    /* Нижняя часть: итог + прокручиваемый список выбранных */
-                    .burn-bottom { flex: 1; }
-                    .burn-total-box { display: flex; justify-content: space-between; align-items: center; padding: 12px 15px; background: var(--panel-sub-bg); border-radius: 8px; border: 1px solid var(--panel-border); font-size: 18px; font-weight: bold; color: var(--text-color); margin-top: 6px; }
+                    .burn-bottom { flex: 1; min-height: 0; overflow-y: auto; padding-top: 4px; -webkit-overflow-scrolling: touch; }
+                    .burn-total-box { display: flex; justify-content: space-between; align-items: center; padding: 12px 15px; background: var(--panel-sub-bg); border-radius: 8px; border: 1px solid var(--panel-border); font-size: 18px; font-weight: bold; color: var(--text-color); }
                     .burn-selected-text { font-size: 13px; color: var(--text-color); line-height: 1.5; margin-top: 6px; white-space: pre-wrap; }
-                    .burn-reset-btn { margin-top: 6px; width: 100%; padding: 10px; border: none; border-radius: 8px; font-size: 14px; font-weight: bold; background: var(--panel-sub-bg); color: var(--text-color); cursor: pointer; }
-                    /* Модальное окно выбора поверх всего */
-                    .burn-overlay { display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.45); z-index: 10000; }
-                    .burn-overlay.open { display: block; }
-                    .burn-sheet { position: absolute; left: 10px; right: 10px; bottom: 0; max-height: 70vh; background: var(--panel-bg); border-radius: 16px 16px 0 0; box-shadow: 0 -4px 20px rgba(0,0,0,0.3); display: flex; flex-direction: column; overflow: hidden; }
+                    .burn-reset-btn { margin: 6px 0 10px; width: 100%; padding: 10px; border: none; border-radius: 8px; font-size: 14px; font-weight: bold; background: var(--panel-sub-bg); color: var(--text-color); cursor: pointer; }
+                    /* Модальное окно выбора: карточка по центру, как у селекта возраста */
+                    .burn-overlay { display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.45); z-index: 10000; justify-content: center; align-items: center; padding: 20px; }
+                    .burn-overlay.open { display: flex; }
+                    .burn-sheet { width: 100%; max-width: 440px; max-height: 75vh; background: var(--panel-bg); border-radius: 16px; box-shadow: 0 8px 30px rgba(0,0,0,0.35); display: flex; flex-direction: column; overflow: hidden; }
                     .burn-sheet-title { padding: 14px 16px 8px; font-size: 16px; font-weight: bold; color: var(--text-color); text-align: center; flex-shrink: 0; }
-                    .burn-sheet-list { overflow-y: auto; padding: 0 6px; }
-                    /* Строка выбора: кликабельна целиком */
-                    .burn-sheet-item { display: flex; align-items: center; gap: 12px; padding: 13px 10px; border-bottom: 1px solid var(--panel-border); font-size: 15px; color: var(--text-color); cursor: pointer; user-select: none; -webkit-user-select: none; }
-                    .burn-sheet-item input { width: 20px; height: 20px; flex-shrink: 0; cursor: pointer; }
+                    .burn-sheet-list { overflow-y: auto; padding: 0 6px; -webkit-overflow-scrolling: touch; }
+                    .burn-sheet-item { display: flex; align-items: center; gap: 12px; padding: 13px 10px; border-bottom: 1px solid var(--panel-border); font-size: 15px; color: var(--text-color); cursor: pointer; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; }
+                    .burn-sheet-item input { width: 20px; height: 20px; flex-shrink: 0; }
                     .burn-sheet-ok { margin: 10px; padding: 12px; background: var(--btn-main); color: #fff; border: none; border-radius: 8px; font-size: 15px; font-weight: bold; cursor: pointer; flex-shrink: 0; }
                 </style>
 
@@ -192,7 +189,6 @@ document.addEventListener('DOMContentLoaded', () => {
                     const parts = data.groups[gName];
 
                     sheetTitle.textContent = gName;
-                    // строки — обычные div, не label: клик обрабатывается один раз
                     sheetList.innerHTML = parts.map(p =>
                         '<div class="burn-sheet-item" data-part="' + p[2] + '">' +
                             '<input type="checkbox" data-part="' + p[2] + '"' +
@@ -201,10 +197,8 @@ document.addEventListener('DOMContentLoaded', () => {
                         '</div>'
                     ).join('');
 
-                    // клик по любому месту строки переключает галочку
                     sheetList.querySelectorAll('.burn-sheet-item').forEach(row => {
                         row.addEventListener('click', (e) => {
-                            // клик прямо по квадратику обработает нативный change
                             if (e.target.tagName === 'INPUT') return;
                             const cb = row.querySelector('input');
                             cb.checked = !cb.checked;
@@ -221,7 +215,6 @@ document.addEventListener('DOMContentLoaded', () => {
                 function applySheetChanges() {
                     const data = getData();
                     if (!data || !activeGroupName) return;
-                    const parts = data.groups[activeGroupName];
                     sheetList.querySelectorAll('input[type="checkbox"]').forEach(cb => {
                         const key = cb.dataset.part;
                         if (cb.checked) selectedZones.add(key);
