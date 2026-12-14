@@ -158,7 +158,7 @@ document.addEventListener('DOMContentLoaded', () => {
                         "Цианоз": "Резко выражен",
                         "Видимые слизистые оболочки": "Сухие, ярко гиперемированы",
                         "Кожная складка, тургор кожи": "Сохраняется более 2 секунд, тургор резко снижен",
-                        "Большой родничок": "Втянуть",
+                        "Большой родничок": "Втянут",
                         "Глазные яблоки": "Западают",
                         "Артериальное давление": "Снижено",
                         "Тоны сердца": "Глухие",
@@ -176,7 +176,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.className = 'calculator-btn';
-        btn.textContent = 'Дегидратация';
+        btn.textContent = 'Дегидратация (Эксикоз)';
 
         btn.addEventListener('click', () => {
 
@@ -322,7 +322,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 });
             };
 
-            window.openCalculatorPage('Дегидратация', contentHtml, initCalculator);
+            window.openCalculatorPage('Дегидратация (Эксикоз)', contentHtml, initCalculator);
         });
 
         calculatorsList.appendChild(btn);
