@@ -1315,7 +1315,9 @@ document.addEventListener('DOMContentLoaded', () => {
     // 6.3. ШПАРГАЛКИ: СТРАНИЦА ДОКУМЕНТА
     // Открывается на той же #page-app-doc, что и документы приложений.
     // Контент — свободный HTML из поля modal (текст, картинки, видео).
-    // Возврат — системная "назад" на список шпаргалок с памятью скролла.
+    // Переносы строк превращаются в <br> — абзацы не сливаются.
+    // Картинки оборачиваются в зум-контейнеры, как схемы в приложениях:
+    // вписано целиком, пинч до 4х, двойной тап — возврат к обзору.
     // =========================================
     window.openShpargalkaDocPage = function (item) {
         const page = ensureAppDocPage();
@@ -1324,12 +1326,28 @@ document.addEventListener('DOMContentLoaded', () => {
         // hideAllPages сам сохранит позицию скролла списка шпаргалок
         hideAllPages();
 
+        // Переносы строк в тексте — в <br>, иначе абзацы сливаются
+        const content = (item.modal || '').replace(/\n/g, '<br>');
+
         let html = '<div class="app-doc-container">';
         if (item.docTitle) html += `<div class="doc-title">${item.docTitle}</div>`;
-        html += item.modal || '';
+        html += content;
         html += '</div>';
 
         page.innerHTML = html;
+
+        // Картинки шпаргалки — в зум-контейнеры, как схемы в приложениях.
+        // Видео не трогаем: оно играет в обычном потоке на всю ширину
+        page.querySelectorAll('.app-doc-container img').forEach(img => {
+            if (img.closest('.zoom-table-wrap')) return;
+            const wrap = document.createElement('div');
+            wrap.className = 'zoom-table-wrap';
+            const inner = document.createElement('div');
+            inner.className = 'zoom-img-inner';
+            img.replaceWith(wrap);
+            wrap.appendChild(inner);
+            inner.appendChild(img);
+        });
 
         if (headerTitle) headerTitle.textContent = item.text;
         if (headerSubtitle) headerSubtitle.style.display = 'none';
@@ -1339,6 +1357,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
         resetPageScroll();
         page.style.display = 'block';
+
+        // Зум: инициализируем после показа страницы,
+        // иначе ширина контейнера нулевая
+        page.querySelectorAll('.zoom-table-wrap').forEach(initAppZoom);
 
         history.pushState({ page: 'shpargalki-doc' }, '', '#shpargalki-doc');
     };
