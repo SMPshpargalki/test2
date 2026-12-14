@@ -8,56 +8,56 @@ document.addEventListener('DOMContentLoaded', () => {
         {
             id: "0-1", label: "От 0 до 1 года",
             groups: {
-                "Голова": [["голова спереди", 9.5, "head_f"], ["голова сзади", 9.5, "head_b"], ["шея спереди", 1, "neck_f"], ["шея сзади", 1, "neck_b"]],
-                "Туловище": [["грудная клетка спереди", 8, "chest_f"], ["грудная клетка сзади", 8, "chest_b"], ["живот", 7, "abdomen"], ["поясница", 4, "lower_back"], ["промежность", 1, "perineum"], ["левая ягодица", 2, "butt_l"], ["правая ягодица", 2, "butt_r"]],
-                "Левая рука": [["плечо спереди", 1.5, "l_sh_f"], ["плечо сзади", 1.5, "l_sh_b"], ["предплечье спереди", 2, "l_fa_f"], ["предплечье сзади", 2, "l_fa_b"], ["кисть ладонь", 1.25, "l_hand_f"], ["кисть тыл", 1.25, "l_hand_b"]],
-                "Правая рука": [["плечо спереди", 1.5, "r_sh_f"], ["плечо сзади", 1.5, "r_sh_b"], ["предплечье спереди", 2, "r_fa_f"], ["предплечье сзади", 2, "r_fa_b"], ["кисть ладонь", 1.25, "r_hand_f"], ["кисть тыл", 1.25, "r_hand_b"]],
-                "Левая нога": [["бедро спереди", 2.25, "l_th_f"], ["бедро сзади", 2.25, "l_th_b"], ["голень спереди", 3.5, "l_ca_f"], ["голень сзади", 3.5, "l_ca_b"], ["стопа", 2.5, "l_foot"]],
-                "Правая нога": [["бедро спереди", 2.25, "r_th_f"], ["бедро сзади", 2.25, "r_th_b"], ["голень спереди", 3.5, "r_ca_f"], ["голень сзади", 3.5, "r_ca_b"], ["стопа", 2.5, "r_foot"]]
+                "Голова": [["голова спереди", 9.5], ["голова сзади", 9.5], ["шея спереди", 1], ["шея сзади", 1]],
+                "Туловище": [["грудная клетка спереди", 8], ["грудная клетка сзади", 8], ["живот", 7], ["поясница", 4], ["промежность", 1], ["левая ягодица", 2], ["правая ягодица", 2]],
+                "Левая рука": [["плечо спереди", 1.5], ["плечо сзади", 1.5], ["предплечье спереди", 2], ["предплечье сзади", 2], ["кисть ладонь", 1.25], ["кисть тыл", 1.25]],
+                "Правая рука": [["плечо спереди", 1.5], ["плечо сзади", 1.5], ["предплечье спереди", 2], ["предплечье сзади", 2], ["кисть ладонь", 1.25], ["кисть тыл", 1.25]],
+                "Левая нога": [["бедро спереди", 2.25], ["бедро сзади", 2.25], ["голень спереди", 3.5], ["голень сзади", 3.5], ["стопа", 2.5]],
+                "Правая нога": [["бедро спереди", 2.25], ["бедро сзади", 2.25], ["голень спереди", 3.5], ["голень сзади", 3.5], ["стопа", 2.5]]
             }
         },
         {
             id: "1-4", label: "От 1 года до 4 лет",
             groups: {
-                "Голова": [["голова спереди", 8.5, "head_f"], ["голова сзади", 8.5, "head_b"], ["шея спереди", 1, "neck_f"], ["шея сзади", 1, "neck_b"]],
-                "Туловище": [["грудная клетка спереди", 8, "chest_f"], ["грудная клетка сзади", 8, "chest_b"], ["живот", 7, "abdomen"], ["поясница", 4, "lower_back"], ["промежность", 1, "perineum"], ["левая ягодица", 2, "butt_l"], ["правая ягодица", 2, "butt_r"]],
-                "Левая рука": [["плечо спереди", 1.5, "l_sh_f"], ["плечо сзади", 1.5, "l_sh_b"], ["предплечье спереди", 2, "l_fa_f"], ["предплечье сзади", 2, "l_fa_b"], ["кисть ладонь", 1.25, "l_hand_f"], ["кисть тыл", 1.25, "l_hand_b"]],
-                "Правая рука": [["плечо спереди", 1.5, "r_sh_f"], ["плечо сзади", 1.5, "r_sh_b"], ["предплечье спереди", 2, "r_fa_f"], ["предплечье сзади", 2, "r_fa_b"], ["кисть ладонь", 1.25, "r_hand_f"], ["кисть тыл", 1.25, "r_hand_b"]],
-                "Левая нога": [["бедро спереди", 3.25, "l_th_f"], ["бедро сзади", 3.25, "l_th_b"], ["голень спереди", 3.25, "l_ca_f"], ["голень сзади", 3.25, "l_ca_b"], ["стопа", 2, "l_foot"]],
-                "Правая нога": [["бедро спереди", 3.25, "r_th_f"], ["бедро сзади", 3.25, "r_th_b"], ["голень спереди", 3.25, "r_ca_f"], ["голень сзади", 3.25, "r_ca_b"], ["стопа", 2, "r_foot"]]
+                "Голова": [["голова спереди", 8.5], ["голова сзади", 8.5], ["шея спереди", 1], ["шея сзади", 1]],
+                "Туловище": [["грудная клетка спереди", 8], ["грудная клетка сзади", 8], ["живот", 7], ["поясница", 4], ["промежность", 1], ["левая ягодица", 2], ["правая ягодица", 2]],
+                "Левая рука": [["плечо спереди", 1.5], ["плечо сзади", 1.5], ["предплечье спереди", 2], ["предплечье сзади", 2], ["кисть ладонь", 1.25], ["кисть тыл", 1.25]],
+                "Правая рука": [["плечо спереди", 1.5], ["плечо сзади", 1.5], ["предплечье спереди", 2], ["предплечье сзади", 2], ["кисть ладонь", 1.25], ["кисть тыл", 1.25]],
+                "Левая нога": [["бедро спереди", 3.25], ["бедро сзади", 3.25], ["голень спереди", 3.25], ["голень сзади", 3.25], ["стопа", 2]],
+                "Правая нога": [["бедро спереди", 3.25], ["бедро сзади", 3.25], ["голень спереди", 3.25], ["голень сзади", 3.25], ["стопа", 2]]
             }
         },
         {
             id: "5-9", label: "От 5 лет до 9 лет",
             groups: {
-                "Голова": [["голова спереди", 6.5, "head_f"], ["голова сзади", 6.5, "head_b"], ["шея спереди", 1, "neck_f"], ["шея сзади", 1, "neck_b"]],
-                "Туловище": [["грудная клетка спереди", 8, "chest_f"], ["грудная клетка сзади", 8, "chest_b"], ["живот", 7, "abdomen"], ["поясница", 4, "lower_back"], ["промежность", 1, "perineum"], ["левая ягодица", 2, "butt_l"], ["правая ягодица", 2, "butt_r"]],
-                "Левая рука": [["плечо спереди", 1.5, "l_sh_f"], ["плечо сзади", 1.5, "l_sh_b"], ["предплечье спереди", 2, "l_fa_f"], ["предплечье сзади", 2, "l_fa_b"], ["кисть ладонь", 1.25, "l_hand_f"], ["кисть тыл", 1.25, "l_hand_b"]],
-                "Правая рука": [["плечо спереди", 1.5, "r_sh_f"], ["плечо сзади", 1.5, "r_sh_b"], ["предплечье спереди", 2, "r_fa_f"], ["предплечье сзади", 2, "r_fa_b"], ["кисть ладонь", 1.25, "r_hand_f"], ["кисть тыл", 1.25, "r_hand_b"]],
-                "Левая нога": [["бедро спереди", 4, "l_th_f"], ["бедро сзади", 4, "l_th_b"], ["голень спереди", 3.5, "l_ca_f"], ["голень сзади", 3.5, "l_ca_b"], ["стопа", 2, "l_foot"]],
-                "Правая нога": [["бедро спереди", 4, "r_th_f"], ["бедро сзади", 4, "r_th_b"], ["голень спереди", 3.5, "r_ca_f"], ["голень сзади", 3.5, "r_ca_b"], ["стопа", 2, "r_foot"]]
+                "Голова": [["голова спереди", 6.5], ["голова сзади", 6.5], ["шея спереди", 1], ["шея сзади", 1]],
+                "Туловище": [["грудная клетка спереди", 8], ["грудная клетка сзади", 8], ["живот", 7], ["поясница", 4], ["промежность", 1], ["левая ягодица", 2], ["правая ягодица", 2]],
+                "Левая рука": [["плечо спереди", 1.5], ["плечо сзади", 1.5], ["предплечье спереди", 2], ["предплечье сзади", 2], ["кисть ладонь", 1.25], ["кисть тыл", 1.25]],
+                "Правая рука": [["плечо спереди", 1.5], ["плечо сзади", 1.5], ["предплечье спереди", 2], ["предплечье сзади", 2], ["кисть ладонь", 1.25], ["кисть тыл", 1.25]],
+                "Левая нога": [["бедро спереди", 4], ["бедро сзади", 4], ["голень спереди", 3.5], ["голень сзади", 3.5], ["стопа", 2]],
+                "Правая нога": [["бедро спереди", 4], ["бедро сзади", 4], ["голень спереди", 3.5], ["голень сзади", 3.5], ["стопа", 2]]
             }
         },
         {
             id: "10-15", label: "От 10 до 15 лет",
             groups: {
-                "Голова": [["голова спереди", 4, "head_f"], ["голова сзади", 4, "head_b"], ["шея спереди", 1, "neck_f"], ["шея сзади", 1, "neck_b"]],
-                "Туловище": [["грудная клетка спереди", 9, "chest_f"], ["грудная клетка сзади", 9, "chest_b"], ["живот", 9, "abdomen"], ["поясница", 4, "lower_back"], ["промежность", 1, "perineum"], ["левая ягодица", 2, "butt_l"], ["правая ягодица", 2, "butt_r"]],
-                "Левая рука": [["плечо спереди", 1.5, "l_sh_f"], ["плечо сзади", 1.5, "l_sh_b"], ["предплечье спереди", 2, "l_fa_f"], ["предплечье сзади", 2, "l_fa_b"], ["кисть ладонь", 1, "l_hand_f"], ["кисть тыл", 1, "l_hand_b"]],
-                "Правая рука": [["плечо спереди", 1.5, "r_sh_f"], ["плечо сзади", 1.5, "r_sh_b"], ["предплечье спереди", 2, "r_fa_f"], ["предплечье сзади", 2, "r_fa_b"], ["кисть ладонь", 1, "r_hand_f"], ["кисть тыл", 1, "r_hand_b"]],
-                "Левая нога": [["бедро спереди", 4, "l_th_f"], ["бедро сзади", 4, "l_th_b"], ["голень спереди", 4, "l_ca_f"], ["голень сзади", 4, "l_ca_b"], ["стопа", 2, "l_foot"]],
-                "Правая нога": [["бедро спереди", 4, "r_th_f"], ["бедро сзади", 4, "r_th_b"], ["голень спереди", 4, "r_ca_f"], ["голень сзади", 4, "r_ca_b"], ["стопа", 2, "r_foot"]]
+                "Голова": [["голова спереди", 4], ["голова сзади", 4], ["шея спереди", 1], ["шея сзади", 1]],
+                "Туловище": [["грудная клетка спереди", 9], ["грудная клетка сзади", 9], ["живот", 9], ["поясница", 4], ["промежность", 1], ["левая ягодица", 2], ["правая ягодица", 2]],
+                "Левая рука": [["плечо спереди", 1.5], ["плечо сзади", 1.5], ["предплечье спереди", 2], ["предплечье сзади", 2], ["кисть ладонь", 1], ["кисть тыл", 1]],
+                "Правая рука": [["плечо спереди", 1.5], ["плечо сзади", 1.5], ["предплечье спереди", 2], ["предплечье сзади", 2], ["кисть ладонь", 1], ["кисть тыл", 1]],
+                "Левая нога": [["бедро спереди", 4], ["бедро сзади", 4], ["голень спереди", 4], ["голень сзади", 4], ["стопа", 2]],
+                "Правая нога": [["бедро спереди", 4], ["бедро сзади", 4], ["голень спереди", 4], ["голень сзади", 4], ["стопа", 2]]
             }
         },
         {
             id: "adult", label: "От 15 лет и взрослые",
             groups: {
-                "Голова": [["голова спереди", 3.5, "head_f"], ["голова сзади", 3.5, "head_b"], ["шея спереди", 1, "neck_f"], ["шея сзади", 1, "neck_b"]],
-                "Туловище": [["грудная клетка спереди", 9, "chest_f"], ["грудная клетка сзади", 9, "chest_b"], ["живот", 9, "abdomen"], ["поясница", 5, "lower_back"], ["промежность", 1, "perineum"], ["левая ягодица", 2, "butt_l"], ["правая ягодица", 2, "butt_r"]],
-                "Левая рука": [["плечо спереди", 1.5, "l_sh_f"], ["плечо сзади", 1.5, "l_sh_b"], ["предплечье спереди", 2, "l_fa_f"], ["предплечье сзади", 2, "l_fa_b"], ["кисть ладонь", 1, "l_hand_f"], ["кисть тыл", 1, "l_hand_b"]],
-                "Правая рука": [["плечо спереди", 1.5, "r_sh_f"], ["плечо сзади", 1.5, "r_sh_b"], ["предплечье спереди", 2, "r_fa_f"], ["предплечье сзади", 2, "r_fa_b"], ["кисть ладонь", 1, "r_hand_f"], ["кисть тыл", 1, "r_hand_b"]],
-                "Левая нога": [["бедро спереди", 4, "l_th_f"], ["бедро сзади", 4, "l_th_b"], ["голень спереди", 4, "l_ca_f"], ["голень сзади", 4, "l_ca_b"], ["стопа", 2, "l_foot"]],
-                "Правая нога": [["бедро спереди", 4, "r_th_f"], ["бедро сзади", 4, "r_th_b"], ["голень спереди", 4, "r_ca_f"], ["голень сзади", 4, "r_ca_b"], ["стопа", 2, "r_foot"]]
+                "Голова": [["голова спереди", 3.5], ["голова сзади", 3.5], ["шея спереди", 1], ["шея сзади", 1]],
+                "Туловище": [["грудная клетка спереди", 9], ["грудная клетка сзади", 9], ["живот", 9], ["поясница", 5], ["промежность", 1], ["левая ягодица", 2], ["правая ягодица", 2]],
+                "Левая рука": [["плечо спереди", 1.5], ["плечо сзади", 1.5], ["предплечье спереди", 2], ["предплечье сзади", 2], ["кисть ладонь", 1], ["кисть тыл", 1]],
+                "Правая рука": [["плечо спереди", 1.5], ["плечо сзади", 1.5], ["предплечье спереди", 2], ["предплечье сзади", 2], ["кисть ладонь", 1], ["кисть тыл", 1]],
+                "Левая нога": [["бедро спереди", 4], ["бедро сзади", 4], ["голень спереди", 4], ["голень сзади", 4], ["стопа", 2]],
+                "Правая нога": [["бедро спереди", 4], ["бедро сзади", 4], ["голень спереди", 4], ["голень сзади", 4], ["стопа", 2]]
             }
         }
     ];
@@ -76,14 +76,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 <style>
                     .burn-container { display: flex; flex-direction: column; gap: 5px; height: 100%; }
                     .burn-age-select { width: 100%; padding: 10px; border-radius: 8px; border: 1px solid var(--panel-border); background: var(--panel-bg); color: var(--text-color); font-size: 15px; font-weight: 500; outline: none; }
-                    .burn-view-toggle { display: flex; gap: 10px; margin-top: 5px; }
-                    .burn-view-toggle button { flex: 1; padding: 10px; border: none; border-radius: 8px; font-size: 15px; font-weight: bold; background: var(--panel-sub-bg); color: var(--text-color); cursor: pointer; transition: 0.2s; }
-                    .burn-view-toggle button.active { background: var(--btn-main); color: #fff; }
-                    .burn-main-area { display: flex; gap: 8px; margin-top: 5px; min-height: 0; flex: 1; }
-                    .burn-zones-col { flex: 1; display: flex; flex-direction: column; gap: 6px; overflow-y: auto; }
-                    .burn-svg-col { flex: 1; display: flex; flex-direction: column; min-height: 0; }
-                    .burn-svg-wrapper { flex: 1; display: flex; justify-content: center; align-items: stretch; background: var(--panel-sub-bg); border-radius: 12px; padding: 5px; border: 1px solid var(--panel-border); min-height: 0; }
-                    .burn-svg-wrapper svg { height: 100%; width: 100%; max-width: 220px; }
+                    .burn-zones-col { flex: 1; display: flex; flex-direction: column; gap: 6px; overflow-y: auto; margin-top: 5px; }
                     .burn-region { position: relative; background: var(--panel-sub-bg); border: 1px solid var(--panel-border); border-radius: 8px; }
                     .burn-region-head { display: flex; justify-content: space-between; align-items: center; padding: 9px 10px; gap: 6px; }
                     .burn-region-name { font-size: 14px; font-weight: bold; color: var(--text-color); }
@@ -91,10 +84,11 @@ document.addEventListener('DOMContentLoaded', () => {
                     .burn-select-btn { background: var(--btn-main); color: #fff; border: none; border-radius: 6px; padding: 6px 10px; font-size: 13px; font-weight: bold; white-space: nowrap; cursor: pointer; }
                     .burn-panel { position: absolute; left: 6px; right: 6px; top: 100%; z-index: 20; background: var(--panel-bg); border: 1px solid var(--panel-border); border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.25); padding: 6px; max-height: 40vh; overflow-y: auto; }
                     .burn-check { display: block; padding: 7px 4px; border-bottom: 1px solid var(--panel-border); font-size: 13.5px; color: var(--text-color); cursor: pointer; }
+                    .burn-check:last-of-type { border-bottom: none; }
                     .burn-ok { display: block; width: 100%; margin-top: 6px; background: var(--btn-main); color: #fff; border: none; border-radius: 6px; padding: 9px; font-size: 14px; font-weight: bold; cursor: pointer; }
                     .burn-total-box { display: flex; justify-content: space-between; align-items: center; padding: 12px 15px; background: var(--panel-sub-bg); border-radius: 8px; border: 1px solid var(--panel-border); font-size: 18px; font-weight: bold; color: var(--text-color); margin-top: 5px; flex-shrink: 0; }
                     .burn-reset-btn { margin-top: 5px; padding: 10px; border: none; border-radius: 8px; font-size: 14px; font-weight: bold; background: var(--panel-sub-bg); color: var(--text-color); cursor: pointer; flex-shrink: 0; }
-                    .burn-selected-text { font-size: 13px; color: var(--text-color); line-height: 1.5; margin-top: 5px; white-space: pre-wrap; overflow-y: auto; }
+                    .burn-selected-text { font-size: 13px; color: var(--text-color); line-height: 1.5; margin-top: 5px; white-space: pre-wrap; overflow-y: auto; flex-shrink: 0; max-height: 30vh; }
                 </style>
 
                 <div class="burn-container">
@@ -107,17 +101,7 @@ document.addEventListener('DOMContentLoaded', () => {
                         <option value="adult">От 15 лет и взрослые</option>
                     </select>
 
-                    <div class="burn-view-toggle" style="display: none;" id="burn-controls">
-                        <button type="button" id="btn-front" class="active">Спереди</button>
-                        <button type="button" id="btn-back">Сзади</button>
-                    </div>
-
-                    <div class="burn-main-area" id="burn-main-area" style="display: none;">
-                        <div class="burn-zones-col" id="burn-zones-col"></div>
-                        <div class="burn-svg-col">
-                            <div class="burn-svg-wrapper" id="burn-svg-container"></div>
-                        </div>
-                    </div>
+                    <div class="burn-zones-col" id="burn-zones-col" style="display: none;"></div>
 
                     <div class="burn-total-box" id="burn-total-box" style="display: none;">
                         Общая площадь: <span id="burn-total-val">0</span> %
@@ -131,20 +115,13 @@ document.addEventListener('DOMContentLoaded', () => {
 
             const initCalculator = () => {
                 const ageSelect = document.getElementById('burn-age');
-                const controls = document.getElementById('burn-controls');
-                const mainArea = document.getElementById('burn-main-area');
                 const zonesCol = document.getElementById('burn-zones-col');
-                const container = document.getElementById('burn-svg-container');
                 const totalBox = document.getElementById('burn-total-box');
                 const totalEl = document.getElementById('burn-total-val');
                 const listEl = document.getElementById('burn-selected-list');
                 const resetBtn = document.getElementById('burn-reset-btn');
-                const btnFront = document.getElementById('btn-front');
-                const btnBack = document.getElementById('btn-back');
 
-                let currentView = 'front';
                 let selectedZones = new Set();
-                const svgNS = "http://www.w3.org/2000/svg";
 
                 function getData() {
                     return BURN_DATA.find(g => g.id === ageSelect.value) || null;
@@ -154,100 +131,6 @@ document.addEventListener('DOMContentLoaded', () => {
                     return (Math.round(v * 100) / 100).toString().replace('.', ',');
                 }
 
-                function toggleZone(part) {
-                    if (selectedZones.has(part)) selectedZones.delete(part);
-                    else selectedZones.add(part);
-                    renderSVG();
-                    renderZones();
-                    updateTotal();
-                }
-
-                // ---------- Схема тела ----------
-                function buildShapes(view) {
-                    if (view === 'front') {
-                        return [
-                            { part: "head_f", type: "ellipse", cx: 100, cy: 40, rx: 22, ry: 28 },
-                            { part: "neck_f", type: "rect", x: 90, y: 70, w: 10, h: 20, rx: 2 },
-                            { part: "neck_f", type: "rect", x: 100, y: 70, w: 10, h: 20, rx: 2 },
-                            { part: "chest_f", type: "rect", x: 68, y: 90, w: 32, h: 50, rx: 4 },
-                            { part: "chest_f", type: "rect", x: 100, y: 90, w: 32, h: 50, rx: 4 },
-                            { part: "abdomen", type: "rect", x: 72, y: 140, w: 56, h: 60, rx: 4 },
-                            { part: "perineum", type: "ellipse", cx: 100, cy: 205, rx: 8, ry: 10 },
-                            { part: "l_sh_f", type: "rect", x: 140, y: 90, w: 16, h: 60, rx: 4 },
-                            { part: "l_fa_f", type: "rect", x: 140, y: 150, w: 14, h: 80, rx: 4 },
-                            { part: "l_hand_f", type: "ellipse", cx: 147, cy: 245, rx: 10, ry: 15 },
-                            { part: "r_sh_f", type: "rect", x: 44, y: 90, w: 16, h: 60, rx: 4 },
-                            { part: "r_fa_f", type: "rect", x: 46, y: 150, w: 14, h: 80, rx: 4 },
-                            { part: "r_hand_f", type: "ellipse", cx: 53, cy: 245, rx: 10, ry: 15 },
-                            { part: "l_th_f", type: "rect", x: 104, y: 215, w: 26, h: 90, rx: 5 },
-                            { part: "l_ca_f", type: "rect", x: 106, y: 305, w: 22, h: 90, rx: 5 },
-                            { part: "l_foot", type: "ellipse", cx: 115, cy: 415, rx: 15, ry: 12 },
-                            { part: "r_th_f", type: "rect", x: 70, y: 215, w: 26, h: 90, rx: 5 },
-                            { part: "r_ca_f", type: "rect", x: 72, y: 305, w: 22, h: 90, rx: 5 },
-                            { part: "r_foot", type: "ellipse", cx: 85, cy: 415, rx: 15, ry: 12 }
-                        ];
-                    }
-                    return [
-                        { part: "head_b", type: "ellipse", cx: 100, cy: 40, rx: 22, ry: 28 },
-                        { part: "neck_b", type: "rect", x: 90, y: 70, w: 10, h: 20, rx: 2 },
-                        { part: "neck_b", type: "rect", x: 100, y: 70, w: 10, h: 20, rx: 2 },
-                        { part: "chest_b", type: "rect", x: 68, y: 90, w: 32, h: 50, rx: 4 },
-                        { part: "chest_b", type: "rect", x: 100, y: 90, w: 32, h: 50, rx: 4 },
-                        { part: "lower_back", type: "rect", x: 72, y: 140, w: 56, h: 60, rx: 4 },
-                        { part: "butt_l", type: "ellipse", cx: 115, cy: 205, rx: 15, ry: 18 },
-                        { part: "butt_r", type: "ellipse", cx: 85, cy: 205, rx: 15, ry: 18 },
-                        { part: "l_sh_b", type: "rect", x: 140, y: 90, w: 16, h: 60, rx: 4 },
-                        { part: "l_fa_b", type: "rect", x: 140, y: 150, w: 14, h: 80, rx: 4 },
-                        { part: "l_hand_b", type: "ellipse", cx: 147, cy: 245, rx: 10, ry: 15 },
-                        { part: "r_sh_b", type: "rect", x: 44, y: 90, w: 16, h: 60, rx: 4 },
-                        { part: "r_fa_b", type: "rect", x: 46, y: 150, w: 14, h: 80, rx: 4 },
-                        { part: "r_hand_b", type: "ellipse", cx: 53, cy: 245, rx: 10, ry: 15 },
-                        { part: "l_th_b", type: "rect", x: 104, y: 215, w: 26, h: 90, rx: 5 },
-                        { part: "l_ca_b", type: "rect", x: 106, y: 305, w: 22, h: 90, rx: 5 },
-                        { part: "l_foot", type: "ellipse", cx: 115, cy: 415, rx: 15, ry: 12 },
-                        { part: "r_th_b", type: "rect", x: 70, y: 215, w: 26, h: 90, rx: 5 },
-                        { part: "r_ca_b", type: "rect", x: 72, y: 305, w: 22, h: 90, rx: 5 },
-                        { part: "r_foot", type: "ellipse", cx: 85, cy: 415, rx: 15, ry: 12 }
-                    ];
-                }
-
-                function renderSVG() {
-                    container.innerHTML = '';
-                    const svg = document.createElementNS(svgNS, "svg");
-                    svg.setAttribute("viewBox", "0 0 200 500");
-
-                    const bg = document.createElementNS(svgNS, "ellipse");
-                    bg.setAttribute("cx", "100"); bg.setAttribute("cy", "250");
-                    bg.setAttribute("rx", "85"); bg.setAttribute("ry", "245");
-                    bg.setAttribute("fill", "none"); bg.setAttribute("stroke", "var(--panel-border)");
-                    bg.setAttribute("stroke-width", "1"); bg.setAttribute("stroke-dasharray", "4,4");
-                    svg.appendChild(bg);
-
-                    buildShapes(currentView).forEach(s => {
-                        let el;
-                        if (s.type === "rect") {
-                            el = document.createElementNS(svgNS, "rect");
-                            el.setAttribute("x", s.x); el.setAttribute("y", s.y);
-                            el.setAttribute("width", s.w); el.setAttribute("height", s.h);
-                            el.setAttribute("rx", s.rx || 0); el.setAttribute("ry", s.ry || 0);
-                        } else {
-                            el = document.createElementNS(svgNS, "ellipse");
-                            el.setAttribute("cx", s.cx); el.setAttribute("cy", s.cy);
-                            el.setAttribute("rx", s.rx); el.setAttribute("ry", s.ry);
-                        }
-                        el.setAttribute("stroke", "var(--text-color)");
-                        el.setAttribute("stroke-width", "0.8");
-                        el.setAttribute("fill", selectedZones.has(s.part) ? "#e63946" : "#d4d4d4");
-                        el.style.cursor = "pointer";
-                        el.style.transition = "fill 0.2s";
-                        el.addEventListener('click', () => toggleZone(s.part));
-                        svg.appendChild(el);
-                    });
-
-                    container.appendChild(svg);
-                }
-
-                // ---------- Колонка зон с селектами ----------
                 function closeAllPanels(except) {
                     zonesCol.querySelectorAll('.burn-panel').forEach(p => {
                         if (p !== except) p.style.display = 'none';
@@ -264,7 +147,7 @@ document.addEventListener('DOMContentLoaded', () => {
                         const wrap = document.createElement('div');
                         wrap.className = 'burn-region';
 
-                        const selectedParts = parts.filter(p => selectedZones.has(p[2]));
+                        const selectedParts = parts.filter(p => selectedZones.has(p[0]));
                         const gsum = selectedParts.reduce((s, p) => s + p[1], 0);
 
                         wrap.innerHTML =
@@ -275,8 +158,8 @@ document.addEventListener('DOMContentLoaded', () => {
                             '</div>' +
                             '<div class="burn-panel" style="display:none">' +
                                 parts.map(p =>
-                                    '<label class="burn-check"><input type="checkbox" data-part="' + p[2] + '" ' +
-                                    (selectedZones.has(p[2]) ? 'checked' : '') + '> ' + p[0] + ' — ' + fmt(p[1]) + '%</label>'
+                                    '<label class="burn-check"><input type="checkbox" data-part="' + p[0] + '" ' +
+                                    (selectedZones.has(p[0]) ? 'checked' : '') + '> ' + p[0] + ' — ' + fmt(p[1]) + '%</label>'
                                 ).join('') +
                                 '<button type="button" class="burn-ok">ОК</button>' +
                             '</div>';
@@ -294,9 +177,17 @@ document.addEventListener('DOMContentLoaded', () => {
                                 const part = cb.dataset.part;
                                 if (cb.checked) selectedZones.add(part);
                                 else selectedZones.delete(part);
-                                renderSVG();
-                                renderZones();
                                 updateTotal();
+                                // обновить сумму в заголовке зоны
+                                const selNow = parts.filter(p => selectedZones.has(p[0]));
+                                const sumNow = selNow.reduce((s, p) => s + p[1], 0);
+                                const sumSpan = wrap.querySelector('.burn-region-sum');
+                                if (sumNow > 0) {
+                                    if (sumSpan) sumSpan.textContent = '(' + fmt(sumNow) + '%)';
+                                    else wrap.querySelector('.burn-region-name').insertAdjacentHTML('beforeend', ' <span class="burn-region-sum">(' + fmt(sumNow) + '%)</span>');
+                                } else if (sumSpan) {
+                                    sumSpan.remove();
+                                }
                             });
                         });
 
@@ -308,7 +199,6 @@ document.addEventListener('DOMContentLoaded', () => {
                     });
                 }
 
-                // ---------- Итоги ----------
                 function updateTotal() {
                     const data = getData();
                     if (!data) return;
@@ -318,7 +208,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
                     GROUP_ORDER.forEach(gName => {
                         const parts = data.groups[gName];
-                        const sel = parts.filter(p => selectedZones.has(p[2]));
+                        const sel = parts.filter(p => selectedZones.has(p[0]));
                         if (!sel.length) return;
                         const gsum = sel.reduce((s, p) => s + p[1], 0);
                         total += gsum;
@@ -331,8 +221,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 }
 
                 function showCalc(show) {
-                    controls.style.display = show ? 'flex' : 'none';
-                    mainArea.style.display = show ? 'flex' : 'none';
+                    zonesCol.style.display = show ? 'flex' : 'none';
                     totalBox.style.display = show ? 'flex' : 'none';
                     listEl.style.display = show ? 'block' : 'none';
                     resetBtn.style.display = show ? 'block' : 'none';
@@ -340,41 +229,21 @@ document.addEventListener('DOMContentLoaded', () => {
 
                 ageSelect.addEventListener('change', () => {
                     selectedZones.clear();
-                    currentView = 'front';
-                    btnFront.classList.add('active');
-                    btnBack.classList.remove('active');
                     if (ageSelect.value) {
                         showCalc(true);
                         renderZones();
-                        renderSVG();
                         updateTotal();
                     } else {
                         showCalc(false);
                         zonesCol.innerHTML = '';
-                        container.innerHTML = '';
                         listEl.textContent = '';
                         totalEl.textContent = '0';
                     }
                 });
 
-                btnFront.addEventListener('click', () => {
-                    currentView = 'front';
-                    btnFront.classList.add('active');
-                    btnBack.classList.remove('active');
-                    renderSVG();
-                });
-
-                btnBack.addEventListener('click', () => {
-                    currentView = 'back';
-                    btnBack.classList.add('active');
-                    btnFront.classList.remove('active');
-                    renderSVG();
-                });
-
                 resetBtn.addEventListener('click', () => {
                     selectedZones.clear();
                     renderZones();
-                    renderSVG();
                     updateTotal();
                 });
             };
