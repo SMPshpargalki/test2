@@ -77,6 +77,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 <style>
                     /* Контейнер отвязывается от потока страницы (fixed) при выборе возраста */
                     .burn-container { display: flex; flex-direction: column; overflow: hidden; background: var(--panel-bg); z-index: 500; }
+                    /* Весь верхний блок закреплен: селект + зоны + итог + сброс */
                     .burn-top { flex-shrink: 0; padding-bottom: 4px; }
                     .burn-age-select { width: 100%; padding: 10px; border-radius: 8px; border: 1px solid var(--panel-border); background: var(--panel-bg); color: var(--text-color); font-size: 15px; font-weight: 500; outline: none; margin-bottom: 6px; }
                     .burn-zones-col { display: flex; flex-direction: column; gap: 6px; }
@@ -84,10 +85,11 @@ document.addEventListener('DOMContentLoaded', () => {
                     .burn-region-name { font-size: 17px; font-weight: bold; color: var(--text-color); }
                     .burn-region-sum { font-size: 12px; color: var(--text-color); opacity: 0.7; margin-left: 4px; font-weight: normal; }
                     .burn-select-btn { background: var(--btn-main); color: #fff; border: none; border-radius: 6px; padding: 8px 12px; font-size: 13px; font-weight: bold; white-space: nowrap; cursor: pointer; flex-shrink: 0; }
-                    .burn-bottom { flex: 1; min-height: 0; overflow-y: auto; padding-top: 4px; -webkit-overflow-scrolling: touch; }
-                    .burn-total-box { display: flex; justify-content: space-between; align-items: center; padding: 12px 15px; background: var(--panel-sub-bg); border-radius: 8px; border: 1px solid var(--panel-border); font-size: 18px; font-weight: bold; color: var(--text-color); }
-                    .burn-selected-text { font-size: 13px; color: var(--text-color); line-height: 1.5; margin-top: 6px; white-space: pre-wrap; }
-                    .burn-reset-btn { margin: 6px 0 10px; width: 100%; padding: 10px; border: none; border-radius: 8px; font-size: 14px; font-weight: bold; background: var(--panel-sub-bg); color: var(--text-color); cursor: pointer; }
+                    .burn-total-box { display: flex; justify-content: space-between; align-items: center; padding: 10px 15px; background: var(--panel-sub-bg); border-radius: 8px; border: 1px solid var(--panel-border); font-size: 18px; font-weight: bold; color: var(--text-color); margin-top: 6px; }
+                    .burn-reset-btn { margin-top: 6px; width: 100%; padding: 10px; border: none; border-radius: 8px; font-size: 14px; font-weight: bold; background: var(--panel-sub-bg); color: var(--text-color); cursor: pointer; }
+                    /* Скроллится только список выбранных */
+                    .burn-bottom { flex: 1; min-height: 0; overflow-y: auto; padding-top: 6px; -webkit-overflow-scrolling: touch; }
+                    .burn-selected-text { font-size: 13px; color: var(--text-color); line-height: 1.5; white-space: pre-wrap; padding-bottom: 10px; }
                     /* Модальное окно выбора: карточка по центру */
                     .burn-overlay { display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.45); z-index: 10000; justify-content: center; align-items: center; padding: 20px; }
                     .burn-overlay.open { display: flex; }
@@ -111,14 +113,16 @@ document.addEventListener('DOMContentLoaded', () => {
                         </select>
 
                         <div class="burn-zones-col" id="burn-zones-col" style="display: none;"></div>
+
+                        <div class="burn-total-box" id="burn-total-box" style="display: none;">
+                            Общая площадь: <span id="burn-total-val">0</span> %
+                        </div>
+
+                        <button type="button" class="burn-reset-btn" id="burn-reset-btn" style="display: none;">Сбросить выбор</button>
                     </div>
 
                     <div class="burn-bottom" id="burn-bottom" style="display: none;">
-                        <div class="burn-total-box">
-                            Общая площадь: <span id="burn-total-val">0</span> %
-                        </div>
                         <div class="burn-selected-text" id="burn-selected-list"></div>
-                        <button type="button" class="burn-reset-btn" id="burn-reset-btn">Сбросить выбор</button>
                     </div>
                 </div>
 
@@ -135,6 +139,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 const cont = document.querySelector('.burn-container');
                 const ageSelect = document.getElementById('burn-age');
                 const zonesCol = document.getElementById('burn-zones-col');
+                const totalBox = document.getElementById('burn-total-box');
                 const bottomEl = document.getElementById('burn-bottom');
                 const totalEl = document.getElementById('burn-total-val');
                 const listEl = document.getElementById('burn-selected-list');
@@ -275,6 +280,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
                 function showCalc(show) {
                     zonesCol.style.display = show ? 'flex' : 'none';
+                    totalBox.style.display = show ? 'flex' : 'none';
+                    resetBtn.style.display = show ? 'block' : 'none';
                     bottomEl.style.display = show ? 'block' : 'none';
                 }
 
