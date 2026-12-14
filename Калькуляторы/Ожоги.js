@@ -80,10 +80,10 @@ document.addEventListener('DOMContentLoaded', () => {
                     .burn-top { flex-shrink: 0; padding-bottom: 4px; }
                     .burn-age-select { width: 100%; padding: 10px; border-radius: 8px; border: 1px solid var(--panel-border); background: var(--panel-bg); color: var(--text-color); font-size: 15px; font-weight: 500; outline: none; margin-bottom: 6px; }
                     .burn-zones-col { display: flex; flex-direction: column; gap: 6px; }
-                    .burn-region { display: flex; justify-content: space-between; align-items: center; background: var(--panel-sub-bg); border: 1px solid var(--panel-border); border-radius: 8px; padding: 11px 12px; gap: 6px; }
+                    .burn-region { display: flex; justify-content: space-between; align-items: center; background: var(--panel-sub-bg); border: 1px solid var(--panel-border); border-radius: 8px; padding: 9px 10px; gap: 6px; }
                     .burn-region-name { font-size: 17px; font-weight: bold; color: var(--text-color); }
-                    .burn-region-sum { font-size: 14px; color: var(--text-color); opacity: 0.7; margin-left: 5px; font-weight: normal; }
-                    .burn-select-btn { background: var(--btn-main); color: #fff; border: none; border-radius: 6px; padding: 9px 13px; font-size: 15px; font-weight: bold; white-space: nowrap; cursor: pointer; flex-shrink: 0; }
+                    .burn-region-sum { font-size: 12px; color: var(--text-color); opacity: 0.7; margin-left: 4px; font-weight: normal; }
+                    .burn-select-btn { background: var(--btn-main); color: #fff; border: none; border-radius: 6px; padding: 8px 12px; font-size: 13px; font-weight: bold; white-space: nowrap; cursor: pointer; flex-shrink: 0; }
                     .burn-bottom { flex: 1; min-height: 0; overflow-y: auto; padding-top: 4px; -webkit-overflow-scrolling: touch; }
                     .burn-total-box { display: flex; justify-content: space-between; align-items: center; padding: 12px 15px; background: var(--panel-sub-bg); border-radius: 8px; border: 1px solid var(--panel-border); font-size: 18px; font-weight: bold; color: var(--text-color); }
                     .burn-selected-text { font-size: 13px; color: var(--text-color); line-height: 1.5; margin-top: 6px; white-space: pre-wrap; }
