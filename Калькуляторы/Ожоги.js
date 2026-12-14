@@ -75,7 +75,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
             const contentHtml = `
                 <style>
-                    .burn-container { display: flex; flex-direction: column; height: 100%; overflow: hidden; }
+                    /* Контейнер отвязывается от потока страницы (fixed) при выборе возраста */
+                    .burn-container { display: flex; flex-direction: column; overflow: hidden; background: var(--panel-bg); z-index: 500; }
                     .burn-top { flex-shrink: 0; padding-bottom: 4px; }
                     .burn-age-select { width: 100%; padding: 10px; border-radius: 8px; border: 1px solid var(--panel-border); background: var(--panel-bg); color: var(--text-color); font-size: 15px; font-weight: 500; outline: none; margin-bottom: 6px; }
                     .burn-zones-col { display: flex; flex-direction: column; gap: 6px; }
@@ -87,7 +88,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     .burn-total-box { display: flex; justify-content: space-between; align-items: center; padding: 12px 15px; background: var(--panel-sub-bg); border-radius: 8px; border: 1px solid var(--panel-border); font-size: 18px; font-weight: bold; color: var(--text-color); }
                     .burn-selected-text { font-size: 13px; color: var(--text-color); line-height: 1.5; margin-top: 6px; white-space: pre-wrap; }
                     .burn-reset-btn { margin: 6px 0 10px; width: 100%; padding: 10px; border: none; border-radius: 8px; font-size: 14px; font-weight: bold; background: var(--panel-sub-bg); color: var(--text-color); cursor: pointer; }
-                    /* Модальное окно выбора: карточка по центру, как у селекта возраста */
+                    /* Модальное окно выбора: карточка по центру */
                     .burn-overlay { display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.45); z-index: 10000; justify-content: center; align-items: center; padding: 20px; }
                     .burn-overlay.open { display: flex; }
                     .burn-sheet { width: 100%; max-width: 440px; max-height: 75vh; background: var(--panel-bg); border-radius: 16px; box-shadow: 0 8px 30px rgba(0,0,0,0.35); display: flex; flex-direction: column; overflow: hidden; }
@@ -131,6 +132,7 @@ document.addEventListener('DOMContentLoaded', () => {
             `;
 
             const initCalculator = () => {
+                const cont = document.querySelector('.burn-container');
                 const ageSelect = document.getElementById('burn-age');
                 const zonesCol = document.getElementById('burn-zones-col');
                 const bottomEl = document.getElementById('burn-bottom');
@@ -144,6 +146,20 @@ document.addEventListener('DOMContentLoaded', () => {
 
                 let selectedZones = new Set();
                 let activeGroupName = null;
+
+                // Отвязываем контейнер от потока страницы: фиксируем на месте
+                // (от верха видимой области до низа экрана), чтобы зоны не скролились
+                function fixateContainer() {
+                    if (!cont || cont.dataset.fixed) return;
+                    const r = cont.getBoundingClientRect();
+                    cont.dataset.fixed = '1';
+                    cont.style.position = 'fixed';
+                    cont.style.top = Math.max(r.top, 0) + 'px';
+                    cont.style.left = r.left + 'px';
+                    cont.style.width = r.width + 'px';
+                    cont.style.bottom = '0';
+                    cont.style.height = 'auto';
+                }
 
                 function getData() {
                     return BURN_DATA.find(g => g.id === ageSelect.value) || null;
@@ -264,6 +280,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
                 ageSelect.addEventListener('change', () => {
                     selectedZones.clear();
+                    fixateContainer();
                     if (ageSelect.value) {
                         showCalc(true);
                         renderZones();
