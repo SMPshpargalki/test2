@@ -77,19 +77,26 @@ document.addEventListener('DOMContentLoaded', () => {
                 <style>
                     .burn-container { display: flex; flex-direction: column; gap: 5px; height: 100%; }
                     .burn-age-select { width: 100%; padding: 10px; border-radius: 8px; border: 1px solid var(--panel-border); background: var(--panel-bg); color: var(--text-color); font-size: 15px; font-weight: 500; outline: none; }
-                    .burn-zones-col { flex: 1; display: flex; flex-direction: column; gap: 6px; overflow-y: auto; margin-top: 5px; }
-                    .burn-region { position: relative; background: var(--panel-sub-bg); border: 1px solid var(--panel-border); border-radius: 8px; }
-                    .burn-region-head { display: flex; justify-content: space-between; align-items: center; padding: 9px 10px; gap: 6px; }
+                    /* Зоны: фиксированный блок, без скролла */
+                    .burn-zones-col { display: flex; flex-direction: column; gap: 6px; margin-top: 5px; flex-shrink: 0; }
+                    .burn-region { display: flex; justify-content: space-between; align-items: center; background: var(--panel-sub-bg); border: 1px solid var(--panel-border); border-radius: 8px; padding: 9px 10px; gap: 6px; }
                     .burn-region-name { font-size: 14px; font-weight: bold; color: var(--text-color); }
-                    .burn-region-sum { font-size: 12px; color: var(--text-color); opacity: 0.7; margin-left: 4px; }
-                    .burn-select-btn { background: var(--btn-main); color: #fff; border: none; border-radius: 6px; padding: 6px 10px; font-size: 13px; font-weight: bold; white-space: nowrap; cursor: pointer; }
-                    .burn-panel { position: absolute; left: 6px; right: 6px; top: 100%; z-index: 20; background: var(--panel-bg); border: 1px solid var(--panel-border); border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.25); padding: 6px; max-height: 40vh; overflow-y: auto; }
-                    .burn-check { display: block; padding: 7px 4px; border-bottom: 1px solid var(--panel-border); font-size: 13.5px; color: var(--text-color); cursor: pointer; }
-                    .burn-check:last-of-type { border-bottom: none; }
-                    .burn-ok { display: block; width: 100%; margin-top: 6px; background: var(--btn-main); color: #fff; border: none; border-radius: 6px; padding: 9px; font-size: 14px; font-weight: bold; cursor: pointer; }
+                    .burn-region-sum { font-size: 12px; color: var(--text-color); opacity: 0.7; margin-left: 4px; font-weight: normal; }
+                    .burn-select-btn { background: var(--btn-main); color: #fff; border: none; border-radius: 6px; padding: 8px 12px; font-size: 13px; font-weight: bold; white-space: nowrap; cursor: pointer; flex-shrink: 0; }
+                    /* Итоговая плашка */
                     .burn-total-box { display: flex; justify-content: space-between; align-items: center; padding: 12px 15px; background: var(--panel-sub-bg); border-radius: 8px; border: 1px solid var(--panel-border); font-size: 18px; font-weight: bold; color: var(--text-color); margin-top: 5px; flex-shrink: 0; }
+                    /* Список выбранных: скроллится */
+                    .burn-selected-text { font-size: 13px; color: var(--text-color); line-height: 1.5; margin-top: 5px; white-space: pre-wrap; overflow-y: auto; flex: 1; min-height: 0; }
                     .burn-reset-btn { margin-top: 5px; padding: 10px; border: none; border-radius: 8px; font-size: 14px; font-weight: bold; background: var(--panel-sub-bg); color: var(--text-color); cursor: pointer; flex-shrink: 0; }
-                    .burn-selected-text { font-size: 13px; color: var(--text-color); line-height: 1.5; margin-top: 5px; white-space: pre-wrap; overflow-y: auto; flex-shrink: 0; max-height: 30vh; }
+                    /* Модальное окно выбора поверх всего */
+                    .burn-overlay { display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.45); z-index: 10000; }
+                    .burn-overlay.open { display: block; }
+                    .burn-sheet { position: absolute; left: 10px; right: 10px; bottom: 0; max-height: 70vh; background: var(--panel-bg); border-radius: 16px 16px 0 0; box-shadow: 0 -4px 20px rgba(0,0,0,0.3); display: flex; flex-direction: column; overflow: hidden; }
+                    .burn-sheet-title { padding: 14px 16px 8px; font-size: 16px; font-weight: bold; color: var(--text-color); text-align: center; flex-shrink: 0; }
+                    .burn-sheet-list { overflow-y: auto; padding: 0 6px; }
+                    .burn-sheet-item { display: flex; align-items: center; gap: 10px; padding: 13px 10px; border-bottom: 1px solid var(--panel-border); font-size: 15px; color: var(--text-color); cursor: pointer; }
+                    .burn-sheet-item input { width: 20px; height: 20px; flex-shrink: 0; }
+                    .burn-sheet-ok { margin: 10px; padding: 12px; background: var(--btn-main); color: #fff; border: none; border-radius: 8px; font-size: 15px; font-weight: bold; cursor: pointer; flex-shrink: 0; }
                 </style>
 
                 <div class="burn-container">
@@ -112,6 +119,14 @@ document.addEventListener('DOMContentLoaded', () => {
 
                     <button type="button" class="burn-reset-btn" id="burn-reset-btn" style="display: none;">Сбросить выбор</button>
                 </div>
+
+                <div class="burn-overlay" id="burn-overlay">
+                    <div class="burn-sheet">
+                        <div class="burn-sheet-title" id="burn-sheet-title"></div>
+                        <div class="burn-sheet-list" id="burn-sheet-list"></div>
+                        <button type="button" class="burn-sheet-ok" id="burn-sheet-ok">ОК</button>
+                    </div>
+                </div>
             `;
 
             const initCalculator = () => {
@@ -121,8 +136,13 @@ document.addEventListener('DOMContentLoaded', () => {
                 const totalEl = document.getElementById('burn-total-val');
                 const listEl = document.getElementById('burn-selected-list');
                 const resetBtn = document.getElementById('burn-reset-btn');
+                const overlay = document.getElementById('burn-overlay');
+                const sheetTitle = document.getElementById('burn-sheet-title');
+                const sheetList = document.getElementById('burn-sheet-list');
+                const sheetOk = document.getElementById('burn-sheet-ok');
 
-                let selectedZones = new Set(); // хранит УНИКАЛЬНЫЕ ключи частей
+                let selectedZones = new Set();
+                let activeGroupName = null; // какая зона открыта в модальном окне
 
                 function getData() {
                     return BURN_DATA.find(g => g.id === ageSelect.value) || null;
@@ -132,12 +152,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     return (Math.round(v * 100) / 100).toString().replace('.', ',');
                 }
 
-                function closeAllPanels(except) {
-                    zonesCol.querySelectorAll('.burn-panel').forEach(p => {
-                        if (p !== except) p.style.display = 'none';
-                    });
-                }
-
+                // ---------- Рендер фиксированных зон ----------
                 function renderZones() {
                     const data = getData();
                     if (!data) return;
@@ -148,58 +163,82 @@ document.addEventListener('DOMContentLoaded', () => {
                         const wrap = document.createElement('div');
                         wrap.className = 'burn-region';
 
-                        const selectedParts = parts.filter(p => selectedZones.has(p[2]));
-                        const gsum = selectedParts.reduce((s, p) => s + p[1], 0);
+                        const selNow = parts.filter(p => selectedZones.has(p[2]));
+                        const sumNow = selNow.reduce((s, p) => s + p[1], 0);
 
                         wrap.innerHTML =
-                            '<div class="burn-region-head">' +
-                                '<span class="burn-region-name">' + gName +
-                                (gsum > 0 ? ' <span class="burn-region-sum">(' + fmt(gsum) + '%)</span>' : '') + '</span>' +
-                                '<button type="button" class="burn-select-btn">Выбрать ▾</button>' +
-                            '</div>' +
-                            '<div class="burn-panel" style="display:none">' +
-                                parts.map(p =>
-                                    '<label class="burn-check"><input type="checkbox" data-part="' + p[2] + '" ' +
-                                    (selectedZones.has(p[2]) ? 'checked' : '') + '> ' + p[0] + ' — ' + fmt(p[1]) + '%</label>'
-                                ).join('') +
-                                '<button type="button" class="burn-ok">ОК</button>' +
-                            '</div>';
+                            '<span class="burn-region-name">' + gName +
+                                (sumNow > 0 ? ' <span class="burn-region-sum">(' + fmt(sumNow) + '%)</span>' : '') +
+                            '</span>' +
+                            '<button type="button" class="burn-select-btn">Выбрать ▾</button>';
 
-                        const headBtn = wrap.querySelector('.burn-select-btn');
-                        const panel = wrap.querySelector('.burn-panel');
-                        headBtn.addEventListener('click', () => {
-                            const wasOpen = panel.style.display !== 'none';
-                            closeAllPanels(panel);
-                            panel.style.display = wasOpen ? 'none' : 'block';
-                        });
-
-                        wrap.querySelectorAll('input[type="checkbox"]').forEach(cb => {
-                            cb.addEventListener('change', () => {
-                                const part = cb.dataset.part; // уникальный ключ, например l_sh_f
-                                if (cb.checked) selectedZones.add(part);
-                                else selectedZones.delete(part);
-                                updateTotal();
-                                // обновить сумму в заголовке зоны
-                                const selNow = parts.filter(p => selectedZones.has(p[2]));
-                                const sumNow = selNow.reduce((s, p) => s + p[1], 0);
-                                const sumSpan = wrap.querySelector('.burn-region-sum');
-                                if (sumNow > 0) {
-                                    if (sumSpan) sumSpan.textContent = '(' + fmt(sumNow) + '%)';
-                                    else wrap.querySelector('.burn-region-name').insertAdjacentHTML('beforeend', ' <span class="burn-region-sum">(' + fmt(sumNow) + '%)</span>');
-                                } else if (sumSpan) {
-                                    sumSpan.remove();
-                                }
-                            });
-                        });
-
-                        wrap.querySelector('.burn-ok').addEventListener('click', () => {
-                            panel.style.display = 'none';
+                        wrap.querySelector('.burn-select-btn').addEventListener('click', () => {
+                            openSheet(gName);
                         });
 
                         zonesCol.appendChild(wrap);
                     });
                 }
 
+                // ---------- Модальное окно выбора ----------
+                function openSheet(gName) {
+                    const data = getData();
+                    if (!data) return;
+                    activeGroupName = gName;
+                    const parts = data.groups[gName];
+
+                    sheetTitle.textContent = gName;
+                    sheetList.innerHTML = parts.map(p =>
+                        '<label class="burn-sheet-item">' +
+                            '<input type="checkbox" data-part="' + p[2] + '"' +
+                            (selectedZones.has(p[2]) ? ' checked' : '') + '>' +
+                            '<span>' + p[0] + ' — ' + fmt(p[1]) + '%</span>' +
+                        '</label>'
+                    ).join('');
+
+                    // клик по строке переключает галочку
+                    sheetList.querySelectorAll('.burn-sheet-item').forEach(item => {
+                        item.addEventListener('click', (e) => {
+                            if (e.target.tagName !== 'INPUT') {
+                                const cb = item.querySelector('input');
+                                cb.checked = !cb.checked;
+                                applySheetChanges();
+                            }
+                        });
+                    });
+                    sheetList.querySelectorAll('input[type="checkbox"]').forEach(cb => {
+                        cb.addEventListener('change', applySheetChanges);
+                    });
+
+                    overlay.classList.add('open');
+                }
+
+                // применяем галочки сразу при каждом изменении
+                function applySheetChanges() {
+                    const data = getData();
+                    if (!data || !activeGroupName) return;
+                    const parts = data.groups[activeGroupName];
+                    sheetList.querySelectorAll('input[type="checkbox"]').forEach(cb => {
+                        const key = cb.dataset.part;
+                        if (cb.checked) selectedZones.add(key);
+                        else selectedZones.delete(key);
+                    });
+                    renderZones();
+                    updateTotal();
+                }
+
+                function closeSheet() {
+                    overlay.classList.remove('open');
+                    activeGroupName = null;
+                }
+
+                overlay.addEventListener('click', (e) => {
+                    if (e.target === overlay) closeSheet();
+                });
+
+                sheetOk.addEventListener('click', closeSheet);
+
+                // ---------- Итоги ----------
                 function updateTotal() {
                     const data = getData();
                     if (!data) return;
