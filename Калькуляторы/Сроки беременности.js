@@ -32,9 +32,9 @@ document.addEventListener('DOMContentLoaded', () => {
         btn.type = 'button';
         btn.className = 'calculator-btn';
         btn.textContent = 'Срок беременности, ВДМ и ПДР';
-        
+
         btn.addEventListener('click', () => {
-            
+
             const contentHtml = `
                 <style>
                     .preg-container {
@@ -71,21 +71,6 @@ document.addEventListener('DOMContentLoaded', () => {
                         font-size: 16px;
                         outline: none;
                     }
-                    .preg-btn {
-                        background-color: var(--btn-main);
-                        color: #fff;
-                        border: none;
-                        border-radius: 8px;
-                        padding: 14px;
-                        font-size: 16px;
-                        font-weight: bold;
-                        cursor: pointer;
-                        margin-top: 5px;
-                        box-shadow: var(--shadow);
-                    }
-                    .preg-btn:active {
-                        transform: scale(0.98);
-                    }
                     .preg-results {
                         display: none;
                         flex-direction: column;
@@ -121,8 +106,6 @@ document.addEventListener('DOMContentLoaded', () => {
                         <input type="date" id="lmp-date-input" class="preg-date-input">
                     </div>
                     
-                    <button type="button" class="preg-btn" id="calc-preg-btn">Рассчитать</button>
-                    
                     <div class="preg-results" id="preg-results-box">
                         <div class="preg-res-item">
                             Срок: <span class="preg-res-highlight" id="res-weeks"></span>
@@ -138,18 +121,26 @@ document.addEventListener('DOMContentLoaded', () => {
             `;
 
             const initCalculator = () => {
-                const btnCalc = document.getElementById('calc-preg-btn');
                 const inputLmp = document.getElementById('lmp-date-input');
                 const resBox = document.getElementById('preg-results-box');
-                
+
                 const resWeeks = document.getElementById('res-weeks');
                 const resDue = document.getElementById('res-due');
                 const resVdm = document.getElementById('res-vdm');
 
-                btnCalc.addEventListener('click', () => {
+                function formatDate(d) {
+                    const dd = String(d.getDate()).padStart(2, "0");
+                    const mm = String(d.getMonth() + 1).padStart(2, "0");
+                    const yyyy = d.getFullYear();
+                    return dd + "." + mm + "." + yyyy;
+                }
+
+                function recalc() {
                     const lmpValue = inputLmp.value;
-                    if (!lmpValue) {
-                        alert("Пожалуйста, выберите дату.");
+
+                    // Дата не выбрана или не заполнена полностью — скрываем результат
+                    if (!lmpValue || lmpValue.length < 10) {
+                        resBox.style.display = "none";
                         return;
                     }
 
@@ -159,9 +150,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
                     const diffMs = now - lmp;
                     const diffDays = Math.floor(diffMs / (1000 * 60 * 60 * 24));
-                    
+
+                    // Дата в будущем — скрываем результат
                     if (diffDays < 0) {
-                        alert("Дата не может быть в будущем.");
+                        resBox.style.display = "none";
                         return;
                     }
 
@@ -171,13 +163,6 @@ document.addEventListener('DOMContentLoaded', () => {
                     const due = new Date(lmp);
                     due.setDate(due.getDate() + 280);
 
-                    function formatDate(d) {
-                        const dd = String(d.getDate()).padStart(2, "0");
-                        const mm = String(d.getMonth() + 1).padStart(2, "0");
-                        const yyyy = d.getFullYear();
-                        return dd + "." + mm + "." + yyyy;
-                    }
-
                     const vdm = getVDM(weeks);
 
                     resWeeks.innerText = weeks + " недель" + (days > 0 ? " " + days + " дней" : "");
@@ -185,7 +170,11 @@ document.addEventListener('DOMContentLoaded', () => {
                     resVdm.innerText = vdm;
 
                     resBox.style.display = "flex";
-                });
+                }
+
+                // Пересчет при любом изменении даты
+                inputLmp.addEventListener('input', recalc);
+                inputLmp.addEventListener('change', recalc);
             };
 
             // Изменен заголовок в шапке на "Срок, ПДР, ВДМ"
