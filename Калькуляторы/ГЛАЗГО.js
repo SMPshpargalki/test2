@@ -172,14 +172,18 @@ document.addEventListener('DOMContentLoaded', () => {
 
                 function updateTotal() {
                     let total = 0;
+                    let allSelected = true;
+
                     gcsData[currentGroup].rows.forEach((_, i) => {
                         const s = document.getElementById(`gcs-select-${i}`);
-                        total += parseInt(s.value) || 0;
+                        const v = parseInt(s.value) || 0;
+                        total += v;
+                        if (v === 0) allSelected = false;
                     });
 
                     totalEl.textContent = total;
 
-                    if (total > 0) {
+                    if (allSelected) {
                         resultBox.style.display = 'block';
                         let info = "";
                         let color = "";
@@ -193,6 +197,7 @@ document.addEventListener('DOMContentLoaded', () => {
                         resultBox.style.color = color;
                     } else {
                         resultBox.style.display = 'none';
+                        resultBox.textContent = '';
                     }
                 }
 
