@@ -57,7 +57,7 @@ document.addEventListener('DOMContentLoaded', () => {
                         gap: 8px;
                     }
                     .preg-label {
-                        font-size: 15px !important;
+                        font-size: 18px !important;
                         font-weight: 500;
                         color: var(--text-color);
                     }
@@ -68,7 +68,7 @@ document.addEventListener('DOMContentLoaded', () => {
                         border: 1px solid var(--panel-border);
                         background-color: var(--panel-bg);
                         color: var(--text-color);
-                        font-size: 16px;
+                        font-size: 18px;
                         outline: none;
                     }
                     .preg-results {
@@ -82,7 +82,7 @@ document.addEventListener('DOMContentLoaded', () => {
                         border-radius: 8px;
                     }
                     .preg-res-item {
-                        font-size: 15px;
+                        font-size: 18px;
                         line-height: 1.4;
                         color: var(--text-color);
                         border-bottom: 1px dashed var(--panel-border);
@@ -94,6 +94,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     }
                     .preg-res-highlight {
                         font-weight: bold;
+                        font-size: 19px;
                         color: var(--btn-main);
                     }
                 </style>
