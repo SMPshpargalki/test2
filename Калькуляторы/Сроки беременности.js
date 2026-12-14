@@ -31,7 +31,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.className = 'calculator-btn';
-        btn.textContent = 'Срок беременности и ВДМ';
+        btn.textContent = 'Срок беременности, ВДМ и ПДР';
         
         btn.addEventListener('click', () => {
             
