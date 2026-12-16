@@ -39,18 +39,25 @@ const КардиологияАлгоритмы = [
 // Логика создания зеленых кнопок
 document.addEventListener("DOMContentLoaded", () => {
     const container = document.getElementById("Кардиология_Алгоритмы"); 
-    
+
     if (!container) return;
 
     КардиологияАлгоритмы.forEach(item => {
         const btn = document.createElement("button");
         btn.className = "template-btn"; // Используем зеленый стиль
         btn.textContent = item.title;
-        
+
         btn.onclick = () => {
-            window.openAlgorithmPage(item.title, item.rows, "Кардиология");
+            // Пятый аргумент — примечание под таблицей (если задано в item.note)
+            window.openAlgorithmPage(
+                item.title,
+                item.rows,
+                "Кардиология",
+                undefined,
+                item.note
+            );
         };
-        
+
         container.appendChild(btn);
     });
 });
