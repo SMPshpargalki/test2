@@ -498,6 +498,19 @@ body.dark-theme .cross { background-color: #ffffff; }
     display: none !important;
 }
 
+#page-calculators .search-wrapper {
+    position: relative;
+    width: 100%;
+}
+
+#calculators-search-input {
+    padding-right: 40px;
+}
+
+#page-calculators .calculators-grid {
+    padding: 10px 20px 20px;
+}
+
 /* =========================================
    13. СТАРЫЕ СТИЛИ ДЛЯ КАЛЬКУЛЯТОРОВ
    ========================================= */
@@ -961,23 +974,6 @@ body.dark-theme .calc-search-btn {
 
 #page-single-calculator .btn-girl {
     background-color: #E24A90;
-}
-
-/* =========================================
-   19. ПОИСК НА СТРАНИЦЕ КАЛЬКУЛЯТОРОВ
-   (объединено с секцией 12 — дублирование убрано)
-   ========================================= */
-#page-calculators .search-wrapper {
-    position: relative;
-    width: 100%;
-}
-
-#calculators-search-input {
-    padding-right: 40px;
-}
-
-#page-calculators .calculators-grid {
-    padding: 10px 20px 20px;
 }
 
 /* =========================================
@@ -1474,7 +1470,6 @@ body:has(#page-algorithms-child-list[style*="display: block"]) .header-title-mai
     padding: 10px 20px 40px;
 }
 
-/* Заголовок документа: адаптирован под тему */
 .doc-title {
     text-align: center;
     font-weight: 700;
@@ -1527,7 +1522,6 @@ body:has(#page-algorithms-child-list[style*="display: block"]) .header-title-mai
     table-layout: fixed;
 }
 
-/* Документ-стиль: черные рамки, белый фон — лист всегда белый */
 .zoom-table-inner.doc-style th,
 .zoom-table-inner.doc-style td {
     border: 1px solid #000;
@@ -1553,7 +1547,6 @@ body:has(#page-algorithms-child-list[style*="display: block"]) .header-title-mai
     text-align: center;
 }
 
-/* Картинки в документе (шаблоны, шпаргалки, приложения) */
 .zoom-img-inner {
     transform-origin: 0 0;
     will-change: transform;
@@ -1565,8 +1558,6 @@ body:has(#page-algorithms-child-list[style*="display: block"]) .header-title-mai
     height: auto;
 }
 
-/* Контент шаблонов и шпаргалок внутри .app-doc-container:
-   обычный текст, переносы строк, картинки */
 .app-doc-container img {
     max-width: 100%;
     height: auto;
@@ -1591,4 +1582,105 @@ body:has(#page-algorithms-child-list[style*="display: block"]) .header-title-mai
         padding-left: 15px;
         padding-right: 15px;
     }
+}
+
+/* =========================================
+   31. ЛОГОТИП В ШАПКЕ (КЛИКАБЕЛЬНЫЙ)
+   ========================================= */
+.logo {
+    cursor: pointer;
+    user-select: none;
+    position: relative;
+    transition: transform 0.15s;
+}
+
+.logo:active {
+    transform: scale(0.92);
+}
+
+.logo-img {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    object-fit: cover;
+    display: block;
+    pointer-events: none;
+}
+
+.logo-img.hidden {
+    display: none;
+}
+
+/* =========================================
+   32. МОДАЛЬНОЕ ОКНО ВЫБОРА ЛОГОТИПА
+   ========================================= */
+.logo-choices {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+.logo-choice {
+    background: var(--panel-sub-bg);
+    border: 2px solid transparent;
+    border-radius: 10px;
+    padding: 8px;
+    cursor: pointer;
+    transition: border-color 0.2s, transform 0.1s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    aspect-ratio: 1 / 1;
+    overflow: hidden;
+    position: relative;
+}
+
+.logo-choice img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 8px;
+    display: block;
+}
+
+.logo-choice.active {
+    border-color: var(--btn-main);
+    box-shadow: 0 0 0 2px var(--btn-main) inset;
+}
+
+.logo-choice:active {
+    transform: scale(0.95);
+}
+
+.logo-choice-label {
+    position: absolute;
+    bottom: 4px;
+    left: 0;
+    right: 0;
+    text-align: center;
+    font-size: 11px;
+    color: var(--text-color);
+    background: rgba(255, 255, 255, 0.85);
+    padding: 2px 4px;
+    border-radius: 4px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+body.dark-theme .logo-choice-label {
+    background: rgba(0, 0, 0, 0.7);
+    color: #fff;
+}
+
+#logo-file-input {
+    width: 100%;
+    padding: 10px;
+    border: 1px dashed var(--panel-border);
+    border-radius: 8px;
+    background: var(--panel-sub-bg);
+    color: var(--text-color);
+    font-size: 15px;
+    cursor: pointer;
 }
