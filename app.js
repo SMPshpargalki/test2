@@ -841,7 +841,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // =========================================
     // 6.1. ОТКРЫТИЕ АЛГОРИТМА (ТАБЛИЦА С КАРУСЕЛЬЮ)
     // =========================================
-    window.openAlgorithmPage = function (title, rows, nosology, pageType) {
+    window.openAlgorithmPage = function (title, rows, nosology, pageType, note) {
         if (history.state && (history.state.page === 'algorithms-list' || history.state.page === 'algorithms-child-list')) {
             scrollPositions['algorithms-list-' + history.state.type + '-' + history.state.nosology] = getScrollTop();
         }
@@ -900,6 +900,11 @@ document.addEventListener('DOMContentLoaded', () => {
                     <div class="swipe-dot"></div>
                 </div>
             `;
+
+            // Примечание после таблицы обычным текстом
+            if (note) {
+                html += `<div class="algorithm-note">${note.replace(/\n/g, '<br>')}</div>`;
+            }
 
             algorithmRenderContainer.innerHTML = html;
 
