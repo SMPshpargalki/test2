@@ -312,9 +312,9 @@ document.addEventListener("DOMContentLoaded", () => {
         // Название шаблона
         btn.textContent = item.text;
 
-        // Открываем модальное окно с названием и содержимым
+              // Открываем шаблон на отдельной странице документа (как шпаргалки)
         btn.addEventListener("click", () => {
-            window.openModal(item.text, item.modal);
+            window.openTemplateDocPage(item);
         });
 
         container.appendChild(btn);
