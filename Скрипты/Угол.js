@@ -15,70 +15,70 @@
     // Все варианты из папки media/Угол/:
     // крест.png (по умолчанию) + 01.png ... 63.png
     const LOGO_CHOICES = [
-        { src: 'media/Угол/крест.png', label: 'Крест' },
-        { src: 'media/Угол/01.png', label: '01' },
-        { src: 'media/Угол/02.png', label: '02' },
-        { src: 'media/Угол/03.png', label: '03' },
-        { src: 'media/Угол/04.png', label: '04' },
-        { src: 'media/Угол/05.png', label: '05' },
-        { src: 'media/Угол/06.png', label: '06' },
-        { src: 'media/Угол/07.png', label: '07' },
-        { src: 'media/Угол/08.png', label: '08' },
-        { src: 'media/Угол/09.png', label: '09' },
-        { src: 'media/Угол/10.png', label: '10' },
-        { src: 'media/Угол/11.png', label: '11' },
-        { src: 'media/Угол/12.png', label: '12' },
-        { src: 'media/Угол/13.png', label: '13' },
-        { src: 'media/Угол/14.png', label: '14' },
-        { src: 'media/Угол/15.png', label: '15' },
-        { src: 'media/Угол/16.png', label: '16' },
-        { src: 'media/Угол/17.png', label: '17' },
-        { src: 'media/Угол/18.png', label: '18' },
-        { src: 'media/Угол/19.png', label: '19' },
-        { src: 'media/Угол/20.png', label: '20' },
-        { src: 'media/Угол/21.png', label: '21' },
-        { src: 'media/Угол/22.png', label: '22' },
-        { src: 'media/Угол/23.png', label: '23' },
-        { src: 'media/Угол/24.png', label: '24' },
-        { src: 'media/Угол/25.png', label: '25' },
-        { src: 'media/Угол/26.png', label: '26' },
-        { src: 'media/Угол/27.png', label: '27' },
-        { src: 'media/Угол/28.png', label: '28' },
-        { src: 'media/Угол/29.png', label: '29' },
-        { src: 'media/Угол/30.png', label: '30' },
-        { src: 'media/Угол/31.png', label: '31' },
-        { src: 'media/Угол/32.png', label: '32' },
-        { src: 'media/Угол/33.png', label: '33' },
-        { src: 'media/Угол/34.png', label: '34' },
-        { src: 'media/Угол/35.png', label: '35' },
-        { src: 'media/Угол/36.png', label: '36' },
-        { src: 'media/Угол/37.png', label: '37' },
-        { src: 'media/Угол/38.png', label: '38' },
-        { src: 'media/Угол/39.png', label: '39' },
-        { src: 'media/Угол/40.png', label: '40' },
-        { src: 'media/Угол/41.png', label: '41' },
-        { src: 'media/Угол/42.png', label: '42' },
-        { src: 'media/Угол/43.png', label: '43' },
-        { src: 'media/Угол/44.png', label: '44' },
-        { src: 'media/Угол/45.png', label: '45' },
-        { src: 'media/Угол/46.png', label: '46' },
-        { src: 'media/Угол/47.png', label: '47' },
-        { src: 'media/Угол/48.png', label: '48' },
-        { src: 'media/Угол/49.png', label: '49' },
-        { src: 'media/Угол/50.png', label: '50' },
-        { src: 'media/Угол/51.png', label: '51' },
-        { src: 'media/Угол/52.png', label: '52' },
-        { src: 'media/Угол/53.png', label: '53' },
-        { src: 'media/Угол/54.png', label: '54' },
-        { src: 'media/Угол/55.png', label: '55' },
-        { src: 'media/Угол/56.png', label: '56' },
-        { src: 'media/Угол/57.png', label: '57' },
-        { src: 'media/Угол/58.png', label: '58' },
-        { src: 'media/Угол/59.png', label: '59' },
-        { src: 'media/Угол/60.png', label: '60' },
-        { src: 'media/Угол/61.png', label: '61' },
-        { src: 'media/Угол/62.png', label: '62' },
-        { src: 'media/Угол/63.png', label: '63' }
+        { src: 'media/Угол/крест.png' },
+        { src: 'media/Угол/01.png' },
+        { src: 'media/Угол/02.png' },
+        { src: 'media/Угол/03.png' },
+        { src: 'media/Угол/04.png' },
+        { src: 'media/Угол/05.png' },
+        { src: 'media/Угол/06.png' },
+        { src: 'media/Угол/07.png' },
+        { src: 'media/Угол/08.png' },
+        { src: 'media/Угол/09.png' },
+        { src: 'media/Угол/10.png' },
+        { src: 'media/Угол/11.png' },
+        { src: 'media/Угол/12.png' },
+        { src: 'media/Угол/13.png' },
+        { src: 'media/Угол/14.png' },
+        { src: 'media/Угол/15.png' },
+        { src: 'media/Угол/16.png' },
+        { src: 'media/Угол/17.png' },
+        { src: 'media/Угол/18.png' },
+        { src: 'media/Угол/19.png' },
+        { src: 'media/Угол/20.png' },
+        { src: 'media/Угол/21.png' },
+        { src: 'media/Угол/22.png' },
+        { src: 'media/Угол/23.png' },
+        { src: 'media/Угол/24.png' },
+        { src: 'media/Угол/25.png' },
+        { src: 'media/Угол/26.png' },
+        { src: 'media/Угол/27.png' },
+        { src: 'media/Угол/28.png' },
+        { src: 'media/Угол/29.png' },
+        { src: 'media/Угол/30.png' },
+        { src: 'media/Угол/31.png' },
+        { src: 'media/Угол/32.png' },
+        { src: 'media/Угол/33.png' },
+        { src: 'media/Угол/34.png' },
+        { src: 'media/Угол/35.png' },
+        { src: 'media/Угол/36.png' },
+        { src: 'media/Угол/37.png' },
+        { src: 'media/Угол/38.png' },
+        { src: 'media/Угол/39.png' },
+        { src: 'media/Угол/40.png' },
+        { src: 'media/Угол/41.png' },
+        { src: 'media/Угол/42.png' },
+        { src: 'media/Угол/43.png' },
+        { src: 'media/Угол/44.png' },
+        { src: 'media/Угол/45.png' },
+        { src: 'media/Угол/46.png' },
+        { src: 'media/Угол/47.png' },
+        { src: 'media/Угол/48.png' },
+        { src: 'media/Угол/49.png' },
+        { src: 'media/Угол/50.png' },
+        { src: 'media/Угол/51.png' },
+        { src: 'media/Угол/52.png' },
+        { src: 'media/Угол/53.png' },
+        { src: 'media/Угол/54.png' },
+        { src: 'media/Угол/55.png' },
+        { src: 'media/Угол/56.png' },
+        { src: 'media/Угол/57.png' },
+        { src: 'media/Угол/58.png' },
+        { src: 'media/Угол/59.png' },
+        { src: 'media/Угол/60.png' },
+        { src: 'media/Угол/61.png' },
+        { src: 'media/Угол/62.png' },
+        { src: 'media/Угол/63.png' }
     ];
 
     function init() {
@@ -132,33 +132,22 @@
         function openLogoModal() {
             if (!logoChoicesEl) return;
 
-            // Строим сетку вариантов
+            // Строим сетку вариантов (только картинки, без подписей)
             logoChoicesEl.innerHTML = '';
             LOGO_CHOICES.forEach(choice => {
                 const item = document.createElement('div');
                 item.className = 'logo-choice';
-                item.title = choice.label;
 
                 const img = document.createElement('img');
                 img.src = choice.src;
-                img.alt = choice.label;
+                img.alt = '';
                 img.loading = 'lazy';
                 img.onerror = () => {
-                    // Если картинка не загрузилась — показываем подпись
-                    img.style.display = 'none';
-                    const fallback = document.createElement('span');
-                    fallback.style.fontSize = '12px';
-                    fallback.style.color = 'var(--text-color)';
-                    fallback.style.textAlign = 'center';
-                    fallback.textContent = choice.label;
-                    item.appendChild(fallback);
+                    // Если картинка не загрузилась — просто скрываем её,
+                    // без текстовой заглушки
+                    img.style.visibility = 'hidden';
                 };
                 item.appendChild(img);
-
-                const label = document.createElement('span');
-                label.className = 'logo-choice-label';
-                label.textContent = choice.label;
-                item.appendChild(label);
 
                 item.addEventListener('click', () => {
                     applyLogo(choice.src);
