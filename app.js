@@ -1635,17 +1635,9 @@ document.addEventListener('DOMContentLoaded', () => {
             globalSearchResults.appendChild(buildGlobalMatches(res.templates, 'template-btn'));
         }
 
-        // МКБ-10: зеленые кнопки кодов, клик открывает модальное окно
-        if (res.icd10.length) {
-            addGroupHeader('МКБ-10', () => { clearMainSearch(); window.goToIcd10Sections(); });
-            const wrap = document.createElement('div');
-            wrap.className = 'global-matches';
-            res.icd10.forEach(item => wrap.appendChild(createIcd10CodeButton(item)));
-            globalSearchResults.appendChild(wrap);
-        }
-
         // АЛГОРИТМЫ: если совпадения с обеих сторон — двойная красная
-        // кнопка с переключателем и подсветкой активной стороны
+        // кнопка с переключателем и подсветкой активной стороны.
+        // Группа идет сразу после шаблонов — как в главном меню
         const algTotal = res.algAdult.length + res.algChild.length;
         if (algTotal) {
             if (res.algAdult.length && res.algChild.length) {
@@ -1689,6 +1681,16 @@ document.addEventListener('DOMContentLoaded', () => {
                     buildGlobalMatches(isAdult ? res.algAdult : res.algChild, 'template-btn')
                 );
             }
+        }
+
+        // МКБ-10: зеленые кнопки кодов, клик открывает модальное окно.
+        // Группа идет после алгоритмов — как в главном меню
+        if (res.icd10.length) {
+            addGroupHeader('МКБ-10', () => { clearMainSearch(); window.goToIcd10Sections(); });
+            const wrap = document.createElement('div');
+            wrap.className = 'global-matches';
+            res.icd10.forEach(item => wrap.appendChild(createIcd10CodeButton(item)));
+            globalSearchResults.appendChild(wrap);
         }
 
         // ПРИЛОЖЕНИЯ К АЛГОРИТМАМ
