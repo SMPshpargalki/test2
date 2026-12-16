@@ -1762,11 +1762,11 @@ body:has(#page-algorithms-child-list[style*="display: block"]) .header-title-mai
    34. ПРИМЕЧАНИЕ ПОД ТАБЛИЦЕЙ АЛГОРИТМА
    ========================================= */
 .algorithm-note {
-    padding: 12px 15px;
+    padding: 14px 15px;
     font-size: 14px;
     line-height: 1.45;
     color: var(--text-color);
     background-color: var(--panel-bg);
     border-top: 1px solid var(--panel-border);
-    flex-shrink: 0;
+    box-sizing: border-box;
 }
