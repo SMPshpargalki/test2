@@ -98,8 +98,15 @@ document.addEventListener("DOMContentLoaded", () => {
         btn.textContent = item.title;
         
         btn.onclick = () => {
-            // Передаем тип 'child', чтобы в истории сохранилось правильное состояние
-            window.openAlgorithmPage(item.title, item.rows, "Анестезиология и реаниматология", "child");
+            // Передаем тип 'child', чтобы в истории сохранилось правильное состояние.
+            // Пятый аргумент — примечание под таблицей (если задано в item.note)
+            window.openAlgorithmPage(
+                item.title,
+                item.rows,
+                "Анестезиология и реаниматология",
+                "child",
+                item.note
+            );
         };
         
         container.appendChild(btn);
