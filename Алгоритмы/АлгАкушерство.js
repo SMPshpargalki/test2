@@ -24,18 +24,25 @@ const АкушерствоАлгоритмы = [
 // Логика создания зеленых кнопок
 document.addEventListener("DOMContentLoaded", () => {
     const container = document.getElementById("Акушерство_и_гинекология_Алгоритмы"); 
-    
+
     if (!container) return;
 
     АкушерствоАлгоритмы.forEach(item => {
         const btn = document.createElement("button");
         btn.className = "template-btn"; // Используем зеленый стиль
         btn.textContent = item.title;
-        
+
         btn.onclick = () => {
-            window.openAlgorithmPage(item.title, item.rows, "Акушерство и гинекология");
+            // Пятый аргумент — примечание под таблицей (если задано в item.note)
+            window.openAlgorithmPage(
+                item.title,
+                item.rows,
+                "Акушерство и гинекология",
+                undefined,
+                item.note
+            );
         };
-        
+
         container.appendChild(btn);
     });
 });
