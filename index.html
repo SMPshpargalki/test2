@@ -51,7 +51,7 @@
                 <button class="menu-btn" id="apps-menu-btn" type="button" data-title="Приложения к алгоритмам">Приложения к алгоритмам</button>
                 <button class="menu-btn" id="shpargalki-menu-btn" type="button" data-title="Шпаргалки">Шпаргалки</button>
                 <button class="menu-btn" id="calculators-menu-btn" type="button" data-title="Калькуляторы">Калькуляторы</button>
-                <button class="menu-btn" type="button" data-title="Установка приложения на телефон">Установка приложения на телефон</button>
+                <button class="menu-btn" id="install-menu-btn" type="button" data-title="Установка приложения на телефон">Установка приложения на телефон</button>
             </main>
             <!-- РЕЗУЛЬТАТЫ ГЛОБАЛЬНОГО ПОИСКА (заменяют меню при вводе) -->
             <div id="global-search-results" class="global-search-results"></div>
@@ -326,6 +326,38 @@
                  шаблоны, шпаргалки, приложения, схемы и таблицы -->
         </div>
 
+        <!-- СТРАНИЦА 12: УСТАНОВКА ПРИЛОЖЕНИЯ НА ТЕЛЕФОН -->
+        <div id="page-install" style="display: none;">
+            <div class="install-container">
+                <p class="install-text">
+                    Что бы установить данное приложение на экран телефона, нужно сделать следующее:
+                </p>
+
+                <h3 class="install-subtitle">Для iPhone</h3>
+                <ol class="install-list">
+                    <li>Открыть этот сайт через Safari</li>
+                    <li>Нажать кнопку «Поделиться»</li>
+                    <li>Нажать кнопку «На экран домой»</li>
+                </ol>
+
+                <h3 class="install-subtitle">Для Android</h3>
+                <ol class="install-list">
+                    <li>Открыть этот сайт через Chrome</li>
+                    <li>Нажать кнопку меню в верхнем правом углу</li>
+                    <li>Нажать кнопку «Добавить на гл. экран»</li>
+                </ol>
+
+                <div class="install-url-block">
+                    <span class="install-url-label">Ссылка на приложение:</span>
+                    <span class="install-url-text" id="install-url-text"></span>
+                </div>
+
+                <button type="button" class="install-copy-btn" id="install-copy-btn">
+                    Скопировать ссылку
+                </button>
+            </div>
+        </div>
+
     </div>
 
     <!-- МОДАЛЬНОЕ ОКНО -->
@@ -427,6 +459,9 @@
 
     <!-- Скрипт логотипа (угол в шапке) -->
     <script src="Скрипты/Угол.js"></script>
+
+    <!-- Скрипт страницы установки приложения -->
+    <script src="Скрипты/Установка.js"></script>
 
     <script src="app.js"></script>
 </body>
