@@ -83,7 +83,14 @@ document.addEventListener("DOMContentLoaded", () => {
         btn.textContent = item.title;
         
         btn.onclick = () => {
-            window.openAlgorithmPage(item.title, item.rows, "Травматология");
+            // Пятый аргумент — примечание под таблицей (если задано в item.note)
+            window.openAlgorithmPage(
+                item.title,
+                item.rows,
+                "Травматология",
+                undefined,
+                item.note
+            );
         };
         
         container.appendChild(btn);
