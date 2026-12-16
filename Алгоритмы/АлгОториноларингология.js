@@ -14,18 +14,25 @@ const ОториноларингологияАлгоритмы = [
 // Логика создания зеленых кнопок
 document.addEventListener("DOMContentLoaded", () => {
     const container = document.getElementById("Оториноларингология_Алгоритмы"); 
-    
+
     if (!container) return;
 
     ОториноларингологияАлгоритмы.forEach(item => {
         const btn = document.createElement("button");
         btn.className = "template-btn"; // Используем зеленый стиль
         btn.textContent = item.title;
-        
+
         btn.onclick = () => {
-            window.openAlgorithmPage(item.title, item.rows, "Оториноларингология");
+            // Пятый аргумент — примечание под таблицей (если задано в item.note)
+            window.openAlgorithmPage(
+                item.title,
+                item.rows,
+                "Оториноларингология",
+                undefined,
+                item.note
+            );
         };
-        
+
         container.appendChild(btn);
     });
 });
