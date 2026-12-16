@@ -388,8 +388,10 @@ document.addEventListener("DOMContentLoaded", () => {
         // Название кнопки
         btn.textContent = item.text;
 
-        // Открытие модального окна
-        btn.onclick = () => openModal(item.text, item.modal);
+        // Открываем шаблон на отдельной странице документа (как шпаргалки)
+        btn.addEventListener("click", () => {
+            window.openTemplateDocPage(item);
+        });
 
         container.appendChild(btn);
     });
