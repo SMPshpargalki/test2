@@ -48,8 +48,15 @@ document.addEventListener("DOMContentLoaded", () => {
         btn.textContent = item.title;
         
         btn.onclick = () => {
-            // Передаем тип 'child', чтобы при возврате назад открывался список детских алгоритмов
-            window.openAlgorithmPage(item.title, item.rows, "Общая педиатрия", "child");
+            // Передаем тип 'child', чтобы при возврате назад открывался список детских алгоритмов.
+            // Пятый аргумент — примечание под таблицей (если задано в item.note)
+            window.openAlgorithmPage(
+                item.title,
+                item.rows,
+                "Общая педиатрия",
+                "child",
+                item.note
+            );
         };
         
         container.appendChild(btn);
