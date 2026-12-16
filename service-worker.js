@@ -5,7 +5,8 @@ const ASSETS = [
   './style.css',
   './app.js',
   './manifest.json',
-  './media/icon.png'
+  './media/icon.png',
+  './media/ВИЧ1.jpg'
 ];
 
 // Установка — кешируем все файлы
