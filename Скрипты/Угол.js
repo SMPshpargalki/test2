@@ -18,7 +18,6 @@
         { src: 'media/Угол/крест.png' },
         { src: 'media/Угол/01.png' },
         { src: 'media/Угол/02.png' },
-        { src: 'media/icon.png' },
         { src: 'media/Угол/03.png' },
         { src: 'media/Угол/04.png' },
         { src: 'media/Угол/05.png' },
