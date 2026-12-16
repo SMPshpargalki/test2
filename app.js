@@ -920,18 +920,26 @@ document.addEventListener('DOMContentLoaded', () => {
             let touchStartY = 0;
             let currentSlide = 0;
 
-            // Показ примечания при прокрутке таблицы до конца
+            // Показ примечания при прокрутке таблицы до конца.
+            // Показываем один раз и больше не скрываем — иначе из-за
+            // изменения высоты контейнера начинаются прыжки.
             if (noteEl) {
+                let noteShown = false;
+
                 const checkNoteVisibility = () => {
+                    if (noteShown) return;
+
+                    // Если таблица уже помещается целиком (короткая) —
+                    // показываем примечание сразу
+                    const fitsWithoutScroll = scrollWrapper.scrollHeight <= scrollWrapper.clientHeight + 1;
                     const atBottom = scrollWrapper.scrollTop + scrollWrapper.clientHeight >= scrollWrapper.scrollHeight - 10;
-                    if (atBottom) {
-                        if (noteEl.style.display !== 'block') {
-                            noteEl.style.display = 'block';
-                        }
-                    } else {
-                        if (noteEl.style.display !== 'none') {
-                            noteEl.style.display = 'none';
-                        }
+
+                    if (atBottom || fitsWithoutScroll) {
+                        noteShown = true;
+                        noteEl.style.display = 'block';
+                        requestAnimationFrame(() => {
+                            scrollWrapper.scrollTop = scrollWrapper.scrollHeight;
+                        });
                     }
                 };
 
