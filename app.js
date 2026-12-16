@@ -385,7 +385,6 @@ document.addEventListener('DOMContentLoaded', () => {
         const pageAppDocEl = document.getElementById('page-app-doc');
         if (pageAppDocEl) pageAppDocEl.style.display = 'none';
 
-        // Страница установки приложения
         const pageInstallEl = document.getElementById('page-install');
         if (pageInstallEl) pageInstallEl.style.display = 'none';
 
@@ -893,6 +892,14 @@ document.addEventListener('DOMContentLoaded', () => {
             html += `
                         </tbody>
                     </table>
+                `;
+
+            // Примечание внутри скролл-обёртки, под таблицей, изначально скрыто
+            if (note) {
+                html += `<div class="algorithm-note" id="algorithm-note" style="display: none;">${note.replace(/\n/g, '<br>')}</div>`;
+            }
+
+            html += `
                 </div>
 
                 <div class="swipe-indicator-container">
@@ -901,21 +908,36 @@ document.addEventListener('DOMContentLoaded', () => {
                 </div>
             `;
 
-            // Примечание после таблицы обычным текстом
-            if (note) {
-                html += `<div class="algorithm-note">${note.replace(/\n/g, '<br>')}</div>`;
-            }
-
             algorithmRenderContainer.innerHTML = html;
 
             const headerText = algorithmRenderContainer.querySelector('#active-header-text');
             const dots = algorithmRenderContainer.querySelectorAll('.swipe-dot');
             const slideContents = algorithmRenderContainer.querySelectorAll('.slide-content');
             const scrollWrapper = algorithmRenderContainer.querySelector('.algorithm-scroll-wrapper');
+            const noteEl = algorithmRenderContainer.querySelector('#algorithm-note');
 
             let touchStartX = 0;
             let touchStartY = 0;
             let currentSlide = 0;
+
+            // Показ примечания при прокрутке таблицы до конца
+            if (noteEl) {
+                const checkNoteVisibility = () => {
+                    const atBottom = scrollWrapper.scrollTop + scrollWrapper.clientHeight >= scrollWrapper.scrollHeight - 10;
+                    if (atBottom) {
+                        if (noteEl.style.display !== 'block') {
+                            noteEl.style.display = 'block';
+                        }
+                    } else {
+                        if (noteEl.style.display !== 'none') {
+                            noteEl.style.display = 'none';
+                        }
+                    }
+                };
+
+                scrollWrapper.addEventListener('scroll', checkNoteVisibility, { passive: true });
+                setTimeout(checkNoteVisibility, 50);
+            }
 
             function updateSlide(index) {
                 currentSlide = index;
