@@ -1,6 +1,6 @@
 // =========================================
 // УСТАНОВКА ПРИЛОЖЕНИЯ НА ТЕЛЕФОН
-// Кнопка в главном меню открывает страницу с инструкцией и ссылкой.
+// Кнопка в главном меню открывает страницу с инструкцией.
 // По нажатию на синюю кнопку ссылка копируется в буфер обмена.
 // =========================================
 
@@ -13,7 +13,6 @@
         const installMenuBtn = document.getElementById('install-menu-btn');
         const pageInstall = document.getElementById('page-install');
         const installCopyBtn = document.getElementById('install-copy-btn');
-        const installUrlText = document.getElementById('install-url-text');
 
         if (!installMenuBtn || !pageInstall) {
             console.warn('[Установка] Элементы страницы установки не найдены — скрипт не активен.');
@@ -50,8 +49,6 @@
             if (headerLogo) headerLogo.style.display = 'none';
             if (themeToggle) themeToggle.style.display = 'none';
 
-            if (installUrlText) installUrlText.textContent = INSTALL_URL;
-
             resetScroll();
             history.pushState({ page: 'install' }, '', '#install');
         }
@@ -69,6 +66,7 @@
             }
 
             if (!ok) {
+                // Fallback для старых браузеров
                 const ta = document.createElement('textarea');
                 ta.value = INSTALL_URL;
                 ta.style.position = 'fixed';
