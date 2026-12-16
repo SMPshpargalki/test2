@@ -751,7 +751,9 @@ document.addEventListener("DOMContentLoaded", () => {
         btn.className = "template-btn"; 
         btn.textContent = item.text;
 
-        btn.onclick = () => window.openModal(item.text, item.modal);
+        // Открываем шаблон на отдельной странице документа,
+        // как шпаргалки (раньше было window.openModal)
+        btn.onclick = () => window.openTemplateDocPage(item);
 
         container.appendChild(btn);
     });
