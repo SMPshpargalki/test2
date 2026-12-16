@@ -103,7 +103,14 @@ document.addEventListener("DOMContentLoaded", () => {
         
         btn.onclick = () => {
             // Третий аргумент — нозология: она попадет в шапку справа от «Назад»
-            window.openAlgorithmPage(item.title, item.rows, "Терапия");
+            // Пятый аргумент — примечание под таблицей (если задано в item.note)
+            window.openAlgorithmPage(
+                item.title,
+                item.rows,
+                "Терапия",
+                undefined,
+                item.note
+            );
         };
         
         container.appendChild(btn);
