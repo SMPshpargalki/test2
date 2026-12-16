@@ -19,18 +19,25 @@ const НеврологияАлгоритмы = [
 // Логика создания зеленых кнопок
 document.addEventListener("DOMContentLoaded", () => {
     const container = document.getElementById("Неврология_Алгоритмы"); 
-    
+
     if (!container) return;
 
     НеврологияАлгоритмы.forEach(item => {
         const btn = document.createElement("button");
         btn.className = "template-btn"; // Используем зеленый стиль
         btn.textContent = item.title;
-        
+
         btn.onclick = () => {
-            window.openAlgorithmPage(item.title, item.rows, "Неврология");
+            // Пятый аргумент — примечание под таблицей (если задано в item.note)
+            window.openAlgorithmPage(
+                item.title,
+                item.rows,
+                "Неврология",
+                undefined,
+                item.note
+            );
         };
-        
+
         container.appendChild(btn);
     });
 });
