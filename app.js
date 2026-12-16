@@ -200,7 +200,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // Хранилище позиций скролла для возврата назад
     // Ключи: 'main', 'icd10-sections', 'icd10-sublist-<subId>',
     // 'algorithms-list-<type>-<nosology>', 'algorithms', 'algorithms-child',
-    // 'templates', 'templates-list', 'apps', 'shpargalki' и т.п.
+    // 'templates', 'templates-list', 'apps', 'shpargalki', 'calculators' и т.п.
     const scrollPositions = {};
 
     // Текущая позиция скролла: скроллится контейнер .app-content
@@ -318,7 +318,11 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
-    function showCalculatorsPage() {
+    // restoreScroll = true — вернуться на сохраненную позицию
+    // (системная "назад" из калькулятора), false — показать с начала.
+    // При возврате фильтр не сбрасываем — иначе высота списка изменится
+    // и сохраненная позиция собьется.
+    function showCalculatorsPage(restoreScroll) {
         hideAllPages();
         if (pageCalculators) pageCalculators.style.display = 'block';
         if (headerTitle) headerTitle.textContent = 'Калькуляторы';
@@ -326,8 +330,15 @@ document.addEventListener('DOMContentLoaded', () => {
         if (backBtn) backBtn.style.display = 'block';
         if (headerLogo) headerLogo.style.display = 'none';
         if (themeToggle) themeToggle.style.display = 'none';
-        if (calculatorsSearchInput) { calculatorsSearchInput.value = ''; filterCalculators(); }
-        resetPageScroll();
+        if (!restoreScroll && calculatorsSearchInput) {
+            calculatorsSearchInput.value = '';
+            filterCalculators();
+        }
+        if (restoreScroll && typeof scrollPositions['calculators'] === 'number') {
+            setScrollTop(scrollPositions['calculators']);
+        } else {
+            resetPageScroll();
+        }
     }
 
     // restoreScroll = true — вернуться на сохраненную позицию
@@ -396,15 +407,16 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         // ПАМЯТЬ СКРОЛЛА: перед скрытием запоминаем позицию страниц
-        // алгоритмов, шаблонов, приложений и шпаргалок, чтобы вернуться
-        // на то же место
+        // алгоритмов, шаблонов, приложений, шпаргалок и калькуляторов,
+        // чтобы вернуться на то же место
         const scrollKeys = {
             'algorithms': 'page-algorithms',
             'algorithms-child': 'page-algorithms-child',
             'templates': 'page-templates',
             'templates-list': 'page-templates-list',
             'apps': 'page-apps',
-            'shpargalki': 'page-shpargalki'
+            'shpargalki': 'page-shpargalki',
+            'calculators': 'page-calculators'
         };
         Object.keys(scrollKeys).forEach(key => {
             const el = document.getElementById(scrollKeys[key]);
@@ -475,7 +487,7 @@ document.addEventListener('DOMContentLoaded', () => {
     };
 
     window.goToCalculators = function () {
-        showCalculatorsPage();
+        showCalculatorsPage(false);
         history.pushState({ page: 'calculators' }, '', '#calculators');
     };
 
@@ -2066,7 +2078,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // =========================================
     window.addEventListener('popstate', () => {
         if (templateModal && templateModal.style.display === 'flex') { closeModalUI(); return; }
-        if (pageSingleCalculator && pageSingleCalculator.style.display === 'block') { showCalculatorsPage(); return; }
+        if (pageSingleCalculator && pageSingleCalculator.style.display === 'block') { showCalculatorsPage(true); return; }
 
         // Возврат из алгоритма — в список его нозологии,
         // на страницу синих кнопок или в меню с результатами поиска
