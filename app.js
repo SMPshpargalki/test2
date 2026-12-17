@@ -17,12 +17,14 @@ document.addEventListener('DOMContentLoaded', () => {
     const algorithmsChildSearchInput = document.getElementById('algorithms-child-search-input');
     const clearAlgorithmsChildSearchBtn = document.getElementById('clear-algorithms-child-search');
 
+    // МКБ-10: поиск на странице разделов
     const icd10SearchInput = document.getElementById('icd10-search-input');
     const clearIcd10SearchBtn = document.getElementById('clear-icd10-search');
 
     const pageMain = document.getElementById('page-main');
     const pageTemplates = document.getElementById('page-templates');
 
+    // Страница списка шаблонов нозологии (зеленые кнопки, как МКБ-10)
     const pageTemplatesList = document.getElementById('page-templates-list');
     const templatesListContent = document.getElementById('templates-list-content');
     const templatesStore = document.getElementById('templates-stores');
@@ -32,9 +34,11 @@ document.addEventListener('DOMContentLoaded', () => {
     const pageAlgorithms = document.getElementById('page-algorithms');
     const pageAlgorithmsChild = document.getElementById('page-algorithms-child');
 
+    // Приложения к алгоритмам
     const pageApps = document.getElementById('page-apps');
     const appsList = document.getElementById('apps-list');
 
+    // Страницы списков алгоритмов нозологии
     const pageAlgorithmsList = document.getElementById('page-algorithms-list');
     const pageAlgorithmsChildList = document.getElementById('page-algorithms-child-list');
     const algorithmsListContent = document.getElementById('algorithms-list-content');
@@ -42,6 +46,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const algorithmsStore = document.getElementById('algorithms-stores');
     const algorithmsChildStore = document.getElementById('algorithms-stores-child');
 
+    // МКБ-10
     const pageIcd10Sections = document.getElementById('page-icd10-sections');
     const pageIcd10List = document.getElementById('page-icd10-list');
     const icd10ListContent = document.getElementById('icd10-list-content');
@@ -833,151 +838,11 @@ document.addEventListener('DOMContentLoaded', () => {
     };
 
     // =========================================
-    // 6.0. КЛИКАБЕЛЬНЫЕ ССЫЛКИ "См. алгоритм «...»"
-    // Текст ссылки остаётся исходным. Под ним скрывается id
-    // (data-alg-id), по которому идёт переход при клике.
-    // =========================================
-    function makeAlgorithmLinksClickable(container) {
-        if (!container) return;
-
-        const re = /См\.\s*алгоритм\s*[«"]([^»"]+)[»"]/g;
-
-        // Собираем кнопки алгоритмов и карту title → id
-        const allButtons = Array.from(
-            document.querySelectorAll(
-                '#algorithms-stores .template-btn, #algorithms-stores-child .template-btn'
-            )
-        );
-
-        const idByTitle = {};
-        allButtons.forEach(btn => {
-            const id = btn.dataset.algId;
-            const title = btn.textContent.trim();
-            if (id && title) {
-                idByTitle[title.toLowerCase()] = id;
-            }
-        });
-
-        // Поиск кнопки по id (data-alg-id)
-        function findButtonById(id) {
-            if (!id) return null;
-            const idLower = id.toLowerCase();
-            return allButtons.find(btn =>
-                btn.dataset.algId && btn.dataset.algId.toLowerCase() === idLower
-            ) || null;
-        }
-
-        // Обход текстовых узлов
-        const walker = document.createTreeWalker(
-            container,
-            NodeFilter.SHOW_TEXT,
-            null,
-            false
-        );
-
-        const textNodes = [];
-        let node;
-        while ((node = walker.nextNode())) {
-            if (node.nodeValue && re.test(node.nodeValue)) {
-                textNodes.push(node);
-            }
-            re.lastIndex = 0;
-        }
-
-        textNodes.forEach(textNode => {
-            const text = textNode.nodeValue;
-            re.lastIndex = 0;
-
-            let match;
-            let lastIndex = 0;
-            const frag = document.createDocumentFragment();
-            let hasMatch = false;
-
-            while ((match = re.exec(text)) !== null) {
-                hasMatch = true;
-
-                if (match.index > lastIndex) {
-                    frag.appendChild(document.createTextNode(text.slice(lastIndex, match.index)));
-                }
-
-                const fullText = match[0];          // "См. алгоритм «Успешная ...»"
-                const ref = match[1].trim();        // "Успешная ..."
-                const refLower = ref.toLowerCase();
-
-                // Ищем id по названию из карты
-                const algId = idByTitle[refLower] || null;
-
-                const span = document.createElement('span');
-                span.textContent = fullText;        // текст не меняем
-
-                if (algId) {
-                    // Под текстом прячем id — пользователь его не видит
-                    span.dataset.algId = algId;
-                    span.className = 'alg-ref-link';
-                    span.setAttribute('role', 'link');
-                    span.setAttribute('tabindex', '0');
-
-                    const openByLink = () => {
-                        // При клике ищем кнопку по id (скрытому в data-alg-id)
-                        const btn = findButtonById(span.dataset.algId);
-                        if (btn) {
-                            btn.click();
-                        } else {
-                            console.warn('[Алгоритмы] Не найдена кнопка по id:', span.dataset.algId, 'ref:', ref);
-                        }
-                    };
-
-                    span.addEventListener('click', (e) => {
-                        e.stopPropagation();
-                        openByLink();
-                    });
-                    span.addEventListener('keydown', (e) => {
-                        if (e.key === 'Enter' || e.key === ' ') {
-                            e.preventDefault();
-                            openByLink();
-                        }
-                    });
-                } else {
-                    // Алгоритм ещё не добавлен — некликабельная пометка
-                    span.className = 'alg-ref-link-missing';
-                    span.title = 'Алгоритм ещё не добавлен';
-                }
-
-                frag.appendChild(span);
-                lastIndex = match.index + match[0].length;
-            }
-
-            if (!hasMatch) return;
-
-            if (lastIndex < text.length) {
-                frag.appendChild(document.createTextNode(text.slice(lastIndex)));
-            }
-
-            textNode.parentNode.replaceChild(frag, textNode);
-        });
-    }
-
-    // =========================================
     // 6.1. ОТКРЫТИЕ АЛГОРИТМА (ТАБЛИЦА С КАРУСЕЛЬЮ)
     // =========================================
     window.openAlgorithmPage = function (title, rows, nosology, pageType, note) {
-        const fromState = history.state || {};
-
-        if (fromState.page === 'algorithms-list' || fromState.page === 'algorithms-child-list') {
-            scrollPositions['algorithms-list-' + fromState.type + '-' + fromState.nosology] = getScrollTop();
-        }
-
-        let fromStack = [];
-        if (Array.isArray(fromState.fromStack) && fromState.fromStack.length > 0) {
-            fromStack = fromState.fromStack.slice();
-        } else if (fromState.page) {
-            fromStack = [{
-                page: fromState.page,
-                type: fromState.type || null,
-                nosology: fromState.nosology || null,
-                title: fromState.title || null,
-                pageType: fromState.pageType || null
-            }];
+        if (history.state && (history.state.page === 'algorithms-list' || history.state.page === 'algorithms-child-list')) {
+            scrollPositions['algorithms-list-' + history.state.type + '-' + history.state.nosology] = getScrollTop();
         }
 
         hideAllPages();
@@ -1029,6 +894,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     </table>
                 `;
 
+            // Примечание внутри скролл-обёртки, под таблицей, изначально скрыто
             if (note) {
                 html += `<div class="algorithm-note" id="algorithm-note" style="display: none;">${note.replace(/\n/g, '<br>')}</div>`;
             }
@@ -1044,8 +910,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
             algorithmRenderContainer.innerHTML = html;
 
-            makeAlgorithmLinksClickable(algorithmRenderContainer);
-
             const headerText = algorithmRenderContainer.querySelector('#active-header-text');
             const dots = algorithmRenderContainer.querySelectorAll('.swipe-dot');
             const slideContents = algorithmRenderContainer.querySelectorAll('.slide-content');
@@ -1056,12 +920,17 @@ document.addEventListener('DOMContentLoaded', () => {
             let touchStartY = 0;
             let currentSlide = 0;
 
+            // Показ примечания при прокрутке таблицы до конца.
+            // Показываем один раз и больше не скрываем — иначе из-за
+            // изменения высоты контейнера начинаются прыжки.
             if (noteEl) {
                 let noteShown = false;
 
                 const checkNoteVisibility = () => {
                     if (noteShown) return;
 
+                    // Если таблица уже помещается целиком (короткая) —
+                    // показываем примечание сразу
                     const fitsWithoutScroll = scrollWrapper.scrollHeight <= scrollWrapper.clientHeight + 1;
                     const atBottom = scrollWrapper.scrollTop + scrollWrapper.clientHeight >= scrollWrapper.scrollHeight - 10;
 
@@ -1131,16 +1000,11 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         resetPageScroll();
-
-        const stateObj = {
-            page: pageType === 'child' ? 'single-algorithm-child' : 'single-algorithm',
-            title: title || null,
-            nosology: nosology || null,
-            pageType: pageType || null,
-            fromStack: fromStack
-        };
-
-        history.pushState(stateObj, '', pageType === 'child' ? '#algorithm-child' : '#algorithm');
+        if (pageType === 'child') {
+            history.pushState({ page: 'single-algorithm-child' }, '', '#algorithm-child');
+        } else {
+            history.pushState({ page: 'single-algorithm' }, '', '#algorithm');
+        }
     };
 
     // =========================================
@@ -2070,60 +1934,9 @@ document.addEventListener('DOMContentLoaded', () => {
         if (templateModal && templateModal.style.display === 'flex') { closeModalUI(); return; }
         if (pageSingleCalculator && pageSingleCalculator.style.display === 'block') { showCalculatorsPage(true); return; }
 
-        // === ВОЗВРАТ ИЗ АЛГОРИТМА (в т.ч. по цепочке) ===
         if (pageSingleAlgorithm && pageSingleAlgorithm.style.display === 'block') {
             const st = history.state || {};
-
-            if (Array.isArray(st.fromStack) && st.fromStack.length > 0) {
-                const prev = st.fromStack[st.fromStack.length - 1];
-
-                if (prev.page === 'single-algorithm' || prev.page === 'single-algorithm-child') {
-                    const found = findAlgorithmByTitle(prev.title);
-                    if (found) {
-                        const newStack = st.fromStack.slice(0, -1);
-                        history.replaceState(
-                            {
-                                page: prev.page,
-                                title: prev.title,
-                                nosology: prev.nosology,
-                                pageType: prev.pageType,
-                                fromStack: newStack
-                            },
-                            '',
-                            location.href
-                        );
-                        window.openAlgorithmPage(
-                            found.title, found.rows, found.nosology, found.pageType, found.note
-                        );
-                        return;
-                    }
-                }
-
-                if (prev.page === 'algorithms-list' || prev.page === 'algorithms-child-list') {
-                    window.openAlgorithmsList(prev.type || 'adult', prev.nosology, true);
-                    return;
-                }
-                if (prev.page === 'algorithms-child') {
-                    showAlgorithmsChildPage(true);
-                    return;
-                }
-                if (prev.page === 'algorithms') {
-                    showAlgorithmsPage(true);
-                    return;
-                }
-                if (prev.page === 'root' || prev.page === 'main') {
-                    showMainPage(true);
-                    return;
-                }
-            }
-
-            if (st.from && (st.from.page === 'algorithms-list' || st.from.page === 'algorithms-child-list')) {
-                window.openAlgorithmsList(st.from.type || 'adult', st.from.nosology, true);
-            } else if (st.from && st.from.page === 'algorithms-child') {
-                showAlgorithmsChildPage(true);
-            } else if (st.from && st.from.page === 'algorithms') {
-                showAlgorithmsPage(true);
-            } else if (st.page === 'algorithms-list' || st.page === 'algorithms-child-list') {
+            if (st.page === 'algorithms-list' || st.page === 'algorithms-child-list') {
                 window.openAlgorithmsList(st.type || 'adult', st.nosology, true);
             } else if (st.page === 'algorithms-child') {
                 showAlgorithmsChildPage(true);
@@ -2210,31 +2023,6 @@ document.addEventListener('DOMContentLoaded', () => {
                 window.open(e.target.src, '_blank');
             }
         });
-    }
-
-    // =========================================
-    // 18. ПОИСК АЛГОРИТМА ПО TITLE (для возврата по цепочке)
-    // =========================================
-    function findAlgorithmByTitle(title) {
-        if (!title) return null;
-        const buttons = document.querySelectorAll(
-            '#algorithms-stores .template-btn, #algorithms-stores-child .template-btn'
-        );
-        const titleLower = title.trim().toLowerCase();
-        let result = null;
-        buttons.forEach(btn => {
-            if (result) return;
-            if (btn.textContent.trim().toLowerCase() === titleLower) result = btn;
-        });
-        if (!result) return null;
-
-        const isChild = !!result.closest('#algorithms-stores-child');
-        const container = result.closest('.accordion-content');
-        let nosology = '';
-        if (container && container.id) {
-            nosology = container.id.replace(/_Алгоритмы$/, '').replace(/_/g, ' ');
-        }
-        return { title: result.textContent.trim(), nosology, pageType: isChild ? 'child' : undefined };
     }
 
     console.log('СМП Шпаргалки: JavaScript успешно загружен.');
