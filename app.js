@@ -835,10 +835,33 @@ document.addEventListener('DOMContentLoaded', () => {
     // =========================================
     // 6.0. КЛИКАБЕЛЬНЫЕ ССЫЛКИ "См. алгоритм «...»"
     // =========================================
+    function buildAlgorithmIdMap() {
+        const map = {};
+        const buttons = document.querySelectorAll(
+            '#algorithms-stores .template-btn, #algorithms-stores-child .template-btn'
+        );
+        buttons.forEach(btn => {
+            const id = btn.dataset.algId;
+            const title = btn.textContent.trim();
+            if (id && title) {
+                map[title.toLowerCase()] = id;
+            }
+            const aliases = btn.dataset.aliases;
+            if (id && aliases) {
+                aliases.split('|').forEach(a => {
+                    const k = a.trim().toLowerCase();
+                    if (k) map[k] = id;
+                });
+            }
+        });
+        return map;
+    }
+
     function makeAlgorithmLinksClickable(container) {
         if (!container) return;
 
         const re = /См\.\s*алгоритм\s*[«"]([^»"]+)[»"]/g;
+        const idMap = buildAlgorithmIdMap();
 
         const walker = document.createTreeWalker(
             container,
@@ -874,6 +897,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
                 const fullText = match[0];
                 const ref = match[1].trim();
+                const refLower = ref.toLowerCase();
 
                 const span = document.createElement('span');
                 span.className = 'alg-ref-link';
@@ -881,29 +905,29 @@ document.addEventListener('DOMContentLoaded', () => {
                 span.setAttribute('role', 'link');
                 span.setAttribute('tabindex', '0');
 
+                const algId = idMap[refLower] || null;
+                if (algId) span.dataset.algId = algId;
+
                 const openByRef = () => {
                     const buttons = document.querySelectorAll(
                         '#algorithms-stores .template-btn, #algorithms-stores-child .template-btn'
                     );
-                    const refLower = ref.toLowerCase();
                     let foundBtn = null;
 
-                    // 1) точное совпадение title
-                    buttons.forEach(btn => {
-                        if (foundBtn) return;
-                        if (btn.textContent.trim().toLowerCase() === refLower) foundBtn = btn;
-                    });
-
-                    // 2) совпадение по data-alg-id (если задан в скрипте алгоритмов)
-                    if (!foundBtn) {
+                    if (span.dataset.algId) {
                         buttons.forEach(btn => {
                             if (foundBtn) return;
-                            const algId = btn.dataset.algId || btn.getAttribute('data-id');
-                            if (algId && algId.toLowerCase() === refLower) foundBtn = btn;
+                            if (btn.dataset.algId === span.dataset.algId) foundBtn = btn;
                         });
                     }
 
-                    // 3) частичное совпадение title
+                    if (!foundBtn) {
+                        buttons.forEach(btn => {
+                            if (foundBtn) return;
+                            if (btn.textContent.trim().toLowerCase() === refLower) foundBtn = btn;
+                        });
+                    }
+
                     if (!foundBtn) {
                         buttons.forEach(btn => {
                             if (foundBtn) return;
@@ -914,7 +938,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     if (foundBtn) {
                         foundBtn.click();
                     } else {
-                        console.warn('[Алгоритмы] Не найден алгоритм по ссылке:', ref);
+                        console.warn('[Алгоритмы] Не найден алгоритм по ссылке:', ref, 'id:', span.dataset.algId);
                     }
                 };
 
@@ -949,8 +973,26 @@ document.addEventListener('DOMContentLoaded', () => {
     window.openAlgorithmPage = function (title, rows, nosology, pageType, note) {
         const fromState = history.state || {};
 
+        // Сохраняем позицию скролла списка нозологий, если уходим с него
         if (fromState.page === 'algorithms-list' || fromState.page === 'algorithms-child-list') {
             scrollPositions['algorithms-list-' + fromState.type + '-' + fromState.nosology] = getScrollTop();
+        }
+
+        // Если переходим ИЗ другого алгоритма (по ссылке) —
+        // сохраняем в state полный путь возврата:
+        // - если уже есть стек fromStack, копируем его и добавляем текущий
+        // - иначе создаём стек с одним элементом from = fromState
+        let fromStack = [];
+        if (Array.isArray(fromState.fromStack) && fromState.fromStack.length > 0) {
+            fromStack = fromState.fromStack.slice();
+        } else if (fromState.page) {
+            fromStack = [{
+                page: fromState.page,
+                type: fromState.type || null,
+                nosology: fromState.nosology || null,
+                title: fromState.title || null,
+                pageType: fromState.pageType || null
+            }];
         }
 
         hideAllPages();
@@ -1105,14 +1147,16 @@ document.addEventListener('DOMContentLoaded', () => {
 
         resetPageScroll();
 
-        // Сохраняем контекст, откуда пришли — для корректного возврата
+        // Сохраняем в state:
+        // - page: текущая страница
+        // - title, nosology, pageType — для восстановления при возврате
+        // - fromStack: стек предыдущих алгоритмов (для цепочки возвратов)
         const stateObj = {
             page: pageType === 'child' ? 'single-algorithm-child' : 'single-algorithm',
-            from: {
-                page: fromState.page || null,
-                type: fromState.type || null,
-                nosology: fromState.nosology || null
-            }
+            title: title || null,
+            nosology: nosology || null,
+            pageType: pageType || null,
+            fromStack: fromStack
         };
 
         history.pushState(stateObj, '', pageType === 'child' ? '#algorithm-child' : '#algorithm');
@@ -2045,11 +2089,63 @@ document.addEventListener('DOMContentLoaded', () => {
         if (templateModal && templateModal.style.display === 'flex') { closeModalUI(); return; }
         if (pageSingleCalculator && pageSingleCalculator.style.display === 'block') { showCalculatorsPage(true); return; }
 
+        // === ВОЗВРАТ ИЗ АЛГОРИТМА (в т.ч. по цепочке) ===
         if (pageSingleAlgorithm && pageSingleAlgorithm.style.display === 'block') {
             const st = history.state || {};
 
-            // Если алгоритм был открыт из другого алгоритма (по ссылке) —
-            // возвращаемся в список нозологий того алгоритма
+            // Если есть стек fromStack и в нём есть предыдущий алгоритм —
+            // открываем его (а не список нозологий)
+            if (Array.isArray(st.fromStack) && st.fromStack.length > 0) {
+                const prev = st.fromStack[st.fromStack.length - 1];
+
+                // Если предыдущий — тоже алгоритм (по цепочке):
+                // переоткрываем его с усечённым стеком
+                if (prev.page === 'single-algorithm' || prev.page === 'single-algorithm-child') {
+                    // Найдём объект алгоритма по title в одном из хранилищ
+                    const found = findAlgorithmByTitle(prev.title);
+                    if (found) {
+                        // Усечённый стек: всё до prev (не включая prev)
+                        const newStack = st.fromStack.slice(0, -1);
+                        history.replaceState(
+                            {
+                                page: prev.page,
+                                title: prev.title,
+                                nosology: prev.nosology,
+                                pageType: prev.pageType,
+                                fromStack: newStack
+                            },
+                            '',
+                            location.href
+                        );
+                        // Открываем без pushState — заменим текущую запись
+                        openAlgorithmPageInternal(
+                            found.title, found.rows, found.nosology, found.pageType, found.note,
+                            true /* replaceState */
+                        );
+                        return;
+                    }
+                }
+
+                // Если предыдущий — список нозологий или меню
+                if (prev.page === 'algorithms-list' || prev.page === 'algorithms-child-list') {
+                    window.openAlgorithmsList(prev.type || 'adult', prev.nosology, true);
+                    return;
+                }
+                if (prev.page === 'algorithms-child') {
+                    showAlgorithmsChildPage(true);
+                    return;
+                }
+                if (prev.page === 'algorithms') {
+                    showAlgorithmsPage(true);
+                    return;
+                }
+                if (prev.page === 'root' || prev.page === 'main') {
+                    showMainPage(true);
+                    return;
+                }
+            }
+
+            // Нет стека — старое поведение по st.page / st.from
             if (st.from && (st.from.page === 'algorithms-list' || st.from.page === 'algorithms-child-list')) {
                 window.openAlgorithmsList(st.from.type || 'adult', st.from.nosology, true);
             } else if (st.from && st.from.page === 'algorithms-child') {
@@ -2063,7 +2159,6 @@ document.addEventListener('DOMContentLoaded', () => {
             } else if (st.page === 'algorithms') {
                 showAlgorithmsPage(true);
             } else {
-                // Из глобального поиска или напрямую
                 showMainPage(true);
             }
             return;
@@ -2144,6 +2239,38 @@ document.addEventListener('DOMContentLoaded', () => {
                 window.open(e.target.src, '_blank');
             }
         });
+    }
+
+    // =========================================
+    // 18. ПОИСК АЛГОРИТМА ПО TITLE (для возврата по цепочке)
+    // =========================================
+    function findAlgorithmByTitle(title) {
+        if (!title) return null;
+        // Ищем кнопку алгоритма с таким title, потом вытаскиваем из неё onClick
+        // (он знает, как открыть нужный алгоритм). Но проще — через сохранённые
+        // кнопки, где title совпадает.
+        const buttons = document.querySelectorAll(
+            '#algorithms-stores .template-btn, #algorithms-stores-child .template-btn'
+        );
+        const titleLower = title.trim().toLowerCase();
+        let result = null;
+        buttons.forEach(btn => {
+            if (result) return;
+            if (btn.textContent.trim().toLowerCase() === titleLower) {
+                result = btn;
+            }
+        });
+        if (!result) return null;
+
+        // Определяем nosology и pageType
+        const isChild = !!result.closest('#algorithms-stores-child');
+        // nosology — из контейнера (id контейнера), убираем суффикс _Алгоритмы
+        const container = result.closest('.accordion-content');
+        let nosology = '';
+        if (container && container.id) {
+            nosology = container.id.replace(/_Алгоритмы$/, '').replace(/_/g, ' ');
+        }
+        return { title: result.textContent.trim(), nosology, pageType: isChild ? 'child' : undefined };
     }
 
     console.log('СМП Шпаргалки: JavaScript успешно загружен.');
