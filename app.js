@@ -834,6 +834,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // =========================================
     // 6.0. КЛИКАБЕЛЬНЫЕ ССЫЛКИ "См. алгоритм «...»"
+    // ПОИСК В ПЕРВУЮ ОЧЕРЕДЬ ПО ID (data-alg-id), затем по title
     // =========================================
     function buildAlgorithmIdMap() {
         const map = {};
@@ -844,17 +845,42 @@ document.addEventListener('DOMContentLoaded', () => {
             const id = btn.dataset.algId;
             const title = btn.textContent.trim();
             if (id && title) {
+                // ключ — название алгоритма (нижний регистр), значение — id
                 map[title.toLowerCase()] = id;
-            }
-            const aliases = btn.dataset.aliases;
-            if (id && aliases) {
-                aliases.split('|').forEach(a => {
-                    const k = a.trim().toLowerCase();
-                    if (k) map[k] = id;
-                });
             }
         });
         return map;
+    }
+
+    function findAlgorithmButtonByIdOrTitle(ref) {
+        const refLower = ref.toLowerCase();
+        const buttons = document.querySelectorAll(
+            '#algorithms-stores .template-btn, #algorithms-stores-child .template-btn'
+        );
+
+        // 1) поиск по id (data-alg-id)
+        let found = null;
+        buttons.forEach(btn => {
+            if (found) return;
+            if (btn.dataset.algId && btn.dataset.algId.toLowerCase() === refLower) {
+                found = btn;
+            }
+        });
+        if (found) return found;
+
+        // 2) поиск по точному title
+        buttons.forEach(btn => {
+            if (found) return;
+            if (btn.textContent.trim().toLowerCase() === refLower) found = btn;
+        });
+        if (found) return found;
+
+        // 3) поиск по частичному title
+        buttons.forEach(btn => {
+            if (found) return;
+            if (btn.textContent.trim().toLowerCase().includes(refLower)) found = btn;
+        });
+        return found;
     }
 
     function makeAlgorithmLinksClickable(container) {
@@ -895,63 +921,64 @@ document.addEventListener('DOMContentLoaded', () => {
                     frag.appendChild(document.createTextNode(text.slice(lastIndex, match.index)));
                 }
 
-                const fullText = match[0];
-                const ref = match[1].trim();
+                const fullText = match[0];          // "См. алгоритм «...»"
+                const ref = match[1].trim();        // название в кавычках
                 const refLower = ref.toLowerCase();
 
+                // Пытаемся сразу определить id по карте title→id
+                const mappedId = idMap[refLower] || null;
+
+                // Проверяем, есть ли алгоритм (сначала по id, потом по title)
+                let foundBtn = null;
+                if (mappedId) {
+                    foundBtn = findAlgorithmButtonByIdOrTitle(mappedId);
+                }
+                if (!foundBtn) {
+                    foundBtn = findAlgorithmButtonByIdOrTitle(ref);
+                }
+
                 const span = document.createElement('span');
-                span.className = 'alg-ref-link';
                 span.textContent = fullText;
-                span.setAttribute('role', 'link');
-                span.setAttribute('tabindex', '0');
 
-                const algId = idMap[refLower] || null;
-                if (algId) span.dataset.algId = algId;
+                if (foundBtn) {
+                    // Алгоритм найден — делаем кликабельную ссылку
+                    span.className = 'alg-ref-link';
+                    span.setAttribute('role', 'link');
+                    span.setAttribute('tabindex', '0');
 
-                const openByRef = () => {
-                    const buttons = document.querySelectorAll(
-                        '#algorithms-stores .template-btn, #algorithms-stores-child .template-btn'
-                    );
-                    let foundBtn = null;
-
-                    if (span.dataset.algId) {
-                        buttons.forEach(btn => {
-                            if (foundBtn) return;
-                            if (btn.dataset.algId === span.dataset.algId) foundBtn = btn;
-                        });
+                    // Под капотом сохраняем id (если нашли)
+                    if (foundBtn.dataset.algId) {
+                        span.dataset.algId = foundBtn.dataset.algId;
                     }
 
-                    if (!foundBtn) {
-                        buttons.forEach(btn => {
-                            if (foundBtn) return;
-                            if (btn.textContent.trim().toLowerCase() === refLower) foundBtn = btn;
-                        });
-                    }
+                    const openByRef = () => {
+                        // При клике ищем заново (на случай, если алгоритмы добавились)
+                        let btn = null;
+                        if (span.dataset.algId) {
+                            btn = findAlgorithmButtonByIdOrTitle(span.dataset.algId);
+                        }
+                        if (!btn) btn = findAlgorithmButtonByIdOrTitle(ref);
+                        if (!btn && mappedId) btn = findAlgorithmButtonByIdOrTitle(mappedId);
 
-                    if (!foundBtn) {
-                        buttons.forEach(btn => {
-                            if (foundBtn) return;
-                            if (btn.textContent.trim().toLowerCase().includes(refLower)) foundBtn = btn;
-                        });
-                    }
+                        if (btn) btn.click();
+                        else console.warn('[Алгоритмы] Алгоритм не найден при клике:', ref, 'id:', span.dataset.algId);
+                    };
 
-                    if (foundBtn) {
-                        foundBtn.click();
-                    } else {
-                        console.warn('[Алгоритмы] Не найден алгоритм по ссылке:', ref, 'id:', span.dataset.algId);
-                    }
-                };
-
-                span.addEventListener('click', (e) => {
-                    e.stopPropagation();
-                    openByRef();
-                });
-                span.addEventListener('keydown', (e) => {
-                    if (e.key === 'Enter' || e.key === ' ') {
-                        e.preventDefault();
+                    span.addEventListener('click', (e) => {
+                        e.stopPropagation();
                         openByRef();
-                    }
-                });
+                    });
+                    span.addEventListener('keydown', (e) => {
+                        if (e.key === 'Enter' || e.key === ' ') {
+                            e.preventDefault();
+                            openByRef();
+                        }
+                    });
+                } else {
+                    // Алгоритм ещё не добавлен — визуально помечаем как недоступную
+                    span.className = 'alg-ref-link-missing';
+                    span.title = 'Алгоритм ещё не добавлен';
+                }
 
                 frag.appendChild(span);
                 lastIndex = match.index + match[0].length;
@@ -973,15 +1000,10 @@ document.addEventListener('DOMContentLoaded', () => {
     window.openAlgorithmPage = function (title, rows, nosology, pageType, note) {
         const fromState = history.state || {};
 
-        // Сохраняем позицию скролла списка нозологий, если уходим с него
         if (fromState.page === 'algorithms-list' || fromState.page === 'algorithms-child-list') {
             scrollPositions['algorithms-list-' + fromState.type + '-' + fromState.nosology] = getScrollTop();
         }
 
-        // Если переходим ИЗ другого алгоритма (по ссылке) —
-        // сохраняем в state полный путь возврата:
-        // - если уже есть стек fromStack, копируем его и добавляем текущий
-        // - иначе создаём стек с одним элементом from = fromState
         let fromStack = [];
         if (Array.isArray(fromState.fromStack) && fromState.fromStack.length > 0) {
             fromStack = fromState.fromStack.slice();
@@ -1147,10 +1169,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
         resetPageScroll();
 
-        // Сохраняем в state:
-        // - page: текущая страница
-        // - title, nosology, pageType — для восстановления при возврате
-        // - fromStack: стек предыдущих алгоритмов (для цепочки возвратов)
         const stateObj = {
             page: pageType === 'child' ? 'single-algorithm-child' : 'single-algorithm',
             title: title || null,
@@ -2098,13 +2116,9 @@ document.addEventListener('DOMContentLoaded', () => {
             if (Array.isArray(st.fromStack) && st.fromStack.length > 0) {
                 const prev = st.fromStack[st.fromStack.length - 1];
 
-                // Если предыдущий — тоже алгоритм (по цепочке):
-                // переоткрываем его с усечённым стеком
                 if (prev.page === 'single-algorithm' || prev.page === 'single-algorithm-child') {
-                    // Найдём объект алгоритма по title в одном из хранилищ
                     const found = findAlgorithmByTitle(prev.title);
                     if (found) {
-                        // Усечённый стек: всё до prev (не включая prev)
                         const newStack = st.fromStack.slice(0, -1);
                         history.replaceState(
                             {
@@ -2117,16 +2131,13 @@ document.addEventListener('DOMContentLoaded', () => {
                             '',
                             location.href
                         );
-                        // Открываем без pushState — заменим текущую запись
-                        openAlgorithmPageInternal(
-                            found.title, found.rows, found.nosology, found.pageType, found.note,
-                            true /* replaceState */
+                        window.openAlgorithmPage(
+                            found.title, found.rows, found.nosology, found.pageType, found.note
                         );
                         return;
                     }
                 }
 
-                // Если предыдущий — список нозологий или меню
                 if (prev.page === 'algorithms-list' || prev.page === 'algorithms-child-list') {
                     window.openAlgorithmsList(prev.type || 'adult', prev.nosology, true);
                     return;
@@ -2246,9 +2257,6 @@ document.addEventListener('DOMContentLoaded', () => {
     // =========================================
     function findAlgorithmByTitle(title) {
         if (!title) return null;
-        // Ищем кнопку алгоритма с таким title, потом вытаскиваем из неё onClick
-        // (он знает, как открыть нужный алгоритм). Но проще — через сохранённые
-        // кнопки, где title совпадает.
         const buttons = document.querySelectorAll(
             '#algorithms-stores .template-btn, #algorithms-stores-child .template-btn'
         );
@@ -2256,15 +2264,11 @@ document.addEventListener('DOMContentLoaded', () => {
         let result = null;
         buttons.forEach(btn => {
             if (result) return;
-            if (btn.textContent.trim().toLowerCase() === titleLower) {
-                result = btn;
-            }
+            if (btn.textContent.trim().toLowerCase() === titleLower) result = btn;
         });
         if (!result) return null;
 
-        // Определяем nosology и pageType
         const isChild = !!result.closest('#algorithms-stores-child');
-        // nosology — из контейнера (id контейнера), убираем суффикс _Алгоритмы
         const container = result.closest('.accordion-content');
         let nosology = '';
         if (container && container.id) {
