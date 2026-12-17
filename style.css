@@ -1770,17 +1770,3 @@ body:has(#page-algorithms-child-list[style*="display: block"]) .header-title-mai
     border-top: 1px solid var(--panel-border);
     box-sizing: border-box;
 }
-
-/* =========================================
-   35. КЛИКАБЕЛЬНЫЕ ССЫЛКИ НА АЛГОРИТМЫ
-   ========================================= */
-.alg-ref-link {
-    color: var(--btn-main);
-    text-decoration: underline;
-    cursor: pointer;
-    font-weight: 500;
-}
-
-.alg-ref-link:active {
-    opacity: 0.7;
-}
