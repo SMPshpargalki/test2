@@ -838,6 +838,100 @@ document.addEventListener('DOMContentLoaded', () => {
     };
 
     // =========================================
+    // 6.0. КЛИКАБЕЛЬНЫЕ ССЫЛКИ "См. алгоритм «...»"
+    // =========================================
+    function makeAlgorithmLinksClickable(container) {
+        if (!container) return;
+
+        const re = /См\.\s*алгоритм\s*[«"]([^»"]+)[»"]/g;
+
+        const walker = document.createTreeWalker(
+            container,
+            NodeFilter.SHOW_TEXT,
+            null,
+            false
+        );
+
+        const textNodes = [];
+        let node;
+        while ((node = walker.nextNode())) {
+            if (node.nodeValue && re.test(node.nodeValue)) {
+                textNodes.push(node);
+            }
+            re.lastIndex = 0;
+        }
+
+        textNodes.forEach(textNode => {
+            const text = textNode.nodeValue;
+            re.lastIndex = 0;
+
+            let match;
+            let lastIndex = 0;
+            const frag = document.createDocumentFragment();
+            let hasMatch = false;
+
+            while ((match = re.exec(text)) !== null) {
+                hasMatch = true;
+
+                if (match.index > lastIndex) {
+                    frag.appendChild(document.createTextNode(text.slice(lastIndex, match.index)));
+                }
+
+                const fullText = match[0];
+                const algTitle = match[1].trim();
+
+                const span = document.createElement('span');
+                span.className = 'alg-ref-link';
+                span.textContent = fullText;
+                span.setAttribute('role', 'link');
+                span.setAttribute('tabindex', '0');
+
+                const openByTitle = () => {
+                    const buttons = document.querySelectorAll(
+                        '#algorithms-stores .template-btn, #algorithms-stores-child .template-btn'
+                    );
+                    let foundBtn = null;
+                    buttons.forEach(btn => {
+                        if (foundBtn) return;
+                        const btnText = btn.textContent.trim();
+                        if (btnText.toLowerCase() === algTitle.toLowerCase()) {
+                            foundBtn = btn;
+                        }
+                    });
+
+                    if (foundBtn) {
+                        foundBtn.click();
+                    } else {
+                        console.warn('[Алгоритмы] Не найден алгоритм по ссылке:', algTitle);
+                    }
+                };
+
+                span.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    openByTitle();
+                });
+                span.addEventListener('keydown', (e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        openByTitle();
+                    }
+                });
+
+                frag.appendChild(span);
+                lastIndex = match.index + match[0].length;
+            }
+
+            if (!hasMatch) return;
+
+            if (lastIndex < text.length) {
+                frag.appendChild(document.createTextNode(text.slice(lastIndex)));
+            }
+
+            textNode.parentNode.replaceChild(frag, textNode);
+        });
+    }
+
+    // =========================================
     // 6.1. ОТКРЫТИЕ АЛГОРИТМА (ТАБЛИЦА С КАРУСЕЛЬЮ)
     // =========================================
     window.openAlgorithmPage = function (title, rows, nosology, pageType, note) {
@@ -894,7 +988,6 @@ document.addEventListener('DOMContentLoaded', () => {
                     </table>
                 `;
 
-            // Примечание внутри скролл-обёртки, под таблицей, изначально скрыто
             if (note) {
                 html += `<div class="algorithm-note" id="algorithm-note" style="display: none;">${note.replace(/\n/g, '<br>')}</div>`;
             }
@@ -910,6 +1003,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
             algorithmRenderContainer.innerHTML = html;
 
+            makeAlgorithmLinksClickable(algorithmRenderContainer);
+
             const headerText = algorithmRenderContainer.querySelector('#active-header-text');
             const dots = algorithmRenderContainer.querySelectorAll('.swipe-dot');
             const slideContents = algorithmRenderContainer.querySelectorAll('.slide-content');
@@ -920,17 +1015,12 @@ document.addEventListener('DOMContentLoaded', () => {
             let touchStartY = 0;
             let currentSlide = 0;
 
-            // Показ примечания при прокрутке таблицы до конца.
-            // Показываем один раз и больше не скрываем — иначе из-за
-            // изменения высоты контейнера начинаются прыжки.
             if (noteEl) {
                 let noteShown = false;
 
                 const checkNoteVisibility = () => {
                     if (noteShown) return;
 
-                    // Если таблица уже помещается целиком (короткая) —
-                    // показываем примечание сразу
                     const fitsWithoutScroll = scrollWrapper.scrollHeight <= scrollWrapper.clientHeight + 1;
                     const atBottom = scrollWrapper.scrollTop + scrollWrapper.clientHeight >= scrollWrapper.scrollHeight - 10;
 
