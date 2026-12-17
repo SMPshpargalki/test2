@@ -17,14 +17,12 @@ document.addEventListener('DOMContentLoaded', () => {
     const algorithmsChildSearchInput = document.getElementById('algorithms-child-search-input');
     const clearAlgorithmsChildSearchBtn = document.getElementById('clear-algorithms-child-search');
 
-    // МКБ-10: поиск на странице разделов
     const icd10SearchInput = document.getElementById('icd10-search-input');
     const clearIcd10SearchBtn = document.getElementById('clear-icd10-search');
 
     const pageMain = document.getElementById('page-main');
     const pageTemplates = document.getElementById('page-templates');
 
-    // Страница списка шаблонов нозологии (зеленые кнопки, как МКБ-10)
     const pageTemplatesList = document.getElementById('page-templates-list');
     const templatesListContent = document.getElementById('templates-list-content');
     const templatesStore = document.getElementById('templates-stores');
@@ -34,11 +32,9 @@ document.addEventListener('DOMContentLoaded', () => {
     const pageAlgorithms = document.getElementById('page-algorithms');
     const pageAlgorithmsChild = document.getElementById('page-algorithms-child');
 
-    // Приложения к алгоритмам
     const pageApps = document.getElementById('page-apps');
     const appsList = document.getElementById('apps-list');
 
-    // Страницы списков алгоритмов нозологии
     const pageAlgorithmsList = document.getElementById('page-algorithms-list');
     const pageAlgorithmsChildList = document.getElementById('page-algorithms-child-list');
     const algorithmsListContent = document.getElementById('algorithms-list-content');
@@ -46,7 +42,6 @@ document.addEventListener('DOMContentLoaded', () => {
     const algorithmsStore = document.getElementById('algorithms-stores');
     const algorithmsChildStore = document.getElementById('algorithms-stores-child');
 
-    // МКБ-10
     const pageIcd10Sections = document.getElementById('page-icd10-sections');
     const pageIcd10List = document.getElementById('page-icd10-list');
     const icd10ListContent = document.getElementById('icd10-list-content');
@@ -878,7 +873,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 }
 
                 const fullText = match[0];
-                const algTitle = match[1].trim();
+                const ref = match[1].trim();
 
                 const span = document.createElement('span');
                 span.className = 'alg-ref-link';
@@ -886,34 +881,51 @@ document.addEventListener('DOMContentLoaded', () => {
                 span.setAttribute('role', 'link');
                 span.setAttribute('tabindex', '0');
 
-                const openByTitle = () => {
+                const openByRef = () => {
                     const buttons = document.querySelectorAll(
                         '#algorithms-stores .template-btn, #algorithms-stores-child .template-btn'
                     );
+                    const refLower = ref.toLowerCase();
                     let foundBtn = null;
+
+                    // 1) точное совпадение title
                     buttons.forEach(btn => {
                         if (foundBtn) return;
-                        const btnText = btn.textContent.trim();
-                        if (btnText.toLowerCase() === algTitle.toLowerCase()) {
-                            foundBtn = btn;
-                        }
+                        if (btn.textContent.trim().toLowerCase() === refLower) foundBtn = btn;
                     });
+
+                    // 2) совпадение по data-alg-id (если задан в скрипте алгоритмов)
+                    if (!foundBtn) {
+                        buttons.forEach(btn => {
+                            if (foundBtn) return;
+                            const algId = btn.dataset.algId || btn.getAttribute('data-id');
+                            if (algId && algId.toLowerCase() === refLower) foundBtn = btn;
+                        });
+                    }
+
+                    // 3) частичное совпадение title
+                    if (!foundBtn) {
+                        buttons.forEach(btn => {
+                            if (foundBtn) return;
+                            if (btn.textContent.trim().toLowerCase().includes(refLower)) foundBtn = btn;
+                        });
+                    }
 
                     if (foundBtn) {
                         foundBtn.click();
                     } else {
-                        console.warn('[Алгоритмы] Не найден алгоритм по ссылке:', algTitle);
+                        console.warn('[Алгоритмы] Не найден алгоритм по ссылке:', ref);
                     }
                 };
 
                 span.addEventListener('click', (e) => {
                     e.stopPropagation();
-                    openByTitle();
+                    openByRef();
                 });
                 span.addEventListener('keydown', (e) => {
                     if (e.key === 'Enter' || e.key === ' ') {
                         e.preventDefault();
-                        openByTitle();
+                        openByRef();
                     }
                 });
 
@@ -935,8 +947,10 @@ document.addEventListener('DOMContentLoaded', () => {
     // 6.1. ОТКРЫТИЕ АЛГОРИТМА (ТАБЛИЦА С КАРУСЕЛЬЮ)
     // =========================================
     window.openAlgorithmPage = function (title, rows, nosology, pageType, note) {
-        if (history.state && (history.state.page === 'algorithms-list' || history.state.page === 'algorithms-child-list')) {
-            scrollPositions['algorithms-list-' + history.state.type + '-' + history.state.nosology] = getScrollTop();
+        const fromState = history.state || {};
+
+        if (fromState.page === 'algorithms-list' || fromState.page === 'algorithms-child-list') {
+            scrollPositions['algorithms-list-' + fromState.type + '-' + fromState.nosology] = getScrollTop();
         }
 
         hideAllPages();
@@ -1090,11 +1104,18 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         resetPageScroll();
-        if (pageType === 'child') {
-            history.pushState({ page: 'single-algorithm-child' }, '', '#algorithm-child');
-        } else {
-            history.pushState({ page: 'single-algorithm' }, '', '#algorithm');
-        }
+
+        // Сохраняем контекст, откуда пришли — для корректного возврата
+        const stateObj = {
+            page: pageType === 'child' ? 'single-algorithm-child' : 'single-algorithm',
+            from: {
+                page: fromState.page || null,
+                type: fromState.type || null,
+                nosology: fromState.nosology || null
+            }
+        };
+
+        history.pushState(stateObj, '', pageType === 'child' ? '#algorithm-child' : '#algorithm');
     };
 
     // =========================================
@@ -2026,13 +2047,23 @@ document.addEventListener('DOMContentLoaded', () => {
 
         if (pageSingleAlgorithm && pageSingleAlgorithm.style.display === 'block') {
             const st = history.state || {};
-            if (st.page === 'algorithms-list' || st.page === 'algorithms-child-list') {
+
+            // Если алгоритм был открыт из другого алгоритма (по ссылке) —
+            // возвращаемся в список нозологий того алгоритма
+            if (st.from && (st.from.page === 'algorithms-list' || st.from.page === 'algorithms-child-list')) {
+                window.openAlgorithmsList(st.from.type || 'adult', st.from.nosology, true);
+            } else if (st.from && st.from.page === 'algorithms-child') {
+                showAlgorithmsChildPage(true);
+            } else if (st.from && st.from.page === 'algorithms') {
+                showAlgorithmsPage(true);
+            } else if (st.page === 'algorithms-list' || st.page === 'algorithms-child-list') {
                 window.openAlgorithmsList(st.type || 'adult', st.nosology, true);
             } else if (st.page === 'algorithms-child') {
                 showAlgorithmsChildPage(true);
             } else if (st.page === 'algorithms') {
                 showAlgorithmsPage(true);
             } else {
+                // Из глобального поиска или напрямую
                 showMainPage(true);
             }
             return;
