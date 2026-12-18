@@ -224,6 +224,13 @@ document.addEventListener('DOMContentLoaded', () => {
     let lastRenderedKey = 'main';
 
     // =========================================
+    // 4.1. ХРАНИЛИЩЕ initFunc ДЛЯ КАЛЬКУЛЯТОРОВ
+    // (функции нельзя класть в history.state — Safari бросает DataCloneError)
+    // =========================================
+    let calcSeq = 0;
+    const calcInitMap = {};
+
+    // =========================================
     // 5. СКРЫТИЕ ВСЕХ СТРАНИЦ
     // =========================================
     function hideAllPages() {
@@ -432,8 +439,9 @@ document.addEventListener('DOMContentLoaded', () => {
             if (pageSingleCalculator) pageSingleCalculator.style.display = 'block';
             setHeader(state.title || 'Калькулятор', true);
             if (calcRenderContainer) calcRenderContainer.innerHTML = state.contentHtml || '';
-            if (typeof state.initFunc === 'function') setTimeout(state.initFunc, 50);
-            applyScroll(opts, 'single-calc');
+            const initFn = calcInitMap[state.calcId];
+            if (typeof initFn === 'function') setTimeout(initFn, 50);
+            applyScroll(opts, state.scrollKey || 'single-calc');
             return;
         }
 
@@ -609,13 +617,16 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     };
 
+    // ВАЖНО: initFunc не кладём в state — храним в calcInitMap по calcId
     window.openCalculatorPage = function (title, contentHtml, initFunc) {
+        const calcId = 'calc_' + (++calcSeq);
+        if (typeof initFunc === 'function') calcInitMap[calcId] = initFunc;
         pushAndRender({
             page: 'single-calc',
             title: title,
             contentHtml: contentHtml,
-            initFunc: initFunc,
-            scrollKey: 'single-calc',
+            calcId: calcId,
+            scrollKey: 'single-calc:' + calcId,
             hash: '#calculator'
         });
     };
@@ -1143,12 +1154,17 @@ document.addEventListener('DOMContentLoaded', () => {
     if (algorithmsChildMenuBtn) algorithmsChildMenuBtn.addEventListener('click', () => window.goToAlgorithmsChild());
     if (icd10MenuBtn) icd10MenuBtn.addEventListener('click', () => window.goToIcd10Sections());
 
-    const installMenuBtn = document.getElementById('install-menu-btn');
-    if (installMenuBtn) {
-        installMenuBtn.addEventListener('click', () => {
+    // Установка: клонируем кнопку, чтобы снять обработчик из Установка.js
+    // (иначе pushState происходит дважды и «Назад» нужно нажимать два раза)
+    (function setupInstallButton() {
+        const btn = document.getElementById('install-menu-btn');
+        if (!btn) return;
+        const fresh = btn.cloneNode(true);
+        btn.parentNode.replaceChild(fresh, btn);
+        fresh.addEventListener('click', () => {
             pushAndRender({ page: 'install', scrollKey: 'install', hash: '#install' });
         });
-    }
+    })();
 
     // =========================================
     // 16. ПРИЛОЖЕНИЯ: РЕНДЕР СПИСКА
@@ -1766,12 +1782,9 @@ document.addEventListener('DOMContentLoaded', () => {
         const newState = event.state || { page: 'root', scrollKey: 'main' };
         const prevKey = lastRenderedKey;
 
-        // Сохраняем скролл уходящей страницы
         if (prevKey) scrollPositions[prevKey] = getScrollTop();
-        // Сбрасываем скролл уходящей страницы (чтобы при повторном заходе был 0)
         if (prevKey) delete scrollPositions[prevKey];
 
-        // Возврат в главное меню — очищаем поиски разделов и их скроллы
         if (newState.page === 'root') {
             clearAllSectionSearchFields();
             Object.keys(scrollPositions).forEach(k => {
