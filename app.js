@@ -225,7 +225,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // =========================================
     // 4.1. ХРАНИЛИЩЕ initFunc ДЛЯ КАЛЬКУЛЯТОРОВ
-    // (функции нельзя класть в history.state — Safari бросает DataCloneError)
     // =========================================
     let calcSeq = 0;
     const calcInitMap = {};
@@ -617,7 +616,6 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     };
 
-    // ВАЖНО: initFunc не кладём в state — храним в calcInitMap по calcId
     window.openCalculatorPage = function (title, contentHtml, initFunc) {
         const calcId = 'calc_' + (++calcSeq);
         if (typeof initFunc === 'function') calcInitMap[calcId] = initFunc;
@@ -818,20 +816,18 @@ document.addEventListener('DOMContentLoaded', () => {
         return btn;
     }
 
+    // ИСПРАВЛЕНО: фильтруем и подкнопки (включая data-sub), аккордеон XIX показываем по видимым подкнопкам
     function filterIcd10Sections() {
         if (!icd10SearchInput) return;
         const searchValue = icd10SearchInput.value.trim().toLowerCase();
         if (clearIcd10SearchBtn) clearIcd10SearchBtn.style.display = searchValue.length > 0 ? 'flex' : 'none';
-        document.querySelectorAll('#icd10-sections-list .icd10-section-btn').forEach(btn => {
-            if (btn.classList.contains('icd10-sub-btn')) return;
+
+        function getMatchesFor(btn) {
             const id = btn.getAttribute('data-id');
             const subId = btn.getAttribute('data-sub');
             const title = btn.textContent.trim().toLowerCase();
 
-            const next = btn.nextElementSibling;
-            if (next && next.classList.contains('icd10-search-matches')) next.remove();
-
-            if (searchValue === '') { btn.style.display = ''; return; }
+            if (searchValue === '') return { titleMatch: true, matchedCodes: [] };
 
             const titleMatch = matchesQuery(title, searchValue);
 
@@ -853,6 +849,14 @@ document.addEventListener('DOMContentLoaded', () => {
                 });
             }
 
+            return { titleMatch, matchedCodes };
+        }
+
+        document.querySelectorAll('#icd10-sections-list .icd10-section-btn').forEach(btn => {
+            const next = btn.nextElementSibling;
+            if (next && next.classList.contains('icd10-search-matches')) next.remove();
+
+            const { titleMatch, matchedCodes } = getMatchesFor(btn);
             const isMatch = titleMatch || matchedCodes.length > 0;
             btn.style.display = isMatch ? '' : 'none';
 
@@ -1154,8 +1158,6 @@ document.addEventListener('DOMContentLoaded', () => {
     if (algorithmsChildMenuBtn) algorithmsChildMenuBtn.addEventListener('click', () => window.goToAlgorithmsChild());
     if (icd10MenuBtn) icd10MenuBtn.addEventListener('click', () => window.goToIcd10Sections());
 
-    // Установка: клонируем кнопку, чтобы снять обработчик из Установка.js
-    // (иначе pushState происходит дважды и «Назад» нужно нажимать два раза)
     (function setupInstallButton() {
         const btn = document.getElementById('install-menu-btn');
         if (!btn) return;
