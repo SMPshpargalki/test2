@@ -275,6 +275,14 @@ document.addEventListener('DOMContentLoaded', () => {
         const prevKey = getCurrentPageKey();
         if (prevKey) scrollPositions[prevKey] = getScrollTop();
 
+        // Возвращаем контейнеры нозологий в хранилища перед уходом со страниц списков
+        if (prevKey && prevKey.startsWith('templates-list:')) {
+            returnTemplateContainers();
+        }
+        if (prevKey && prevKey.startsWith('algorithms-list:')) {
+            returnAlgorithmContainers();
+        }
+
         history.pushState(state, '', location.pathname + location.search + (state.hash || location.hash));
         renderByState(state, { restoreScroll: false });
     }
@@ -293,6 +301,8 @@ document.addEventListener('DOMContentLoaded', () => {
         lastRenderedKey = state.scrollKey || null;
 
         if (page === 'root') {
+            returnTemplateContainers();
+            returnAlgorithmContainers();
             hideAllPages();
             if (pageMain) pageMain.style.display = 'block';
             setHeader('СМП Шпаргалки', false);
@@ -317,6 +327,8 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         if (page === 'templates') {
+            // Возвращаем контейнеры в хранилище, чтобы поиск нашёл кнопки
+            returnTemplateContainers();
             hideAllPages();
             if (pageTemplates) pageTemplates.style.display = 'block';
             setHeader('Шаблоны', true);
@@ -363,6 +375,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         if (page === 'algorithms') {
+            returnAlgorithmContainers();
             hideAllPages();
             if (pageAlgorithms) pageAlgorithms.style.display = 'block';
             setHeader('Взрослые', true);
@@ -372,6 +385,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         if (page === 'algorithms-child') {
+            returnAlgorithmContainers();
             hideAllPages();
             if (pageAlgorithmsChild) pageAlgorithmsChild.style.display = 'block';
             setHeader('Детские', true);
@@ -816,7 +830,6 @@ document.addEventListener('DOMContentLoaded', () => {
         return btn;
     }
 
-    // ИСПРАВЛЕНО: фильтруем и подкнопки (включая data-sub), аккордеон XIX показываем по видимым подкнопкам
     function filterIcd10Sections() {
         if (!icd10SearchInput) return;
         const searchValue = icd10SearchInput.value.trim().toLowerCase();
@@ -1262,7 +1275,7 @@ document.addEventListener('DOMContentLoaded', () => {
         };
 
         if (templatesStore) {
-            templatesStore.querySelectorAll('.accordion-content .template-btn').forEach(btn => {
+            templatesStore.querySelectorAll('.accordion-content button').forEach(btn => {
                 if (matchesQuery(btn.textContent.toLowerCase(), searchValue)) res.templates.push(btn);
             });
         }
@@ -1288,12 +1301,12 @@ document.addEventListener('DOMContentLoaded', () => {
         });
 
         if (algorithmsStore) {
-            algorithmsStore.querySelectorAll('.accordion-content .template-btn').forEach(btn => {
+            algorithmsStore.querySelectorAll('.accordion-content button').forEach(btn => {
                 if (matchesQuery(btn.textContent.toLowerCase(), searchValue)) res.algAdult.push(btn);
             });
         }
         if (algorithmsChildStore) {
-            algorithmsChildStore.querySelectorAll('.accordion-content .template-btn').forEach(btn => {
+            algorithmsChildStore.querySelectorAll('.accordion-content button').forEach(btn => {
                 if (matchesQuery(btn.textContent.toLowerCase(), searchValue)) res.algChild.push(btn);
             });
         }
@@ -1505,6 +1518,11 @@ document.addEventListener('DOMContentLoaded', () => {
         if (clearTemplateSearchBtn) {
             clearTemplateSearchBtn.style.display = searchValue.length > 0 ? 'flex' : 'none';
         }
+
+        function norm(s) {
+            return (s || '').toLowerCase().replace(/\s+/g, '_');
+        }
+
         document.querySelectorAll('#templates-list .accordion-header').forEach(button => {
             const nosology = button.getAttribute('data-tpl-nosology');
             const title = button.textContent.trim().toLowerCase();
@@ -1515,19 +1533,30 @@ document.addEventListener('DOMContentLoaded', () => {
             if (searchValue === '') { button.style.display = ''; return; }
 
             const titleMatch = matchesQuery(title, searchValue);
+
+            let container = null;
+            if (templatesStore) {
+                const targetNorm = norm(nosology);
+                container = Array.from(templatesStore.querySelectorAll('.accordion-content'))
+                    .find(c => norm(c.id) === targetNorm) || null;
+
+                if (!container && TPL_CONTAINER_IDS[nosology]) {
+                    container = templatesStore.querySelector(
+                        '.accordion-content[id="' + TPL_CONTAINER_IDS[nosology] + '"]'
+                    );
+                }
+            }
+
             let matched = [];
-            const baseId = TPL_CONTAINER_IDS[nosology] || (nosology || '').replace(/\s+/g, '_');
-            const container = templatesStore
-                ? templatesStore.querySelector('.accordion-content[id="' + baseId + '"]')
-                : null;
             if (container) {
                 Array.from(container.children).forEach(btn => {
-                    if (btn.classList.contains('template-btn') &&
+                    if (btn.tagName === 'BUTTON' &&
                         matchesQuery(btn.textContent.toLowerCase(), searchValue)) {
                         matched.push(btn);
                     }
                 });
             }
+
             const isMatch = titleMatch || matched.length > 0;
             button.style.display = isMatch ? '' : 'none';
             if (matched.length > 0) {
@@ -1620,7 +1649,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 : null;
             if (container) {
                 Array.from(container.children).forEach(btn => {
-                    if (btn.classList.contains('template-btn') &&
+                    if (btn.tagName === 'BUTTON' &&
                         matchesQuery(btn.textContent.toLowerCase(), searchValue)) {
                         matched.push(btn);
                     }
@@ -1675,7 +1704,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 : null;
             if (container) {
                 Array.from(container.children).forEach(btn => {
-                    if (btn.classList.contains('template-btn') &&
+                    if (btn.tagName === 'BUTTON' &&
                         matchesQuery(btn.textContent.toLowerCase(), searchValue)) {
                         matched.push(btn);
                     }
@@ -1786,6 +1815,14 @@ document.addEventListener('DOMContentLoaded', () => {
 
         if (prevKey) scrollPositions[prevKey] = getScrollTop();
         if (prevKey) delete scrollPositions[prevKey];
+
+        // Возвращаем контейнеры в хранилища перед рендером, если уходим со списков
+        if (prevKey && prevKey.startsWith('templates-list:')) {
+            returnTemplateContainers();
+        }
+        if (prevKey && prevKey.startsWith('algorithms-list:')) {
+            returnAlgorithmContainers();
+        }
 
         if (newState.page === 'root') {
             clearAllSectionSearchFields();
