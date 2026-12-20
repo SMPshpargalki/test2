@@ -1,5 +1,6 @@
 const ТравматологияАлгоритмы = [
     {
+        id: "АлгТравматология01",
         title: "Черепно-мозговая травма",
         rows: [
             {
@@ -65,34 +66,54 @@ const ТравматологияАлгоритмы = [
             {
                 diag: "- при коме\n- при отеке головного мозга",
                 help: "См. алгоритм «Кома»\n\nСм. алгоритм «Отек головного мозга»",
-                taktika: ""
+                taktika: "",
+                links: [
+                    { text: "См. алгоритм «Кома»", id: "АлгАнестезиология09" },
+                    { text: "См. алгоритм «Отек головного мозга»", id: "" }
+                ]
             }
         ]
     }
 ];
 
-// Логика создания зеленых кнопок
+// =========================================================
+// Логика: реестр + кнопки (как в Терапии)
+// =========================================================
 document.addEventListener("DOMContentLoaded", () => {
-    const container = document.getElementById("Травматология_Алгоритмы"); 
-    
+    const container = document.getElementById("Травматология_Алгоритмы");
     if (!container) return;
 
+    // 1. Реестр алгоритмов (дописываем в общий window.__algRegistry)
+    window.__algRegistry = window.__algRegistry || {};
+    ТравматологияАлгоритмы.forEach(alg => {
+        if (!alg.id) return;
+        window.__algRegistry[alg.id] = {
+            title: alg.title,
+            rows: alg.rows,
+            nosology: "Травматология",
+            note: alg.note,
+            pageType: "adult"
+        };
+    });
+
+    // 2. Кнопки
     ТравматологияАлгоритмы.forEach(item => {
         const btn = document.createElement("button");
-        btn.className = "template-btn"; // Используем зеленый стиль
+        btn.className = "template-btn";
         btn.textContent = item.title;
-        
         btn.onclick = () => {
-            // Пятый аргумент — примечание под таблицей (если задано в item.note)
+            const rows = (typeof window.__prepareAlgRows === "function")
+                ? window.__prepareAlgRows(item.rows)
+                : item.rows;
+
             window.openAlgorithmPage(
                 item.title,
-                item.rows,
+                rows,
                 "Травматология",
                 undefined,
                 item.note
             );
         };
-        
         container.appendChild(btn);
     });
 });
