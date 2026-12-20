@@ -1,5 +1,6 @@
 const ДетТравматологияАлгоритмы = [
     {
+        id: "ДетТравматология01",
         title: "Черепно-мозговая травма",
         rows: [
             {
@@ -65,35 +66,55 @@ const ДетТравматологияАлгоритмы = [
             {
                 diag: "- при коме\n- при отеке головного мозга\n- при снижении САД >20 % от возрастной нормы, шоке",
                 help: "См. алгоритм «Кома»\n\nСм. алгоритм «Отек головного мозга»\n\nСм. алгоритм «Геморрагический шок. Травматический шок»",
-                taktika: ""
+                taktika: "",
+                links: [
+                    { text: "См. алгоритм «Кома»", id: "" },
+                    { text: "См. алгоритм «Отек головного мозга»", id: "" },
+                    { text: "См. алгоритм «Геморрагический шок. Травматический шок»", id: "" }
+                ]
             }
         ]
     }
 ];
 
-// Логика создания зеленых кнопок
+// =========================================================
+// Логика: реестр + кнопки (как в Терапии)
+// =========================================================
 document.addEventListener("DOMContentLoaded", () => {
-    const container = document.getElementById("Детская_Травматология_Алгоритмы"); 
-    
+    const container = document.getElementById("Детская_Травматология_Алгоритмы");
     if (!container) return;
 
+    // 1. Реестр алгоритмов (дописываем в общий window.__algRegistry)
+    window.__algRegistry = window.__algRegistry || {};
+    ДетТравматологияАлгоритмы.forEach(alg => {
+        if (!alg.id) return;
+        window.__algRegistry[alg.id] = {
+            title: alg.title,
+            rows: alg.rows,
+            nosology: "Травматология",
+            note: alg.note,
+            pageType: "child"
+        };
+    });
+
+    // 2. Кнопки
     ДетТравматологияАлгоритмы.forEach(item => {
         const btn = document.createElement("button");
-        btn.className = "template-btn"; // Используем зеленый стиль
+        btn.className = "template-btn";
         btn.textContent = item.title;
-        
         btn.onclick = () => {
-            // Передаем тип 'child', чтобы при возврате назад открывался список детских алгоритмов.
-            // Пятый аргумент — примечание под таблицей (если задано в item.note)
+            const rows = (typeof window.__prepareAlgRows === "function")
+                ? window.__prepareAlgRows(item.rows)
+                : item.rows;
+
             window.openAlgorithmPage(
                 item.title,
-                item.rows,
+                rows,
                 "Травматология",
                 "child",
                 item.note
             );
         };
-        
         container.appendChild(btn);
     });
 });
