@@ -1,5 +1,6 @@
 const ДетХирургияАлгоритмы = [
     {
+        id: "ДетХирургия01",
         title: "Острый аппендицит",
         rows: [
             {
@@ -10,35 +11,53 @@ const ДетХирургияАлгоритмы = [
             {
                 diag: "- при перитоните",
                 help: "См. алгоритм «Перитонит распространённый»",
-                taktika: ""
+                taktika: "",
+                links: [
+                    { text: "См. алгоритм «Перитонит распространённый»", id: "" }
+                ]
             }
         ]
     }
 ];
 
-// Логика создания зеленых кнопок
+// =========================================================
+// Логика: реестр + кнопки (как в Терапии)
+// =========================================================
 document.addEventListener("DOMContentLoaded", () => {
-    const container = document.getElementById("Детская_Хирургия_Алгоритмы"); 
-    
+    const container = document.getElementById("Детская_Хирургия_Алгоритмы");
     if (!container) return;
 
+    // 1. Реестр алгоритмов (дописываем в общий window.__algRegistry)
+    window.__algRegistry = window.__algRegistry || {};
+    ДетХирургияАлгоритмы.forEach(alg => {
+        if (!alg.id) return;
+        window.__algRegistry[alg.id] = {
+            title: alg.title,
+            rows: alg.rows,
+            nosology: "Хирургия",
+            note: alg.note,
+            pageType: "child"
+        };
+    });
+
+    // 2. Кнопки
     ДетХирургияАлгоритмы.forEach(item => {
         const btn = document.createElement("button");
-        btn.className = "template-btn"; // Используем зеленый стиль
+        btn.className = "template-btn";
         btn.textContent = item.title;
-        
         btn.onclick = () => {
-            // Передаем тип 'child', чтобы при возврате назад открывался список детских алгоритмов.
-            // Пятый аргумент — примечание под таблицей (если задано в item.note)
+            const rows = (typeof window.__prepareAlgRows === "function")
+                ? window.__prepareAlgRows(item.rows)
+                : item.rows;
+
             window.openAlgorithmPage(
                 item.title,
-                item.rows,
+                rows,
                 "Хирургия",
                 "child",
                 item.note
             );
         };
-        
         container.appendChild(btn);
     });
 });
