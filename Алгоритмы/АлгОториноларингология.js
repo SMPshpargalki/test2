@@ -1,5 +1,6 @@
 const ОториноларингологияАлгоритмы = [
     {
+        id: "АлгОториноларингология01",
         title: "Носовое кровотечение",
         rows: [
             {
@@ -11,28 +12,44 @@ const ОториноларингологияАлгоритмы = [
     }
 ];
 
-// Логика создания зеленых кнопок
+// =========================================================
+// Логика: реестр + кнопки (как в Терапии)
+// =========================================================
 document.addEventListener("DOMContentLoaded", () => {
-    const container = document.getElementById("Оториноларингология_Алгоритмы"); 
-
+    const container = document.getElementById("Оториноларингология_Алгоритмы");
     if (!container) return;
 
+    // 1. Реестр алгоритмов (дописываем в общий window.__algRegistry)
+    window.__algRegistry = window.__algRegistry || {};
+    ОториноларингологияАлгоритмы.forEach(alg => {
+        if (!alg.id) return;
+        window.__algRegistry[alg.id] = {
+            title: alg.title,
+            rows: alg.rows,
+            nosology: "Оториноларингология",
+            note: alg.note,
+            pageType: "adult"
+        };
+    });
+
+    // 2. Кнопки
     ОториноларингологияАлгоритмы.forEach(item => {
         const btn = document.createElement("button");
-        btn.className = "template-btn"; // Используем зеленый стиль
+        btn.className = "template-btn";
         btn.textContent = item.title;
-
         btn.onclick = () => {
-            // Пятый аргумент — примечание под таблицей (если задано в item.note)
+            const rows = (typeof window.__prepareAlgRows === "function")
+                ? window.__prepareAlgRows(item.rows)
+                : item.rows;
+
             window.openAlgorithmPage(
                 item.title,
-                item.rows,
+                rows,
                 "Оториноларингология",
                 undefined,
                 item.note
             );
         };
-
         container.appendChild(btn);
     });
 });
