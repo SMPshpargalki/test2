@@ -192,16 +192,6 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // =========================================
-    // 3. LOCALSTORAGE
-    // =========================================
-    function getSavedTheme() {
-        try { return localStorage.getItem('theme'); } catch (e) { return null; }
-    }
-    function saveTheme(theme) {
-        try { localStorage.setItem('theme', theme); } catch (e) {}
-    }
-
-    // =========================================
     // 3.1. ПОМОЩНИК: ТЕКСТ БЕЗ HTML-ТЕГОВ
     // =========================================
     function stripHtml(html) {
@@ -327,7 +317,6 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         if (page === 'templates') {
-            // Возвращаем контейнеры в хранилище, чтобы поиск нашёл кнопки
             returnTemplateContainers();
             hideAllPages();
             if (pageTemplates) pageTemplates.style.display = 'block';
@@ -1239,27 +1228,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (backBtn) backBtn.addEventListener('click', () => history.back());
 
     // =========================================
-    // 18. ТЕМА
-    // =========================================
-    if (themeToggle) {
-        const savedTheme = getSavedTheme();
-        if (savedTheme === 'dark') {
-            document.body.classList.add('dark-theme');
-            themeToggle.textContent = '☀️';
-        } else {
-            document.body.classList.remove('dark-theme');
-            themeToggle.textContent = '🌙';
-        }
-        themeToggle.addEventListener('click', () => {
-            document.body.classList.toggle('dark-theme');
-            const isDark = document.body.classList.contains('dark-theme');
-            saveTheme(isDark ? 'dark' : 'light');
-            themeToggle.textContent = isDark ? '☀️' : '🌙';
-        });
-    }
-
-    // =========================================
-    // 19. ГЛОБАЛЬНЫЙ ПОИСК
+    // 18. ГЛОБАЛЬНЫЙ ПОИСК
     // =========================================
     let algTabPreference = 'adult';
 
@@ -1510,7 +1479,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // =========================================
-    // 20. ФИЛЬТРЫ РАЗДЕЛОВ
+    // 19. ФИЛЬТРЫ РАЗДЕЛОВ
     // =========================================
     function filterTemplates() {
         if (!templateSearchInput) return;
@@ -1750,7 +1719,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // =========================================
-    // 21. МОДАЛЬНОЕ ОКНО
+    // 20. МОДАЛЬНОЕ ОКНО
     // =========================================
     window.openModal = function (title, content) {
         if (!templateModal || !modalTitle || !modalBody) return;
@@ -1789,7 +1758,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     // =========================================
-    // 22. СТАРТ
+    // 21. СТАРТ
     // =========================================
     hideAllPages();
     if (pageMain) pageMain.style.display = 'block';
@@ -1802,7 +1771,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // =========================================
-    // 23. СИСТЕМНАЯ НАЗАД (POPSTATE)
+    // 22. СИСТЕМНАЯ НАЗАД (POPSTATE)
     // =========================================
     window.addEventListener('popstate', (event) => {
         if (templateModal && templateModal.style.display === 'flex') {
@@ -1816,7 +1785,6 @@ document.addEventListener('DOMContentLoaded', () => {
         if (prevKey) scrollPositions[prevKey] = getScrollTop();
         if (prevKey) delete scrollPositions[prevKey];
 
-        // Возвращаем контейнеры в хранилища перед рендером, если уходим со списков
         if (prevKey && prevKey.startsWith('templates-list:')) {
             returnTemplateContainers();
         }
@@ -1835,7 +1803,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     // =========================================
-    // 24. ОТКРЫТИЕ КАРТИНОК В НОВОЙ ВКЛАДКЕ
+    // 23. ОТКРЫТИЕ КАРТИНОК В НОВОЙ ВКЛАДКЕ
     // =========================================
     if (modalBody) {
         modalBody.addEventListener('click', (e) => {
@@ -1846,7 +1814,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // =========================================
-    // 25. ВЫХОД ИЗ ПРИЛОЖЕНИЯ
+    // 24. ВЫХОД ИЗ ПРИЛОЖЕНИЯ
     // =========================================
     window.addEventListener('pagehide', () => {
         try { sessionStorage.removeItem('scrollPositions'); } catch (e) {}
