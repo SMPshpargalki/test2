@@ -1532,5 +1532,39 @@ document.addEventListener('DOMContentLoaded', () => {
         try { sessionStorage.removeItem('scrollPositions'); } catch (e) {}
     });
 
+    // =========================================
+    // 21. ПЕРЕХОД ПО КРОСС-ССЫЛКАМ «См. алгоритм …»
+    // =========================================
+    // Один делегированный обработчик на всё приложение.
+    // Реестр window.__algRegistry наполняется в файлах разделов (Алг*.js / Дет*.js).
+    // Обёртка ссылок — window.__prepareAlgRows (Скрипты/algorithm-table.js).
+    document.addEventListener('click', (e) => {
+        const ref = e.target.closest('.alg-ref');
+        if (!ref) return;
+
+        const id = ref.getAttribute('data-alg-ref');
+        const target = window.__algRegistry && window.__algRegistry[id];
+        if (!target) {
+            // Алгоритм с таким id ещё не зарегистрирован — ничего не делаем
+            console.warn('[alg-ref] Алгоритм не найден в реестре:', id);
+            return;
+        }
+
+        e.preventDefault();
+        e.stopPropagation();
+
+        const rows = (typeof window.__prepareAlgRows === 'function')
+            ? window.__prepareAlgRows(target.rows)
+            : target.rows;
+
+        window.openAlgorithmPage(
+            target.title,
+            rows,
+            target.nosology,
+            target.pageType === 'child' ? 'child' : undefined,
+            target.note
+        );
+    });
+
     console.log('СМП Шпаргалки: JavaScript успешно загружен.');
 });
