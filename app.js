@@ -51,7 +51,6 @@ document.addEventListener('DOMContentLoaded', () => {
     const calcRenderContainer = document.getElementById('calc-render-container');
 
     const pageSingleAlgorithm = document.getElementById('page-single-algorithm');
-    const algorithmRenderContainer = document.getElementById('algorithm-render-container');
 
     const templatesMenuBtn = document.getElementById('templates-menu-btn');
     const shpargalkiMenuBtn = document.getElementById('shpargalki-menu-btn');
@@ -65,8 +64,6 @@ document.addEventListener('DOMContentLoaded', () => {
     const headerTitle = document.getElementById('header-title');
     const headerSubtitle = document.getElementById('header-subtitle');
     const templateModal = document.getElementById('template-modal');
-    const modalTitle = document.getElementById('modal-title');
-    const modalBody = document.getElementById('modal-body');
 
     const globalSearchResults = document.getElementById('global-search-results');
     const mainMenu = document.getElementById('menu');
@@ -265,7 +262,6 @@ document.addEventListener('DOMContentLoaded', () => {
         const prevKey = getCurrentPageKey();
         if (prevKey) scrollPositions[prevKey] = getScrollTop();
 
-        // Возвращаем контейнеры нозологий в хранилища перед уходом со страниц списков
         if (prevKey && prevKey.startsWith('templates-list:')) {
             returnTemplateContainers();
         }
@@ -451,7 +447,9 @@ document.addEventListener('DOMContentLoaded', () => {
             hideAllPages();
             if (pageSingleAlgorithm) pageSingleAlgorithm.style.display = 'block';
             setHeader(state.nosology || state.title || 'Алгоритм', true);
-            renderAlgorithmTable(state.title, state.rows, state.note);
+            if (typeof window.renderAlgorithmTable === 'function') {
+                window.renderAlgorithmTable(state.title, state.rows, state.note);
+            }
             applyScroll(opts, 'single-alg');
             return;
         }
@@ -462,7 +460,9 @@ document.addEventListener('DOMContentLoaded', () => {
             if (docPage) docPage.style.display = 'block';
             setHeader(state.docHeader || '', true);
             if (docPage) docPage.innerHTML = state.html || '';
-            if (docPage) docPage.querySelectorAll('.zoom-table-wrap').forEach(initAppZoom);
+            if (docPage && typeof window.initAppZoom === 'function') {
+                docPage.querySelectorAll('.zoom-table-wrap').forEach(window.initAppZoom);
+            }
             applyScroll(opts, state.scrollKey || 'app-doc');
             return;
         }
@@ -645,120 +645,7 @@ document.addEventListener('DOMContentLoaded', () => {
     };
 
     // =========================================
-    // 11. РЕНДЕР ТАБЛИЦЫ АЛГОРИТМА
-    // =========================================
-    function renderAlgorithmTable(title, rows, note) {
-        if (!algorithmRenderContainer) return;
-
-        let html = `<h2 class="algorithm-page-title">${title}</h2>`;
-        html += `
-            <div class="algorithm-scroll-wrapper">
-                <table class="algorithm-table">
-                    <thead>
-                        <tr>
-                            <th class="sticky-col">Диагнозы</th>
-                            <th class="slidable-head">
-                                <div class="slide-header-text" id="active-header-text">Объем медицинской помощи</div>
-                            </th>
-                        </tr>
-                    </thead>
-                    <tbody>
-        `;
-        (rows || []).forEach((row) => {
-            html += `
-                <tr>
-                    <td class="sticky-col">${(row.diag || '').replace(/\n/g, '<br>')}</td>
-                    <td class="slidable-cell">
-                        <div class="swipe-container">
-                            <div class="slide-content active-slide" data-slide="0">
-                                ${(row.help || '').replace(/\n/g, '<br>')}
-                            </div>
-                            <div class="slide-content" data-slide="1">
-                                ${(row.taktika || '').replace(/\n/g, '<br>')}
-                            </div>
-                        </div>
-                    </td>
-                </tr>
-            `;
-        });
-        html += `</tbody></table>`;
-        if (note) {
-            html += `<div class="algorithm-note" id="algorithm-note" style="display: none;">${note.replace(/\n/g, '<br>')}</div>`;
-        }
-        html += `</div>
-            <div class="swipe-indicator-container">
-                <div class="swipe-dot active"></div>
-                <div class="swipe-dot"></div>
-            </div>`;
-
-        algorithmRenderContainer.innerHTML = html;
-
-        const headerText = algorithmRenderContainer.querySelector('#active-header-text');
-        const dots = algorithmRenderContainer.querySelectorAll('.swipe-dot');
-        const slideContents = algorithmRenderContainer.querySelectorAll('.slide-content');
-        const scrollWrapper = algorithmRenderContainer.querySelector('.algorithm-scroll-wrapper');
-        const noteEl = algorithmRenderContainer.querySelector('#algorithm-note');
-
-        let touchStartX = 0;
-        let touchStartY = 0;
-        let currentSlide = 0;
-
-        if (noteEl) {
-            let noteShown = false;
-            const checkNoteVisibility = () => {
-                if (noteShown) return;
-                const fitsWithoutScroll = scrollWrapper.scrollHeight <= scrollWrapper.clientHeight + 1;
-                const atBottom = scrollWrapper.scrollTop + scrollWrapper.clientHeight >= scrollWrapper.scrollHeight - 10;
-                if (atBottom || fitsWithoutScroll) {
-                    noteShown = true;
-                    noteEl.style.display = 'block';
-                    requestAnimationFrame(() => { scrollWrapper.scrollTop = scrollWrapper.scrollHeight; });
-                }
-            };
-            scrollWrapper.addEventListener('scroll', checkNoteVisibility, { passive: true });
-            setTimeout(checkNoteVisibility, 50);
-        }
-
-        function updateSlide(index) {
-            currentSlide = index;
-            if (headerText) headerText.textContent = (index === 0) ? 'Объем медицинской помощи' : 'Тактика';
-            slideContents.forEach(el => {
-                if (parseInt(el.getAttribute('data-slide')) === index) el.classList.add('active-slide');
-                else el.classList.remove('active-slide');
-            });
-            dots.forEach((dot, i) => dot.classList.toggle('active', i === index));
-        }
-
-        scrollWrapper.addEventListener('touchstart', (e) => {
-            if (e.target.closest('.slidable-cell')) {
-                touchStartX = e.changedTouches[0].screenX;
-                touchStartY = e.changedTouches[0].screenY;
-            } else {
-                touchStartX = 0;
-            }
-        }, { passive: true });
-
-        scrollWrapper.addEventListener('touchend', (e) => {
-            if (touchStartX === 0) return;
-            const touchEndX = e.changedTouches[0].screenX;
-            const touchEndY = e.changedTouches[0].screenY;
-            const diffX = touchEndX - touchStartX;
-            const diffY = touchEndY - touchStartY;
-            if (Math.abs(diffX) > Math.abs(diffY) && Math.abs(diffX) > 50) {
-                if (diffX < 0 && currentSlide === 0) updateSlide(1);
-                else if (diffX > 0 && currentSlide === 1) updateSlide(0);
-            }
-            touchStartX = 0;
-            touchStartY = 0;
-        }, { passive: true });
-
-        dots.forEach((dot, index) => {
-            dot.addEventListener('click', () => updateSlide(index));
-        });
-    }
-
-    // =========================================
-    // 12. МКБ-10 (ЗАГРУЗКА ВСЕХ КЛАССОВ ДЛЯ ПОИСКА)
+    // 11. МКБ-10 (ЗАГРУЗКА ВСЕХ КЛАССОВ ДЛЯ ПОИСКА)
     // =========================================
     let icd10ScriptsLoading = false;
     let icd10ScriptsLoadedOnce = false;
@@ -905,146 +792,8 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // =========================================
-    // 13. ЗУМ ДЛЯ ТАБЛИЦ/КАРТИНОК
+    // 12. ДОКУМЕНТЫ
     // =========================================
-    const APP_ZOOM_MAX = 4;
-
-    function initAppZoom(wrap) {
-        if (wrap.dataset.zoomInit === '1') return;
-        wrap.dataset.zoomInit = '1';
-
-        const inner = wrap.querySelector('.zoom-table-inner') || wrap.querySelector('.zoom-img-inner');
-        if (!inner) return;
-        const img = inner.querySelector('img');
-        const isImage = !!img;
-
-        let scale = 1, fitScale = 1, naturalW = 0, naturalH = 0, offsetX = 0;
-        let pinchStartDist = 0, pinchStartScale = 1;
-        let panStartX = 0, panStartY = 0, panBaseOffset = 0;
-        let touchMode = null;
-
-        function measure() {
-            if (isImage) {
-                if (img.naturalWidth > 0) {
-                    naturalW = img.naturalWidth;
-                    naturalH = img.naturalHeight;
-                } else {
-                    naturalW = wrap.clientWidth || 1;
-                    naturalH = 1;
-                }
-            } else {
-                inner.style.width = '900px';
-                naturalW = inner.offsetWidth;
-                naturalH = inner.offsetHeight;
-            }
-            fitScale = Math.min(1, (wrap.clientWidth || 1) / naturalW);
-            scale = fitScale;
-            offsetX = 0;
-        }
-
-        function maxOffsetX() {
-            return Math.max(0, naturalW * scale - wrap.clientWidth);
-        }
-
-        function apply() {
-            if (isImage && scale <= fitScale * 1.001) {
-                inner.style.width = wrap.clientWidth + 'px';
-                img.style.width = '100%';
-                img.style.height = 'auto';
-                inner.style.transform = 'none';
-                inner.style.transformOrigin = 'top left';
-                wrap.style.height = '';
-                return;
-            }
-            offsetX = Math.min(Math.max(offsetX, -maxOffsetX()), 0);
-            inner.style.transformOrigin = 'top left';
-            if (isImage) {
-                inner.style.width = naturalW + 'px';
-                img.style.width = naturalW + 'px';
-                img.style.height = 'auto';
-            }
-            inner.style.transform = `translateX(${offsetX}px) scale(${scale})`;
-            wrap.style.height = (naturalH * scale) + 'px';
-        }
-
-        function setScale(newScale, cx) {
-            const wr = wrap.getBoundingClientRect();
-            const anchorX = (cx !== undefined) ? (cx - wr.left) : wr.width / 2;
-            const k = newScale / scale;
-            offsetX = anchorX - (anchorX - offsetX) * k;
-            scale = Math.min(Math.max(newScale, fitScale), APP_ZOOM_MAX);
-            apply();
-        }
-
-        function reset() { scale = fitScale; offsetX = 0; apply(); }
-
-        function boot() { measure(); requestAnimationFrame(apply); }
-
-        if (isImage && !img.complete) {
-            img.addEventListener('load', boot, { once: true });
-            img.addEventListener('error', boot, { once: true });
-            measure();
-            requestAnimationFrame(apply);
-        } else {
-            boot();
-        }
-
-        window.addEventListener('resize', () => {
-            if (!wrap.isConnected) return;
-            measure();
-            apply();
-        });
-
-        wrap.addEventListener('touchstart', (e) => {
-            if (e.touches.length === 2) {
-                touchMode = 'pinch';
-                const dx = e.touches[0].clientX - e.touches[1].clientX;
-                const dy = e.touches[0].clientY - e.touches[1].clientY;
-                pinchStartDist = Math.hypot(dx, dy);
-                pinchStartScale = scale;
-            } else if (e.touches.length === 1) {
-                touchMode = 'pending';
-                panStartX = e.touches[0].clientX;
-                panStartY = e.touches[0].clientY;
-                panBaseOffset = offsetX;
-            }
-        }, { passive: true });
-
-        wrap.addEventListener('touchmove', (e) => {
-            if (touchMode === 'pinch' && e.touches.length === 2) {
-                e.preventDefault();
-                const dx = e.touches[0].clientX - e.touches[1].clientX;
-                const dy = e.touches[0].clientY - e.touches[1].clientY;
-                const dist = Math.hypot(dx, dy);
-                if (pinchStartDist > 0) {
-                    setScale(pinchStartScale * (dist / pinchStartDist),
-                        (e.touches[0].clientX + e.touches[1].clientX) / 2);
-                }
-            } else if (touchMode === 'pending' && e.touches.length === 1) {
-                const dx = e.touches[0].clientX - panStartX;
-                const dy = e.touches[0].clientY - panStartY;
-                if (Math.abs(dx) > Math.abs(dy) && Math.abs(dx) > 8 && maxOffsetX() > 0) {
-                    touchMode = 'pan-h';
-                } else if (Math.abs(dy) > Math.abs(dx) && Math.abs(dy) > 8) {
-                    touchMode = 'page';
-                }
-            } else if (touchMode === 'pan-h' && e.touches.length === 1) {
-                e.preventDefault();
-                offsetX = panBaseOffset + (e.touches[0].clientX - panStartX);
-                apply();
-            }
-        }, { passive: false });
-
-        wrap.addEventListener('touchend', (e) => { if (e.touches.length === 0) touchMode = null; });
-
-        let lastTap = 0;
-        wrap.addEventListener('click', () => {
-            const now = Date.now();
-            if (now - lastTap < 300) reset();
-            lastTap = now;
-        });
-    }
-
     function ensureAppDocPage() {
         let page = document.getElementById('page-app-doc');
         if (page) return page;
@@ -1065,9 +814,6 @@ document.addEventListener('DOMContentLoaded', () => {
         `;
     }
 
-    // =========================================
-    // 14. ОТКРЫТИЕ ДОКУМЕНТОВ (С ЗАПИСЬЮ В ИСТОРИЮ)
-    // =========================================
     function buildAppDocHtml(item) {
         let html = '<div class="app-doc-container">';
         if (item.docTitle) html += `<div class="doc-title">${item.docTitle}</div>`;
@@ -1150,7 +896,7 @@ document.addEventListener('DOMContentLoaded', () => {
     };
 
     // =========================================
-    // 15. КНОПКИ МЕНЮ
+    // 13. КНОПКИ МЕНЮ
     // =========================================
     if (templatesMenuBtn) templatesMenuBtn.addEventListener('click', () => window.goToTemplates());
     if (shpargalkiMenuBtn) shpargalkiMenuBtn.addEventListener('click', () => window.goToShpargalki());
@@ -1171,7 +917,7 @@ document.addEventListener('DOMContentLoaded', () => {
     })();
 
     // =========================================
-    // 16. ПРИЛОЖЕНИЯ: РЕНДЕР СПИСКА
+    // 14. ПРИЛОЖЕНИЯ
     // =========================================
     function renderAppsList() {
         if (!appsList) return;
@@ -1199,7 +945,7 @@ document.addEventListener('DOMContentLoaded', () => {
     renderAppsList();
 
     // =========================================
-    // 17. ОБРАБОТЧИКИ СИНИХ/ЗЕЛЁНЫХ КНОПОК
+    // 15. ОБРАБОТЧИКИ СИНИХ/ЗЕЛЁНЫХ КНОПОК
     // =========================================
     document.querySelectorAll('.icd10-section-btn').forEach(btn => {
         btn.addEventListener('click', () => {
@@ -1228,7 +974,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (backBtn) backBtn.addEventListener('click', () => history.back());
 
     // =========================================
-    // 18. ГЛОБАЛЬНЫЙ ПОИСК
+    // 16. ГЛОБАЛЬНЫЙ ПОИСК
     // =========================================
     let algTabPreference = 'adult';
 
@@ -1479,7 +1225,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // =========================================
-    // 19. ФИЛЬТРЫ РАЗДЕЛОВ
+    // 17. ФИЛЬТРЫ РАЗДЕЛОВ
     // =========================================
     function filterTemplates() {
         if (!templateSearchInput) return;
@@ -1719,46 +1465,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // =========================================
-    // 20. МОДАЛЬНОЕ ОКНО
-    // =========================================
-    window.openModal = function (title, content) {
-        if (!templateModal || !modalTitle || !modalBody) return;
-        if (title && title.trim() !== "") {
-            modalTitle.textContent = title;
-            modalTitle.style.display = 'block';
-        } else {
-            modalTitle.textContent = "";
-            modalTitle.style.display = 'none';
-        }
-        modalBody.innerHTML = content;
-        templateModal.style.display = 'flex';
-        document.documentElement.style.overflow = 'hidden';
-        history.pushState({ modal: true }, '', location.pathname + location.search + '#modal');
-    };
-
-    function closeModalUI() {
-        if (!templateModal) return;
-        templateModal.style.display = 'none';
-        document.documentElement.style.overflow = '';
-        const video = modalBody.querySelector('video');
-        if (video) video.pause();
-    }
-
-    window.closeModal = function () {
-        if (history.state && history.state.modal) history.back();
-        else closeModalUI();
-    };
-
-    document.querySelectorAll('.modal-close-btn').forEach(button => {
-        button.addEventListener('click', () => window.closeModal());
-    });
-
-    document.addEventListener('keydown', event => {
-        if (event.key === 'Escape' && templateModal && templateModal.style.display === 'flex') window.closeModal();
-    });
-
-    // =========================================
-    // 21. СТАРТ
+    // 18. СТАРТ
     // =========================================
     hideAllPages();
     if (pageMain) pageMain.style.display = 'block';
@@ -1771,11 +1478,11 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // =========================================
-    // 22. СИСТЕМНАЯ НАЗАД (POPSTATE)
+    // 19. СИСТЕМНАЯ НАЗАД (POPSTATE)
     // =========================================
     window.addEventListener('popstate', (event) => {
         if (templateModal && templateModal.style.display === 'flex') {
-            closeModalUI();
+            if (typeof window.closeModalUI === 'function') window.closeModalUI();
             return;
         }
 
@@ -1803,18 +1510,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     // =========================================
-    // 23. ОТКРЫТИЕ КАРТИНОК В НОВОЙ ВКЛАДКЕ
-    // =========================================
-    if (modalBody) {
-        modalBody.addEventListener('click', (e) => {
-            if (e.target.tagName === 'IMG') {
-                window.open(e.target.src, '_blank');
-            }
-        });
-    }
-
-    // =========================================
-    // 24. ВЫХОД ИЗ ПРИЛОЖЕНИЯ
+    // 20. ВЫХОД ИЗ ПРИЛОЖЕНИЯ
     // =========================================
     window.addEventListener('pagehide', () => {
         try { sessionStorage.removeItem('scrollPositions'); } catch (e) {}
