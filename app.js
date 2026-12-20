@@ -460,6 +460,22 @@ document.addEventListener('DOMContentLoaded', () => {
             if (docPage) docPage.style.display = 'block';
             setHeader(state.docHeader || '', true);
             if (docPage) docPage.innerHTML = state.html || '';
+
+            // Оборачиваем «голые» картинки (из шпаргалок/шаблонов) в зум-обёртку,
+            // как в приложениях. Уже обёрнутые (в .zoom-table-wrap) пропускаем.
+            if (docPage) {
+                docPage.querySelectorAll('.app-doc-container img').forEach(img => {
+                    if (img.closest('.zoom-table-wrap')) return;
+                    const wrap = document.createElement('div');
+                    wrap.className = 'zoom-table-wrap';
+                    const inner = document.createElement('div');
+                    inner.className = 'zoom-img-inner';
+                    img.replaceWith(wrap);
+                    wrap.appendChild(inner);
+                    inner.appendChild(img);
+                });
+            }
+
             if (docPage && typeof window.initAppZoom === 'function') {
                 docPage.querySelectorAll('.zoom-table-wrap').forEach(window.initAppZoom);
             }
