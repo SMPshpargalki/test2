@@ -1,5 +1,6 @@
 const ПсихиатрияАлгоритмы = [
     {
+        id: "АлгПсихиатрия01",
         title: "Другие симптомы и признаки, относящиеся к познавательной способности и осознанию",
         rows: [
             {
@@ -21,28 +22,44 @@ const ПсихиатрияАлгоритмы = [
     }
 ];
 
-// Логика создания зеленых кнопок
+// =========================================================
+// Логика: реестр + кнопки (как в Терапии)
+// =========================================================
 document.addEventListener("DOMContentLoaded", () => {
-    const container = document.getElementById("Психиатрия_и_наркология_Алгоритмы"); 
-    
+    const container = document.getElementById("Психиатрия_и_наркология_Алгоритмы");
     if (!container) return;
 
+    // 1. Реестр алгоритмов (дописываем в общий window.__algRegistry)
+    window.__algRegistry = window.__algRegistry || {};
+    ПсихиатрияАлгоритмы.forEach(alg => {
+        if (!alg.id) return;
+        window.__algRegistry[alg.id] = {
+            title: alg.title,
+            rows: alg.rows,
+            nosology: "Психиатрия и наркология",
+            note: alg.note,
+            pageType: "adult"
+        };
+    });
+
+    // 2. Кнопки
     ПсихиатрияАлгоритмы.forEach(item => {
         const btn = document.createElement("button");
-        btn.className = "template-btn"; // Используем зеленый стиль
+        btn.className = "template-btn";
         btn.textContent = item.title;
-        
         btn.onclick = () => {
-            // Пятый аргумент — примечание под таблицей (если задано в item.note)
+            const rows = (typeof window.__prepareAlgRows === "function")
+                ? window.__prepareAlgRows(item.rows)
+                : item.rows;
+
             window.openAlgorithmPage(
                 item.title,
-                item.rows,
+                rows,
                 "Психиатрия и наркология",
                 undefined,
                 item.note
             );
         };
-        
         container.appendChild(btn);
     });
 });
