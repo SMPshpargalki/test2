@@ -1,5 +1,6 @@
 const ДетАнестезияАлгоритмы = [
     {
+        id: "ДетАнестезиология01",
         title: "Остановка сердца",
         rows: [
             {
@@ -30,7 +31,10 @@ const ДетАнестезияАлгоритмы = [
             {
                 diag: "- при восстановлении электрической активности сердца",
                 help: "См. алгоритм «Успешная сердечно-легочная реанимация»",
-                taktika: ""
+                taktika: "",
+                links: [
+                    { text: "См. алгоритм «Успешная сердечно-легочная реанимация»", id: "" }
+                ]
             },
             {
                 diag: "- при напряженном пневмотораксе",
@@ -86,29 +90,44 @@ const ДетАнестезияАлгоритмы = [
     }
 ];
 
-// Логика создания зеленых кнопок
+// =========================================================
+// Логика: реестр + кнопки (как в Терапии)
+// =========================================================
 document.addEventListener("DOMContentLoaded", () => {
-    const container = document.getElementById("Детская_Анестезиология_и_реаниматология_Алгоритмы"); 
-    
+    const container = document.getElementById("Детская_Анестезиология_и_реаниматология_Алгоритмы");
     if (!container) return;
 
+    // 1. Реестр алгоритмов (дописываем в общий window.__algRegistry)
+    window.__algRegistry = window.__algRegistry || {};
+    ДетАнестезияАлгоритмы.forEach(alg => {
+        if (!alg.id) return;
+        window.__algRegistry[alg.id] = {
+            title: alg.title,
+            rows: alg.rows,
+            nosology: "Анестезиология и реаниматология",
+            note: alg.note,
+            pageType: "child"
+        };
+    });
+
+    // 2. Кнопки
     ДетАнестезияАлгоритмы.forEach(item => {
         const btn = document.createElement("button");
-        btn.className = "template-btn"; // Используем зеленый стиль
+        btn.className = "template-btn";
         btn.textContent = item.title;
-        
         btn.onclick = () => {
-            // Передаем тип 'child', чтобы в истории сохранилось правильное состояние.
-            // Пятый аргумент — примечание под таблицей (если задано в item.note)
+            const rows = (typeof window.__prepareAlgRows === "function")
+                ? window.__prepareAlgRows(item.rows)
+                : item.rows;
+
             window.openAlgorithmPage(
                 item.title,
-                item.rows,
+                rows,
                 "Анестезиология и реаниматология",
                 "child",
                 item.note
             );
         };
-        
         container.appendChild(btn);
     });
 });
