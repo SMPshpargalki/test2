@@ -1,5 +1,6 @@
 const ИнфекцияАлгоритмы = [
     {
+        id: "АлгИнфекция01",
         title: "Холера",
         rows: [
             {
@@ -26,28 +27,44 @@ const ИнфекцияАлгоритмы = [
     }
 ];
 
-// Логика создания зеленых кнопок
+// =========================================================
+// Логика: реестр + кнопки (как в Терапии)
+// =========================================================
 document.addEventListener("DOMContentLoaded", () => {
-    const container = document.getElementById("Инфекционные_заболевания_Алгоритмы"); 
-
+    const container = document.getElementById("Инфекционные_заболевания_Алгоритмы");
     if (!container) return;
 
+    // 1. Реестр алгоритмов (дописываем в общий window.__algRegistry)
+    window.__algRegistry = window.__algRegistry || {};
+    ИнфекцияАлгоритмы.forEach(alg => {
+        if (!alg.id) return;
+        window.__algRegistry[alg.id] = {
+            title: alg.title,
+            rows: alg.rows,
+            nosology: "Инфекционные заболевания",
+            note: alg.note,
+            pageType: "adult"
+        };
+    });
+
+    // 2. Кнопки
     ИнфекцияАлгоритмы.forEach(item => {
         const btn = document.createElement("button");
-        btn.className = "template-btn"; // Используем зеленый стиль
+        btn.className = "template-btn";
         btn.textContent = item.title;
-
         btn.onclick = () => {
-            // Пятый аргумент — примечание под таблицей (если задано в item.note)
+            const rows = (typeof window.__prepareAlgRows === "function")
+                ? window.__prepareAlgRows(item.rows)
+                : item.rows;
+
             window.openAlgorithmPage(
                 item.title,
-                item.rows,
+                rows,
                 "Инфекционные заболевания",
                 undefined,
                 item.note
             );
         };
-
         container.appendChild(btn);
     });
 });
