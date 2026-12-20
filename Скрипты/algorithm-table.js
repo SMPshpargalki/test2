@@ -8,7 +8,10 @@ window.__prepareAlgRows = function(rows) {
         const wrap = (text) => {
             if (!text) return text;
             let result = text;
-            const sorted = row.links.slice().sort((a, b) => b.text.length - a.text.length);
+            // Ссылки с пустым id пропускаем — они не должны становиться кликабельными
+            const sorted = row.links
+                .filter(link => link.id && link.id.trim() !== '')
+                .sort((a, b) => b.text.length - a.text.length);
             sorted.forEach(link => {
                 const escaped = link.text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
                 const re = new RegExp(escaped, 'g');
