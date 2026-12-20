@@ -1,5 +1,6 @@
 const АкушерствоАлгоритмы = [
     {
+        id: "АлгАкушерство01",
         title: "Прерывание беременности в сроке до 22 недель",
         rows: [
             {
@@ -15,34 +16,53 @@ const АкушерствоАлгоритмы = [
             {
                 diag: "- при САД < 90 мм рт. ст., шоке",
                 help: "См. алгоритм «Геморрагический шок, травматический шок»",
-                taktika: ""
+                taktika: "",
+                links: [
+                    { text: "См. алгоритм «Геморрагический шок, травматический шок»", id: "АлгАнестезиология05" }
+                ]
             }
         ]
     }
 ];
 
-// Логика создания зеленых кнопок
+// =========================================================
+// Логика: реестр + кнопки (как в Терапии)
+// =========================================================
 document.addEventListener("DOMContentLoaded", () => {
-    const container = document.getElementById("Акушерство_и_гинекология_Алгоритмы"); 
-
+    const container = document.getElementById("Акушерство_и_гинекология_Алгоритмы");
     if (!container) return;
 
+    // 1. Реестр алгоритмов (дописываем в общий window.__algRegistry)
+    window.__algRegistry = window.__algRegistry || {};
+    АкушерствоАлгоритмы.forEach(alg => {
+        if (!alg.id) return;
+        window.__algRegistry[alg.id] = {
+            title: alg.title,
+            rows: alg.rows,
+            nosology: "Акушерство и гинекология",
+            note: alg.note,
+            pageType: "adult"
+        };
+    });
+
+    // 2. Кнопки
     АкушерствоАлгоритмы.forEach(item => {
         const btn = document.createElement("button");
-        btn.className = "template-btn"; // Используем зеленый стиль
+        btn.className = "template-btn";
         btn.textContent = item.title;
-
         btn.onclick = () => {
-            // Пятый аргумент — примечание под таблицей (если задано в item.note)
+            const rows = (typeof window.__prepareAlgRows === "function")
+                ? window.__prepareAlgRows(item.rows)
+                : item.rows;
+
             window.openAlgorithmPage(
                 item.title,
-                item.rows,
+                rows,
                 "Акушерство и гинекология",
                 undefined,
                 item.note
             );
         };
-
         container.appendChild(btn);
     });
 });
