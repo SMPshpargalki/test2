@@ -1,3 +1,34 @@
+// =========================================================
+// Общая функция: оборачивает фрагменты из row.links в <span class="alg-ref">
+// =========================================================
+window.__prepareAlgRows = function(rows) {
+    return (rows || []).map(row => {
+        if (!row.links || !row.links.length) return row;
+
+        const wrap = (text) => {
+            if (!text) return text;
+            let result = text;
+            const sorted = row.links.slice().sort((a, b) => b.text.length - a.text.length);
+            sorted.forEach(link => {
+                const escaped = link.text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+                const re = new RegExp(escaped, 'g');
+                result = result.replace(
+                    re,
+                    `<span class="alg-ref" data-alg-ref="${link.id}">${link.text}</span>`
+                );
+            });
+            return result;
+        };
+
+        return {
+            ...row,
+            help: wrap(row.help),
+            taktika: wrap(row.taktika),
+            diag: wrap(row.diag)
+        };
+    });
+};
+
 document.addEventListener('DOMContentLoaded', () => {
     const algorithmRenderContainer = document.getElementById('algorithm-render-container');
 
