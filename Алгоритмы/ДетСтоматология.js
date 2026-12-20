@@ -1,5 +1,6 @@
 const ДетСтоматологияАлгоритмы = [
     {
+        id: "ДетСтоматология01",
         title: "Кровотечение в стоматологии",
         rows: [
             {
@@ -20,35 +21,53 @@ const ДетСтоматологияАлгоритмы = [
             {
                 diag: "- при шоке",
                 help: "См. алгоритм «Геморрагический шок. Травматический шок»",
-                taktika: ""
+                taktika: "",
+                links: [
+                    { text: "См. алгоритм «Геморрагический шок. Травматический шок»", id: "" }
+                ]
             }
         ]
     }
 ];
 
-// Логика создания зеленых кнопок
+// =========================================================
+// Логика: реестр + кнопки (как в Терапии)
+// =========================================================
 document.addEventListener("DOMContentLoaded", () => {
-    const container = document.getElementById("Детская_Стоматология_Алгоритмы"); 
-    
+    const container = document.getElementById("Детская_Стоматология_Алгоритмы");
     if (!container) return;
 
+    // 1. Реестр алгоритмов (дописываем в общий window.__algRegistry)
+    window.__algRegistry = window.__algRegistry || {};
+    ДетСтоматологияАлгоритмы.forEach(alg => {
+        if (!alg.id) return;
+        window.__algRegistry[alg.id] = {
+            title: alg.title,
+            rows: alg.rows,
+            nosology: "Стоматология",
+            note: alg.note,
+            pageType: "child"
+        };
+    });
+
+    // 2. Кнопки
     ДетСтоматологияАлгоритмы.forEach(item => {
         const btn = document.createElement("button");
-        btn.className = "template-btn"; // Используем зеленый стиль
+        btn.className = "template-btn";
         btn.textContent = item.title;
-        
         btn.onclick = () => {
-            // Передаем тип 'child', чтобы при возврате назад открывался список детских алгоритмов.
-            // Пятый аргумент — примечание под таблицей (если задано в item.note)
+            const rows = (typeof window.__prepareAlgRows === "function")
+                ? window.__prepareAlgRows(item.rows)
+                : item.rows;
+
             window.openAlgorithmPage(
                 item.title,
-                item.rows,
+                rows,
                 "Стоматология",
                 "child",
                 item.note
             );
         };
-        
         container.appendChild(btn);
     });
 });
