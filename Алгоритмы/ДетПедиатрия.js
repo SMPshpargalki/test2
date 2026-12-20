@@ -1,5 +1,6 @@
 const ДетПедиатрияАлгоритмы = [
     {
+        id: "ДетПедиатрия01",
         title: "Злокачественные новообразования",
         rows: [
             {
@@ -36,29 +37,44 @@ const ДетПедиатрияАлгоритмы = [
     }
 ];
 
-// Логика создания зеленых кнопок
+// =========================================================
+// Логика: реестр + кнопки (как в Терапии)
+// =========================================================
 document.addEventListener("DOMContentLoaded", () => {
-    const container = document.getElementById("Общая_педиатрия_Алгоритмы"); 
-    
+    const container = document.getElementById("Общая_педиатрия_Алгоритмы");
     if (!container) return;
 
+    // 1. Реестр алгоритмов (дописываем в общий window.__algRegistry)
+    window.__algRegistry = window.__algRegistry || {};
+    ДетПедиатрияАлгоритмы.forEach(alg => {
+        if (!alg.id) return;
+        window.__algRegistry[alg.id] = {
+            title: alg.title,
+            rows: alg.rows,
+            nosology: "Общая педиатрия",
+            note: alg.note,
+            pageType: "child"
+        };
+    });
+
+    // 2. Кнопки
     ДетПедиатрияАлгоритмы.forEach(item => {
         const btn = document.createElement("button");
-        btn.className = "template-btn"; // Используем зеленый стиль
+        btn.className = "template-btn";
         btn.textContent = item.title;
-        
         btn.onclick = () => {
-            // Передаем тип 'child', чтобы при возврате назад открывался список детских алгоритмов.
-            // Пятый аргумент — примечание под таблицей (если задано в item.note)
+            const rows = (typeof window.__prepareAlgRows === "function")
+                ? window.__prepareAlgRows(item.rows)
+                : item.rows;
+
             window.openAlgorithmPage(
                 item.title,
-                item.rows,
+                rows,
                 "Общая педиатрия",
                 "child",
                 item.note
             );
         };
-        
         container.appendChild(btn);
     });
 });
