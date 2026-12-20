@@ -1,5 +1,6 @@
 const ТоксикологияАлгоритмы = [
     {
+        id: "АлгТоксикология01",
         title: "Отравление антибиотиками, другими противомикробными и противопаразитарными средствами, гормонами, их синтетическими заменителями и антагонистами, не классифицированными в других рубриках",
         rows: [
             {
@@ -40,34 +41,53 @@ const ТоксикологияАлгоритмы = [
             {
                 diag: "- при коме",
                 help: "См. алгоритм «Кома»",
-                taktika: ""
+                taktika: "",
+                links: [
+                    { text: "См. алгоритм «Кома»", id: "АлгАнестезиология09" }
+                ]
             }
         ]
     }
 ];
 
-// Логика создания зеленых кнопок
+// =========================================================
+// Логика: реестр + кнопки (как в Терапии)
+// =========================================================
 document.addEventListener("DOMContentLoaded", () => {
-    const container = document.getElementById("Токсикология_Алгоритмы"); 
-    
+    const container = document.getElementById("Токсикология_Алгоритмы");
     if (!container) return;
 
+    // 1. Реестр алгоритмов (дописываем в общий window.__algRegistry)
+    window.__algRegistry = window.__algRegistry || {};
+    ТоксикологияАлгоритмы.forEach(alg => {
+        if (!alg.id) return;
+        window.__algRegistry[alg.id] = {
+            title: alg.title,
+            rows: alg.rows,
+            nosology: "Токсикология",
+            note: alg.note,
+            pageType: "adult"
+        };
+    });
+
+    // 2. Кнопки
     ТоксикологияАлгоритмы.forEach(item => {
         const btn = document.createElement("button");
-        btn.className = "template-btn"; // Используем зеленый стиль
+        btn.className = "template-btn";
         btn.textContent = item.title;
-        
         btn.onclick = () => {
-            // Пятый аргумент — примечание под таблицей (если задано в item.note)
+            const rows = (typeof window.__prepareAlgRows === "function")
+                ? window.__prepareAlgRows(item.rows)
+                : item.rows;
+
             window.openAlgorithmPage(
                 item.title,
-                item.rows,
+                rows,
                 "Токсикология",
                 undefined,
                 item.note
             );
         };
-        
         container.appendChild(btn);
     });
 });
