@@ -1,5 +1,6 @@
 const ДетТоксикологияАлгоритмы = [
     {
+        id: "ДетТоксикология01",
         title: "Отравление антибиотиками, другими противомикробными и противопаразитарными средствами, гормонами, их синтетическими заменителями и антагонистами, не классифицированными в других рубриках",
         rows: [
             {
@@ -40,35 +41,53 @@ const ДетТоксикологияАлгоритмы = [
             {
                 diag: "- при коме",
                 help: "См. алгоритм «Кома»",
-                taktika: ""
+                taktika: "",
+                links: [
+                    { text: "См. алгоритм «Кома»", id: "" }
+                ]
             }
         ]
     }
 ];
 
-// Логика создания зеленых кнопок
+// =========================================================
+// Логика: реестр + кнопки (как в Терапии)
+// =========================================================
 document.addEventListener("DOMContentLoaded", () => {
-    const container = document.getElementById("Детская_Токсикология_Алгоритмы"); 
-    
+    const container = document.getElementById("Детская_Токсикология_Алгоритмы");
     if (!container) return;
 
+    // 1. Реестр алгоритмов (дописываем в общий window.__algRegistry)
+    window.__algRegistry = window.__algRegistry || {};
+    ДетТоксикологияАлгоритмы.forEach(alg => {
+        if (!alg.id) return;
+        window.__algRegistry[alg.id] = {
+            title: alg.title,
+            rows: alg.rows,
+            nosology: "Токсикология",
+            note: alg.note,
+            pageType: "child"
+        };
+    });
+
+    // 2. Кнопки
     ДетТоксикологияАлгоритмы.forEach(item => {
         const btn = document.createElement("button");
-        btn.className = "template-btn"; // Используем зеленый стиль
+        btn.className = "template-btn";
         btn.textContent = item.title;
-        
         btn.onclick = () => {
-            // Передаем тип 'child', чтобы при возврате назад открывался список детских алгоритмов.
-            // Пятый аргумент — примечание под таблицей (если задано в item.note)
+            const rows = (typeof window.__prepareAlgRows === "function")
+                ? window.__prepareAlgRows(item.rows)
+                : item.rows;
+
             window.openAlgorithmPage(
                 item.title,
-                item.rows,
+                rows,
                 "Токсикология",
                 "child",
                 item.note
             );
         };
-        
         container.appendChild(btn);
     });
 });
