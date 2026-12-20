@@ -1775,7 +1775,7 @@ body:has(#page-algorithms-child-list[style*="display: block"]) .header-title-mai
    35. КРОСС-ССЫЛКИ «См. алгоритм …» В ТАБЛИЦЕ АЛГОРИТМА
    ========================================= */
 .alg-ref {
-    color: #1a73e8;
+    color: #e63946;
     text-decoration: underline;
     text-decoration-style: dotted;
     text-underline-offset: 2px;
@@ -1785,13 +1785,13 @@ body:has(#page-algorithms-child-list[style*="display: block"]) .header-title-mai
 }
 
 .alg-ref:active {
-    color: #0d47a1;
+    color: #b02a37;
 }
 
 body.dark-theme .alg-ref {
-    color: #8ab4f8;
+    color: #ff6b78;
 }
 
 body.dark-theme .alg-ref:active {
-    color: #aecbfa;
+    color: #ff9aa3;
 }
