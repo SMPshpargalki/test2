@@ -1,5 +1,6 @@
 const ХирургияАлгоритмы = [
     {
+        id: "АлгХирургия01",
         title: "Острый аппендицит",
         rows: [
             {
@@ -10,34 +11,53 @@ const ХирургияАлгоритмы = [
             {
                 diag: "- при перитоните",
                 help: "См. алгоритм «Перитонит распространённый»",
-                taktika: ""
+                taktika: "",
+                links: [
+                    { text: "См. алгоритм «Перитонит распространённый»", id: "" }
+                ]
             }
         ]
     }
 ];
 
-// Логика создания зеленых кнопок
+// =========================================================
+// Логика: реестр + кнопки (как в Терапии)
+// =========================================================
 document.addEventListener("DOMContentLoaded", () => {
-    const container = document.getElementById("Хирургия_Алгоритмы"); 
-    
+    const container = document.getElementById("Хирургия_Алгоритмы");
     if (!container) return;
 
+    // 1. Реестр алгоритмов (дописываем в общий window.__algRegistry)
+    window.__algRegistry = window.__algRegistry || {};
+    ХирургияАлгоритмы.forEach(alg => {
+        if (!alg.id) return;
+        window.__algRegistry[alg.id] = {
+            title: alg.title,
+            rows: alg.rows,
+            nosology: "Хирургия",
+            note: alg.note,
+            pageType: "adult"
+        };
+    });
+
+    // 2. Кнопки
     ХирургияАлгоритмы.forEach(item => {
         const btn = document.createElement("button");
-        btn.className = "template-btn"; // Используем зеленый стиль
+        btn.className = "template-btn";
         btn.textContent = item.title;
-        
         btn.onclick = () => {
-            // Пятый аргумент — примечание под таблицей (если задано в item.note)
+            const rows = (typeof window.__prepareAlgRows === "function")
+                ? window.__prepareAlgRows(item.rows)
+                : item.rows;
+
             window.openAlgorithmPage(
                 item.title,
-                item.rows,
+                rows,
                 "Хирургия",
                 undefined,
                 item.note
             );
         };
-        
         container.appendChild(btn);
     });
 });
