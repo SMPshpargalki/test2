@@ -8,8 +8,6 @@
     // ---------- Разметка калькулятора ----------
     const contentHtml = `
         <div class="calc-container" id="si-calc">
-            <div class="calc-title">${CALC_TITLE}</div>
-
             <div class="calc-rows-wrapper">
                 <div class="si-field">
                     <label class="calc-label" for="si-hr">ЧСС</label>
@@ -76,7 +74,7 @@
             .si-buttons { display:flex; gap:10px; margin:14px 0 10px; }
             .si-btn { flex:1 1 0; padding:14px 16px; border:none; border-radius:10px; font-size:17px; font-weight:600; cursor:pointer; transition:transform .1s, opacity .2s; }
             .si-btn:active { transform:scale(.97); opacity:.9; }
-            .si-btn-calc { background-color:#3d8aa8; color:#fff; }
+            .si-btn-calc { background-color:var(--btn-main); color:#fff; }
             .si-btn-clear { background-color:var(--panel-sub-bg); color:var(--text-color); border:1px solid var(--panel-border); }
             .si-info { margin-top:12px; }
             .si-table { width:100%; border-collapse:collapse; font-size:14px; margin-top:6px; }
