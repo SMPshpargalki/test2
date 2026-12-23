@@ -90,7 +90,7 @@
 
     // ---------- Логика калькулятора ----------
     function initCalculator() {
-        ensureStyles(); // на всякий случай, если калькулятор открыт напрямую
+        ensureStyles();
 
         const hrInput = document.getElementById("si-hr");
         const sbpInput = document.getElementById("si-sbp");
@@ -104,10 +104,10 @@
         if (!hrInput || !sbpInput || !calcBtn || !clearBtn || !resultBox) return;
 
         function interpret(si) {
-            if (si <= 0.5) return { severity: "Норма", loss: "—" };
-            if (si <= 0.8) return { severity: "Шок I ст", loss: "10%" };
-            if (si <= 1.2) return { severity: "Шок II ст", loss: "20%" };
-            if (si <= 1.4) return { severity: "Шок III ст", loss: "30%" };
+            if (si <= 0.59) return { severity: "Норма", loss: "—" };
+            if (si <= 0.89) return { severity: "Шок I ст", loss: "10%" };
+            if (si <= 1.29) return { severity: "Шок II ст", loss: "20%" };
+            if (si <= 1.49) return { severity: "Шок III ст", loss: "30%" };
             return { severity: "Шок IV ст", loss: "более 40%" };
         }
 
@@ -155,7 +155,7 @@
 
     // ---------- Кнопка в списке калькуляторов ----------
     document.addEventListener("DOMContentLoaded", () => {
-        ensureStyles(); // стили появятся сразу, ещё до открытия
+        ensureStyles();
 
         const list = document.getElementById("calculators-list");
         if (!list) return;
