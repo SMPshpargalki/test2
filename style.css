@@ -166,7 +166,7 @@ body.dark-theme .cross { background-color: #ffffff; }
     padding: 10px 20px 20px;
 }
 
-.menu-btn { display: block; width: 100%; padding: 20px 15px; background-color: var(--btn-main); color: #ffffff; border: none; border-radius: 14px; font-size: 18px; font-weight: 700; cursor: pointer; box-shadow: var(--shadow); transition: transform 0.1s, opacity 0.2s; flex-shrink: 0; }
+.menu-btn { display: block; width: 100%; padding: 20px 15px; background-color: var(--btn-main); color: var(--btn-text); border: none; border-radius: 14px; font-size: 18px; font-weight: 500; cursor: pointer; box-shadow: var(--shadow); transition: transform 0.1s, opacity 0.2s; flex-shrink: 0; }
 .menu-btn:active { transform: scale(0.98); opacity: 0.9; }
 .menu-btn.hidden { display: none; }
 
@@ -201,7 +201,7 @@ body.dark-theme .cross { background-color: #ffffff; }
 }
 
 .accordion-item { width: 100%; border-radius: 12px; overflow: hidden; box-shadow: var(--shadow); background-color: var(--panel-bg); }
-.accordion-header { display: flex; justify-content: space-between; align-items: center; width: 100%; padding: 20px; background-color: var(--btn-sub); color: #000000; border: none; font-size: 19px; font-weight: 700; text-align: left; cursor: pointer; transition: background-color 0.2s; }
+.accordion-header { display: flex; justify-content: space-between; align-items: center; width: 100%; padding: 20px; background-color: var(--btn-sub); color: var(--btn-text); border: none; font-size: 19px; font-weight: 500; text-align: left; cursor: pointer; transition: background-color 0.2s; }
 .accordion-header:active { opacity: 0.9; }
 .accordion-header::after { display: none; }
 .accordion-content { display: none; width: 100%; background-color: var(--bg-color); padding: 0; }
@@ -221,9 +221,9 @@ body.dark-theme .cross { background-color: #ffffff; }
     margin: 0;
     padding: 20px;
     background-color: var(--btn-sub);
-    color: #000000;
+    color: var(--btn-text);
     font-size: 19px;
-    font-weight: 700;
+    font-weight: 500;
     text-align: left;
     cursor: pointer;
     transition: background-color 0.2s;
@@ -384,11 +384,11 @@ body.dark-theme .cross { background-color: #ffffff; }
     width: 100%;
     padding: 18px 15px;
     background-color: var(--btn-sub);
-    color: #000000;
+    color: var(--btn-text);
     border: none;
     border-radius: 12px;
     font-size: 18px;
-    font-weight: 700;
+    font-weight: 500;
     cursor: pointer;
     box-shadow: var(--shadow);
     transition: transform 0.1s, opacity 0.2s;
@@ -470,11 +470,11 @@ body.dark-theme .cross { background-color: #ffffff; }
     text-align: center;
     padding: 20px 10px;
     background-color: var(--btn-sub);
-    color: #000000;
+    color: var(--btn-text);
     border: none;
     border-radius: 12px;
     font-size: 17px;
-    font-weight: 700;
+    font-weight: 500;
     line-height: 1.3;
     cursor: pointer;
     box-shadow: var(--shadow);
@@ -1002,9 +1002,9 @@ body.dark-theme .calc-search-btn {
     margin: 0;
     padding: 20px;
     background-color: var(--btn-sub);
-    color: #000000;
+    color: var(--btn-text);
     font-size: 19px;
-    font-weight: 700;
+    font-weight: 500;
     text-align: left;
     cursor: pointer;
     transition: background-color 0.2s;
@@ -1210,12 +1210,12 @@ body.dark-theme .algorithm-table th.sticky-col {
     width: 100%;
     padding: 15px 20px;
     background-color: var(--btn-sub);
-    color: #000000;
+    color: var(--btn-text);
     border: none;
     border-radius: 12px;
     text-align: left;
     font-size: 16px;
-    font-weight: 700;
+    font-weight: 500;
     line-height: 1.4;
     cursor: pointer;
     box-shadow: var(--shadow);
@@ -1272,6 +1272,7 @@ body.dark-theme .algorithm-table th.sticky-col {
     box-shadow: var(--shadow);
     transition: transform 0.1s, opacity 0.2s;
     width: 100%;
+    font-weight: 700;
 }
 
 .icd10-code-btn:active {
@@ -1315,7 +1316,7 @@ body.dark-theme .algorithm-table th.sticky-col {
     padding: 15px 20px;
     text-align: left;
     font-size: 16px;
-    font-weight: 700;
+    font-weight: 500;
     line-height: 1.4;
 }
 
@@ -1327,14 +1328,10 @@ body.dark-theme .algorithm-table th.sticky-col {
 .icd10-sub-btn {
     margin: 8px 0;
     background-color: #2f6b9a;
-    color: #000000;
-    font-weight: 700;
 }
 
 body.dark-theme .icd10-sub-btn {
     background-color: #4a78ab;
-    color: #000000;
-    font-weight: 700;
 }
 
 .icd10-accordion-item .accordion-content {
@@ -1450,12 +1447,11 @@ body:has(#page-algorithms-child-list[style*="display: block"]) .header-title-mai
     flex: 1;
     padding: 20px 8px;
     font-size: 17px;
-    font-weight: 700;
+    font-weight: 500;
     text-align: center;
     opacity: 0.6;
     cursor: pointer;
     transition: opacity 0.2s, background 0.2s;
-    color: #000000;
 }
 
 .alg-toggle-part.active {
@@ -1742,11 +1738,11 @@ body:has(#page-algorithms-child-list[style*="display: block"]) .header-title-mai
     width: 100%;
     padding: 18px 15px;
     background-color: var(--btn-sub);
-    color: #000000;
+    color: var(--btn-text);
     border: none;
     border-radius: 12px;
     font-size: 18px;
-    font-weight: 700;
+    font-weight: 500;
     cursor: pointer;
     box-shadow: var(--shadow);
     transition: transform 0.1s, opacity 0.2s, background-color 0.2s;
@@ -1761,8 +1757,6 @@ body:has(#page-algorithms-child-list[style*="display: block"]) .header-title-mai
 
 .install-copy-btn.copied {
     background-color: var(--btn-child);
-    color: #000000;
-    font-weight: 700;
 }
 
 /* =========================================
