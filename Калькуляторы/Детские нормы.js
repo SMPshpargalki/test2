@@ -70,107 +70,9 @@ const childNormsHtml = `
 `;
 
 // ==========================================
-// СТИЛИ (перенесены из style.css, добавляются один раз)
-// ==========================================
-function ensureChildNormsStyles() {
-    if (document.getElementById("child-norms-styles")) return;
-    const style = document.createElement("style");
-    style.id = "child-norms-styles";
-    style.textContent = `
-        /* Стили для калькулятора «Детские нормы» */
-        .gender-buttons {
-            display: flex;
-            gap: 10px;
-            width: 100%;
-        }
-
-        .gender-btn {
-            flex: 1;
-            padding: 12px;
-            border: 2px solid transparent;
-            border-radius: 8px;
-            font-size: 17px;
-            font-weight: 500;
-            cursor: pointer;
-            transition: all 0.2s;
-            color: #fff;
-            opacity: 0.6;
-        }
-
-        .gender-btn.active {
-            opacity: 1;
-            border-color: var(--text-color);
-            box-shadow: 0 0 0 2px var(--bg-color) inset;
-            transform: scale(1.02);
-        }
-
-        .btn-boy {
-            background-color: #4A90E2;
-        }
-
-        .btn-girl {
-            background-color: #E24A90;
-        }
-
-        #page-single-calculator .norm-label {
-            font-size: 18px !important;
-            font-weight: 600 !important;
-            color: var(--text-color);
-        }
-
-        #page-single-calculator .norm-select {
-            font-size: 18px !important;
-            padding: 8px 10px !important;
-        }
-
-        #page-single-calculator .custom-norm-row {
-            padding: 15px !important;
-            gap: 12px;
-        }
-
-        #page-single-calculator .gender-buttons {
-            display: flex;
-            gap: 10px;
-            justify-content: center;
-            width: 100%;
-        }
-
-        #page-single-calculator .gender-btn {
-            flex: 1;
-            padding: 14px;
-            font-size: 17px;
-            border-radius: 8px;
-            border: 2px solid transparent;
-            color: #fff;
-            cursor: pointer;
-            opacity: 0.5;
-            transition: all 0.2s;
-            text-align: center;
-        }
-
-        #page-single-calculator .gender-btn.active {
-            opacity: 1;
-            border-color: var(--text-color);
-            transform: scale(1.02);
-        }
-
-        #page-single-calculator .btn-boy {
-            background-color: #4A90E2;
-        }
-
-        #page-single-calculator .btn-girl {
-            background-color: #E24A90;
-        }
-    `;
-    document.head.appendChild(style);
-}
-
-// ==========================================
 // ЛОГИКА ИНИЦИАЛИЗАЦИИ
 // ==========================================
 function initChildNormsCalc() {
-    ensureChildNormsStyles();
-
     const ageSelect = document.getElementById("child-age-select");
     const btnBoy = document.getElementById("btn-boy");
     const btnGirl = document.getElementById("btn-girl");
@@ -234,8 +136,6 @@ function initChildNormsCalc() {
 // СОЗДАНИЕ КНОПКИ В СЕТКЕ
 // ==========================================
 document.addEventListener("DOMContentLoaded", () => {
-    ensureChildNormsStyles();
-
     const btnContainer = document.getElementById("calculators-list");
     if (!btnContainer) return;
 
