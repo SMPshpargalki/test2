@@ -288,6 +288,8 @@ const DRUGS = {
     }
 };
 
+};
+
 // ==========================================
 // HTML-ШАБЛОН КАЛЬКУЛЯТОРА
 // ==========================================
@@ -324,9 +326,146 @@ const pediatricDosesHtml = `
 `;
 
 // ==========================================
+// СТИЛИ (перенесены из style.css, добавляются один раз)
+// ==========================================
+function ensurePediatricDosesStyles() {
+    if (document.getElementById("pediatric-doses-styles")) return;
+    const style = document.createElement("style");
+    style.id = "pediatric-doses-styles";
+    style.textContent = `
+        /* Стили для калькулятора «Детские дозы» */
+        .pediatric-search-wrapper {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        #page-single-calculator .pediatric-search-wrapper .search-wrapper {
+            flex: 1;
+            position: relative;
+        }
+
+        .calc-search-input {
+            flex: 1;
+            padding: 12px 15px;
+            border: 1px solid var(--panel-border);
+            border-radius: 10px;
+            font-size: 17px;
+            background-color: var(--panel-bg);
+            color: var(--text-color);
+            outline: none;
+            width: 100%;
+        }
+
+        #page-single-calculator #drug-search-input {
+            padding-right: 40px;
+        }
+
+        .calc-search-btn {
+            background-color: #e6e6e6;
+            border: none;
+            border-radius: 10px;
+            width: 50px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            color: #f39c12;
+            flex-shrink: 0;
+        }
+
+        body.dark-theme .calc-search-btn {
+            background-color: #333;
+        }
+
+        #page-single-calculator #drug-clear-btn {
+            position: absolute;
+            right: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: transparent;
+            border: none;
+            font-size: 20px;
+            color: var(--text-color);
+            opacity: 0.5;
+            cursor: pointer;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            width: 30px;
+            height: 30px;
+            padding: 0;
+            z-index: 10;
+        }
+
+        #page-single-calculator #drug-clear-btn:active {
+            opacity: 1;
+        }
+
+        .drug-list-dropdown {
+            background: var(--panel-bg);
+            border: 1px solid var(--panel-border);
+            border-radius: 10px;
+            max-height: 60vh;
+            overflow-y: auto;
+            margin-bottom: 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        .drug-list-item {
+            padding: 14px 15px;
+            cursor: pointer;
+            border-bottom: 1px solid var(--panel-border);
+            font-size: 17px;
+            color: var(--text-color);
+        }
+
+        .drug-list-item:last-child {
+            border-bottom: none;
+        }
+
+        .drug-list-item:hover {
+            background-color: var(--panel-sub-bg);
+        }
+
+        .med-info-box {
+            background: var(--panel-sub-bg);
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 10px;
+            text-align: center;
+            font-size: 16px;
+            line-height: 1.4;
+            color: var(--text-color);
+        }
+
+        .med-weight-block {
+            margin-bottom: 10px;
+        }
+
+        .med-result-box {
+            background: var(--panel-sub-bg);
+            border: 1px solid var(--panel-border);
+            border-radius: 10px;
+            padding: 15px;
+            text-align: center;
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--text-color);
+            margin-top: 10px;
+            line-height: 1.5;
+        }
+    `;
+    document.head.appendChild(style);
+}
+
+// ==========================================
 // ЛОГИКА ИНИЦИАЛИЗАЦИИ
 // ==========================================
 function initPediatricDosesCalc() {
+    ensurePediatricDosesStyles();
+
     const searchInput = document.getElementById("drug-search-input");
     const searchBtn = document.getElementById("drug-search-btn");
     const clearBtn = document.getElementById("drug-clear-btn");
@@ -358,7 +497,7 @@ function initPediatricDosesCalc() {
     searchInput.addEventListener("input", () => {
         const q = searchInput.value.trim().toLowerCase();
         resetCalc();
-        
+
         // Показываем/скрываем крестик
         if (clearBtn) {
             clearBtn.style.display = q.length > 0 ? "flex" : "none";
@@ -371,7 +510,7 @@ function initPediatricDosesCalc() {
         listDropdown.innerHTML = "";
         listDropdown.style.display = "block";
         let found = false;
-        
+
         Object.values(DRUGS).forEach(drug => {
             if(drug.name.toLowerCase().includes(q) || 
                drug.synonyms.some(n => n.toLowerCase().includes(q))) {
@@ -383,7 +522,7 @@ function initPediatricDosesCalc() {
                 listDropdown.appendChild(item);
             }
         });
-        
+
         if (!found) {
             listDropdown.innerHTML = '<div class="drug-list-item" style="color:#999; cursor:default;">Ничего не найдено</div>';
         }
@@ -393,7 +532,7 @@ function initPediatricDosesCalc() {
     if (clearBtn) {
         clearBtn.addEventListener("click", () => {
             searchInput.value = "";
-            searchInput.dispatchEvent(new Event("input")); // Триггерим событие, чтобы скрыть крестик и список
+            searchInput.dispatchEvent(new Event("input"));
             searchInput.focus();
         });
     }
@@ -408,40 +547,35 @@ function initPediatricDosesCalc() {
     function selectDrug(drug) {
         currentDrug = drug;
         searchInput.value = drug.name;
-        if (clearBtn) clearBtn.style.display = "flex"; // Показываем крестик при выборе
+        if (clearBtn) clearBtn.style.display = "flex";
         listDropdown.style.display = "none";
-        
-        // Показ информации
+
         infoBox.innerHTML = drug.info.join("<br>");
         infoBox.style.display = "block";
 
-        // Если есть таблица весов/возрастов
         if (drug.type === "text") {
             weightBlock.style.display = "none";
             resultBox.style.display = "none";
             return;
         }
 
-        // Заполнение параметров
         paramLabel.textContent = `Выберите ${drug.unit}`;
         paramSelect.innerHTML = `<option value="">Выберите</option>`;
         drug.steps.forEach(v => {
             paramSelect.innerHTML += `<option value="${v}">${v}</option>`;
         });
-        
+
         weightBlock.style.display = "block";
         resultBox.style.display = "none";
         paramSelect.value = "";
     }
 
-    // Выбор параметра (вес/возраст)
     paramSelect.addEventListener("change", () => {
         if(!currentDrug) return;
         const v = paramSelect.value;
         const row = currentDrug.table[v];
         if(!row) return;
-        
-        // Выводим все строки результата
+
         resultBox.innerHTML = row.join("<br>");
         resultBox.style.display = "block";
     });
@@ -461,6 +595,8 @@ function initPediatricDosesCalc() {
 // СОЗДАНИЕ КНОПКИ В СЕТКЕ
 // ==========================================
 document.addEventListener("DOMContentLoaded", () => {
+    ensurePediatricDosesStyles();
+
     const btnContainer = document.getElementById("calculators-list");
     if (!btnContainer) return;
 
