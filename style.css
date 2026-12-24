@@ -166,7 +166,7 @@ body.dark-theme .cross { background-color: #ffffff; }
     padding: 10px 20px 20px;
 }
 
-.menu-btn { display: block; width: 100%; padding: 20px 15px; background-color: var(--btn-main); color: #000000; border: none; border-radius: 14px; font-size: 18px; font-weight: 700; cursor: pointer; box-shadow: var(--shadow); transition: transform 0.1s, opacity 0.2s; flex-shrink: 0; }
+.menu-btn { display: block; width: 100%; padding: 20px 15px; background-color: var(--btn-main); color: #ffffff; border: none; border-radius: 14px; font-size: 18px; font-weight: 700; cursor: pointer; box-shadow: var(--shadow); transition: transform 0.1s, opacity 0.2s; flex-shrink: 0; }
 .menu-btn:active { transform: scale(0.98); opacity: 0.9; }
 .menu-btn.hidden { display: none; }
 
