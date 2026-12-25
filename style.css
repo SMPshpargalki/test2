@@ -1844,3 +1844,31 @@ body.dark-theme .alg-ref:active {
 .back-btn { font-size: 17px; }
 .modal-close-btn { font-size: 19px; }
 .alg-toggle-part { font-size: 18px; }
+
+/* =========================================
+   38. ZOOM ДВУМЯ ПАЛЬЦАМИ В ТАБЛИЦЕ АЛГОРИТМА
+   ========================================= */
+.algorithm-zoom-stage {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    touch-action: none; /* важно: отключаем нативный скролл/зум на этом блоке */
+}
+
+.algorithm-zoom-inner {
+    width: 100%;
+    height: 100%;
+    transform-origin: 0 0;
+    will-change: transform;
+    transition: transform 0.05s linear;
+    /* при zoom > 1 появляется скролл внутри */
+    overflow-y: auto;
+    overflow-x: hidden;
+    -webkit-overflow-scrolling: touch;
+}
+
+/* во время pinch-жеста отключаем transition, чтобы не было задержки */
+.algorithm-zoom-stage.pinching .algorithm-zoom-inner {
+    transition: none;
+}
