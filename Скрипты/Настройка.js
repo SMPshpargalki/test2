@@ -39,10 +39,11 @@
             btnVar: '--btn-main',
             textVar: '--btn-main-text',
             sizeVar: '--btn-main-size',
-            styleVar: '--btn-main-style',
+            weightVar: '--btn-main-weight',
+            fontstyleVar: '--btn-main-fontstyle',
             defaultBtn: '#C62828',
             defaultText: '#ffffff',
-            defaultSize: 'large', // крупный
+            defaultSize: 'large',
             defaultStyle: 'bold'
         },
         {
@@ -51,7 +52,8 @@
             btnVar: '--btn-sub',
             textVar: '--btn-sub-text',
             sizeVar: '--btn-sub-size',
-            styleVar: '--btn-sub-style',
+            weightVar: '--btn-sub-weight',
+            fontstyleVar: '--btn-sub-fontstyle',
             defaultBtn: '#3A6EA5',
             defaultText: '#ffffff',
             defaultSize: 'large',
@@ -63,7 +65,8 @@
             btnVar: '--btn-child',
             textVar: '--btn-child-text',
             sizeVar: '--btn-child-size',
-            styleVar: '--btn-child-style',
+            weightVar: '--btn-child-weight',
+            fontstyleVar: '--btn-child-fontstyle',
             defaultBtn: '#2E7D32',
             defaultText: '#000000',
             defaultSize: 'large',
@@ -120,7 +123,6 @@
             if (!raw) return defaultState();
             const parsed = JSON.parse(raw);
             const base = defaultState();
-            // Мягкое слияние
             return {
                 theme: parsed.theme === 'dark' ? 'dark' : 'light',
                 groups: {
@@ -155,7 +157,8 @@
             root.style.setProperty(g.btnVar, gs.btnColor);
             root.style.setProperty(g.textVar, gs.textColor);
             root.style.setProperty(g.sizeVar, sizePx + 'px');
-            root.style.setProperty(g.styleVar, style.weight + ' ' + style.style);
+            root.style.setProperty(g.weightVar, String(style.weight));
+            root.style.setProperty(g.fontstyleVar, style.style);
         });
     }
 
@@ -308,14 +311,17 @@
             });
         });
 
-        // Палитра: открытие/закрытие
+        // Палитра: открытие/закрытие + запоминание btn/text
         modal.querySelectorAll('.settings-palette-btn').forEach(btn => {
             btn.addEventListener('click', (e) => {
                 e.stopPropagation();
-                const groupId = btn.dataset.paletteFor.split(':')[0];
+                const [groupId, type] = btn.dataset.paletteFor.split(':');
                 const popup = modal.querySelector(`[data-popup-for="${groupId}"]`);
+                if (!popup) return;
+
+                popup.dataset.targetType = type;
+
                 const isOpen = popup.classList.contains('open');
-                // Закрыть все
                 modal.querySelectorAll('.settings-palette-popup.open').forEach(p => p.classList.remove('open'));
                 if (!isOpen) popup.classList.add('open');
             });
@@ -328,29 +334,16 @@
                 if (!sw) return;
                 const groupId = container.dataset.swatchesFor;
                 const popup = container.closest('.settings-palette-popup');
-                const paletteBtn = popup.previousElementSibling
-                    ? modal.querySelector(`.settings-palette-btn[data-palette-for^="${groupId}:"]`)
-                    : null;
-                // Определяем, кнопка это или текст: смотрим, какая кнопка палитры сейчас «активна»
-                // Проще: у попапа открыта та палитра, по которой кликнули последней.
-                // Мы храним это в dataset popup.
-                const targetType = popup.dataset.targetType || 'btn';
+                const targetType = (popup && popup.dataset.targetType) || 'btn';
                 const color = sw.dataset.color;
+
                 if (targetType === 'btn') state.groups[groupId].btnColor = color;
                 else state.groups[groupId].textColor = color;
+
                 saveState();
                 applyState();
                 syncUI();
-                popup.classList.remove('open');
-            });
-        });
-
-        // Запоминаем, по какой кнопке палитры кликнули, чтобы знать btn/text
-        modal.querySelectorAll('.settings-palette-btn').forEach(btn => {
-            btn.addEventListener('click', () => {
-                const [groupId, type] = btn.dataset.paletteFor.split(':');
-                const popup = modal.querySelector(`[data-popup-for="${groupId}"]`);
-                if (popup) popup.dataset.targetType = type;
+                if (popup) popup.classList.remove('open');
             });
         });
 
