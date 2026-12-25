@@ -1845,3 +1845,36 @@ body.dark-theme .alg-ref:active {
 .modal-close-btn { font-size: 19px; }
 .alg-toggle-part { font-size: 18px; }
 
+/* =========================================
+   38. ZOOM ТЕКСТА В ТАБЛИЦЕ АЛГОРИТМА (pinch)
+   ========================================= */
+.algorithm-zoom-stage {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    touch-action: pan-y; /* вертикальный скролл — системный, pinch — наш JS */
+}
+
+.algorithm-scroll-wrapper {
+    --alg-font-size: 12px; /* база; JS меняет это значение при pinch */
+}
+
+/* Размер шрифта берём из переменной — растёт только текст ячеек */
+.algorithm-table td,
+.algorithm-table li,
+.algorithm-table .slide-content,
+.algorithm-table .algorithm-note {
+    font-size: var(--alg-font-size, 12px);
+}
+
+/* Заголовок таблицы (шапка) не масштабируется — оставляем как есть */
+.algorithm-table th {
+    font-size: 13px;
+}
+
+/* Внутренние отступы ячеек — как в исходнике */
+.algorithm-table td {
+    padding: 10px 8px;
+}
+
