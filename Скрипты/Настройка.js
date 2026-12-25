@@ -7,7 +7,7 @@
 
     const STORAGE_KEY = 'app_appearance_v1';
 
-    // Палитра: 16 цветов.
+    // Палитра: 18 цветов (сетка 6×3 в попапе).
     const PALETTE = [
         '#C62828', // красный (кнопка 1 уровня)
         '#3A6EA5', // синий (кнопка 2 уровня)
@@ -18,13 +18,15 @@
         '#9E9E9E', // серый
         '#BDBDBD', // серый светлый
         '#FFFFFF', // белый
-        '#E91E63', // розовый (был 2-й красный)
+        '#E91E63', // розовый
         '#8E24AA', // фиолетовый
         '#3949AB', // индиго
         '#1E88E5', // голубой
-        '#00BCD4', // бирюзовый (добавлен)
-        '#8BC34A', // салатовый (был 2-й зелёный)
-        '#FF9800'  // оранжевый (добавлен)
+        '#00BCD4', // бирюзовый
+        '#8BC34A', // салатовый
+        '#FF9800', // оранжевый
+        '#00C853', // ярко-зелёный (добавлен)
+        '#FFEB3B'  // жёлтый (добавлен)
     ];
 
     // Три группы кнопок
@@ -39,7 +41,7 @@
             fontstyleVar: '--btn-main-fontstyle',
             defaultBtn: '#C62828',
             defaultText: '#ffffff',
-            defaultSize: 'large',
+            defaultSize: 'medium', // ← средний по умолчанию
             defaultStyle: 'bold'
         },
         {
@@ -52,7 +54,7 @@
             fontstyleVar: '--btn-sub-fontstyle',
             defaultBtn: '#3A6EA5',
             defaultText: '#ffffff',
-            defaultSize: 'large',
+            defaultSize: 'medium', // ← средний по умолчанию
             defaultStyle: 'bold'
         },
         {
@@ -65,7 +67,7 @@
             fontstyleVar: '--btn-child-fontstyle',
             defaultBtn: '#2E7D32',
             defaultText: '#ffffff',
-            defaultSize: 'large',
+            defaultSize: 'medium', // ← средний по умолчанию
             defaultStyle: 'bold'
         }
     ];
