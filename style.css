@@ -1795,3 +1795,24 @@ body.dark-theme .alg-ref {
 body.dark-theme .alg-ref:active {
     color: #ff9aa3;
 }
+
+/* =========================================
+   36. ЖИРНЫЙ ШРИФТ НА КНОПКАХ
+   ========================================= */
+.menu-btn,
+.accordion-header,
+.template-btn,
+.list-item-btn,
+.calculator-btn,
+.icd10-section-btn,
+.icd10-code-btn,
+.icd10-code-right,
+.install-copy-btn,
+.back-btn,
+.modal-close-btn,
+.alg-toggle-part,
+#templates-list .accordion-header,
+#algorithms-list .accordion-header,
+#algorithms-child-list .accordion-header {
+    font-weight: 700;
+}
