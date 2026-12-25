@@ -3,7 +3,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // =========================================
     // 1. ПОЛУЧЕНИЕ ЭЛЕМЕНТОВ
     // =========================================
-    const themeToggle = document.getElementById('theme-toggle');
+    const themeToggle = document.getElementById('theme-toggle'); 
     const searchInput = document.getElementById('search-input');
     const clearMainSearchBtn = document.getElementById('clear-main-search');
     const templateSearchInput = document.getElementById('template-search-input');
