@@ -291,7 +291,7 @@ document.addEventListener('DOMContentLoaded', () => {
             returnAlgorithmContainers();
             hideAllPages();
             if (pageMain) pageMain.style.display = 'block';
-            setHeader('СМП Шпаргалки', false);
+            setHeader('СМП Шпаргалки2', false);
 
             if (searchInput && searchInput.value.trim() !== '') {
                 runGlobalSearch();
