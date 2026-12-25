@@ -1,6 +1,9 @@
 document.addEventListener('DOMContentLoaded', () => {
     const APP_ZOOM_MAX = 4;
 
+    /* =========================================================
+       ZOOM картинок и таблиц (как было)
+       ========================================================= */
     function initAppZoom(wrap) {
         if (wrap.dataset.zoomInit === '1') return;
         wrap.dataset.zoomInit = '1';
@@ -138,4 +141,78 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     window.initAppZoom = initAppZoom;
+
+    /* =========================================================
+       ZOOM ТЕКСТА в шаблонах и шпаргалках (pinch двумя пальцами)
+       Увеличивает только шрифт, не картинки/структуру.
+       ========================================================= */
+    const DOC_ZOOM_MIN = 1;
+    const DOC_ZOOM_MAX = 3;
+    const DOC_BASE_FONT = 16; // px
+
+    function initDocTextZoom(page) {
+        if (!page) return;
+        if (page.dataset.docZoomInit === '1') return;
+        page.dataset.docZoomInit = '1';
+
+        let zoom = 1;
+        let pinchStartDist = 0;
+        let pinchStartZoom = 1;
+
+        function applyZoom() {
+            const container = page.querySelector('.app-doc-container');
+            if (!container) return;
+            container.style.setProperty('--doc-font-size', (DOC_BASE_FONT * zoom).toFixed(2) + 'px');
+        }
+
+        function getDistance(touches) {
+            const [a, b] = touches;
+            return Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY);
+        }
+
+        page.addEventListener('touchstart', (e) => {
+            if (e.touches.length === 2) {
+                // Если оба пальца на картинке/таблице в zoom-обёртке — не мешаем initAppZoom
+                if (e.target.closest('.zoom-table-wrap')) return;
+                e.preventDefault();
+                pinchStartDist = getDistance(e.touches);
+                pinchStartZoom = zoom;
+            }
+        }, { passive: false });
+
+        page.addEventListener('touchmove', (e) => {
+            if (e.touches.length === 2) {
+                if (e.target.closest('.zoom-table-wrap')) return;
+                e.preventDefault();
+                const dist = getDistance(e.touches);
+                if (pinchStartDist > 0) {
+                    let newZoom = pinchStartZoom * (dist / pinchStartDist);
+                    newZoom = Math.min(DOC_ZOOM_MAX, Math.max(DOC_ZOOM_MIN, newZoom));
+                    zoom = newZoom;
+                    applyZoom();
+                }
+            }
+        }, { passive: false });
+
+        page.addEventListener('touchend', (e) => {
+            if (e.touches.length < 2) pinchStartDist = 0;
+        }, { passive: true });
+
+        // Двойной тап — сброс
+        let lastTap = 0;
+        page.addEventListener('touchend', (e) => {
+            if (e.touches.length === 0 && zoom > 1) {
+                const now = Date.now();
+                if (now - lastTap < 300) {
+                    zoom = 1;
+                    applyZoom();
+                }
+                lastTap = now;
+            }
+        }, { passive: true });
+
+        applyZoom();
+    }
+
+    window.initDocTextZoom = initDocTextZoom;
 });
