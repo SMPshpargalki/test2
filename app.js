@@ -291,7 +291,7 @@ document.addEventListener('DOMContentLoaded', () => {
             returnAlgorithmContainers();
             hideAllPages();
             if (pageMain) pageMain.style.display = 'block';
-            setHeader('СМП Шпаргалки2', false);
+            setHeader('СМП 2', false);
 
             if (searchInput && searchInput.value.trim() !== '') {
                 runGlobalSearch();
@@ -335,7 +335,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (page === 'shpargalki') {
             hideAllPages();
             if (pageShpargalki) pageShpargalki.style.display = 'block';
-            setHeader('Шпаргалки', true);
+            setHeader('Шпаргалки2', true);
             if (shpargalkiSearchInput) filterShpargalki();
             applyScroll(opts, 'shpargalki');
             return;
