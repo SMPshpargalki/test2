@@ -18,8 +18,8 @@
     --shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
 
     --btn-main: #C62828;
-    --btn-sub: #3A6EA5; /* изменено: темнее */
-    --btn-child: #2E7D32; /* изменено: тёмно-зелёный */
+    --btn-sub: #3A6EA5;
+    --btn-child: #2E7D32;
     --btn-text: #ffffff;
 
     --header-height: 70px;
@@ -33,11 +33,7 @@ body.dark-theme {
     --panel-sub-bg: #242424;
     --panel-border: #333333;
     --shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
-
-    --btn-main: #D32F2F;
-    --btn-sub: #4A7AB5; /* изменено: темнее */
-    --btn-child: #3C8A48; /* изменено: тёмно-зелёный для тёмной темы */
-    --btn-text: #ffffff;
+    /* Цвета кнопок и текста кнопок управляются через Настройка.js и НЕ переопределяются темой */
 }
 
 html, body {
@@ -1433,7 +1429,6 @@ body:has(#page-algorithms-child-list[style*="display: block"]) .header-title-mai
     padding: 16px 15px;
 }
 
-/* Обёртка переключателя — убираем красный фон, он будет у половинок */
 .alg-toggle-btn {
     padding: 0 !important;
     background-color: transparent !important;
@@ -1443,10 +1438,9 @@ body:has(#page-algorithms-child-list[style*="display: block"]) .header-title-mai
 .alg-toggle {
     display: flex;
     width: 100%;
-    gap: 4px; /* небольшой зазор, чтобы было видно, что это две кнопки */
+    gap: 4px;
 }
 
-/* Каждая половина — сама по себе красная кнопка */
 .alg-toggle-part {
     flex: 1;
     padding: 20px 8px;
@@ -1458,11 +1452,11 @@ body:has(#page-algorithms-child-list[style*="display: block"]) .header-title-mai
     background-color: var(--btn-main);
     color: var(--btn-text);
     border-radius: 14px;
-    opacity: 0.35;            /* неактивная — прозрачная */
+    opacity: 0.35;
 }
 
 .alg-toggle-part.active {
-    opacity: 1;               /* активная — полностью видна */
+    opacity: 1;
     background-color: var(--btn-main);
 }
 
@@ -1818,13 +1812,16 @@ body.dark-theme .alg-ref:active {
     --btn-sub-size: 20px;
     --btn-child-size: 19px;
 
-    /* Стили (нормальный / курсив / жирный) */
-    --btn-main-style: 700 normal;
-    --btn-sub-style: 700 normal;
-    --btn-child-style: 700 normal;
-}
+    /* Жирность (число) */
+    --btn-main-weight: 700;
+    --btn-sub-weight: 700;
+    --btn-child-weight: 700;
 
-/* Применяем переменные к трём группам кнопок */
+    /* Стиль начертания (normal / italic) */
+    --btn-main-fontstyle: normal;
+    --btn-sub-fontstyle: normal;
+    --btn-child-fontstyle: normal;
+}
 
 /* Красные (главное меню, шапка, модалка) */
 .menu-btn,
@@ -1832,7 +1829,8 @@ body.dark-theme .alg-ref:active {
 .modal-close-btn {
     color: var(--btn-main-text);
     font-size: var(--btn-main-size);
-    font-weight: var(--btn-main-style, 700);
+    font-weight: var(--btn-main-weight, 700);
+    font-style: var(--btn-main-fontstyle, normal);
 }
 .menu-btn-half { font-size: calc(var(--btn-main-size) - 2px); }
 
@@ -1849,9 +1847,10 @@ body.dark-theme .alg-ref:active {
 #algorithms-child-list .accordion-header {
     color: var(--btn-sub-text);
     font-size: var(--btn-sub-size);
-    font-weight: var(--btn-sub-style, 700);
+    font-weight: var(--btn-sub-weight, 700);
+    font-style: var(--btn-sub-fontstyle, normal);
 }
-.icd10-code-left { font-size: calc(var(--btn-sub-size) - 6px); }
+.icd10-code-left { font-size: calc(var(--btn-child-size) - 6px); }
 
 /* Зелёные (3-й уровень) */
 .template-btn,
@@ -1859,7 +1858,8 @@ body.dark-theme .alg-ref:active {
 .icd10-code-right {
     color: var(--btn-child-text);
     font-size: var(--btn-child-size);
-    font-weight: var(--btn-child-style, 700);
+    font-weight: var(--btn-child-weight, 700);
+    font-style: var(--btn-child-fontstyle, normal);
 }
 
 /* =========================================
@@ -2048,26 +2048,23 @@ body.dark-theme .alg-ref:active {
 .settings-reset-btn:active { opacity: 0.8; }
 
 /* =========================================
-   38. ZOOM ТЕКСТА В ТАБЛИЦЕ АЛГОРИТМА (pinch)
+   39. ZOOM ТЕКСТА В ТАБЛИЦЕ АЛГОРИТМА (pinch)
    ========================================= */
 .algorithm-zoom-stage {
     position: relative;
     width: 100%;
     height: 100%;
     overflow: hidden;
-    /* Не ограничиваем touch-action: даём системе скроллить вертикально,
-       а pinch ловим в JS только при двух пальцах */
 }
 
 .algorithm-scroll-wrapper {
-    --alg-font-size: 12px; /* база; JS меняет это значение при pinch */
+    --alg-font-size: 12px;
     overflow-y: auto;
     overflow-x: hidden;
     -webkit-overflow-scrolling: touch;
     height: 100%;
 }
 
-/* Размер шрифта берём из переменной — растёт только текст ячеек */
 .algorithm-table td,
 .algorithm-table li,
 .algorithm-table .slide-content,
@@ -2075,13 +2072,10 @@ body.dark-theme .alg-ref:active {
     font-size: var(--alg-font-size, 12px);
 }
 
-/* Заголовок таблицы (шапка) не масштабируется — оставляем как есть */
 .algorithm-table th {
     font-size: 13px;
 }
 
-/* Внутренние отступы ячеек — как в исходнике */
 .algorithm-table td {
     padding: 10px 8px;
 }
-
