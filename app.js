@@ -3,7 +3,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // =========================================
     // 1. ПОЛУЧЕНИЕ ЭЛЕМЕНТОВ
     // =========================================
-    const themeToggle = document.getElementById('theme-toggle');
+    const themeToggle = document.getElementById('settings-btn');
     const searchInput = document.getElementById('search-input');
     const clearMainSearchBtn = document.getElementById('clear-main-search');
     const templateSearchInput = document.getElementById('template-search-input');
@@ -132,7 +132,7 @@ document.addEventListener('DOMContentLoaded', () => {
         'Неонатология': 'Неонатология_Алгоритмы',
         'Кардиология': 'Детская_Кардиология_Алгоритмы',
         'Неврология': 'Детская_Неврология_Алгоритмы',
-        'Инфекционные заболевания': 'Детские_Инфекционные_заболевания_Алгоритмы',
+        'Инфекционные заболевания': 'Детские_Инфекционные_Заболевания_Алгоритмы',
         'Травматология': 'Детская_Травматология_Алгоритмы',
         'Хирургия': 'Детская_Хирургия_Алгоритмы',
         'Урология': 'Детская_Урология_Алгоритмы',
@@ -461,8 +461,6 @@ document.addEventListener('DOMContentLoaded', () => {
             setHeader(state.docHeader || '', true);
             if (docPage) docPage.innerHTML = state.html || '';
 
-            // Оборачиваем «голые» картинки (из шпаргалок/шаблонов) в зум-обёртку,
-            // как в приложениях. Уже обёрнутые (в .zoom-table-wrap) пропускаем.
             if (docPage) {
                 docPage.querySelectorAll('.app-doc-container img').forEach(img => {
                     if (img.closest('.zoom-table-wrap')) return;
@@ -1535,9 +1533,6 @@ document.addEventListener('DOMContentLoaded', () => {
     // =========================================
     // 21. ПЕРЕХОД ПО КРОСС-ССЫЛКАМ «См. алгоритм …»
     // =========================================
-    // Один делегированный обработчик на всё приложение.
-    // Реестр window.__algRegistry наполняется в файлах разделов (Алг*.js / Дет*.js).
-    // Обёртка ссылок — window.__prepareAlgRows (Скрипты/algorithm-table.js).
     document.addEventListener('click', (e) => {
         const ref = e.target.closest('.alg-ref');
         if (!ref) return;
@@ -1545,7 +1540,6 @@ document.addEventListener('DOMContentLoaded', () => {
         const id = ref.getAttribute('data-alg-ref');
         const target = window.__algRegistry && window.__algRegistry[id];
         if (!target) {
-            // Алгоритм с таким id ещё не зарегистрирован — ничего не делаем
             console.warn('[alg-ref] Алгоритм не найден в реестре:', id);
             return;
         }
