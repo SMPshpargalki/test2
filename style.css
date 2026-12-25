@@ -1816,3 +1816,23 @@ body.dark-theme .alg-ref:active {
 #algorithms-child-list .accordion-header {
     font-weight: 700;
 }
+
+/* =========================================
+   37. РАЗМЕР ШРИФТА НА КНОПКАХ
+   ========================================= */
+.menu-btn { font-size: 20px; }
+.menu-btn-half { font-size: 18px; }
+.accordion-header,
+#templates-list .accordion-header,
+#algorithms-list .accordion-header,
+#algorithms-child-list .accordion-header { font-size: 20px; }
+.template-btn { font-size: 19px; }
+.list-item-btn { font-size: 19px; }
+.calculator-btn { font-size: 18px; }
+.icd10-section-btn { font-size: 17px; }
+.icd10-code-right { font-size: 16px; }
+.icd10-code-left { font-size: 14px; }
+.install-copy-btn { font-size: 19px; }
+.back-btn { font-size: 17px; }
+.modal-close-btn { font-size: 19px; }
+.alg-toggle-part { font-size: 18px; }
