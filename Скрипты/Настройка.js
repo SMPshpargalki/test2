@@ -1,10 +1,6 @@
 /* =========================================================
    Скрипты/Настройка.js
-   Настройки внешнего вида приложения:
-   - тема (светлая/тёмная)
-   - три уровня кнопок (красные/синие/зелёные): цвет кнопки,
-     цвет текста, жирность/курсив/обычный, размер шрифта
-   Всё сохраняется в localStorage.
+   Настройки внешнего вида приложения
    ========================================================= */
 (function () {
     'use strict';
@@ -12,12 +8,13 @@
     const STORAGE_KEY = 'app_appearance_v1';
 
     // Палитра: 16 цветов. Первые три — красный, синий, зелёный (как в приложении).
+    // Пятый — коричневый (замена дублирующегося красного).
     const PALETTE = [
-        '#C62828', // красный (как --btn-main)
-        '#3A6EA5', // синий (как --btn-sub)
-        '#2E7D32', // зелёный (как --btn-child)
+        '#C62828', // красный (кнопка 1 уровня)
+        '#3A6EA5', // синий (кнопка 2 уровня)
+        '#2E7D32', // зелёный (кнопка 3 уровня)
         '#000000',
-        '#424242',
+        '#795548', // коричневый
         '#757575',
         '#9E9E9E',
         '#BDBDBD',
@@ -31,11 +28,11 @@
         '#FDD835'
     ];
 
-    // Три группы кнопок
+    // Три группы кнопок. Заголовки — без скобок.
     const GROUPS = [
         {
             id: 'main',
-            title: 'Главное меню (красные кнопки)',
+            title: 'Главное меню',
             btnVar: '--btn-main',
             textVar: '--btn-main-text',
             sizeVar: '--btn-main-size',
@@ -48,7 +45,7 @@
         },
         {
             id: 'sub',
-            title: 'Кнопки 2 уровня (синие кнопки)',
+            title: 'Кнопки 2 уровня',
             btnVar: '--btn-sub',
             textVar: '--btn-sub-text',
             sizeVar: '--btn-sub-size',
@@ -61,34 +58,31 @@
         },
         {
             id: 'child',
-            title: 'Кнопки 3 уровня (зелёные кнопки)',
+            title: 'Кнопки 3 уровня',
             btnVar: '--btn-child',
             textVar: '--btn-child-text',
             sizeVar: '--btn-child-size',
             weightVar: '--btn-child-weight',
             fontstyleVar: '--btn-child-fontstyle',
             defaultBtn: '#2E7D32',
-            defaultText: '#000000',
+            defaultText: '#ffffff', // ← теперь белый по умолчанию
             defaultSize: 'large',
             defaultStyle: 'bold'
         }
     ];
 
-    // Размеры шрифта по ступеням (px)
     const SIZES = {
         large: 20,
         medium: 18,
         small: 16
     };
 
-    // Стили шрифта: font-weight + font-style
     const STYLES = {
         normal: { weight: 400, style: 'normal' },
         bold:   { weight: 700, style: 'normal' },
         italic: { weight: 400, style: 'italic' }
     };
 
-    // ---------- Состояние ----------
     function defaultState() {
         return {
             theme: 'light',
@@ -142,12 +136,9 @@
         } catch (e) {}
     }
 
-    // ---------- Применение ----------
     function applyState() {
-        // Тема
         document.body.classList.toggle('dark-theme', state.theme === 'dark');
 
-        // Группы
         GROUPS.forEach(g => {
             const gs = state.groups[g.id];
             const style = STYLES[gs.textStyle] || STYLES.normal;
@@ -162,7 +153,6 @@
         });
     }
 
-    // ---------- UI ----------
     function buildSettingsModal() {
         const modal = document.createElement('div');
         modal.className = 'modal';
@@ -239,22 +229,18 @@
     }
 
     function syncUI() {
-        // Тема
         document.querySelectorAll('.settings-theme-btn').forEach(btn => {
             btn.classList.toggle('active', btn.dataset.theme === state.theme);
         });
 
-        // Группы
         GROUPS.forEach(g => {
             const gs = state.groups[g.id];
 
-            // Свотчи-индикаторы
             const swBtn = document.querySelector(`[data-swatch-for="${g.id}:btn"]`);
             const swText = document.querySelector(`[data-swatch-for="${g.id}:text"]`);
             if (swBtn) swBtn.style.background = gs.btnColor;
             if (swText) swText.style.background = gs.textColor;
 
-            // Стили
             const stylesWrap = document.querySelector(`[data-styles-for="${g.id}"]`);
             if (stylesWrap) {
                 stylesWrap.querySelectorAll('.settings-text-style-btn').forEach(btn => {
@@ -262,7 +248,6 @@
                 });
             }
 
-            // Размеры
             const sizesWrap = document.querySelector(`[data-sizes-for="${g.id}"]`);
             if (sizesWrap) {
                 sizesWrap.querySelectorAll('.settings-font-size-btn').forEach(btn => {
@@ -285,23 +270,45 @@
         document.querySelectorAll('.settings-palette-popup.open').forEach(p => p.classList.remove('open'));
     }
 
-    // ---------- Инициализация ----------
+    // Позиционирование попапа, чтобы не уезжал за экран
+    function positionPopup(popup, btn) {
+        popup.classList.remove('open');
+        popup.style.left = '';
+        popup.style.right = '';
+
+        const rect = btn.getBoundingClientRect();
+        const modalContent = popup.closest('.modal-content');
+        const modalRect = modalContent.getBoundingClientRect();
+
+        // По умолчанию — прижаться к правому краю строки
+        popup.classList.add('open');
+
+        const popupRect = popup.getBoundingClientRect();
+        const overflowRight = popupRect.right > modalRect.right - 8;
+        const overflowLeft = popupRect.left < modalRect.left + 8;
+
+        if (overflowRight && !overflowLeft) {
+            popup.style.right = (modalRect.right - rect.right) + 'px';
+            popup.style.left = 'auto';
+        } else if (overflowLeft) {
+            popup.style.left = (rect.left - modalRect.left) + 'px';
+            popup.style.right = 'auto';
+        }
+    }
+
     function init() {
         const modal = buildSettingsModal();
         fillSwatches();
 
-        // Кнопка-шестерёнка
         const settingsBtn = document.getElementById('settings-btn');
         if (settingsBtn) settingsBtn.addEventListener('click', openModal);
 
-        // Закрытие
         const closeBtn = document.getElementById('settings-close-btn');
         if (closeBtn) closeBtn.addEventListener('click', closeModal);
         modal.addEventListener('click', (e) => {
             if (e.target === modal) closeModal();
         });
 
-        // Тема
         modal.querySelectorAll('.settings-theme-btn').forEach(btn => {
             btn.addEventListener('click', () => {
                 state.theme = btn.dataset.theme;
@@ -323,7 +330,17 @@
 
                 const isOpen = popup.classList.contains('open');
                 modal.querySelectorAll('.settings-palette-popup.open').forEach(p => p.classList.remove('open'));
-                if (!isOpen) popup.classList.add('open');
+
+                if (!isOpen) {
+                    // У «Кнопка» — только цвета, без стилей/размеров
+                    const showStyleBlock = (type === 'text');
+                    const stylesEl = popup.querySelector('.settings-text-styles');
+                    const sizesEl = popup.querySelector('.settings-font-sizes');
+                    if (stylesEl) stylesEl.style.display = showStyleBlock ? '' : 'none';
+                    if (sizesEl) sizesEl.style.display = showStyleBlock ? '' : 'none';
+
+                    positionPopup(popup, btn);
+                }
             });
         });
 
@@ -373,7 +390,6 @@
             });
         });
 
-        // Сброс
         const resetBtn = document.getElementById('settings-reset-btn');
         if (resetBtn) {
             resetBtn.addEventListener('click', () => {
@@ -384,7 +400,6 @@
             });
         }
 
-        // Клик вне попапа — закрыть
         modal.addEventListener('click', (e) => {
             if (!e.target.closest('.settings-palette-popup') &&
                 !e.target.closest('.settings-palette-btn')) {
