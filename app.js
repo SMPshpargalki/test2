@@ -3,7 +3,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // =========================================
     // 1. ПОЛУЧЕНИЕ ЭЛЕМЕНТОВ
     // =========================================
-    const themeToggle = document.getElementById('theme-toggle'); 
+    const themeToggle = document.getElementById('theme-toggle');
     const searchInput = document.getElementById('search-input');
     const clearMainSearchBtn = document.getElementById('clear-main-search');
     const templateSearchInput = document.getElementById('template-search-input');
@@ -291,7 +291,7 @@ document.addEventListener('DOMContentLoaded', () => {
             returnAlgorithmContainers();
             hideAllPages();
             if (pageMain) pageMain.style.display = 'block';
-            setHeader('СМП 2', false);
+            setHeader('СМП Шпаргалки', false);
 
             if (searchInput && searchInput.value.trim() !== '') {
                 runGlobalSearch();
@@ -335,7 +335,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (page === 'shpargalki') {
             hideAllPages();
             if (pageShpargalki) pageShpargalki.style.display = 'block';
-            setHeader('Шпаргалки2', true);
+            setHeader('Шпаргалки', true);
             if (shpargalkiSearchInput) filterShpargalki();
             applyScroll(opts, 'shpargalki');
             return;
