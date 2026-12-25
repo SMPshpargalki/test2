@@ -7,28 +7,27 @@
 
     const STORAGE_KEY = 'app_appearance_v1';
 
-    // Палитра: 16 цветов. Первые три — красный, синий, зелёный (как в приложении).
-    // Пятый — коричневый (замена дублирующегося красного).
+    // Палитра: 16 цветов.
     const PALETTE = [
         '#C62828', // красный (кнопка 1 уровня)
         '#3A6EA5', // синий (кнопка 2 уровня)
         '#2E7D32', // зелёный (кнопка 3 уровня)
-        '#000000',
+        '#000000', // чёрный
         '#795548', // коричневый
-        '#757575',
-        '#9E9E9E',
-        '#BDBDBD',
-        '#FFFFFF',
-        '#E53935',
-        '#8E24AA',
-        '#3949AB',
-        '#1E88E5',
-        '#00ACC1',
-        '#43A047',
-        '#FDD835'
+        '#757575', // серый тёмный
+        '#9E9E9E', // серый
+        '#BDBDBD', // серый светлый
+        '#FFFFFF', // белый
+        '#E91E63', // розовый (был 2-й красный)
+        '#8E24AA', // фиолетовый
+        '#3949AB', // индиго
+        '#1E88E5', // голубой
+        '#00BCD4', // бирюзовый (добавлен)
+        '#8BC34A', // салатовый (был 2-й зелёный)
+        '#FF9800'  // оранжевый (добавлен)
     ];
 
-    // Три группы кнопок. Заголовки — без скобок.
+    // Три группы кнопок
     const GROUPS = [
         {
             id: 'main',
@@ -65,7 +64,7 @@
             weightVar: '--btn-child-weight',
             fontstyleVar: '--btn-child-fontstyle',
             defaultBtn: '#2E7D32',
-            defaultText: '#ffffff', // ← теперь белый по умолчанию
+            defaultText: '#ffffff',
             defaultSize: 'large',
             defaultStyle: 'bold'
         }
@@ -270,7 +269,6 @@
         document.querySelectorAll('.settings-palette-popup.open').forEach(p => p.classList.remove('open'));
     }
 
-    // Позиционирование попапа, чтобы не уезжал за экран
     function positionPopup(popup, btn) {
         popup.classList.remove('open');
         popup.style.left = '';
@@ -280,7 +278,6 @@
         const modalContent = popup.closest('.modal-content');
         const modalRect = modalContent.getBoundingClientRect();
 
-        // По умолчанию — прижаться к правому краю строки
         popup.classList.add('open');
 
         const popupRect = popup.getBoundingClientRect();
@@ -318,7 +315,6 @@
             });
         });
 
-        // Палитра: открытие/закрытие + запоминание btn/text
         modal.querySelectorAll('.settings-palette-btn').forEach(btn => {
             btn.addEventListener('click', (e) => {
                 e.stopPropagation();
@@ -332,7 +328,6 @@
                 modal.querySelectorAll('.settings-palette-popup.open').forEach(p => p.classList.remove('open'));
 
                 if (!isOpen) {
-                    // У «Кнопка» — только цвета, без стилей/размеров
                     const showStyleBlock = (type === 'text');
                     const stylesEl = popup.querySelector('.settings-text-styles');
                     const sizesEl = popup.querySelector('.settings-font-sizes');
@@ -344,7 +339,6 @@
             });
         });
 
-        // Клик по свотчу
         modal.querySelectorAll('.settings-swatches').forEach(container => {
             container.addEventListener('click', (e) => {
                 const sw = e.target.closest('.settings-swatch');
@@ -364,7 +358,6 @@
             });
         });
 
-        // Стили текста
         modal.querySelectorAll('.settings-text-styles').forEach(container => {
             container.addEventListener('click', (e) => {
                 const btn = e.target.closest('.settings-text-style-btn');
@@ -377,7 +370,6 @@
             });
         });
 
-        // Размеры шрифта
         modal.querySelectorAll('.settings-font-sizes').forEach(container => {
             container.addEventListener('click', (e) => {
                 const btn = e.target.closest('.settings-font-size-btn');
