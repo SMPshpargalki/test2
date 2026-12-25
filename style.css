@@ -1805,7 +1805,7 @@ body.dark-theme .alg-ref:active {
     /* Текстовые цвета по умолчанию (чёрный на зелёных, белый на красных/синих) */
     --btn-main-text: #ffffff;
     --btn-sub-text: #ffffff;
-    --btn-child-text: #000000;
+    --btn-child-text: #ffffff;
 
     /* Размеры шрифта (три ступени) */
     --btn-main-size: 20px;
