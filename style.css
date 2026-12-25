@@ -1805,45 +1805,247 @@ body.dark-theme .alg-ref:active {
 }
 
 /* =========================================
-   36. ЖИРНЫЙ ШРИФТ НА КНОПКАХ
+   36. ПЕРЕМЕННЫЕ НАСТРОЕК (переопределяются JS)
    ========================================= */
+:root {
+    /* Текстовые цвета по умолчанию (чёрный на зелёных, белый на красных/синих) */
+    --btn-main-text: #ffffff;
+    --btn-sub-text: #ffffff;
+    --btn-child-text: #000000;
+
+    /* Размеры шрифта (три ступени) */
+    --btn-main-size: 20px;
+    --btn-sub-size: 20px;
+    --btn-child-size: 19px;
+
+    /* Стили (нормальный / курсив / жирный) */
+    --btn-main-style: 700 normal;
+    --btn-sub-style: 700 normal;
+    --btn-child-style: 700 normal;
+}
+
+/* Применяем переменные к трём группам кнопок */
+
+/* Красные (главное меню, шапка, модалка) */
 .menu-btn,
+.back-btn,
+.modal-close-btn {
+    color: var(--btn-main-text);
+    font-size: var(--btn-main-size);
+    font-weight: var(--btn-main-style, 700);
+}
+.menu-btn-half { font-size: calc(var(--btn-main-size) - 2px); }
+
+/* Синие (2-й уровень) */
 .accordion-header,
-.template-btn,
 .list-item-btn,
 .calculator-btn,
 .icd10-section-btn,
-.icd10-code-btn,
-.icd10-code-right,
+.icd10-sub-btn,
 .install-copy-btn,
-.back-btn,
-.modal-close-btn,
 .alg-toggle-part,
 #templates-list .accordion-header,
 #algorithms-list .accordion-header,
 #algorithms-child-list .accordion-header {
-    font-weight: 700;
+    color: var(--btn-sub-text);
+    font-size: var(--btn-sub-size);
+    font-weight: var(--btn-sub-style, 700);
+}
+.icd10-code-left { font-size: calc(var(--btn-sub-size) - 6px); }
+
+/* Зелёные (3-й уровень) */
+.template-btn,
+.icd10-code-btn,
+.icd10-code-right {
+    color: var(--btn-child-text);
+    font-size: var(--btn-child-size);
+    font-weight: var(--btn-child-style, 700);
 }
 
 /* =========================================
-   37. РАЗМЕР ШРИФТА НА КНОПКАХ
+   37. КНОПКА НАСТРОЕК
    ========================================= */
-.menu-btn { font-size: 20px; }
-.menu-btn-half { font-size: 18px; }
-.accordion-header,
-#templates-list .accordion-header,
-#algorithms-list .accordion-header,
-#algorithms-child-list .accordion-header { font-size: 20px; }
-.template-btn { font-size: 19px; }
-.list-item-btn { font-size: 19px; }
-.calculator-btn { font-size: 17px; }
-.icd10-section-btn { font-size: 17px; }
-.icd10-code-right { font-size: 16px; }
-.icd10-code-left { font-size: 14px; }
-.install-copy-btn { font-size: 19px; }
-.back-btn { font-size: 17px; }
-.modal-close-btn { font-size: 19px; }
-.alg-toggle-part { font-size: 18px; }
+.settings-btn {
+    background: var(--panel-sub-bg);
+    border: none;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    min-width: 40px;
+    font-size: 22px;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: background 0.2s, transform 0.2s;
+}
+.settings-btn:active { transform: rotate(45deg) scale(0.95); }
+.settings-btn.hidden-btn { display: none; }
+
+/* =========================================
+   38. МОДАЛЬНОЕ ОКНО НАСТРОЕК
+   ========================================= */
+#settings-modal .modal-content { max-width: 520px; }
+
+.settings-section {
+    margin-bottom: 18px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--panel-border);
+}
+.settings-section:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+
+.settings-section-title {
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--text-color);
+    margin-bottom: 10px;
+}
+
+.settings-theme-toggle {
+    display: flex;
+    gap: 8px;
+}
+.settings-theme-btn {
+    flex: 1;
+    padding: 10px;
+    border: 2px solid transparent;
+    border-radius: 8px;
+    background: var(--panel-sub-bg);
+    color: var(--text-color);
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: border-color 0.2s, background 0.2s;
+}
+.settings-theme-btn.active {
+    border-color: var(--btn-main);
+}
+
+.settings-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 6px 0;
+}
+.settings-label {
+    font-size: 15px;
+    color: var(--text-color);
+    flex: 1;
+}
+
+.settings-palette-btn {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    border: 2px solid var(--panel-border);
+    background: var(--panel-bg);
+    cursor: pointer;
+    position: relative;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    padding: 0;
+}
+.settings-palette-btn .swatch {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: #e63946;
+    border: 1px solid rgba(0,0,0,0.15);
+    display: block;
+}
+
+.settings-palette-popup {
+    display: none;
+    position: absolute;
+    right: 0;
+    top: 46px;
+    z-index: 300;
+    background: var(--panel-bg);
+    border: 1px solid var(--panel-border);
+    border-radius: 12px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.25);
+    padding: 10px;
+    width: 240px;
+}
+.settings-palette-popup.open { display: block; }
+
+.settings-swatches {
+    display: grid;
+    grid-template-columns: repeat(8, 1fr);
+    gap: 6px;
+    margin-bottom: 10px;
+}
+.settings-swatch {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    border: 2px solid transparent;
+    cursor: pointer;
+    padding: 0;
+    background: #fff;
+}
+.settings-swatch.selected {
+    border-color: var(--text-color);
+    box-shadow: 0 0 0 2px var(--panel-bg) inset;
+}
+
+.settings-text-styles {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 8px;
+}
+.settings-text-style-btn {
+    flex: 1;
+    padding: 8px 4px;
+    border: 2px solid transparent;
+    border-radius: 8px;
+    background: var(--panel-sub-bg);
+    color: var(--text-color);
+    font-size: 14px;
+    cursor: pointer;
+}
+.settings-text-style-btn.active {
+    border-color: var(--btn-main);
+}
+.settings-text-style-btn.bold { font-weight: 700; }
+.settings-text-style-btn.italic { font-style: italic; }
+
+.settings-font-sizes {
+    display: flex;
+    gap: 6px;
+}
+.settings-font-size-btn {
+    flex: 1;
+    padding: 8px 4px;
+    border: 2px solid transparent;
+    border-radius: 8px;
+    background: var(--panel-sub-bg);
+    color: var(--text-color);
+    font-size: 14px;
+    cursor: pointer;
+}
+.settings-font-size-btn.active {
+    border-color: var(--btn-main);
+}
+
+.settings-reset-btn {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    margin-top: 8px;
+    background: var(--panel-sub-bg);
+    color: var(--text-color);
+    border: 1px solid var(--panel-border);
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+}
+.settings-reset-btn:active { opacity: 0.8; }
 
 /* =========================================
    38. ZOOM ТЕКСТА В ТАБЛИЦЕ АЛГОРИТМА (pinch)
