@@ -472,6 +472,10 @@ document.addEventListener('DOMContentLoaded', () => {
                     wrap.appendChild(inner);
                     inner.appendChild(img);
                 });
+
+                if (typeof window.initDocTextZoom === 'function') {
+                    window.initDocTextZoom(docPage);
+                }
             }
 
             if (docPage && typeof window.initAppZoom === 'function') {
