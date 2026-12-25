@@ -17,7 +17,7 @@
     --panel-border: #cccccc;
     --shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
 
-    --btn-main: #e63946;
+    --btn-main: #C62828;
     --btn-sub: #3A6EA5; /* изменено: темнее */
     --btn-child: #2E7D32; /* изменено: тёмно-зелёный */
     --btn-text: #ffffff;
@@ -34,7 +34,7 @@ body.dark-theme {
     --panel-border: #333333;
     --shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
 
-    --btn-main: #e63946;
+    --btn-main: #D32F2F;
     --btn-sub: #4A7AB5; /* изменено: темнее */
     --btn-child: #3C8A48; /* изменено: тёмно-зелёный для тёмной темы */
     --btn-text: #ffffff;
