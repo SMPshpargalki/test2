@@ -8,6 +8,7 @@ window.__prepareAlgRows = function(rows) {
         const wrap = (text) => {
             if (!text) return text;
             let result = text;
+            // Ссылки с пустым id пропускаем — они не должны становиться кликабельными
             const sorted = row.links
                 .filter(link => link.id && link.id.trim() !== '')
                 .sort((a, b) => b.text.length - a.text.length);
@@ -91,9 +92,8 @@ document.addEventListener('DOMContentLoaded', () => {
         const noteEl = algorithmRenderContainer.querySelector('#algorithm-note');
 
         // ---- Размер шрифта ----
-        // База — 12px (как в CSS). Управляем множителем.
         const BASE_FONT = 12;
-        let zoom = 1;                 // множитель
+        let zoom = 1;
         const MIN_ZOOM = 1;
         const MAX_ZOOM = 3;
 
@@ -117,9 +117,10 @@ document.addEventListener('DOMContentLoaded', () => {
         // ---- Pinch (изменение размера шрифта) ----
         stage.addEventListener('touchstart', (e) => {
             if (e.touches.length === 2) {
-                e.preventDefault();
+                e.preventDefault();          // блокируем только для pinch
                 pinchStartDist = getDistance(e.touches);
                 pinchStartZoom = zoom;
+                touchStartX = 0;             // отменяем свайп-слайд
             } else if (e.touches.length === 1 && e.target.closest('.slidable-cell')) {
                 touchStartX = e.touches[0].screenX;
                 touchStartY = e.touches[0].screenY;
@@ -127,6 +128,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }, { passive: false });
 
         stage.addEventListener('touchmove', (e) => {
+            // Только при двух пальцах вмешиваемся и блокируем системный жест
             if (e.touches.length === 2) {
                 e.preventDefault();
                 const dist = getDistance(e.touches);
@@ -137,13 +139,14 @@ document.addEventListener('DOMContentLoaded', () => {
                     applyFontSize();
                 }
             }
+            // При одном пальце НИЧЕГО не делаем — даём системе скроллить
         }, { passive: false });
 
         stage.addEventListener('touchend', (e) => {
             if (e.touches.length < 2) {
                 pinchStartDist = 0;
             }
-            // Свайп по слайдам (Объем/Тактика) при обычном масштабе
+            // Свайп по слайдам (Объем/Тактика) — только при одном пальце
             if (e.touches.length === 0 && touchStartX !== 0) {
                 const diffX = e.changedTouches[0].screenX - touchStartX;
                 const diffY = e.changedTouches[0].screenY - touchStartY;
