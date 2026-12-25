@@ -2075,3 +2075,19 @@ body.dark-theme .alg-ref:active {
 .algorithm-table td {
     padding: 10px 8px;
 }
+
+/* =========================================
+   40. ZOOM ТЕКСТА В ШАБЛОНАХ И ШПАРГАЛКАХ
+   ========================================= */
+.app-doc-container {
+    --doc-font-size: 16px;
+}
+
+.app-doc-container,
+.app-doc-container p,
+.app-doc-container li,
+.app-doc-container .doc-note,
+.app-doc-container .doc-subtitle,
+.app-doc-container .doc-title {
+    font-size: var(--doc-font-size);
+}
