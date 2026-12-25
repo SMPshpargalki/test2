@@ -1433,29 +1433,37 @@ body:has(#page-algorithms-child-list[style*="display: block"]) .header-title-mai
     padding: 16px 15px;
 }
 
+/* Обёртка переключателя — убираем красный фон, он будет у половинок */
 .alg-toggle-btn {
     padding: 0 !important;
+    background-color: transparent !important;
+    box-shadow: none !important;
 }
 
 .alg-toggle {
     display: flex;
     width: 100%;
+    gap: 4px; /* небольшой зазор, чтобы было видно, что это две кнопки */
 }
 
+/* Каждая половина — сама по себе красная кнопка */
 .alg-toggle-part {
     flex: 1;
     padding: 20px 8px;
-    font-size: 18px; /* если применяли раздел 37 */
+    font-size: 18px;
     font-weight: 700;
     text-align: center;
-    opacity: 0.35;               /* ← неактивный: прозрачный */
     cursor: pointer;
     transition: opacity 0.2s, background 0.2s;
+    background-color: var(--btn-main);
+    color: var(--btn-text);
+    border-radius: 14px;
+    opacity: 0.35;            /* неактивная — прозрачная */
 }
 
 .alg-toggle-part.active {
-    opacity: 1;                  /* ← активный: полностью видимый */
-    background: rgba(0, 0, 0, 0.18);
+    opacity: 1;               /* активная — полностью видна */
+    background-color: var(--btn-main);
 }
 
 /* =========================================
