@@ -1885,58 +1885,59 @@ body.dark-theme .alg-ref:active {
 /* =========================================
    38. МОДАЛЬНОЕ ОКНО НАСТРОЕК
    ========================================= */
-#settings-modal .modal-content { max-width: 520px; }
+#settings-modal .modal-content { max-width: 440px; }
+#settings-modal .modal-scroll-area { padding: 16px 16px 8px; }
+#settings-modal .modal-header { font-size: 20px; margin-bottom: 10px; }
+#settings-modal .modal-close-btn { padding: 10px 20px; font-size: 16px; margin: 10px 16px; }
 
 .settings-section {
-    margin-bottom: 18px;
-    padding-bottom: 14px;
+    margin-bottom: 12px;
+    padding-bottom: 10px;
     border-bottom: 1px solid var(--panel-border);
 }
-.settings-section:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+.settings-section:last-of-type { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
 
 .settings-section-title {
-    font-size: 17px;
+    font-size: 15px;
     font-weight: 700;
     color: var(--text-color);
-    margin-bottom: 10px;
+    margin-bottom: 8px;
 }
 
 .settings-theme-toggle {
     display: flex;
-    gap: 8px;
+    gap: 6px;
 }
 .settings-theme-btn {
     flex: 1;
-    padding: 10px;
+    padding: 8px;
     border: 2px solid transparent;
     border-radius: 8px;
     background: var(--panel-sub-bg);
     color: var(--text-color);
-    font-size: 15px;
+    font-size: 14px;
     font-weight: 600;
     cursor: pointer;
     transition: border-color 0.2s, background 0.2s;
 }
-.settings-theme-btn.active {
-    border-color: var(--btn-main);
-}
+.settings-theme-btn.active { border-color: var(--btn-main); }
 
 .settings-row {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 12px;
-    padding: 6px 0;
+    gap: 10px;
+    padding: 3px 0;
 }
 .settings-label {
-    font-size: 15px;
+    font-size: 14px;
     color: var(--text-color);
     flex: 1;
 }
 
 .settings-palette-btn {
-    width: 38px;
-    height: 38px;
+    width: 32px;
+    height: 32px;
     border-radius: 50%;
     border: 2px solid var(--panel-border);
     background: var(--panel-bg);
@@ -1946,12 +1947,11 @@ body.dark-theme .alg-ref:active {
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 20px;
     padding: 0;
 }
 .settings-palette-btn .swatch {
-    width: 22px;
-    height: 22px;
+    width: 18px;
+    height: 18px;
     border-radius: 50%;
     background: #e63946;
     border: 1px solid rgba(0,0,0,0.15);
@@ -1961,27 +1961,27 @@ body.dark-theme .alg-ref:active {
 .settings-palette-popup {
     display: none;
     position: absolute;
-    right: 0;
-    top: 46px;
     z-index: 300;
     background: var(--panel-bg);
     border: 1px solid var(--panel-border);
     border-radius: 12px;
     box-shadow: 0 6px 20px rgba(0,0,0,0.25);
-    padding: 10px;
-    width: 240px;
+    padding: 8px;
+    width: 200px;
+    right: 16px;
+    top: 60px;
 }
 .settings-palette-popup.open { display: block; }
 
 .settings-swatches {
     display: grid;
-    grid-template-columns: repeat(8, 1fr);
+    grid-template-columns: repeat(6, 1fr);
     gap: 6px;
-    margin-bottom: 10px;
+    margin-bottom: 8px;
 }
 .settings-swatch {
-    width: 24px;
-    height: 24px;
+    width: 22px;
+    height: 22px;
     border-radius: 50%;
     border: 2px solid transparent;
     cursor: pointer;
@@ -1995,53 +1995,49 @@ body.dark-theme .alg-ref:active {
 
 .settings-text-styles {
     display: flex;
-    gap: 6px;
-    margin-bottom: 8px;
+    gap: 4px;
+    margin-bottom: 6px;
 }
 .settings-text-style-btn {
     flex: 1;
-    padding: 8px 4px;
+    padding: 6px 2px;
     border: 2px solid transparent;
-    border-radius: 8px;
+    border-radius: 6px;
     background: var(--panel-sub-bg);
     color: var(--text-color);
-    font-size: 14px;
+    font-size: 12px;
     cursor: pointer;
 }
-.settings-text-style-btn.active {
-    border-color: var(--btn-main);
-}
+.settings-text-style-btn.active { border-color: var(--btn-main); }
 .settings-text-style-btn.bold { font-weight: 700; }
 .settings-text-style-btn.italic { font-style: italic; }
 
 .settings-font-sizes {
     display: flex;
-    gap: 6px;
+    gap: 4px;
 }
 .settings-font-size-btn {
     flex: 1;
-    padding: 8px 4px;
+    padding: 6px 2px;
     border: 2px solid transparent;
-    border-radius: 8px;
+    border-radius: 6px;
     background: var(--panel-sub-bg);
     color: var(--text-color);
-    font-size: 14px;
+    font-size: 12px;
     cursor: pointer;
 }
-.settings-font-size-btn.active {
-    border-color: var(--btn-main);
-}
+.settings-font-size-btn.active { border-color: var(--btn-main); }
 
 .settings-reset-btn {
     display: block;
     width: 100%;
-    padding: 12px;
-    margin-top: 8px;
+    padding: 10px;
+    margin-top: 6px;
     background: var(--panel-sub-bg);
     color: var(--text-color);
     border: 1px solid var(--panel-border);
-    border-radius: 10px;
-    font-size: 15px;
+    border-radius: 8px;
+    font-size: 14px;
     font-weight: 600;
     cursor: pointer;
 }
