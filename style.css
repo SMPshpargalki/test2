@@ -19,7 +19,7 @@
 
     --btn-main: #e63946;
     --btn-sub: #4682B4;
-    --btn-child: #4CAF50;
+    --btn-child: #2E7D32; /* изменено: тёмно-зелёный */
     --btn-text: #ffffff;
 
     --header-height: 70px;
@@ -36,7 +36,7 @@ body.dark-theme {
 
     --btn-main: #e63946;
     --btn-sub: #5b8cc7;
-    --btn-child: #66d179;
+    --btn-child: #3C8A48; /* изменено: тёмно-зелёный для тёмной темы */
     --btn-text: #ffffff;
 }
 
