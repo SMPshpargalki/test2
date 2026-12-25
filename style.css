@@ -1872,3 +1872,9 @@ body.dark-theme .alg-ref:active {
 .algorithm-zoom-stage.pinching .algorithm-zoom-inner {
     transition: none;
 }
+
+#algorithm-render-container {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
