@@ -1445,16 +1445,16 @@ body:has(#page-algorithms-child-list[style*="display: block"]) .header-title-mai
 .alg-toggle-part {
     flex: 1;
     padding: 20px 8px;
-    font-size: 17px;
-    font-weight: 500;
+    font-size: 18px; /* если применяли раздел 37 */
+    font-weight: 700;
     text-align: center;
-    opacity: 0.6;
+    opacity: 0.35;               /* ← неактивный: прозрачный */
     cursor: pointer;
     transition: opacity 0.2s, background 0.2s;
 }
 
 .alg-toggle-part.active {
-    opacity: 1;
+    opacity: 1;                  /* ← активный: полностью видимый */
     background: rgba(0, 0, 0, 0.18);
 }
 
