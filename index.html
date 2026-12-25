@@ -25,7 +25,7 @@
         </div>
         <h1 id="header-title" class="header-title-main">СМП Шпаргалки2</h1>
         <div class="header-right">
-            <button id="theme-toggle" class="theme-btn" type="button" aria-label="Сменить тему">🌙</button>
+            <button id="settings-btn" class="settings-btn" type="button" aria-label="Настройки" title="Настройки">⚙️</button>
             <span id="header-subtitle" class="header-subtitle" style="display: none;">Шаблоны</span>
         </div>
     </header>
@@ -83,9 +83,7 @@
                 <button class="accordion-header" type="button" data-tpl-nosology="Хирургия">Хирургия</button>
                 <button class="accordion-header" type="button" data-tpl-nosology="Прочее">Прочее</button>
             </main>
-            <!-- Хранилище контента нозологий шаблонов: зеленые кнопки живут здесь,
-                 а на время просмотра переносятся на страницу списка.
-                 id должны совпадать с getElementById в скриптах Шаблоны/*.js -->
+            <!-- Хранилище контента нозологий шаблонов -->
             <div id="templates-stores" style="display:none;">
                 <div class="accordion-content" id="Акушерство"></div>
                 <div class="accordion-content" id="Анестезиология"></div>
@@ -167,9 +165,7 @@
                 <button class="accordion-header" type="button" data-alg-nosology="Токсикология">Токсикология</button>
                 <button class="accordion-header" type="button" data-alg-nosology="Психиатрия и наркология">Психиатрия и наркология</button>
             </main>
-            <!-- Хранилище контента нозологий: зеленые кнопки живут здесь,
-                 а на время просмотра переносятся на страницу списка.
-                 id должны совпадать с getElementById в скриптах Алг*.js -->
+            <!-- Хранилище контента нозологий (взрослые) -->
             <div id="algorithms-stores" style="display:none;">
                 <div class="accordion-content" id="Анестезиология_и_реаниматология_Алгоритмы"></div>
                 <div class="accordion-content" id="Терапия_Алгоритмы"></div>
@@ -213,8 +209,7 @@
                 <button class="accordion-header" type="button" data-alg-nosology="Токсикология">Токсикология</button>
                 <button class="accordion-header" type="button" data-alg-nosology="Психиатрия и наркология">Психиатрия и наркология</button>
             </main>
-            <!-- Хранилище контента детских нозологий (id должны совпадать
-                 с getElementById в скриптах Дет*.js) -->
+            <!-- Хранилище контента детских нозологий -->
             <div id="algorithms-stores-child" style="display:none;">
                 <div class="accordion-content" id="Детская_Анестезиология_и_реаниматология_Алгоритмы"></div>
                 <div class="accordion-content" id="Общая_педиатрия_Алгоритмы"></div>
@@ -322,8 +317,7 @@
 
         <!-- СТРАНИЦА 11: ДОКУМЕНТ (ШАБЛОНЫ, ШПАРГАЛКИ, ПРИЛОЖЕНИЯ) -->
         <div id="page-app-doc" style="display: none;">
-            <!-- Содержимое документа вставляется динамически:
-                 шаблоны, шпаргалки, приложения, схемы и таблицы -->
+            <!-- Содержимое документа вставляется динамически -->
         </div>
 
         <!-- СТРАНИЦА 12: УСТАНОВКА ПРИЛОЖЕНИЯ НА ТЕЛЕФОН -->
@@ -451,13 +445,13 @@
     <!-- Скрипты -->
     <script src="Скрипты/algorithm-table.js"></script>
     <script src="Скрипты/modal.js"></script>
-    <script src="Скрипты/theme.js"></script>
     <script src="Скрипты/zoom.js"></script>
     <script src="Скрипты/Приложения.js"></script>
     <script src="Скрипты/Угол.js"></script>
     <script src="Скрипты/Установка.js"></script>
     <script src="Скрипты/Шпаргалки.js"></script>
-    
+    <script src="Скрипты/Настройка.js"></script>
+
     <script src="app.js"></script>
 </body>
 </html>
