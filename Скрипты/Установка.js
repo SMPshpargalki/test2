@@ -41,13 +41,13 @@
             const headerSubtitle = document.getElementById('header-subtitle');
             const backBtn = document.getElementById('back-btn');
             const headerLogo = document.getElementById('header-logo');
-            const themeToggle = document.getElementById('theme-toggle');
+            const settingsBtn = document.getElementById('settings-btn');
 
-            if (headerTitle) headerTitle.textContent = 'Установка';
+            if (headerTitle) headerTitle.textContent = 'Установка приложения';
             if (headerSubtitle) headerSubtitle.style.display = 'none';
             if (backBtn) backBtn.style.display = 'block';
             if (headerLogo) headerLogo.style.display = 'none';
-            if (themeToggle) themeToggle.style.display = 'none';
+            if (settingsBtn) settingsBtn.style.display = 'none';
 
             resetScroll();
             history.pushState({ page: 'install' }, '', '#install');
@@ -107,13 +107,13 @@
                 const headerTitle = document.getElementById('header-title');
                 const backBtn = document.getElementById('back-btn');
                 const headerLogo = document.getElementById('header-logo');
-                const themeToggle = document.getElementById('theme-toggle');
+                const settingsBtn = document.getElementById('settings-btn');
 
                 if (pageMain) pageMain.style.display = 'block';
-                if (headerTitle) headerTitle.textContent = 'СМП Шпаргалки';
+                if (headerTitle) headerTitle.textContent = 'СМП Шпаргалки2';
                 if (backBtn) backBtn.style.display = 'none';
                 if (headerLogo) headerLogo.style.display = '';
-                if (themeToggle) themeToggle.style.display = '';
+                if (settingsBtn) settingsBtn.style.display = '';
             }
         });
     }
