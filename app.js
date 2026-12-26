@@ -1521,8 +1521,17 @@ document.addEventListener('DOMContentLoaded', () => {
     // 19. СИСТЕМНАЯ НАЗАД (POPSTATE)
     // =========================================
     window.addEventListener('popstate', (event) => {
+        // 1) Открыта модалка шаблона (template-modal)
         if (templateModal && templateModal.style.display === 'flex') {
             if (typeof window.closeModalUI === 'function') window.closeModalUI();
+            return;
+        }
+
+        // 2) Открыта модалка выбора логотипа (logo-modal)
+        const logoModal = document.getElementById('logo-modal');
+        if (logoModal && logoModal.style.display === 'flex') {
+            if (typeof window.closeLogoModal === 'function') window.closeLogoModal();
+            else logoModal.style.display = 'none';
             return;
         }
 
@@ -1588,28 +1597,27 @@ document.addEventListener('DOMContentLoaded', () => {
 
     console.log('СМП Шпаргалки: JavaScript успешно загружен.');
 
-// =========================================
-// 22. РЕГИСТРАЦИЯ SERVICE WORKER (PWA, офлайн)
-// =========================================
-if ('serviceWorker' in navigator) {
-    const params = new URLSearchParams(location.search);
-    if (!params.has('nosw')) {          // ?nosw — временно отключить SW для отладки
-        window.addEventListener('load', () => {
-            navigator.serviceWorker.register('service-worker.js')
-                .then(reg => console.log('[SW] Зарегистрирован:', reg.scope))
-                .catch(err => console.warn('[SW] Ошибка регистрации:', err));
+    // =========================================
+    // 22. РЕГИСТРАЦИЯ SERVICE WORKER (PWA, офлайн)
+    // =========================================
+    if ('serviceWorker' in navigator) {
+        const params = new URLSearchParams(location.search);
+        if (!params.has('nosw')) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('service-worker.js')
+                    .then(reg => console.log('[SW] Зарегистрирован:', reg.scope))
+                    .catch(err => console.warn('[SW] Ошибка регистрации:', err));
+            });
+        }
+    }
+
+    // Авто-обновление страницы, когда активируется новая версия SW
+    if ('serviceWorker' in navigator) {
+        let refreshing = false;
+        navigator.serviceWorker.addEventListener('controllerchange', () => {
+            if (refreshing) return;
+            refreshing = true;
+            location.reload();
         });
     }
-}
-
-// Опционально: авто-обновление страницы, когда активируется новая версия SW
-if ('serviceWorker' in navigator) {
-    let refreshing = false;
-    navigator.serviceWorker.addEventListener('controllerchange', () => {
-        if (refreshing) return;
-        refreshing = true;
-        location.reload();
-    });
-}
-
 });
