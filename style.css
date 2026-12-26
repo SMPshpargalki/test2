@@ -1688,6 +1688,11 @@ body:has(#page-algorithms-child-list[style*="display: block"]) .header-title-mai
     min-height: 100%;
 }
 
+#page-thanks {
+    padding: 20px 20px 40px;
+    min-height: 100%;
+}
+
 .install-container {
     max-width: 600px;
     margin: 0 auto;
