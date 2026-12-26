@@ -174,11 +174,6 @@ body.dark-theme .cross { background-color: #ffffff; }
 
 .menu-btn-half {
     padding: 20px 8px;
-    font-size: 17px;
-}
-
-@media (max-width: 360px) {
-    .menu-btn-half { font-size: 15px; }
 }
 
 /* =========================================
@@ -1851,7 +1846,7 @@ body.dark-theme .alg-ref:active {
     font-weight: var(--btn-main-weight, 700);
     font-style: var(--btn-main-fontstyle, normal);
 }
-.menu-btn-half { font-size: calc(var(--btn-main-size) - 2px); }
+.menu-btn-half { font-size: var(--btn-main-size); }
 
 /* Синие (2-й уровень) */
 .accordion-header,
