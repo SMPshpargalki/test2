@@ -1,6 +1,7 @@
 // =========================================
 // СКАЗАТЬ СПАСИБО
 // Кнопка в главном меню открывает страницу с благодарностью.
+// Весь текст хранится здесь, в скрипте.
 // По нажатию на синюю кнопку номер карты копируется в буфер обмена.
 // =========================================
 
@@ -9,14 +10,43 @@
 
     const CARD_NUMBER = '4279380676533096';
 
+    // Текст страницы (рендерится в #thanks-content)
+    const THANKS_PARAGRAPHS = [
+        'Здравствуй коллега!',
+        'На создание этого приложения ушло много времени и нервов, но я стараюсь не стоять на месте и делать хорошие обновления, которые помогут тебе в нашей не лёгкой работе.',
+        'Если ты хочешь поддержать разработчика, можешь скинуть на «чашечку кофе с булочкой» или на «шаурму».'
+    ];
+
+    const COPY_BTN_TEXT = 'Скопировать номер карты';
+
     function init() {
         const thanksMenuBtn = document.getElementById('thanks-menu-btn');
         const pageThanks = document.getElementById('page-thanks');
-        const thanksCopyBtn = document.getElementById('thanks-copy-btn');
+        const thanksContent = document.getElementById('thanks-content');
 
-        if (!thanksMenuBtn || !pageThanks) {
+        if (!thanksMenuBtn || !pageThanks || !thanksContent) {
             console.warn('[Спасибо] Элементы страницы не найдены — скрипт не активен.');
             return;
+        }
+
+        // ---------- Рендер содержимого ----------
+        function renderContent() {
+            thanksContent.innerHTML = '';
+
+            THANKS_PARAGRAPHS.forEach(text => {
+                const p = document.createElement('p');
+                p.className = 'install-text';
+                p.textContent = text;
+                thanksContent.appendChild(p);
+            });
+
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'install-copy-btn';
+            btn.id = 'thanks-copy-btn';
+            btn.textContent = COPY_BTN_TEXT;
+            btn.addEventListener('click', copyCard);
+            thanksContent.appendChild(btn);
         }
 
         // ---------- Вспомогательные ----------
@@ -55,6 +85,7 @@
 
         // ---------- Копирование номера карты ----------
         async function copyCard() {
+            const thanksCopyBtn = document.getElementById('thanks-copy-btn');
             let ok = false;
             try {
                 if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -92,11 +123,8 @@
         }
 
         // ---------- Обработчики ----------
+        renderContent();
         thanksMenuBtn.addEventListener('click', showThanksPage);
-
-        if (thanksCopyBtn) {
-            thanksCopyBtn.addEventListener('click', copyCard);
-        }
 
         // ---------- Системная «Назад» ----------
         window.addEventListener('popstate', () => {
