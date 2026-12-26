@@ -245,11 +245,14 @@ const ASSETS = [
   './МКБ/КЛАСС 22.js'
 ];
 
-// Установка — кешируем все файлы
+// Установка — кешируем все файлы (один битый не ломает установку)
 self.addEventListener('install', (event) => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => {
-      return cache.addAll(ASSETS);
+    caches.open(CACHE_NAME).then(async (cache) => {
+      const results = await Promise.allSettled(
+        ASSETS.map(url => cache.add(url).catch(e => console.warn('[SW] Не закэширован:', url, e)))
+      );
+      return results;
     }).then(() => self.skipWaiting())
   );
 });
