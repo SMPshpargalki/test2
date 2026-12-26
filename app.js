@@ -1595,7 +1595,7 @@ if ('serviceWorker' in navigator) {
     const params = new URLSearchParams(location.search);
     if (!params.has('nosw')) {          // ?nosw — временно отключить SW для отладки
         window.addEventListener('load', () => {
-            navigator.serviceWorker.register('sw.js')
+            navigator.serviceWorker.register('service-worker.js')
                 .then(reg => console.log('[SW] Зарегистрирован:', reg.scope))
                 .catch(err => console.warn('[SW] Ошибка регистрации:', err));
         });
