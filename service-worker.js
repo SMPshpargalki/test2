@@ -6,7 +6,6 @@ const ASSETS = [
   './style.css',
   './app.js',
   './manifest.json',
-  './sw.js',
 
   // media (корень)
   './media/icon.png',
