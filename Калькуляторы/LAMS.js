@@ -75,7 +75,7 @@ document.addEventListener('DOMContentLoaded', () => {
                         color: var(--text-color);
                     }
                     .lams-select-wrap {
-                        width: 140px !important; /* Шире для длинных текстов */
+                        width: 140px !important;
                         flex-shrink: 0;
                     }
                     .lams-select {
@@ -110,17 +110,6 @@ document.addEventListener('DOMContentLoaded', () => {
                         margin-top: 4px !important;
                         font-weight: bold;
                     }
-                    .lams-result {
-                        padding: 12px !important;
-                        font-size: 16px !important;
-                        margin-top: 4px !important;
-                        text-align: center;
-                        font-weight: bold;
-                        border-radius: 6px;
-                        border: 1px solid var(--panel-border);
-                        background: var(--panel-sub-bg);
-                        color: var(--text-color);
-                    }
                 </style>
 
                 <div class="lams-container">
@@ -131,10 +120,6 @@ document.addEventListener('DOMContentLoaded', () => {
                     <div class="calc-total-box lams-total">
                         Сумма баллов: <span id="lams-total-val">0</span>
                     </div>
-                    
-                    <div class="lams-result" id="lams-result-box" style="display: none;">
-                        <!-- Результат -->
-                    </div>
                 </div>
             `;
 
@@ -142,7 +127,6 @@ document.addEventListener('DOMContentLoaded', () => {
             const initCalculator = () => {
                 const container = document.getElementById('lams-rows-container');
                 const totalEl = document.getElementById('lams-total-val');
-                const resultBox = document.getElementById('lams-result-box');
                 
                 container.innerHTML = '';
 
@@ -188,22 +172,6 @@ document.addEventListener('DOMContentLoaded', () => {
                         });
                         
                         totalEl.textContent = total;
-
-                        // Интерпретация
-                        if (total > 0) { 
-                            resultBox.style.display = 'block';
-                            let info = "";
-                            let color = "";
-                            
-                            if (total >= 4) { info = "Высокая вероятность инсульта (Требуется тромболизис)"; color = "#F44336"; }
-                            else if (total >= 1) { info = "Возможен инсульт"; color = "#FF9800"; }
-                            else { info = "Инсульт маловероятен"; color = "#4CAF50"; }
-                            
-                            resultBox.textContent = info;
-                            resultBox.style.color = color;
-                        } else {
-                            resultBox.style.display = 'none';
-                        }
                     });
                 });
             };
