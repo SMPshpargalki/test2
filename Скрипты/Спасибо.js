@@ -1,6 +1,7 @@
 // =========================================
 // СКАЗАТЬ СПАСИБО
 // Кнопка в главном меню открывает страницу с благодарностью.
+// Весь текст хранится здесь, в скрипте.
 // По нажатию на синюю кнопку номер карты копируется в буфер обмена.
 // =========================================
 
@@ -9,6 +10,7 @@
 
     const CARD_NUMBER = '4279380676533096';
 
+    // Текст страницы (рендерится в #thanks-content)
     const THANKS_PARAGRAPHS = [
         'Здравствуй коллега!',
         'На создание этого приложения ушло много времени и нервов, но я стараюсь не стоять на месте и делать хорошие обновления, которые помогут тебе в нашей не лёгкой работе.',
@@ -69,13 +71,13 @@
             const headerSubtitle = document.getElementById('header-subtitle');
             const backBtn = document.getElementById('back-btn');
             const headerLogo = document.getElementById('header-logo');
-            const themeToggle = document.getElementById('theme-toggle');
+            const settingsBtn = document.getElementById('settings-btn');
 
             if (headerTitle) headerTitle.textContent = 'Сказать спасибо';
             if (headerSubtitle) headerSubtitle.style.display = 'none';
             if (backBtn) backBtn.style.display = 'block';
             if (headerLogo) headerLogo.style.display = 'none';
-            if (themeToggle) themeToggle.style.display = 'none';
+            if (settingsBtn) settingsBtn.style.display = 'none';
 
             resetScroll();
             history.pushState({ page: 'thanks' }, '', '#thanks');
@@ -95,6 +97,7 @@
             }
 
             if (!ok) {
+                // Fallback для старых браузеров
                 const ta = document.createElement('textarea');
                 ta.value = CARD_NUMBER;
                 ta.style.position = 'fixed';
@@ -132,13 +135,13 @@
                 const headerTitle = document.getElementById('header-title');
                 const backBtn = document.getElementById('back-btn');
                 const headerLogo = document.getElementById('header-logo');
-                const themeToggle = document.getElementById('theme-toggle');
+                const settingsBtn = document.getElementById('settings-btn');
 
                 if (pageMain) pageMain.style.display = 'block';
                 if (headerTitle) headerTitle.textContent = 'СМП Шпаргалки2';
                 if (backBtn) backBtn.style.display = 'none';
                 if (headerLogo) headerLogo.style.display = '';
-                if (themeToggle) themeToggle.style.display = '';
+                if (settingsBtn) settingsBtn.style.display = '';
             }
         });
     }
