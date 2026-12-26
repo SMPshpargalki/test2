@@ -1,4 +1,4 @@
-const CACHE_NAME = 'smp-cheatsheets-v2';
+const CACHE_NAME = 'smp-cheatsheets-v1';
 
 const ASSETS = [
   './',
