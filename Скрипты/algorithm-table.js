@@ -8,7 +8,6 @@ window.__prepareAlgRows = function(rows) {
         const wrap = (text) => {
             if (!text) return text;
             let result = text;
-            // Ссылки с пустым id пропускаем — они не должны становиться кликабельными
             const sorted = row.links
                 .filter(link => link.id && link.id.trim() !== '')
                 .sort((a, b) => b.text.length - a.text.length);
@@ -59,11 +58,13 @@ document.addEventListener('DOMContentLoaded', () => {
                     <td class="sticky-col">${(row.diag || '').replace(/\n/g, '<br>')}</td>
                     <td class="slidable-cell">
                         <div class="swipe-container">
-                            <div class="slide-content active-slide" data-slide="0">
-                                ${(row.help || '').replace(/\n/g, '<br>')}
-                            </div>
-                            <div class="slide-content" data-slide="1">
-                                ${(row.taktika || '').replace(/\n/g, '<br>')}
+                            <div class="swipe-track">
+                                <div class="slide-content active-slide" data-slide="0">
+                                    ${(row.help || '').replace(/\n/g, '<br>')}
+                                </div>
+                                <div class="slide-content" data-slide="1">
+                                    ${(row.taktika || '').replace(/\n/g, '<br>')}
+                                </div>
                             </div>
                         </div>
                     </td>
@@ -90,8 +91,10 @@ document.addEventListener('DOMContentLoaded', () => {
         const dots = algorithmRenderContainer.querySelectorAll('.swipe-dot');
         const slideContents = algorithmRenderContainer.querySelectorAll('.slide-content');
         const noteEl = algorithmRenderContainer.querySelector('#algorithm-note');
+        const tracks = algorithmRenderContainer.querySelectorAll('.swipe-track');
+        const swipeContainers = algorithmRenderContainer.querySelectorAll('.swipe-container');
 
-        // ---- Размер шрифта ----
+        // ---- Размер шрифта (pinch) ----
         const BASE_FONT = 12;
         let zoom = 1;
         const MIN_ZOOM = 1;
@@ -103,7 +106,44 @@ document.addEventListener('DOMContentLoaded', () => {
         }
         applyFontSize();
 
-        // ---- Состояние жестов ----
+        // ---- Слайды (Объем / Тактика) — плавный horizontal scroll ----
+        let currentSlide = 0;
+        let activeDrag = null; // { startX, startY, dx, track, width, index, isHorizontal }
+
+        function setTrackOffset(track, offset, animated) {
+            track.style.transition = animated ? 'transform 0.25s ease' : 'none';
+            track.style.transform = `translateX(${offset}px)`;
+        }
+
+        function updateSlide(index, animated) {
+            currentSlide = index;
+            if (headerText) headerText.textContent = (index === 0) ? 'Объем медицинской помощи' : 'Тактика';
+            dots.forEach((dot, i) => dot.classList.toggle('active', i === index));
+            slideContents.forEach(el => {
+                const isActive = parseInt(el.getAttribute('data-slide')) === index;
+                el.classList.toggle('active-slide', isActive);
+            });
+            // Все треки — на нужную позицию
+            tracks.forEach(track => {
+                const width = track.parentElement.clientWidth;
+                setTrackOffset(track, -index * width, animated);
+            });
+        }
+
+        // Начальное положение треков
+        requestAnimationFrame(() => updateSlide(0, false));
+
+        // Пересчёт при ресайзе / изменении ширины
+        window.addEventListener('resize', () => {
+            if (!algorithmRenderContainer.isConnected) return;
+            updateSlide(currentSlide, false);
+        });
+
+        dots.forEach((dot, index) => {
+            dot.addEventListener('click', () => updateSlide(index, true));
+        });
+
+        // ---- Жесты: pinch + horizontal drag слайдов ----
         let pinchStartDist = 0;
         let pinchStartZoom = 1;
         let touchStartX = 0;
@@ -114,21 +154,32 @@ document.addEventListener('DOMContentLoaded', () => {
             return Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY);
         }
 
-        // ---- Pinch (изменение размера шрифта) ----
         stage.addEventListener('touchstart', (e) => {
             if (e.touches.length === 2) {
-                e.preventDefault();          // блокируем только для pinch
+                e.preventDefault();
                 pinchStartDist = getDistance(e.touches);
                 pinchStartZoom = zoom;
-                touchStartX = 0;             // отменяем свайп-слайд
-            } else if (e.touches.length === 1 && e.target.closest('.slidable-cell')) {
+                activeDrag = null;
+            } else if (e.touches.length === 1) {
+                const cell = e.target.closest('.slidable-cell');
+                if (!cell) return;
+                const track = cell.querySelector('.swipe-track');
+                if (!track) return;
+                activeDrag = {
+                    startX: e.touches[0].clientX,
+                    startY: e.touches[0].clientY,
+                    dx: 0,
+                    track: track,
+                    width: cell.clientWidth,
+                    index: currentSlide,
+                    isHorizontal: false
+                };
                 touchStartX = e.touches[0].screenX;
                 touchStartY = e.touches[0].screenY;
             }
         }, { passive: false });
 
         stage.addEventListener('touchmove', (e) => {
-            // Только при двух пальцах вмешиваемся и блокируем системный жест
             if (e.touches.length === 2) {
                 e.preventDefault();
                 const dist = getDistance(e.touches);
@@ -138,22 +189,57 @@ document.addEventListener('DOMContentLoaded', () => {
                     zoom = newZoom;
                     applyFontSize();
                 }
+                return;
             }
-            // При одном пальце НИЧЕГО не делаем — даём системе скроллить
+
+            if (e.touches.length === 1 && activeDrag) {
+                const dx = e.touches[0].clientX - activeDrag.startX;
+                const dy = e.touches[0].clientY - activeDrag.startY;
+
+                if (!activeDrag.isHorizontal) {
+                    if (Math.abs(dx) > Math.abs(dy) && Math.abs(dx) > 8) {
+                        activeDrag.isHorizontal = true;
+                        activeDrag.track.style.transition = 'none';
+                    } else if (Math.abs(dy) > Math.abs(dx) && Math.abs(dy) > 8) {
+                        // вертикальный скролл — отпускаем
+                        activeDrag = null;
+                        return;
+                    } else {
+                        return;
+                    }
+                }
+
+                // Горизонтальный drag — двигаем трек за пальцем
+                e.preventDefault();
+                const baseOffset = -activeDrag.index * activeDrag.width;
+                const nextOffset = baseOffset + dx;
+                setTrackOffset(activeDrag.track, nextOffset, false);
+                activeDrag.dx = dx;
+            }
         }, { passive: false });
 
         stage.addEventListener('touchend', (e) => {
             if (e.touches.length < 2) {
                 pinchStartDist = 0;
             }
-            // Свайп по слайдам (Объем/Тактика) — только при одном пальце
-            if (e.touches.length === 0 && touchStartX !== 0) {
-                const diffX = e.changedTouches[0].screenX - touchStartX;
-                const diffY = e.changedTouches[0].screenY - touchStartY;
-                if (Math.abs(diffX) > Math.abs(diffY) && Math.abs(diffX) > 50) {
-                    if (diffX < 0 && currentSlide === 0) updateSlide(1);
-                    else if (diffX > 0 && currentSlide === 1) updateSlide(0);
+
+            if (activeDrag && e.touches.length === 0) {
+                const dx = activeDrag.dx;
+                const threshold = activeDrag.width * 0.2;
+                const track = activeDrag.track;
+
+                if (activeDrag.isHorizontal) {
+                    let nextIndex = activeDrag.index;
+                    if (dx < -threshold && activeDrag.index === 0) nextIndex = 1;
+                    else if (dx > threshold && activeDrag.index === 1) nextIndex = 0;
+                    updateSlide(nextIndex, true);
+                    // Если индекс не изменился — вернуть на место с анимацией
+                    if (nextIndex === activeDrag.index) {
+                        const offset = -nextIndex * activeDrag.width;
+                        setTrackOffset(track, offset, true);
+                    }
                 }
+                activeDrag = null;
                 touchStartX = 0;
                 touchStartY = 0;
             }
@@ -188,21 +274,6 @@ document.addEventListener('DOMContentLoaded', () => {
             scrollWrapper.addEventListener('scroll', checkNoteVisibility, { passive: true });
             setTimeout(checkNoteVisibility, 50);
         }
-
-        // ---- Слайды (Объем / Тактика) ----
-        let currentSlide = 0;
-        function updateSlide(index) {
-            currentSlide = index;
-            if (headerText) headerText.textContent = (index === 0) ? 'Объем медицинской помощи' : 'Тактика';
-            slideContents.forEach(el => {
-                if (parseInt(el.getAttribute('data-slide')) === index) el.classList.add('active-slide');
-                else el.classList.remove('active-slide');
-            });
-            dots.forEach((dot, i) => dot.classList.toggle('active', i === index));
-        }
-        dots.forEach((dot, index) => {
-            dot.addEventListener('click', () => updateSlide(index));
-        });
     }
 
     window.renderAlgorithmTable = renderAlgorithmTable;
