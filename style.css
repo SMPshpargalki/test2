@@ -1135,6 +1135,9 @@ body.dark-theme .algorithm-table th.sticky-col {
     width: 65%;
 }
 
+/* =========================================
+   СЛАЙДЫ В ТАБЛИЦЕ АЛГОРИТМА (плавный скролл)
+   ========================================= */
 .swipe-container {
     position: relative;
     width: 100%;
@@ -1143,19 +1146,27 @@ body.dark-theme .algorithm-table th.sticky-col {
 
 .swipe-track {
     display: flex;
-    width: 200%;          /* два слайда по 100% */
+    width: 200%;
     transition: transform 0.25s ease;
     will-change: transform;
 }
 
 .swipe-track .slide-content {
-    flex: 0 0 50%;        /* каждый слайд — половина трека (100% ширины ячейки) */
+    flex: 0 0 50%;
     width: 50%;
     box-sizing: border-box;
+    overflow: hidden;
+    word-wrap: break-word;
+    overflow-wrap: anywhere;
     padding-right: 4px;
     opacity: 1;
     visibility: visible;
     pointer-events: auto;
+}
+
+/* Ячейка тоже обрезает всё, что выходит */
+.algorithm-table .slidable-cell {
+    overflow: hidden;
 }
 
 .swipe-indicator-container {
