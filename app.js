@@ -1587,4 +1587,29 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     console.log('СМП Шпаргалки: JavaScript успешно загружен.');
+
+// =========================================
+// 22. РЕГИСТРАЦИЯ SERVICE WORKER (PWA, офлайн)
+// =========================================
+if ('serviceWorker' in navigator) {
+    const params = new URLSearchParams(location.search);
+    if (!params.has('nosw')) {          // ?nosw — временно отключить SW для отладки
+        window.addEventListener('load', () => {
+            navigator.serviceWorker.register('sw.js')
+                .then(reg => console.log('[SW] Зарегистрирован:', reg.scope))
+                .catch(err => console.warn('[SW] Ошибка регистрации:', err));
+        });
+    }
+}
+
+// Опционально: авто-обновление страницы, когда активируется новая версия SW
+if ('serviceWorker' in navigator) {
+    let refreshing = false;
+    navigator.serviceWorker.addEventListener('controllerchange', () => {
+        if (refreshing) return;
+        refreshing = true;
+        location.reload();
+    });
+}
+
 });
