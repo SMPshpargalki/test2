@@ -241,6 +241,9 @@ document.addEventListener('DOMContentLoaded', () => {
         const pageInstallEl = document.getElementById('page-install');
         if (pageInstallEl) pageInstallEl.style.display = 'none';
 
+        const pageThanksEl = document.getElementById('page-thanks');
+        if (pageThanksEl) pageThanksEl.style.display = 'none';
+
         document.documentElement.classList.remove('main-menu-no-scroll');
     }
 
@@ -491,6 +494,15 @@ document.addEventListener('DOMContentLoaded', () => {
             if (pageInstallEl) pageInstallEl.style.display = 'block';
             setHeader('Установка приложения', true);
             applyScroll(opts, 'install');
+            return;
+        }
+
+        if (page === 'thanks') {
+            hideAllPages();
+            const pageThanksEl = document.getElementById('page-thanks');
+            if (pageThanksEl) pageThanksEl.style.display = 'block';
+            setHeader('Сказать спасибо', true);
+            applyScroll(opts, 'thanks');
             return;
         }
 
@@ -931,6 +943,16 @@ document.addEventListener('DOMContentLoaded', () => {
         btn.parentNode.replaceChild(fresh, btn);
         fresh.addEventListener('click', () => {
             pushAndRender({ page: 'install', scrollKey: 'install', hash: '#install' });
+        });
+    })();
+
+    (function setupThanksButton() {
+        const btn = document.getElementById('thanks-menu-btn');
+        if (!btn) return;
+        const fresh = btn.cloneNode(true);
+        btn.parentNode.replaceChild(fresh, btn);
+        fresh.addEventListener('click', () => {
+            pushAndRender({ page: 'thanks', scrollKey: 'thanks', hash: '#thanks' });
         });
     })();
 
