@@ -1,4 +1,4 @@
-const CACHE_NAME = 'smp-cheatsheets-v1';
+const CACHE_NAME = 'smp-cheatsheets-v2';
 
 const ASSETS = [
   './',
@@ -6,6 +6,7 @@ const ASSETS = [
   './style.css',
   './app.js',
   './manifest.json',
+  './sw.js',
 
   // media (корень)
   './media/icon.png',
@@ -246,50 +247,98 @@ const ASSETS = [
   './МКБ/КЛАСС 22.js'
 ];
 
-// Установка — кешируем все файлы (один битый не ломает установку)
+// =========================================
+// Установка — кэшируем всё (битый файл не ломает установку)
+// =========================================
 self.addEventListener('install', (event) => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then(async (cache) => {
-      const results = await Promise.allSettled(
-        ASSETS.map(url => cache.add(url).catch(e => console.warn('[SW] Не закэширован:', url, e)))
-      );
-      return results;
-    }).then(() => self.skipWaiting())
+    caches.open(CACHE_NAME)
+      .then((cache) => Promise.allSettled(
+        ASSETS.map((url) =>
+          cache.add(url).catch((e) => console.warn('[SW] Не закэширован:', url, e))
+        )
+      ))
+      .then(() => self.skipWaiting())   // активируем после заполнения кэша
   );
 });
 
-// Активация — удаляем старые кеши
+// =========================================
+// Активация — удаляем старые кэши
+// =========================================
 self.addEventListener('activate', (event) => {
   event.waitUntil(
-    caches.keys().then((keys) => {
-      return Promise.all(
-        keys.filter((key) => key !== CACHE_NAME)
-            .map((key) => caches.delete(key))
-      );
-    }).then(() => self.clients.claim())
+    caches.keys()
+      .then((keys) => Promise.all(
+        keys
+          .filter((key) => key !== CACHE_NAME)
+          .map((key) => caches.delete(key))
+      ))
+      .then(() => self.clients.claim())
   );
 });
 
-// Fetch — сначала сеть, если не вышло — кеш (стратегия Network First)
+// =========================================
+// Fetch — гибридная стратегия по типам
+// =========================================
 self.addEventListener('fetch', (event) => {
-  if (event.request.method !== 'GET') return;
+  const req = event.request;
+  if (req.method !== 'GET') return;
 
-  event.respondWith(
-    fetch(event.request)
-      .then((response) => {
-        const url = new URL(event.request.url);
-        if (url.origin === self.location.origin) {
-          const responseClone = response.clone();
-          caches.open(CACHE_NAME).then((cache) => {
-            cache.put(event.request, responseClone);
-          });
-        }
-        return response;
-      })
-      .catch(() => {
-        return caches.match(event.request).then((cached) => {
-          return cached || caches.match('./index.html');
+  // 1. Навигация (HTML) — Network First, офлайн → index.html
+  if (req.mode === 'navigate') {
+    event.respondWith(
+      fetch(req)
+        .then((response) => {
+          const copy = response.clone();
+          caches.open(CACHE_NAME).then((cache) => cache.put(req, copy));
+          return response;
+        })
+        .catch(() => caches.match(req).then((cached) => cached || caches.match('./index.html')))
+    );
+    return;
+  }
+
+  // 2. JS / CSS — Network First (свежесть кода), офлайн → кэш
+  if (req.destination === 'script' || req.destination === 'style') {
+    event.respondWith(
+      fetch(req)
+        .then((response) => {
+          const copy = response.clone();
+          caches.open(CACHE_NAME).then((cache) => cache.put(req, copy));
+          return response;
+        })
+        .catch(() => caches.match(req))
+    );
+    return;
+  }
+
+  // 3. Картинки / видео / шрифты — Cache First (быстро, редко меняются)
+  if (
+    req.destination === 'image' ||
+    req.destination === 'video' ||
+    req.destination === 'font'
+  ) {
+    event.respondWith(
+      caches.match(req).then((cached) => {
+        if (cached) return cached;
+        return fetch(req).then((response) => {
+          const copy = response.clone();
+          caches.open(CACHE_NAME).then((cache) => cache.put(req, copy));
+          return response;
         });
       })
+    );
+    return;
+  }
+
+  // 4. Всё остальное — Network First, офлайн → кэш
+  event.respondWith(
+    fetch(req)
+      .then((response) => {
+        const copy = response.clone();
+        caches.open(CACHE_NAME).then((cache) => cache.put(req, copy));
+        return response;
+      })
+      .catch(() => caches.match(req))
   );
 });
