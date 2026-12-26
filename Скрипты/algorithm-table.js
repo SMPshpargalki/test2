@@ -8,6 +8,7 @@ window.__prepareAlgRows = function(rows) {
         const wrap = (text) => {
             if (!text) return text;
             let result = text;
+            // Ссылки с пустым id пропускаем — они не должны становиться кликабельными
             const sorted = row.links
                 .filter(link => link.id && link.id.trim() !== '')
                 .sort((a, b) => b.text.length - a.text.length);
@@ -92,7 +93,6 @@ document.addEventListener('DOMContentLoaded', () => {
         const slideContents = algorithmRenderContainer.querySelectorAll('.slide-content');
         const noteEl = algorithmRenderContainer.querySelector('#algorithm-note');
         const tracks = algorithmRenderContainer.querySelectorAll('.swipe-track');
-        const swipeContainers = algorithmRenderContainer.querySelectorAll('.swipe-container');
 
         // ---- Размер шрифта (pinch) ----
         const BASE_FONT = 12;
@@ -108,7 +108,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         // ---- Слайды (Объем / Тактика) — плавный horizontal scroll ----
         let currentSlide = 0;
-        let activeDrag = null; // { startX, startY, dx, track, width, index, isHorizontal }
+        let activeDrag = null;
 
         function setTrackOffset(track, offset, animated) {
             track.style.transition = animated ? 'transform 0.25s ease' : 'none';
@@ -133,7 +133,6 @@ document.addEventListener('DOMContentLoaded', () => {
         // Начальное положение треков
         requestAnimationFrame(() => updateSlide(0, false));
 
-        // Пересчёт при ресайзе / изменении ширины
         window.addEventListener('resize', () => {
             if (!algorithmRenderContainer.isConnected) return;
             updateSlide(currentSlide, false);
@@ -199,9 +198,8 @@ document.addEventListener('DOMContentLoaded', () => {
                 if (!activeDrag.isHorizontal) {
                     if (Math.abs(dx) > Math.abs(dy) && Math.abs(dx) > 8) {
                         activeDrag.isHorizontal = true;
-                        activeDrag.track.style.transition = 'none';
+                        tracks.forEach(t => { t.style.transition = 'none'; });
                     } else if (Math.abs(dy) > Math.abs(dx) && Math.abs(dy) > 8) {
-                        // вертикальный скролл — отпускаем
                         activeDrag = null;
                         return;
                     } else {
@@ -209,11 +207,14 @@ document.addEventListener('DOMContentLoaded', () => {
                     }
                 }
 
-                // Горизонтальный drag — двигаем трек за пальцем
+                // Горизонтальный drag — двигаем ВСЕ треки синхронно
                 e.preventDefault();
-                const baseOffset = -activeDrag.index * activeDrag.width;
-                const nextOffset = baseOffset + dx;
-                setTrackOffset(activeDrag.track, nextOffset, false);
+                tracks.forEach(track => {
+                    const width = track.parentElement.clientWidth;
+                    const baseOffset = -activeDrag.index * width;
+                    const nextOffset = baseOffset + dx;
+                    setTrackOffset(track, nextOffset, false);
+                });
                 activeDrag.dx = dx;
             }
         }, { passive: false });
@@ -226,17 +227,14 @@ document.addEventListener('DOMContentLoaded', () => {
             if (activeDrag && e.touches.length === 0) {
                 const dx = activeDrag.dx;
                 const threshold = activeDrag.width * 0.2;
-                const track = activeDrag.track;
 
                 if (activeDrag.isHorizontal) {
                     let nextIndex = activeDrag.index;
                     if (dx < -threshold && activeDrag.index === 0) nextIndex = 1;
                     else if (dx > threshold && activeDrag.index === 1) nextIndex = 0;
                     updateSlide(nextIndex, true);
-                    // Если индекс не изменился — вернуть на место с анимацией
                     if (nextIndex === activeDrag.index) {
-                        const offset = -nextIndex * activeDrag.width;
-                        setTrackOffset(track, offset, true);
+                        updateSlide(nextIndex, true);
                     }
                 }
                 activeDrag = null;
