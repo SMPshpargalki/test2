@@ -16,7 +16,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.className = 'calculator-btn';
-        btn.textContent = 'Шкала NEWS (ОРВИ, пневмония)'; // Обновленный текст кнопки
+        btn.textContent = 'Шкала NEWS (ОРВИ, пневмония)';
         
         btn.addEventListener('click', () => {
             
@@ -94,17 +94,6 @@ document.addEventListener('DOMContentLoaded', () => {
                         margin-top: 4px !important;
                         font-weight: bold;
                     }
-                    .news-result {
-                        padding: 12px !important;
-                        font-size: 15px !important;
-                        margin-top: 4px !important;
-                        text-align: center;
-                        font-weight: bold;
-                        border-radius: 6px;
-                        border: 1px solid var(--panel-border);
-                        background: var(--panel-sub-bg);
-                        color: var(--text-color);
-                    }
                 </style>
 
                 <div class="news-container">
@@ -115,10 +104,6 @@ document.addEventListener('DOMContentLoaded', () => {
                     <div class="calc-total-box news-total">
                         Сумма баллов: <span id="news-total-val">0</span>
                     </div>
-                    
-                    <div class="news-result" id="news-result-box" style="display: none;">
-                        <!-- Результат -->
-                    </div>
                 </div>
             `;
 
@@ -126,7 +111,6 @@ document.addEventListener('DOMContentLoaded', () => {
             const initCalculator = () => {
                 const container = document.getElementById('news-rows-container');
                 const totalEl = document.getElementById('news-total-val');
-                const resultBox = document.getElementById('news-result-box');
                 
                 container.innerHTML = '';
 
@@ -172,28 +156,6 @@ document.addEventListener('DOMContentLoaded', () => {
                         });
                         
                         totalEl.textContent = total;
-
-                        // Интерпретация (базовая)
-                        resultBox.style.display = 'block';
-                        let info = "";
-                        let color = "";
-                        
-                        if (total >= 7) { 
-                            info = "Высокий риск (Требуется неотложная помощь)"; 
-                            color = "#F44336"; 
-                        } else if (total >= 5) { 
-                            info = "Средний риск (Требуется срочная оценка)"; 
-                            color = "#FF9800"; 
-                        } else if (total >= 1) { 
-                            info = "Низкий риск (Плановое наблюдение)"; 
-                            color = "#8BC34A"; 
-                        } else if (total === 0) { 
-                            info = "Норма"; 
-                            color = "#4CAF50"; 
-                        }
-                        
-                        resultBox.textContent = info;
-                        resultBox.style.color = color;
                     });
                 });
             };
