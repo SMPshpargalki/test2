@@ -464,6 +464,8 @@ document.addEventListener('DOMContentLoaded', () => {
             setHeader(state.docHeader || '', true);
             if (docPage) docPage.innerHTML = state.html || '';
 
+            const isApps = (state.docSource === 'apps');
+
             if (docPage) {
                 docPage.querySelectorAll('.app-doc-container img').forEach(img => {
                     if (img.closest('.zoom-table-wrap')) return;
@@ -476,11 +478,13 @@ document.addEventListener('DOMContentLoaded', () => {
                     inner.appendChild(img);
                 });
 
-                if (typeof window.initDocTextZoom === 'function') {
+                // Текстовый pinch — только для шаблонов/шпаргалок, НЕ для приложений
+                if (!isApps && typeof window.initDocTextZoom === 'function') {
                     window.initDocTextZoom(docPage);
                 }
             }
 
+            // Зум картинок/таблиц — всегда (в приложениях это основной зум)
             if (docPage && typeof window.initAppZoom === 'function') {
                 docPage.querySelectorAll('.zoom-table-wrap').forEach(window.initAppZoom);
             }
@@ -887,6 +891,7 @@ document.addEventListener('DOMContentLoaded', () => {
     window.openAppDocPage = function (item) {
         pushAndRender({
             page: 'app-doc',
+            docSource: 'apps',            // ← приложение: текстовый зум не нужен
             docHeader: item.text || '',
             html: buildAppDocHtml(item),
             scrollKey: 'app-doc:' + (item.text || ''),
@@ -1521,13 +1526,11 @@ document.addEventListener('DOMContentLoaded', () => {
     // 19. СИСТЕМНАЯ НАЗАД (POPSTATE)
     // =========================================
     window.addEventListener('popstate', (event) => {
-        // 1) Открыта модалка шаблона (template-modal)
         if (templateModal && templateModal.style.display === 'flex') {
             if (typeof window.closeModalUI === 'function') window.closeModalUI();
             return;
         }
 
-        // 2) Открыта модалка выбора логотипа (logo-modal)
         const logoModal = document.getElementById('logo-modal');
         if (logoModal && logoModal.style.display === 'flex') {
             if (typeof window.closeLogoModal === 'function') window.closeLogoModal();
