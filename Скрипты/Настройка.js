@@ -25,8 +25,8 @@
         '#00BCD4', // бирюзовый
         '#8BC34A', // салатовый
         '#FF9800', // оранжевый
-        '#00C853', // ярко-зелёный (добавлен)
-        '#FFEB3B'  // жёлтый (добавлен)
+        '#00C853', // ярко-зелёный
+        '#FFEB3B'  // жёлтый
     ];
 
     // Три группы кнопок
@@ -41,7 +41,7 @@
             fontstyleVar: '--btn-main-fontstyle',
             defaultBtn: '#C62828',
             defaultText: '#ffffff',
-            defaultSize: 'medium', // ← средний по умолчанию
+            defaultSize: 'medium',
             defaultStyle: 'bold'
         },
         {
@@ -54,7 +54,7 @@
             fontstyleVar: '--btn-sub-fontstyle',
             defaultBtn: '#3A6EA5',
             defaultText: '#ffffff',
-            defaultSize: 'medium', // ← средний по умолчанию
+            defaultSize: 'medium',
             defaultStyle: 'bold'
         },
         {
@@ -67,7 +67,7 @@
             fontstyleVar: '--btn-child-fontstyle',
             defaultBtn: '#2E7D32',
             defaultText: '#ffffff',
-            defaultSize: 'medium', // ← средний по умолчанию
+            defaultSize: 'medium',
             defaultStyle: 'bold'
         }
     ];
@@ -258,17 +258,40 @@
         });
     }
 
+    // ------- Открытие/закрытие с историей -------
     function openModal() {
         const modal = document.getElementById('settings-modal');
         if (!modal) return;
         syncUI();
         modal.style.display = 'flex';
+
+        // Закрыть открытые попапы палитры
+        modal.querySelectorAll('.settings-palette-popup.open').forEach(p => p.classList.remove('open'));
+
+        // Добавить запись в историю, чтобы «Назад» закрывал модалку
+        if (!modal.dataset.historyPushed) {
+            modal.dataset.historyPushed = '1';
+            history.pushState(
+                { page: 'settings-modal', scrollKey: null },
+                '',
+                location.pathname + location.search + '#settings'
+            );
+        }
     }
-    function closeModal() {
+
+    function closeModal(fromBack) {
         const modal = document.getElementById('settings-modal');
         if (!modal) return;
         modal.style.display = 'none';
         document.querySelectorAll('.settings-palette-popup.open').forEach(p => p.classList.remove('open'));
+
+        if (modal.dataset.historyPushed) {
+            delete modal.dataset.historyPushed;
+            if (!fromBack) {
+                // Закрыли кнопкой «Закрыть» — убираем запись из истории
+                history.back();
+            }
+        }
     }
 
     function positionPopup(popup, btn) {
@@ -303,9 +326,15 @@
         if (settingsBtn) settingsBtn.addEventListener('click', openModal);
 
         const closeBtn = document.getElementById('settings-close-btn');
-        if (closeBtn) closeBtn.addEventListener('click', closeModal);
+        if (closeBtn) closeBtn.addEventListener('click', () => closeModal(false));
+
+        // Клик по фону НЕ закрывает модалку (по требованию) — обработчик убран.
+        // Клик вне попапа палитры (но внутри модалки) — закрывает попап.
         modal.addEventListener('click', (e) => {
-            if (e.target === modal) closeModal();
+            if (!e.target.closest('.settings-palette-popup') &&
+                !e.target.closest('.settings-palette-btn')) {
+                modal.querySelectorAll('.settings-palette-popup.open').forEach(p => p.classList.remove('open'));
+            }
         });
 
         modal.querySelectorAll('.settings-theme-btn').forEach(btn => {
@@ -394,10 +423,13 @@
             });
         }
 
-        modal.addEventListener('click', (e) => {
-            if (!e.target.closest('.settings-palette-popup') &&
-                !e.target.closest('.settings-palette-btn')) {
-                modal.querySelectorAll('.settings-palette-popup.open').forEach(p => p.classList.remove('open'));
+        // Обработка системной кнопки «Назад» (popstate):
+        // если модалка настроек открыта — закрыть её (без повторного history.back).
+        window.addEventListener('popstate', () => {
+            const m = document.getElementById('settings-modal');
+            if (!m) return;
+            if (m.style.display === 'flex') {
+                closeModal(true);
             }
         });
 
