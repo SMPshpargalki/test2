@@ -1225,7 +1225,7 @@ body.dark-theme .algorithm-table th.sticky-col {
 .icd10-section-btn {
     display: block;
     width: 100%;
-    padding: 14px 20px;
+    padding: 10px 20px;
     background-color: var(--btn-sub);
     color: var(--btn-text);
     border: none;
@@ -1329,7 +1329,7 @@ body.dark-theme .algorithm-table th.sticky-col {
 }
 
 .icd10-sections-grid .accordion-header {
-    padding: 14px 20px;
+    padding: 10px 20px;
     text-align: left;
     font-size: 16px;
     font-weight: 500;
