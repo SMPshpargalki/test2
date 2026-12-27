@@ -1329,10 +1329,10 @@ body.dark-theme .algorithm-table th.sticky-col {
 }
 
 .icd10-sections-grid .accordion-header {
-    padding: 10px 20px;
+    padding: 14px 20px;
     text-align: left;
-    font-size: 16px;
-    font-weight: 500;
+    font-size: var(--btn-sub-size);
+    font-weight: var(--btn-sub-weight, 700);
     line-height: 1.4;
 }
 
