@@ -33,6 +33,7 @@ body.dark-theme {
     --panel-sub-bg: #242424;
     --panel-border: #333333;
     --shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
+    /* Цвета кнопок и текста кнопок управляются через Настройка.js и НЕ переопределяются темой */
 }
 
 html, body {
@@ -157,22 +158,22 @@ body.dark-theme .cross { background-color: #ffffff; }
 #page-main .menu {
     display: flex;
     flex-direction: column;
-    gap: 10px;
+    gap: 12px;
     padding: 10px 20px 20px;
 }
 
-.menu-btn { display: block; width: 100%; padding: 14px 15px; background-color: var(--btn-main); color: var(--btn-text); border: none; border-radius: 14px; font-size: 18px; font-weight: 500; cursor: pointer; box-shadow: var(--shadow); transition: transform 0.1s, opacity 0.2s; flex-shrink: 0; }
+.menu-btn { display: block; width: 100%; padding: 20px 15px; background-color: var(--btn-main); color: var(--btn-text); border: none; border-radius: 14px; font-size: 18px; font-weight: 500; cursor: pointer; box-shadow: var(--shadow); transition: transform 0.1s, opacity 0.2s; flex-shrink: 0; }
 .menu-btn:active { transform: scale(0.98); opacity: 0.9; }
 .menu-btn.hidden { display: none; }
 
 .menu-row {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 10px;
+    gap: 12px;
 }
 
 .menu-btn-half {
-    padding: 14px 8px;
+    padding: 20px 8px;
 }
 
 /* =========================================
@@ -1814,18 +1815,22 @@ body.dark-theme .alg-ref:active {
    36. ПЕРЕМЕННЫЕ НАСТРОЕК (переопределяются JS)
    ========================================= */
 :root {
+    /* Текстовые цвета по умолчанию (чёрный на зелёных, белый на красных/синих) */
     --btn-main-text: #ffffff;
     --btn-sub-text: #ffffff;
     --btn-child-text: #ffffff;
 
+    /* Размеры шрифта (три ступени) */
     --btn-main-size: 20px;
     --btn-sub-size: 20px;
     --btn-child-size: 19px;
 
+    /* Жирность (число) */
     --btn-main-weight: 700;
     --btn-sub-weight: 700;
     --btn-child-weight: 700;
 
+    /* Стиль начертания (normal / italic) */
     --btn-main-fontstyle: normal;
     --btn-sub-fontstyle: normal;
     --btn-child-fontstyle: normal;
