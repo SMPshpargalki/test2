@@ -189,6 +189,14 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // =========================================
+    // 2.1. СБРОС СОХРАНЁННОГО СКРОЛЛА ТАБЛИЦЫ АЛГОРИТМА
+    // =========================================
+    function clearAlgScrollForTitle(title) {
+        if (!title) return;
+        try { sessionStorage.removeItem('algScroll:' + title); } catch (e) {}
+    }
+
+    // =========================================
     // 3.1. ПОМОЩНИК: ТЕКСТ БЕЗ HTML-ТЕГОВ
     // =========================================
     function stripHtml(html) {
@@ -206,9 +214,10 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // =========================================
-    // 4. КЛЮЧ ПОСЛЕДНЕЙ ОТРИСОВАННОЙ СТРАНИЦЫ
+    // 4. КЛЮЧ ПОСЛЕДНЕЙ ОТРИСОВАННОЙ СТРАНИЦЫ + ТЕКУЩЕЕ СОСТОЯНИЕ
     // =========================================
     let lastRenderedKey = 'main';
+    let currentState = { page: 'root', scrollKey: 'main' };
 
     // =========================================
     // 4.1. ХРАНИЛИЩЕ initFunc ДЛЯ КАЛЬКУЛЯТОРОВ
@@ -288,6 +297,7 @@ document.addEventListener('DOMContentLoaded', () => {
         opts = opts || {};
         const page = state.page || 'root';
         lastRenderedKey = state.scrollKey || null;
+        currentState = state; // ← запоминаем уходящее состояние
 
         if (page === 'root') {
             returnTemplateContainers();
@@ -478,13 +488,11 @@ document.addEventListener('DOMContentLoaded', () => {
                     inner.appendChild(img);
                 });
 
-                // Текстовый pinch — только для шаблонов/шпаргалок, НЕ для приложений
                 if (!isApps && typeof window.initDocTextZoom === 'function') {
                     window.initDocTextZoom(docPage);
                 }
             }
 
-            // Зум картинок/таблиц — всегда (в приложениях это основной зум)
             if (docPage && typeof window.initAppZoom === 'function') {
                 docPage.querySelectorAll('.zoom-table-wrap').forEach(window.initAppZoom);
             }
@@ -1540,11 +1548,17 @@ document.addEventListener('DOMContentLoaded', () => {
 
         const settingsModal = document.getElementById('settings-modal');
         if (settingsModal && settingsModal.style.display === 'flex') {
-            // Закрытие сделает Скрипты/Настройка.js. app.js не перерисовывает.
             return;
         }
 
         const newState = event.state || { page: 'root', scrollKey: 'main' };
+
+        // При «Назад» с алгоритма — удаляем сохранённый скролл УХОДЯЩЕГО алгоритма.
+        // Целевой (на который возвращаемся) — не трогаем, он восстановится.
+        if (currentState.page === 'single-algorithm' || currentState.page === 'single-algorithm-child') {
+            clearAlgScrollForTitle(currentState.title || '');
+        }
+
         const prevKey = lastRenderedKey;
 
         if (prevKey) scrollPositions[prevKey] = getScrollTop();
