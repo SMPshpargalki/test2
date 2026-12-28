@@ -35,6 +35,28 @@ window.__prepareAlgRows = function(rows) {
 document.addEventListener('DOMContentLoaded', () => {
     const algorithmRenderContainer = document.getElementById('algorithm-render-container');
 
+    // Ключ хранилища скролла по заголовку алгоритма
+    const ALG_SCROLL_PREFIX = 'algScroll:';
+
+    function getScrollKey(title) {
+        return ALG_SCROLL_PREFIX + (title || '');
+    }
+
+    function loadAlgScroll(title) {
+        try {
+            const v = sessionStorage.getItem(getScrollKey(title));
+            return v ? parseInt(v, 10) || 0 : 0;
+        } catch (e) {
+            return 0;
+        }
+    }
+
+    function saveAlgScroll(title, value) {
+        try {
+            sessionStorage.setItem(getScrollKey(title), String(value || 0));
+        } catch (e) {}
+    }
+
     function renderAlgorithmTable(title, rows, note) {
         if (!algorithmRenderContainer) return;
 
@@ -93,6 +115,28 @@ document.addEventListener('DOMContentLoaded', () => {
         const slideContents = algorithmRenderContainer.querySelectorAll('.slide-content');
         const noteEl = algorithmRenderContainer.querySelector('#algorithm-note');
         const tracks = algorithmRenderContainer.querySelectorAll('.swipe-track');
+
+        // ---- Восстановление позиции скролла для этого алгоритма ----
+        const savedScroll = loadAlgScroll(title);
+        if (savedScroll > 0) {
+            requestAnimationFrame(() => {
+                scrollWrapper.scrollTop = savedScroll;
+                setTimeout(() => {
+                    if (scrollWrapper.scrollHeight >= savedScroll) {
+                        scrollWrapper.scrollTop = savedScroll;
+                    }
+                }, 60);
+            });
+        }
+
+        // ---- Сохранение позиции при скролле ----
+        let scrollSaveTimer = null;
+        scrollWrapper.addEventListener('scroll', () => {
+            clearTimeout(scrollSaveTimer);
+            scrollSaveTimer = setTimeout(() => {
+                saveAlgScroll(title, scrollWrapper.scrollTop);
+            }, 100);
+        }, { passive: true });
 
         // ---- Размер шрифта (pinch) ----
         const BASE_FONT = 12;
