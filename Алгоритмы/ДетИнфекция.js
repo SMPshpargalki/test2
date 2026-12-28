@@ -639,7 +639,7 @@ const ДетИнфекцияАлгоритмы = [
 // Логика: реестр + кнопки (как в Терапии)
 // =========================================================
 document.addEventListener("DOMContentLoaded", () => {
-    const container = document.getElementById("Детские_Инфекционные_заболевания_Алгоритмы");
+    const container = document.getElementById("Детские_Инфекционные_Заболевания_Алгоритмы");
     if (!container) return;
 
     // 1. Реестр алгоритмов (дописываем в общий window.__algRegistry)
