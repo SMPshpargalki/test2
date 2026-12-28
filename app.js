@@ -189,16 +189,6 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // =========================================
-    // 2.1. ОЧИСТКА СОХРАНЁННОГО СКРОЛЛА ТАБЛИЦЫ АЛГОРИТМА
-    // =========================================
-    function clearAlgScrollForTitle(title) {
-        if (!title) return;
-        try {
-            sessionStorage.removeItem('algScroll:' + title);
-        } catch (e) {}
-    }
-
-    // =========================================
     // 3.1. ПОМОЩНИК: ТЕКСТ БЕЗ HTML-ТЕГОВ
     // =========================================
     function stripHtml(html) {
@@ -274,14 +264,6 @@ document.addEventListener('DOMContentLoaded', () => {
     function pushAndRender(state) {
         const prevKey = getCurrentPageKey();
         if (prevKey) scrollPositions[prevKey] = getScrollTop();
-
-        // Если уходим с алгоритма на не-алгоритм — сбрасываем сохранённый скролл
-        const prevState = history.state || {};
-        const wasAlg = (prevState.page === 'single-algorithm' || prevState.page === 'single-algorithm-child');
-        const willBeAlg = (state.page === 'single-algorithm' || state.page === 'single-algorithm-child');
-        if (wasAlg && !willBeAlg) {
-            clearAlgScrollForTitle(prevState.title || '');
-        }
 
         if (prevKey && prevKey.startsWith('templates-list:')) {
             returnTemplateContainers();
@@ -1558,20 +1540,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
         const settingsModal = document.getElementById('settings-modal');
         if (settingsModal && settingsModal.style.display === 'flex') {
-            // Закрытие сделает Скрипты/Настройка.js (его popstate). Просто не даём renderByState.
+            // Закрытие сделает Скрипты/Настройка.js. app.js не перерисовывает.
             return;
         }
 
-        const prevState = history.state || {};
         const newState = event.state || { page: 'root', scrollKey: 'main' };
-
-        // Если уходим с алгоритма на не-алгоритм — сбрасываем сохранённый скролл таблицы
-        const wasAlg = (prevState.page === 'single-algorithm' || prevState.page === 'single-algorithm-child');
-        const willBeAlg = (newState.page === 'single-algorithm' || newState.page === 'single-algorithm-child');
-        if (wasAlg && !willBeAlg) {
-            clearAlgScrollForTitle(prevState.title || '');
-        }
-
         const prevKey = lastRenderedKey;
 
         if (prevKey) scrollPositions[prevKey] = getScrollTop();
