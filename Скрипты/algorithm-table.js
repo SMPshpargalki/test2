@@ -291,7 +291,7 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         }, { passive: true });
 
-        // ---- Note (появление в конце прокрутки) ----
+        // ---- Note (появление в конце прокрутки, БЕЗ автопрокрутки вниз) ----
         if (noteEl) {
             let noteShown = false;
             const checkNoteVisibility = () => {
@@ -301,7 +301,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 if (atBottom || fitsWithoutScroll) {
                     noteShown = true;
                     noteEl.style.display = 'block';
-                    requestAnimationFrame(() => { scrollWrapper.scrollTop = scrollWrapper.scrollHeight; });
+                    // Автоскролл убран: позиция остаётся наверху (0)
                 }
             };
             scrollWrapper.addEventListener('scroll', checkNoteVisibility, { passive: true });
