@@ -33,7 +33,6 @@ body.dark-theme {
     --panel-sub-bg: #242424;
     --panel-border: #333333;
     --shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
-    /* Цвета кнопок и текста кнопок управляются через Настройка.js и НЕ переопределяются темой */
 }
 
 html, body {
@@ -162,20 +161,21 @@ body.dark-theme .cross { background-color: #ffffff; }
     padding: 10px 20px 20px;
 }
 
-.menu-btn { 
-display: block; 
-width: 100%; 
-padding: 18px 15px; 
-background-color: var(--btn-main); 
-color: var(--btn-text); 
-border: none; 
-border-radius: 14px; 
-font-size: 18px; 
-font-weight: 500; 
-cursor: pointer; 
-box-shadow: var(--shadow); 
-transition: transform 0.1s, opacity 0.2s; 
-flex-shrink: 0; }
+.menu-btn {
+    display: block;
+    width: 100%;
+    padding: 18px 15px;
+    background-color: var(--btn-main);
+    color: var(--btn-text);
+    border: none;
+    border-radius: 14px;
+    font-size: 18px;
+    font-weight: 500;
+    cursor: pointer;
+    box-shadow: var(--shadow);
+    transition: transform 0.1s, opacity 0.2s;
+    flex-shrink: 0;
+}
 .menu-btn:active { transform: scale(0.98); opacity: 0.9; }
 .menu-btn.hidden { display: none; }
 
@@ -2116,4 +2116,82 @@ body.dark-theme .alg-ref:active {
 .app-doc-container .doc-subtitle,
 .app-doc-container .doc-title {
     font-size: var(--doc-font-size);
+}
+
+/* =========================================
+   41. СТРАНИЦА «НУЖНЫЕ ТЕЛЕФОНЫ»
+   ========================================= */
+#page-phones {
+    padding: 20px 20px 40px;
+    min-height: 100%;
+}
+
+.phones-list {
+    max-width: 600px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.phones-section {
+    background: var(--panel-bg);
+    border: 1px solid var(--panel-border);
+    border-radius: 12px;
+    padding: 12px 14px;
+    box-shadow: var(--shadow);
+}
+
+.phones-section-title {
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--text-color);
+    margin-bottom: 8px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--panel-border);
+}
+
+.phones-section-items {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.phones-row {
+    font-size: 16px;
+    line-height: 1.4;
+    color: var(--text-color);
+}
+
+.phone-link {
+    color: var(--btn-sub);
+    text-decoration: none;
+    font-weight: 600;
+    word-break: break-all;
+}
+
+.phone-link:active {
+    opacity: 0.7;
+}
+
+.phone-text {
+    color: var(--text-color);
+    font-weight: 500;
+}
+
+/* =========================================
+   42. ТЕКСТ-ПРЕДУПРЕЖДЕНИЕ ВНИЗУ ГЛАВНОЙ
+   ========================================= */
+.main-disclaimer {
+    padding: 16px 20px 24px;
+    text-align: center;
+    font-size: 12px;
+    line-height: 1.4;
+    color: var(--text-color);
+    opacity: 0.65;
+    user-select: none;
+}
+
+#page-main .menu {
+    padding-bottom: 10px;
 }
