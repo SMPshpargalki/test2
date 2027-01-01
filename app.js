@@ -59,6 +59,10 @@ document.addEventListener('DOMContentLoaded', () => {
     const algorithmsAdultMenuBtn = document.getElementById('algorithms-adult-menu-btn');
     const algorithmsChildMenuBtn = document.getElementById('algorithms-child-menu-btn');
 
+    // НОВОЕ: кнопка и страница «Полезная информация»
+    const infoMenuBtn = document.getElementById('info-menu-btn');
+    const pageInfo = document.getElementById('page-info');
+
     const backBtn = document.getElementById('back-btn');
     const headerLogo = document.getElementById('header-logo');
     const headerTitle = document.getElementById('header-title');
@@ -252,6 +256,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
         const pageThanksEl = document.getElementById('page-thanks');
         if (pageThanksEl) pageThanksEl.style.display = 'none';
+
+        // НОВОЕ: скрываем страницу «Полезная информация»
+        if (pageInfo) pageInfo.style.display = 'none';
 
         document.documentElement.classList.remove('main-menu-no-scroll');
     }
@@ -518,6 +525,15 @@ document.addEventListener('DOMContentLoaded', () => {
             return;
         }
 
+        // НОВОЕ: страница «Полезная информация»
+        if (page === 'info') {
+            hideAllPages();
+            if (pageInfo) pageInfo.style.display = 'block';
+            setHeader('Полезная информация', true);
+            applyScroll(opts, 'info');
+            return;
+        }
+
         hideAllPages();
         if (pageMain) pageMain.style.display = 'block';
         setHeader('СМП Шпаргалки', false);
@@ -619,6 +635,9 @@ document.addEventListener('DOMContentLoaded', () => {
     };
     window.goToIcd10Sections = function () {
         pushAndRender({ page: 'icd10-sections', scrollKey: 'icd10-sections', hash: '#icd10' });
+    };
+    window.goToInfo = function () {
+        pushAndRender({ page: 'info', scrollKey: 'info', hash: '#info' });
     };
 
     window.openTemplatesList = function (nosology) {
@@ -968,6 +987,13 @@ document.addEventListener('DOMContentLoaded', () => {
             pushAndRender({ page: 'thanks', scrollKey: 'thanks', hash: '#thanks' });
         });
     })();
+
+    // НОВОЕ: кнопка «Полезная информация»
+    if (infoMenuBtn) {
+        infoMenuBtn.addEventListener('click', () => {
+            pushAndRender({ page: 'info', scrollKey: 'info', hash: '#info' });
+        });
+    }
 
     // =========================================
     // 14. ПРИЛОЖЕНИЯ
