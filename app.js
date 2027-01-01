@@ -200,8 +200,6 @@ document.addEventListener('DOMContentLoaded', () => {
     // =========================================
     // 2.2. ВНУТРЕННИЕ СТЕКИ РАЗДЕЛОВ + ДОК
     // =========================================
-    // Для каждого раздела дока свой стек состояний.
-    // Ключи: 'templates' | 'algorithms' | 'algorithms-child' | 'calculators' | 'icd10'
     const sectionStacks = {
         templates: [],
         algorithms: [],
@@ -210,7 +208,6 @@ document.addEventListener('DOMContentLoaded', () => {
         icd10: []
     };
 
-    // Текущий активный раздел дока (или null, если мы вне разделов — например, на главной, шпаргалках, приложениях)
     let activeDockKey = null;
 
     function getDockKeyForState(state) {
@@ -228,6 +225,15 @@ document.addEventListener('DOMContentLoaded', () => {
             if (h === '#templates-doc') return 'templates';
             return null;
         }
+        return null;
+    }
+
+    function getRootStateForDockKey(key) {
+        if (key === 'icd10') return { page: 'icd10-sections', scrollKey: 'icd10-sections', hash: '#icd10' };
+        if (key === 'calculators') return { page: 'calculators', scrollKey: 'calculators', hash: '#calculators' };
+        if (key === 'templates') return { page: 'templates', scrollKey: 'templates', hash: '#templates' };
+        if (key === 'algorithms') return { page: 'algorithms', scrollKey: 'algorithms', hash: '#algorithms' };
+        if (key === 'algorithms-child') return { page: 'algorithms-child', scrollKey: 'algorithms-child', hash: '#algorithms-child' };
         return null;
     }
 
@@ -322,16 +328,8 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // =========================================
-    // 7. НАВИГАЦИЯ: ВНУТРИ РАЗДЕЛА (СТЕК) vs. НА ГЛАВНУЮ
+    // 7. НАВИГАЦИЯ
     // =========================================
-    // pushAndRender используется для:
-    //  - переходов из главного меню в разделы (templates, algorithms, ...),
-    //  - переходов на служебные страницы (install, thanks, shpargalki, apps),
-    //  - переходов в app-doc не из шаблона (шпаргалка/приложение).
-    //
-    // sectionPush используется для переходов ВНУТРИ раздела дока.
-    // Он не трогает историю браузера, а пишет в sectionStacks[activeDockKey].
-
     function pushAndRender(state) {
         const prevKey = getCurrentPageKey();
         if (prevKey) scrollPositions[prevKey] = getScrollTop();
@@ -343,15 +341,12 @@ document.addEventListener('DOMContentLoaded', () => {
             returnAlgorithmContainers();
         }
 
-        // Если уходим из раздела дока в что-то другое — сохраняем текущее состояние
-        // в его стек (на верхушку, если ещё не там)
         const prevDockKey = getDockKeyForState(currentState);
         if (prevDockKey) {
             const stack = sectionStacks[prevDockKey];
             if (stack.length === 0) {
                 stack.push({ ...currentState });
             } else {
-                // верхний элемент должен совпадать с currentState; если нет — заменим
                 stack[stack.length - 1] = { ...currentState };
             }
         }
@@ -360,13 +355,30 @@ document.addEventListener('DOMContentLoaded', () => {
         renderByState(state, { restoreScroll: false });
     }
 
-    // Переход ВНУТРИ текущего раздела дока (не пишет в историю браузера)
     function sectionPush(state) {
         const dockKey = getDockKeyForState(state);
-        if (!dockKey || dockKey !== activeDockKey) {
-            // Не наш раздел — идём обычным путём
+
+        if (!dockKey) {
             pushAndRender(state);
             return;
+        }
+
+        // Если переходим в другой раздел дока или ещё не в разделе — инициализируем/переключаем
+        if (activeDockKey !== dockKey) {
+            if (activeDockKey && sectionStacks[activeDockKey]) {
+                const prevStack = sectionStacks[activeDockKey];
+                if (prevStack.length === 0) {
+                    prevStack.push({ ...currentState });
+                } else {
+                    prevStack[prevStack.length - 1] = { ...currentState };
+                }
+            }
+
+            const targetStack = sectionStacks[dockKey];
+            if (!targetStack || targetStack.length === 0) {
+                const rootState = getRootStateForDockKey(dockKey);
+                sectionStacks[dockKey] = rootState ? [{ ...rootState }] : [];
+            }
         }
 
         const prevKey = getCurrentPageKey();
@@ -379,17 +391,13 @@ document.addEventListener('DOMContentLoaded', () => {
             returnAlgorithmContainers();
         }
 
-        // Кладём новый шаг в стек текущего раздела
         const stack = sectionStacks[dockKey];
         stack.push({ ...state });
 
-        // Заменяем текущую запись истории на новое состояние (чтобы системная
-        // «Назад» не уводила в историю других разделов).
         history.replaceState(state, '', location.pathname + location.search + (state.hash || location.hash));
         renderByState(state, { restoreScroll: false });
     }
 
-    // Полный сброс браузерной истории к главной (одна запись)
     function resetBrowserHistoryToRoot() {
         history.replaceState({ page: 'root', scrollKey: 'main' }, '', location.pathname + location.search);
     }
@@ -420,7 +428,6 @@ document.addEventListener('DOMContentLoaded', () => {
             if (pageMain) pageMain.style.display = 'block';
             setHeader('СМП Шпаргалки', false);
 
-            // Полный сброс всех стеков при возврате в главное меню
             Object.keys(sectionStacks).forEach(k => { sectionStacks[k] = []; });
 
             if (searchInput && searchInput.value.trim() !== '') {
@@ -716,8 +723,6 @@ document.addEventListener('DOMContentLoaded', () => {
     // =========================================
     // 10. ПУБЛИЧНЫЕ ФУНКЦИИ ПЕРЕХОДОВ
     // =========================================
-    // Вход в раздел из главного меню — через pushAndRender (добавляет запись,
-    // чтобы «Назад» вернул на главную).
     window.goToTemplates = function () {
         pushAndRender({ page: 'templates', scrollKey: 'templates', hash: '#templates' });
     };
@@ -740,7 +745,6 @@ document.addEventListener('DOMContentLoaded', () => {
         pushAndRender({ page: 'icd10-sections', scrollKey: 'icd10-sections', hash: '#icd10' });
     };
 
-    // Внутренние переходы разделов — через sectionPush
     window.openTemplatesList = function (nosology) {
         sectionPush({
             page: 'templates-list',
@@ -1049,7 +1053,6 @@ document.addEventListener('DOMContentLoaded', () => {
         if (item.docTitle) html += `<div class="doc-title">${item.docTitle}</div>`;
         html += content;
         html += '</div>';
-        // Документ шаблона — это шаг внутри раздела «Шаблоны»
         sectionPush({
             page: 'app-doc',
             docHeader: item.text || '',
@@ -1096,21 +1099,17 @@ document.addEventListener('DOMContentLoaded', () => {
     function dockGoTo(key) {
         if (activeDockKey === key) return;
 
-        // Если сейчас в другом разделе дока — сохраняем его текущее состояние
-        // на верхушку его стека (если стека нет — создаём).
         if (activeDockKey && sectionStacks[activeDockKey]) {
-            const stack = sectionStacks[activeDockKey];
-            if (stack.length === 0) {
-                stack.push({ ...currentState });
+            const prevStack = sectionStacks[activeDockKey];
+            if (prevStack.length === 0) {
+                prevStack.push({ ...currentState });
             } else {
-                stack[stack.length - 1] = { ...currentState };
+                prevStack[prevStack.length - 1] = { ...currentState };
             }
         }
 
         const targetStack = sectionStacks[key];
 
-        // Если у целевого раздела уже есть стек — восстанавливаем его верхушку
-        // (при этом весь стек сохраняется, «Назад» внутри раздела будет работать)
         if (targetStack && targetStack.length > 0) {
             const targetState = targetStack[targetStack.length - 1];
             history.replaceState(targetState, '', location.pathname + location.search + (targetState.hash || location.hash));
@@ -1118,24 +1117,9 @@ document.addEventListener('DOMContentLoaded', () => {
             return;
         }
 
-        // Иначе — открываем корень раздела (не добавляя стек, но кладя его в историю
-        // как замену текущей записи, чтобы «Назад» вернул на главную)
-        let rootState;
-        if (key === 'icd10') {
-            rootState = { page: 'icd10-sections', scrollKey: 'icd10-sections', hash: '#icd10' };
-        } else if (key === 'calculators') {
-            rootState = { page: 'calculators', scrollKey: 'calculators', hash: '#calculators' };
-        } else if (key === 'templates') {
-            rootState = { page: 'templates', scrollKey: 'templates', hash: '#templates' };
-        } else if (key === 'algorithms') {
-            rootState = { page: 'algorithms', scrollKey: 'algorithms', hash: '#algorithms' };
-        } else if (key === 'algorithms-child') {
-            rootState = { page: 'algorithms-child', scrollKey: 'algorithms-child', hash: '#algorithms-child' };
-        } else {
-            return;
-        }
+        const rootState = getRootStateForDockKey(key);
+        if (!rootState) return;
 
-        // Формируем стек из одного корневого шага
         sectionStacks[key] = [{ ...rootState }];
 
         history.replaceState(rootState, '', location.pathname + location.search + (rootState.hash || location.hash));
@@ -1155,10 +1139,8 @@ document.addEventListener('DOMContentLoaded', () => {
     // 13.2. КНОПКА «НАЗАД» (шапка)
     // =========================================
     function handleBack() {
-        // Если мы в разделе дока со стеком больше 1 — откатываем на предыдущий шаг
         if (activeDockKey && sectionStacks[activeDockKey] && sectionStacks[activeDockKey].length > 1) {
             const stack = sectionStacks[activeDockKey];
-            // Сохраняем скролл уходящего
             const prevKey = getCurrentPageKey();
             if (prevKey) scrollPositions[prevKey] = getScrollTop();
 
@@ -1177,17 +1159,14 @@ document.addEventListener('DOMContentLoaded', () => {
             return;
         }
 
-        // Иначе — выходим на главную
         exitToRoot();
     }
 
     function exitToRoot() {
-        // Сброс всех стеков
         Object.keys(sectionStacks).forEach(k => { sectionStacks[k] = []; });
 
         const rootState = { page: 'root', scrollKey: 'main' };
 
-        // Заменяем историю так, чтобы на главной была одна запись
         resetBrowserHistoryToRoot();
 
         clearAllSectionSearchFields();
@@ -1781,40 +1760,17 @@ document.addEventListener('DOMContentLoaded', () => {
             return;
         }
 
-        // Системная «Назад» должна работать по тому же принципу,
-        // что и кнопка в шапке: откат шага внутри раздела дока.
-        if (activeDockKey && sectionStacks[activeDockKey] && sectionStacks[activeDockKey].length > 1) {
-            // Откатываем шаг раздела
-            handleBack();
-            // Возвращаем запись истории к текущему состоянию,
-            // чтобы не уйти дальше при повторном нажатии
+        // Системная «Назад» — та же логика, что у кнопки «Назад» в шапке
+        handleBack();
+
+        // Синхронизируем запись истории с текущим состоянием, чтобы повторные
+        // нажатия «Назад» не прыгали в чужие разделы.
+        if (activeDockKey && sectionStacks[activeDockKey] && sectionStacks[activeDockKey].length > 0) {
             const cur = sectionStacks[activeDockKey][sectionStacks[activeDockKey].length - 1];
             history.replaceState(cur, '', location.pathname + location.search + (cur.hash || location.hash));
-            return;
+        } else if (currentState.page === 'root') {
+            history.replaceState({ page: 'root', scrollKey: 'main' }, '', location.pathname + location.search);
         }
-
-        // Если в стеке один шаг (или мы вне раздела) — выходим на главную
-        // или обрабатываем переход как есть.
-        const newState = event.state || { page: 'root', scrollKey: 'main' };
-
-        if (newState.page === 'root') {
-            exitToRoot();
-            return;
-        }
-
-        // Переход из главной в раздел
-        const prevKey = lastRenderedKey;
-        if (prevKey) scrollPositions[prevKey] = getScrollTop();
-        if (prevKey) delete scrollPositions[prevKey];
-
-        if (prevKey && prevKey.startsWith('templates-list:')) {
-            returnTemplateContainers();
-        }
-        if (prevKey && prevKey.startsWith('algorithms-list:')) {
-            returnAlgorithmContainers();
-        }
-
-        renderByState(newState, { restoreScroll: true });
     });
 
     // =========================================
