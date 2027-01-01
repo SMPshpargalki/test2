@@ -341,6 +341,7 @@ document.addEventListener('DOMContentLoaded', () => {
             returnAlgorithmContainers();
         }
 
+        // Сохраняем уходящий раздел
         const prevDockKey = getDockKeyForState(currentState);
         if (prevDockKey) {
             const stack = sectionStacks[prevDockKey];
@@ -349,6 +350,12 @@ document.addEventListener('DOMContentLoaded', () => {
             } else {
                 stack[stack.length - 1] = { ...currentState };
             }
+        }
+
+        // Если входим в раздел дока — инициализируем его стек корнем (если пуст)
+        const newDockKey = getDockKeyForState(state);
+        if (newDockKey && (!sectionStacks[newDockKey] || sectionStacks[newDockKey].length === 0)) {
+            sectionStacks[newDockKey] = [{ ...state }];
         }
 
         history.pushState(state, '', location.pathname + location.search + (state.hash || location.hash));
@@ -363,7 +370,6 @@ document.addEventListener('DOMContentLoaded', () => {
             return;
         }
 
-        // Если переходим в другой раздел дока или ещё не в разделе — инициализируем/переключаем
         if (activeDockKey !== dockKey) {
             if (activeDockKey && sectionStacks[activeDockKey]) {
                 const prevStack = sectionStacks[activeDockKey];
@@ -418,6 +424,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
         const dockKey = getDockKeyForState(state);
         activeDockKey = dockKey;
+
+        // Гарантируем, что стек текущего раздела существует и содержит хотя бы текущее состояние
+        if (dockKey && (!sectionStacks[dockKey] || sectionStacks[dockKey].length === 0)) {
+            sectionStacks[dockKey] = [{ ...state }];
+        }
 
         updateDock(state);
 
@@ -1760,11 +1771,8 @@ document.addEventListener('DOMContentLoaded', () => {
             return;
         }
 
-        // Системная «Назад» — та же логика, что у кнопки «Назад» в шапке
         handleBack();
 
-        // Синхронизируем запись истории с текущим состоянием, чтобы повторные
-        // нажатия «Назад» не прыгали в чужие разделы.
         if (activeDockKey && sectionStacks[activeDockKey] && sectionStacks[activeDockKey].length > 0) {
             const cur = sectionStacks[activeDockKey][sectionStacks[activeDockKey].length - 1];
             history.replaceState(cur, '', location.pathname + location.search + (cur.hash || location.hash));
