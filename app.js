@@ -68,10 +68,6 @@ document.addEventListener('DOMContentLoaded', () => {
     const globalSearchResults = document.getElementById('global-search-results');
     const mainMenu = document.getElementById('menu');
 
-    // ДОК
-    const sectionDock = document.getElementById('section-dock');
-    const dockButtons = sectionDock ? Array.from(sectionDock.querySelectorAll('.dock-btn')) : [];
-
     let globalSearchTimer = null;
 
     // =========================================
@@ -192,68 +188,12 @@ document.addEventListener('DOMContentLoaded', () => {
         setScrollTop(0);
     }
 
+    // =========================================
+    // 2.1. СБРОС СОХРАНЁННОГО СКРОЛЛА ТАБЛИЦЫ АЛГОРИТМА
+    // =========================================
     function clearAlgScrollForTitle(title) {
         if (!title) return;
         try { sessionStorage.removeItem('algScroll:' + title); } catch (e) {}
-    }
-
-    // =========================================
-    // 2.2. ВНУТРЕННИЕ СТЕКИ РАЗДЕЛОВ + ДОК
-    // =========================================
-    const sectionStacks = {
-        templates: [],
-        algorithms: [],
-        'algorithms-child': [],
-        calculators: [],
-        icd10: []
-    };
-
-    let activeDockKey = null;
-
-    function getDockKeyForState(state) {
-        if (!state) return null;
-        const page = state.page || 'root';
-
-        if (page === 'icd10-sections' || page === 'icd10-sublist' || page === 'icd10-list') return 'icd10';
-        if (page === 'calculators' || page === 'single-calc') return 'calculators';
-        if (page === 'templates' || page === 'templates-list') return 'templates';
-        if (page === 'algorithms' || page === 'algorithms-list' || page === 'single-algorithm') return 'algorithms';
-        if (page === 'algorithms-child' || page === 'algorithms-child-list' || page === 'single-algorithm-child') return 'algorithms-child';
-
-        if (page === 'app-doc') {
-            const h = state.hash || '';
-            if (h === '#templates-doc') return 'templates';
-            return null;
-        }
-        return null;
-    }
-
-    function getRootStateForDockKey(key) {
-        if (key === 'icd10') return { page: 'icd10-sections', scrollKey: 'icd10-sections', hash: '#icd10' };
-        if (key === 'calculators') return { page: 'calculators', scrollKey: 'calculators', hash: '#calculators' };
-        if (key === 'templates') return { page: 'templates', scrollKey: 'templates', hash: '#templates' };
-        if (key === 'algorithms') return { page: 'algorithms', scrollKey: 'algorithms', hash: '#algorithms' };
-        if (key === 'algorithms-child') return { page: 'algorithms-child', scrollKey: 'algorithms-child', hash: '#algorithms-child' };
-        return null;
-    }
-
-    // =========================================
-    // 2.3. ДОК: ОБНОВЛЕНИЕ ВИДИМОСТИ И АКТИВНОЙ КНОПКИ
-    // =========================================
-    function updateDock(state) {
-        if (!sectionDock) return;
-        const key = getDockKeyForState(state);
-        if (key) {
-            sectionDock.classList.add('visible');
-            document.body.classList.add('dock-visible');
-            dockButtons.forEach(btn => {
-                btn.classList.toggle('active', btn.getAttribute('data-dock') === key);
-            });
-        } else {
-            sectionDock.classList.remove('visible');
-            document.body.classList.remove('dock-visible');
-            dockButtons.forEach(btn => btn.classList.remove('active'));
-        }
     }
 
     // =========================================
@@ -274,7 +214,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // =========================================
-    // 4. СОСТОЯНИЕ
+    // 4. КЛЮЧ ПОСЛЕДНЕЙ ОТРИСОВАННОЙ СТРАНИЦЫ + ТЕКУЩЕЕ СОСТОЯНИЕ
     // =========================================
     let lastRenderedKey = 'main';
     let currentState = { page: 'root', scrollKey: 'main' };
@@ -328,7 +268,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // =========================================
-    // 7. НАВИГАЦИЯ
+    // 7. ПЕРЕХОД С ЗАПИСЬЮ В ИСТОРИЮ
     // =========================================
     function pushAndRender(state) {
         const prevKey = getCurrentPageKey();
@@ -341,71 +281,8 @@ document.addEventListener('DOMContentLoaded', () => {
             returnAlgorithmContainers();
         }
 
-        // Сохраняем уходящий раздел
-        const prevDockKey = getDockKeyForState(currentState);
-        if (prevDockKey) {
-            const stack = sectionStacks[prevDockKey];
-            if (stack.length === 0) {
-                stack.push({ ...currentState });
-            } else {
-                stack[stack.length - 1] = { ...currentState };
-            }
-        }
-
-        // Если входим в раздел дока — инициализируем его стек корнем (если пуст)
-        const newDockKey = getDockKeyForState(state);
-        if (newDockKey && (!sectionStacks[newDockKey] || sectionStacks[newDockKey].length === 0)) {
-            sectionStacks[newDockKey] = [{ ...state }];
-        }
-
         history.pushState(state, '', location.pathname + location.search + (state.hash || location.hash));
         renderByState(state, { restoreScroll: false });
-    }
-
-    function sectionPush(state) {
-        const dockKey = getDockKeyForState(state);
-
-        if (!dockKey) {
-            pushAndRender(state);
-            return;
-        }
-
-        if (activeDockKey !== dockKey) {
-            if (activeDockKey && sectionStacks[activeDockKey]) {
-                const prevStack = sectionStacks[activeDockKey];
-                if (prevStack.length === 0) {
-                    prevStack.push({ ...currentState });
-                } else {
-                    prevStack[prevStack.length - 1] = { ...currentState };
-                }
-            }
-
-            const targetStack = sectionStacks[dockKey];
-            if (!targetStack || targetStack.length === 0) {
-                const rootState = getRootStateForDockKey(dockKey);
-                sectionStacks[dockKey] = rootState ? [{ ...rootState }] : [];
-            }
-        }
-
-        const prevKey = getCurrentPageKey();
-        if (prevKey) scrollPositions[prevKey] = getScrollTop();
-
-        if (prevKey && prevKey.startsWith('templates-list:')) {
-            returnTemplateContainers();
-        }
-        if (prevKey && prevKey.startsWith('algorithms-list:')) {
-            returnAlgorithmContainers();
-        }
-
-        const stack = sectionStacks[dockKey];
-        stack.push({ ...state });
-
-        history.replaceState(state, '', location.pathname + location.search + (state.hash || location.hash));
-        renderByState(state, { restoreScroll: false });
-    }
-
-    function resetBrowserHistoryToRoot() {
-        history.replaceState({ page: 'root', scrollKey: 'main' }, '', location.pathname + location.search);
     }
 
     function getCurrentPageKey() {
@@ -414,23 +291,13 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // =========================================
-    // 8. РЕНДЕР ПО СОСТОЯНИЮ
+    // 8. РЕНДЕР ПО СОСТОЯНИЮ ИСТОРИИ
     // =========================================
     function renderByState(state, opts) {
         opts = opts || {};
         const page = state.page || 'root';
         lastRenderedKey = state.scrollKey || null;
-        currentState = state;
-
-        const dockKey = getDockKeyForState(state);
-        activeDockKey = dockKey;
-
-        // Гарантируем, что стек текущего раздела существует и содержит хотя бы текущее состояние
-        if (dockKey && (!sectionStacks[dockKey] || sectionStacks[dockKey].length === 0)) {
-            sectionStacks[dockKey] = [{ ...state }];
-        }
-
-        updateDock(state);
+        currentState = state; // ← запоминаем уходящее состояние
 
         if (page === 'root') {
             returnTemplateContainers();
@@ -438,8 +305,6 @@ document.addEventListener('DOMContentLoaded', () => {
             hideAllPages();
             if (pageMain) pageMain.style.display = 'block';
             setHeader('СМП Шпаргалки', false);
-
-            Object.keys(sectionStacks).forEach(k => { sectionStacks[k] = []; });
 
             if (searchInput && searchInput.value.trim() !== '') {
                 runGlobalSearch();
@@ -669,7 +534,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // =========================================
-    // 9. ОТКРЫТИЕ СПИСКОВ
+    // 9. ОТКРЫТИЕ СПИСКОВ (БЕЗ ИСТОРИИ)
     // =========================================
     function returnTemplateContainers() {
         if (!templatesListContent) return;
@@ -757,7 +622,7 @@ document.addEventListener('DOMContentLoaded', () => {
     };
 
     window.openTemplatesList = function (nosology) {
-        sectionPush({
+        pushAndRender({
             page: 'templates-list',
             nosology: nosology,
             scrollKey: 'templates-list:' + nosology,
@@ -767,7 +632,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     window.openAlgorithmsList = function (type, nosology) {
         const isChild = (type === 'child');
-        sectionPush({
+        pushAndRender({
             page: isChild ? 'algorithms-child-list' : 'algorithms-list',
             type: type,
             nosology: nosology,
@@ -777,7 +642,7 @@ document.addEventListener('DOMContentLoaded', () => {
     };
 
     window.openIcd10SubList = function (title, subId) {
-        sectionPush({
+        pushAndRender({
             page: 'icd10-sublist',
             sub: subId,
             title: title,
@@ -787,7 +652,7 @@ document.addEventListener('DOMContentLoaded', () => {
     };
 
     window.openIcd10Category = function (categoryTitle, scriptId) {
-        sectionPush({
+        pushAndRender({
             page: 'icd10-list',
             scriptId: scriptId,
             title: categoryTitle,
@@ -799,7 +664,7 @@ document.addEventListener('DOMContentLoaded', () => {
     window.openCalculatorPage = function (title, contentHtml, initFunc) {
         const calcId = 'calc_' + (++calcSeq);
         if (typeof initFunc === 'function') calcInitMap[calcId] = initFunc;
-        sectionPush({
+        pushAndRender({
             page: 'single-calc',
             title: title,
             contentHtml: contentHtml,
@@ -810,7 +675,7 @@ document.addEventListener('DOMContentLoaded', () => {
     };
 
     window.openAlgorithmPage = function (title, rows, nosology, pageType, note) {
-        sectionPush({
+        pushAndRender({
             page: pageType === 'child' ? 'single-algorithm-child' : 'single-algorithm',
             title: title,
             rows: rows,
@@ -1064,7 +929,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (item.docTitle) html += `<div class="doc-title">${item.docTitle}</div>`;
         html += content;
         html += '</div>';
-        sectionPush({
+        pushAndRender({
             page: 'app-doc',
             docHeader: item.text || '',
             html: html,
@@ -1103,92 +968,6 @@ document.addEventListener('DOMContentLoaded', () => {
             pushAndRender({ page: 'thanks', scrollKey: 'thanks', hash: '#thanks' });
         });
     })();
-
-    // =========================================
-    // 13.1. КНОПКИ НИЖНЕГО ДОКА
-    // =========================================
-    function dockGoTo(key) {
-        if (activeDockKey === key) return;
-
-        if (activeDockKey && sectionStacks[activeDockKey]) {
-            const prevStack = sectionStacks[activeDockKey];
-            if (prevStack.length === 0) {
-                prevStack.push({ ...currentState });
-            } else {
-                prevStack[prevStack.length - 1] = { ...currentState };
-            }
-        }
-
-        const targetStack = sectionStacks[key];
-
-        if (targetStack && targetStack.length > 0) {
-            const targetState = targetStack[targetStack.length - 1];
-            history.replaceState(targetState, '', location.pathname + location.search + (targetState.hash || location.hash));
-            renderByState(targetState, { restoreScroll: true });
-            return;
-        }
-
-        const rootState = getRootStateForDockKey(key);
-        if (!rootState) return;
-
-        sectionStacks[key] = [{ ...rootState }];
-
-        history.replaceState(rootState, '', location.pathname + location.search + (rootState.hash || location.hash));
-        renderByState(rootState, { restoreScroll: false });
-    }
-
-    if (sectionDock) {
-        dockButtons.forEach(btn => {
-            btn.addEventListener('click', () => {
-                const key = btn.getAttribute('data-dock');
-                if (key) dockGoTo(key);
-            });
-        });
-    }
-
-    // =========================================
-    // 13.2. КНОПКА «НАЗАД» (шапка)
-    // =========================================
-    function handleBack() {
-        if (activeDockKey && sectionStacks[activeDockKey] && sectionStacks[activeDockKey].length > 1) {
-            const stack = sectionStacks[activeDockKey];
-            const prevKey = getCurrentPageKey();
-            if (prevKey) scrollPositions[prevKey] = getScrollTop();
-
-            if (prevKey && prevKey.startsWith('templates-list:')) {
-                returnTemplateContainers();
-            }
-            if (prevKey && prevKey.startsWith('algorithms-list:')) {
-                returnAlgorithmContainers();
-            }
-
-            stack.pop();
-            const target = stack[stack.length - 1];
-
-            history.replaceState(target, '', location.pathname + location.search + (target.hash || location.hash));
-            renderByState(target, { restoreScroll: true });
-            return;
-        }
-
-        exitToRoot();
-    }
-
-    function exitToRoot() {
-        Object.keys(sectionStacks).forEach(k => { sectionStacks[k] = []; });
-
-        const rootState = { page: 'root', scrollKey: 'main' };
-
-        resetBrowserHistoryToRoot();
-
-        clearAllSectionSearchFields();
-        Object.keys(scrollPositions).forEach(k => {
-            if (k !== 'main') delete scrollPositions[k];
-        });
-
-        renderByState(rootState, { restoreScroll: false });
-    }
-
-    if (backBtn) backBtn.addEventListener('click', handleBack);
 
     // =========================================
     // 14. ПРИЛОЖЕНИЯ
@@ -1244,6 +1023,8 @@ document.addEventListener('DOMContentLoaded', () => {
     document.querySelectorAll('#page-algorithms-child [data-alg-nosology]').forEach(btn => {
         btn.addEventListener('click', () => window.openAlgorithmsList('child', btn.getAttribute('data-alg-nosology')));
     });
+
+    if (backBtn) backBtn.addEventListener('click', () => history.back());
 
     // =========================================
     // 16. ГЛОБАЛЬНЫЙ ПОИСК
@@ -1742,7 +1523,6 @@ document.addEventListener('DOMContentLoaded', () => {
     hideAllPages();
     if (pageMain) pageMain.style.display = 'block';
     setHeader('СМП Шпаргалки', false);
-    updateDock({ page: 'root', scrollKey: 'main' });
 
     if (!history.state) {
         history.replaceState({ page: 'root', scrollKey: 'main' }, '', location.href);
@@ -1771,14 +1551,34 @@ document.addEventListener('DOMContentLoaded', () => {
             return;
         }
 
-        handleBack();
+        const newState = event.state || { page: 'root', scrollKey: 'main' };
 
-        if (activeDockKey && sectionStacks[activeDockKey] && sectionStacks[activeDockKey].length > 0) {
-            const cur = sectionStacks[activeDockKey][sectionStacks[activeDockKey].length - 1];
-            history.replaceState(cur, '', location.pathname + location.search + (cur.hash || location.hash));
-        } else if (currentState.page === 'root') {
-            history.replaceState({ page: 'root', scrollKey: 'main' }, '', location.pathname + location.search);
+        // При «Назад» с алгоритма — удаляем сохранённый скролл УХОДЯЩЕГО алгоритма.
+        // Целевой (на который возвращаемся) — не трогаем, он восстановится.
+        if (currentState.page === 'single-algorithm' || currentState.page === 'single-algorithm-child') {
+            clearAlgScrollForTitle(currentState.title || '');
         }
+
+        const prevKey = lastRenderedKey;
+
+        if (prevKey) scrollPositions[prevKey] = getScrollTop();
+        if (prevKey) delete scrollPositions[prevKey];
+
+        if (prevKey && prevKey.startsWith('templates-list:')) {
+            returnTemplateContainers();
+        }
+        if (prevKey && prevKey.startsWith('algorithms-list:')) {
+            returnAlgorithmContainers();
+        }
+
+        if (newState.page === 'root') {
+            clearAllSectionSearchFields();
+            Object.keys(scrollPositions).forEach(k => {
+                if (k !== 'main') delete scrollPositions[k];
+            });
+        }
+
+        renderByState(newState, { restoreScroll: true });
     });
 
     // =========================================
@@ -1834,6 +1634,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
+    // Авто-обновление страницы, когда активируется новая версия SW
     if ('serviceWorker' in navigator) {
         let refreshing = false;
         navigator.serviceWorker.addEventListener('controllerchange', () => {
