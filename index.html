@@ -49,15 +49,24 @@
                 </div>
                 <button class="menu-btn" id="icd10-menu-btn" type="button" data-title="МКБ-10">МКБ-10</button>
                 <button class="menu-btn" id="apps-menu-btn" type="button" data-title="Приложения к алгоритмам">Приложения к алгоритмам</button>
-                <button class="menu-btn" id="shpargalki-menu-btn" type="button" data-title="Шпаргалки">Шпаргалки</button>
-                <button class="menu-btn" id="calculators-menu-btn" type="button" data-title="Калькуляторы">Калькуляторы</button>
+                <div class="menu-row">
+                    <button class="menu-btn menu-btn-half" id="shpargalki-menu-btn" type="button" data-title="Шпаргалки">Шпаргалки</button>
+                    <button class="menu-btn menu-btn-half" id="calculators-menu-btn" type="button" data-title="Калькуляторы">Калькуляторы</button>
+                </div>
                 <div class="menu-row">
                     <button class="menu-btn menu-btn-half" id="install-menu-btn" type="button" data-title="Установка приложения на телефон">Установка<br>приложения</button>
                     <button class="menu-btn menu-btn-half" id="thanks-menu-btn" type="button" data-title="Сказать спасибо">Сказать<br>спасибо</button>
                 </div>
+                <button class="menu-btn" id="info-menu-btn" type="button" data-title="Полезная информация">Полезная информация</button>
+                <button class="menu-btn" id="phones-menu-btn" type="button" data-title="Нужные телефоны">Нужные телефоны</button>
             </main>
             <!-- РЕЗУЛЬТАТЫ ГЛОБАЛЬНОГО ПОИСКА (заменяют меню при вводе) -->
             <div id="global-search-results" class="global-search-results"></div>
+
+            <!-- ТЕКСТ-ПРЕДУПРЕЖДЕНИЕ (в потоке, под последней кнопкой/результатом) -->
+            <div class="main-disclaimer">
+                Информация в приложении представлена для ознакомления и НЕ является официальным источником
+            </div>
         </div>
 
         <!-- СТРАНИЦА 2: ШАБЛОНЫ (НОЗОЛОГИИ, без аккордеона — как МКБ-10) -->
@@ -355,6 +364,16 @@
             <div class="install-container" id="thanks-content"></div>
         </div>
 
+        <!-- СТРАНИЦА 14: ПОЛЕЗНАЯ ИНФОРМАЦИЯ -->
+        <div id="page-info" style="display: none;">
+            <div class="install-container" id="info-content"></div>
+        </div>
+
+        <!-- СТРАНИЦА 15: НУЖНЫЕ ТЕЛЕФОНЫ -->
+        <div id="page-phones" style="display: none;">
+            <div class="install-container" id="phones-content"></div>
+        </div>
+
     </div>
 
     <!-- МОДАЛЬНОЕ ОКНО -->
@@ -460,6 +479,8 @@
     <script src="Скрипты/Спасибо.js"></script>
     <script src="Скрипты/Шпаргалки.js"></script>
     <script src="Скрипты/Настройка.js"></script>
+    <script src="Скрипты/Информация.js"></script>
+    <script src="Скрипты/Телефоны.js"></script>
 
     <script src="app.js"></script>
 </body>
