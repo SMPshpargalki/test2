@@ -203,10 +203,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // =========================================
     // 2.2. СОХРАНЁННЫЕ СОСТОЯНИЯ РАЗДЕЛОВ ДЛЯ ДОКА
     // =========================================
-    // Ключ: 'icd10' | 'calculators' | 'templates' | 'algorithms' | 'algorithms-child'
-    // Значение: объект state (тот, что передаётся в pushAndRender/renderByState)
     const dockStates = {};
-    // Последний известный scrollKey для каждого раздела (чтобы восстановить скролл)
     const dockScrollKeys = {};
 
     function getDockKeyForState(state) {
@@ -219,12 +216,9 @@ document.addEventListener('DOMContentLoaded', () => {
         if (page === 'algorithms' || page === 'algorithms-list' || page === 'single-algorithm') return 'algorithms';
         if (page === 'algorithms-child' || page === 'algorithms-child-list' || page === 'single-algorithm-child') return 'algorithms-child';
 
-        // app-doc используется и для шаблонов, и для шпаргалок, и для приложений.
-        // Определяем по hash, который ставится при открытии:
         if (page === 'app-doc') {
             const h = state.hash || '';
             if (h === '#templates-doc') return 'templates';
-            // '#shpargalki-doc', '#app-doc' — не раздел дока
             return null;
         }
 
@@ -344,6 +338,33 @@ document.addEventListener('DOMContentLoaded', () => {
 
         history.pushState(state, '', location.pathname + location.search + (state.hash || location.hash));
         renderByState(state, { restoreScroll: false });
+    }
+
+    // =========================================
+    // 7.1. ЗАМЕНА ТЕКУЩЕЙ ЗАПИСИ ИСТОРИИ (для дока)
+    // =========================================
+    function replaceAndRender(state, opts) {
+        opts = opts || {};
+
+        const prevKey = getCurrentPageKey();
+        if (prevKey) scrollPositions[prevKey] = getScrollTop();
+
+        if (prevKey && prevKey.startsWith('templates-list:')) {
+            returnTemplateContainers();
+        }
+        if (prevKey && prevKey.startsWith('algorithms-list:')) {
+            returnAlgorithmContainers();
+        }
+
+        // Сохраняем состояние уходящего раздела
+        const prevDockKey = getDockKeyForState(currentState);
+        if (prevDockKey) {
+            dockStates[prevDockKey] = { ...currentState };
+            dockScrollKeys[prevDockKey] = prevKey;
+        }
+
+        history.replaceState(state, '', location.pathname + location.search + (state.hash || location.hash));
+        renderByState(state, { restoreScroll: !!opts.restoreScroll });
     }
 
     function getCurrentPageKey() {
@@ -1041,34 +1062,35 @@ document.addEventListener('DOMContentLoaded', () => {
     // =========================================
     function dockGoTo(key) {
         const prevDockKey = getDockKeyForState(currentState);
+
+        if (prevDockKey === key) return;
+
         if (prevDockKey) {
             dockStates[prevDockKey] = { ...currentState };
             dockScrollKeys[prevDockKey] = getCurrentPageKey();
         }
 
-        if (prevDockKey === key) return;
+        let targetState = dockStates[key];
+        let restore = true;
 
-        const saved = dockStates[key];
-
-        if (saved && saved.page && saved.page !== 'root') {
-            // Восстанавливаем сохранённое состояние раздела.
-            // Для восстановления скролла используем restoreScroll: true.
-            history.pushState(saved, '', location.pathname + location.search + (saved.hash || location.hash));
-            renderByState(saved, { restoreScroll: true });
-            return;
+        if (!targetState || !targetState.page || targetState.page === 'root') {
+            if (key === 'icd10') {
+                targetState = { page: 'icd10-sections', scrollKey: 'icd10-sections', hash: '#icd10' };
+            } else if (key === 'calculators') {
+                targetState = { page: 'calculators', scrollKey: 'calculators', hash: '#calculators' };
+            } else if (key === 'templates') {
+                targetState = { page: 'templates', scrollKey: 'templates', hash: '#templates' };
+            } else if (key === 'algorithms') {
+                targetState = { page: 'algorithms', scrollKey: 'algorithms', hash: '#algorithms' };
+            } else if (key === 'algorithms-child') {
+                targetState = { page: 'algorithms-child', scrollKey: 'algorithms-child', hash: '#algorithms-child' };
+            } else {
+                return;
+            }
+            restore = false;
         }
 
-        if (key === 'icd10') {
-            window.goToIcd10Sections();
-        } else if (key === 'calculators') {
-            window.goToCalculators();
-        } else if (key === 'templates') {
-            window.goToTemplates();
-        } else if (key === 'algorithms') {
-            window.goToAlgorithms();
-        } else if (key === 'algorithms-child') {
-            window.goToAlgorithmsChild();
-        }
+        replaceAndRender({ ...targetState }, { restoreScroll: restore });
     }
 
     if (sectionDock) {
