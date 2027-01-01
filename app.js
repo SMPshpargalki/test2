@@ -68,6 +68,10 @@ document.addEventListener('DOMContentLoaded', () => {
     const globalSearchResults = document.getElementById('global-search-results');
     const mainMenu = document.getElementById('menu');
 
+    // ДОК
+    const sectionDock = document.getElementById('section-dock');
+    const dockButtons = sectionDock ? Array.from(sectionDock.querySelectorAll('.dock-btn')) : [];
+
     let globalSearchTimer = null;
 
     // =========================================
@@ -197,6 +201,56 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // =========================================
+    // 2.2. СОХРАНЁННЫЕ СОСТОЯНИЯ РАЗДЕЛОВ ДЛЯ ДОКА
+    // =========================================
+    // Ключ: 'icd10' | 'calculators' | 'templates' | 'algorithms' | 'algorithms-child'
+    // Значение: объект state (тот, что передаётся в pushAndRender/renderByState)
+    const dockStates = {};
+    // Последний известный scrollKey для каждого раздела (чтобы восстановить скролл)
+    const dockScrollKeys = {};
+
+    function getDockKeyForState(state) {
+        if (!state) return null;
+        const page = state.page || 'root';
+
+        if (page === 'icd10-sections' || page === 'icd10-sublist' || page === 'icd10-list') return 'icd10';
+        if (page === 'calculators' || page === 'single-calc') return 'calculators';
+        if (page === 'templates' || page === 'templates-list') return 'templates';
+        if (page === 'algorithms' || page === 'algorithms-list' || page === 'single-algorithm') return 'algorithms';
+        if (page === 'algorithms-child' || page === 'algorithms-child-list' || page === 'single-algorithm-child') return 'algorithms-child';
+
+        // app-doc используется и для шаблонов, и для шпаргалок, и для приложений.
+        // Определяем по hash, который ставится при открытии:
+        if (page === 'app-doc') {
+            const h = state.hash || '';
+            if (h === '#templates-doc') return 'templates';
+            // '#shpargalki-doc', '#app-doc' — не раздел дока
+            return null;
+        }
+
+        return null;
+    }
+
+    // =========================================
+    // 2.3. ДОК: ОБНОВЛЕНИЕ ВИДИМОСТИ И АКТИВНОЙ КНОПКИ
+    // =========================================
+    function updateDock(state) {
+        if (!sectionDock) return;
+        const key = getDockKeyForState(state);
+        if (key) {
+            sectionDock.classList.add('visible');
+            document.body.classList.add('dock-visible');
+            dockButtons.forEach(btn => {
+                btn.classList.toggle('active', btn.getAttribute('data-dock') === key);
+            });
+        } else {
+            sectionDock.classList.remove('visible');
+            document.body.classList.remove('dock-visible');
+            dockButtons.forEach(btn => btn.classList.remove('active'));
+        }
+    }
+
+    // =========================================
     // 3.1. ПОМОЩНИК: ТЕКСТ БЕЗ HTML-ТЕГОВ
     // =========================================
     function stripHtml(html) {
@@ -281,6 +335,13 @@ document.addEventListener('DOMContentLoaded', () => {
             returnAlgorithmContainers();
         }
 
+        // Сохраняем состояние уходящего раздела для дока
+        const prevDockKey = getDockKeyForState(currentState);
+        if (prevDockKey) {
+            dockStates[prevDockKey] = { ...currentState };
+            dockScrollKeys[prevDockKey] = prevKey;
+        }
+
         history.pushState(state, '', location.pathname + location.search + (state.hash || location.hash));
         renderByState(state, { restoreScroll: false });
     }
@@ -297,7 +358,9 @@ document.addEventListener('DOMContentLoaded', () => {
         opts = opts || {};
         const page = state.page || 'root';
         lastRenderedKey = state.scrollKey || null;
-        currentState = state; // ← запоминаем уходящее состояние
+        currentState = state;
+
+        updateDock(state);
 
         if (page === 'root') {
             returnTemplateContainers();
@@ -305,6 +368,10 @@ document.addEventListener('DOMContentLoaded', () => {
             hideAllPages();
             if (pageMain) pageMain.style.display = 'block';
             setHeader('СМП Шпаргалки', false);
+
+            // Сброс сохранённых состояний дока при возврате в главное меню
+            Object.keys(dockStates).forEach(k => delete dockStates[k]);
+            Object.keys(dockScrollKeys).forEach(k => delete dockScrollKeys[k]);
 
             if (searchInput && searchInput.value.trim() !== '') {
                 runGlobalSearch();
@@ -970,6 +1037,50 @@ document.addEventListener('DOMContentLoaded', () => {
     })();
 
     // =========================================
+    // 13.1. КНОПКИ НИЖНЕГО ДОКА
+    // =========================================
+    function dockGoTo(key) {
+        const prevDockKey = getDockKeyForState(currentState);
+        if (prevDockKey) {
+            dockStates[prevDockKey] = { ...currentState };
+            dockScrollKeys[prevDockKey] = getCurrentPageKey();
+        }
+
+        if (prevDockKey === key) return;
+
+        const saved = dockStates[key];
+
+        if (saved && saved.page && saved.page !== 'root') {
+            // Восстанавливаем сохранённое состояние раздела.
+            // Для восстановления скролла используем restoreScroll: true.
+            history.pushState(saved, '', location.pathname + location.search + (saved.hash || location.hash));
+            renderByState(saved, { restoreScroll: true });
+            return;
+        }
+
+        if (key === 'icd10') {
+            window.goToIcd10Sections();
+        } else if (key === 'calculators') {
+            window.goToCalculators();
+        } else if (key === 'templates') {
+            window.goToTemplates();
+        } else if (key === 'algorithms') {
+            window.goToAlgorithms();
+        } else if (key === 'algorithms-child') {
+            window.goToAlgorithmsChild();
+        }
+    }
+
+    if (sectionDock) {
+        dockButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const key = btn.getAttribute('data-dock');
+                if (key) dockGoTo(key);
+            });
+        });
+    }
+
+    // =========================================
     // 14. ПРИЛОЖЕНИЯ
     // =========================================
     function renderAppsList() {
@@ -1523,6 +1634,7 @@ document.addEventListener('DOMContentLoaded', () => {
     hideAllPages();
     if (pageMain) pageMain.style.display = 'block';
     setHeader('СМП Шпаргалки', false);
+    updateDock({ page: 'root', scrollKey: 'main' });
 
     if (!history.state) {
         history.replaceState({ page: 'root', scrollKey: 'main' }, '', location.href);
@@ -1553,8 +1665,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
         const newState = event.state || { page: 'root', scrollKey: 'main' };
 
-        // При «Назад» с алгоритма — удаляем сохранённый скролл УХОДЯЩЕГО алгоритма.
-        // Целевой (на который возвращаемся) — не трогаем, он восстановится.
         if (currentState.page === 'single-algorithm' || currentState.page === 'single-algorithm-child') {
             clearAlgScrollForTitle(currentState.title || '');
         }
@@ -1634,7 +1744,6 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
-    // Авто-обновление страницы, когда активируется новая версия SW
     if ('serviceWorker' in navigator) {
         let refreshing = false;
         navigator.serviceWorker.addEventListener('controllerchange', () => {
